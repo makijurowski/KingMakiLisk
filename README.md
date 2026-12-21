@@ -2,7 +2,7 @@
 
 The home page for King Maki Lisk: who she is, what she believes, her platform as a write-in candidate, her photos, and links to everything she builds.
 
-Live at https://maki-lisk.vercel.app. Every push to `main` of this repo also builds and deploys it.
+Live at https://king-maki-lisk.vercel.app. Every push to `main` of this repo also builds and deploys it.
 
 ## What is here
 
