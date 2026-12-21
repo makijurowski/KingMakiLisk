@@ -1,47 +1,72 @@
-# King Maki Lisk
+<!-- Hero -->
+<p align="center">
+  <img src="img/tiara-tile.jpg" alt="King Maki Lisk in a crown, the goblin queen herself" width="640">
+</p>
 
-**The front door of a goblin queen who is running for president.**
+<h1 align="center">King Maki Lisk</h1>
 
-One page that says who King Maki Lisk is, what she believes, what she is running on, and where to find everything she builds: the vault for people in danger, the map for trans people, the Book, the music. No tracker, no feed, no algorithm deciding who gets to see it.
+<p align="center">
+  <strong>The front door of a goblin queen who is running for president.</strong><br>
+  One page. No feed. No tracker. No algorithm deciding who gets to see her.
+</p>
 
-Live at https://king-maki-lisk.vercel.app. Every push to `main` of this repo builds and deploys it.
+<p align="center">
+  <a href="https://king-maki-lisk.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-king--maki--lisk.vercel.app-b6f24a?style=flat-square"></a>
+  <img alt="Build step" src="https://img.shields.io/badge/build_step-zero-5fe3d6?style=flat-square">
+  <img alt="Trackers" src="https://img.shields.io/badge/trackers-also_zero-ff6fb5?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/code-MIT-ffd86b?style=flat-square">
+</p>
 
-## What is here
+---
 
-- `index.html` is the whole site: one page, no build step, no tracking, no forms.
-- `img/` holds her own photos, re-encoded with the location data removed.
+Every other website on the internet wants your email, your location, and a small blood sample before it tells you who it belongs to. This one is a single HTML file that loads, says who King Maki Lisk is and what she is running on, points you at the things she builds, and then gets out of your way. If that sounds boring, good. Boring is the feature. Boring is what you get when nobody is trying to harvest you on the way in.
 
-Fonts load from Google Fonts. Everything else is in the one file.
-
-## What it links to
-
-- Deception Pass, a locked place on your own phone, with know-your-rights cards that need no unlock.
-- TransTrackr, a map of state laws affecting trans people.
-- Letters from a Ghost, her blog.
-- Glass Finch, where the code lives.
-
-## Changing it
-
-Edit `index.html`, commit to `main`, and deploy the folder as a static site. The colours are named at the top of the style block.
-
-## Licence
-
-The code is MIT. The photos and the writing are hers and are not licensed for reuse.
+It is live at **[king-maki-lisk.vercel.app](https://king-maki-lisk.vercel.app)**. Every push to `main` builds and ships it, because there is nothing to build.
 
 ## Who this is for
 
-- **A stranger who just met Maki online** and wants to know who she is and what she believes, in her own words, in one minute.
-- **A voter** who wants to read her platform as a write-in candidate before writing her in.
-- **Someone in a bad week** who needs to find the tools she builds without hunting for them.
-- **A collaborator or an employer** who wants the work history and the code in one place.
+- **A stranger who just met her online** and wants the whole person in one minute, in her own words, not a bio someone sanded down for her.
+- **A voter** sizing up a write-in candidate before they write her in.
+- **Someone having the worst week of their life** who needs to find the tools she builds without digging through a feed.
+- **A recruiter or a collaborator** who wants the work history and the code in the same place, which is here.
+
+## What is actually in this repo
+
+| Thing | What it is |
+| --- | --- |
+| `index.html` | The entire website. One page. No framework, no bundler, no build step, no forms, no analytics. Open it in a browser and you have seen the whole thing. |
+| `img/` | Her own photos, re-encoded with the location metadata stripped out, because a queen does not leave her coordinates in a JPEG. |
+| `robots.txt` / `sitemap.xml` | The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is her. |
+
+Fonts come from Google Fonts ([Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). Everything else lives in the one file. The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
+
+## The family
+
+This page is the front door. Here is what it opens onto, and why each one is in the same house.
+
+| Project | What it does | Why it belongs here |
+| --- | --- | --- |
+| **[Deception Pass](https://github.com/Glass-Finch/DeceptionPass)** | A locked vault that lives only on your own phone, with know-your-rights cards that need no unlock. | The thesis of this whole page, taken to its hardest case: your data is yours, even when someone is standing over your shoulder. |
+| **[TransTrackr](https://github.com/Glass-Finch/transtrackr)** | A map of the state laws that decide whether trans people are safe where they are standing. | Safety through knowing. The civic sibling of Deception Pass: one hides you, one tells you where the ground is solid. |
+| **[image-password](https://github.com/Glass-Finch/image-password)** | A door that opens for the people who were there: you prove who you are by recognising pictures, not by remembering a password. Ships a Yu-Gi-Oh fairy-deck challenge. | The "memories are the key" idea in its lightest form. Deception Pass is where it got serious. |
+| **[Starwoven](https://github.com/Glass-Finch/starwoven-site)** | Five AI oracles answer one honest question, and a sixth weaves the answers into one. | The Cerebral Magic wing. Proof the studio builds for the soul as readily as for the lock screen. |
+| **[Audio Queendom](https://github.com/Glass-Finch/fl-server-site)** | Watches a Spotify playlist and registers a domain for the newest track every fifteen minutes, forever. | The gremlin in the server room. Every serious studio needs one genuinely unhinged piece of infrastructure, and this is ours. |
+
+## Changing it
+
+Edit `index.html`, commit to `main`, deploy the folder as a static site. That is the entire workflow. There is no `node_modules`, there is no lockfile, there is nothing to npm-install at 2 a.m. while it quietly downloads the GDP of a small nation. If you want the house rules before you touch anything, read **[CONTRIBUTING.md](CONTRIBUTING.md)**, **[STYLE-GUIDE.md](STYLE-GUIDE.md)** (how the words are allowed to sound), and **[CODE-STYLE.md](CODE-STYLE.md)** (how the code is allowed to look).
 
 ## Why contribute
 
-It is one HTML file and a folder of images, on purpose: anyone can read it, copy it and make their own. If you spot a broken link, a missing alt text, or a page that reads badly on your phone, a fix is welcome.
+It is one HTML file and a folder of pictures on purpose. Anyone can read all of it, copy all of it, and make their own front door that answers to nobody. If you catch a broken link, a missing `alt`, or a line that reads badly on a phone held in one hand on a bus, send the fix. Small and correct beats clever and sprawling, every time.
 
 ## The bigger picture
 
-A person's own page, on an address they control, with no tracker and no feed deciding who sees it, is the smallest version of everything else Glass Finch builds: your name is yours, your data is yours, and nothing sits between you and the people looking for you.
+A person's own page, at an address they control, with no tracker and no feed deciding who sees it, is the smallest possible version of everything else in the family. Your name is yours. Your data is yours. Nothing sits in the gap between you and the people looking for you. A hub is a humble thing to put at the centre of a studio, but the humble version of a principle is still the principle.
+
+## Licence
+
+The code is **MIT**, do what you like with it. The photos and the writing are hers and are not licensed for reuse, because the goblin queen's face is not stock art.
 
 ## Who makes this
 
