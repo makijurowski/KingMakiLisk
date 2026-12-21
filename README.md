@@ -20,7 +20,7 @@ Fonts load from Google Fonts. Everything else is in the one file.
 
 ## Changing it
 
-Edit `index.html`, commit to the `maki-hub` branch, and deploy the folder as a static site. The colours are named at the top of the style block.
+Edit `index.html`, commit to `main`, and deploy the folder as a static site. The colours are named at the top of the style block.
 
 ## Licence
 
