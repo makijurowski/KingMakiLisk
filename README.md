@@ -51,6 +51,8 @@ This page is the front door. Here is what it opens onto, and why each one is in 
 | **[image-password](https://github.com/Glass-Finch/image-password)** | A door that opens for the people who were there: you prove who you are by recognising pictures, not by remembering a password. Ships a Yu-Gi-Oh fairy-deck challenge. | The "memories are the key" idea in its lightest form. Deception Pass is where it got serious. |
 | **[Starwoven](https://github.com/Glass-Finch/starwoven-site)** | Five AI oracles answer one honest question, and a sixth weaves the answers into one. | The Cerebral Magic wing. Proof the studio builds for the soul as readily as for the lock screen. |
 | **[Audio Queendom](https://github.com/Glass-Finch/fl-server-site)** | Watches a Spotify playlist and registers a domain for the newest track every fifteen minutes, forever. | The gremlin in the server room. Every serious studio needs one genuinely unhinged piece of infrastructure, and this is ours. |
+| **[TranscribeMe](https://github.com/makijurowski/transcribe-me-site)** | Photograph a page of handwriting and get clean text back, with nothing kept. | Preservation with no data grab. The notebooks and the letters from your grandmother, saved before the paper fades. |
+| **[The Frank Network](https://github.com/Glass-Finch/fl-domain-site)** | One engineer running a whole device-aware network of live domains, a self-writing AI blog, and a newsletter. | Owning your corner of the internet at scale, no platform in the middle. Home of [franklisk.com](https://franklisk.com/?device=frank) and the **Letters from a Ghost** chronicle at [summersavefile.com](https://summersavefile.com/?device=frank). |
 
 ## Changing it
 
