@@ -269,7 +269,7 @@ footer .sig{color:var(--deep)!important;font-family:"Yellowtail","Brush Script M
     if(!form.oath.checked){out.textContent="Tick the box. You have to say it out loud.";form.oath.focus();return;}
     go.disabled=true;out.textContent="Adding you...";
     fetch(URL_,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
-      body:JSON.stringify({email:email,name:name||null,agreed_never_leaving:true,source:"king-maki-lisk/home"})})
+      body:JSON.stringify({email:email,name:name||null,agreed_never_leaving:true,source:"maki-lisk/home"})})
     .then(function(r){
       if(r.status===201){form.reset();out.textContent="You are on it. Forever. Welcome to the full room.";}
       else if(r.status===409){out.textContent="You were already on it. There was never a way off.";}
