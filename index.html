@@ -6,10 +6,10 @@
 <title>King Maki Lisk</title>
 <meta name="description" content="King Maki Lisk: software and data engineer, founder of Cerebral Magic, builder at Glass Finch, author of The Book of Maki. Everything she makes, in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fredoka:wght@400;500;600;700&family=Yellowtail&display=swap">
 <style>
 /* her own brand: the Cerebral Magic mark. Lavender letters, cyan-edged black script, sparkles, lime hair, on a blacklight night that warms to sunrise at the bottom */
-:root{--black:#140c33;--room:#241656;--lit:#33207a;--lime:#b6f24a;--kelp:#5fe3d6;--deep:#0c0726;--tiara:#ffc2d9;--sequin:#a78bfa;--lip:#ff6fb5;--gold:#ffd86b;--copper:#ff9e6b;--skin:#f7f2ff;--haze:#cfc3f5;color-scheme:dark}
+:root{--head:"Bricolage Grotesque","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;--black:#140c33;--room:#241656;--lit:#33207a;--lime:#b6f24a;--kelp:#5fe3d6;--deep:#0c0726;--tiara:#ffc2d9;--sequin:#a78bfa;--lip:#ff6fb5;--gold:#ffd86b;--copper:#ff9e6b;--skin:#f7f2ff;--haze:#cfc3f5;color-scheme:dark}
 *{box-sizing:border-box}html{background:var(--black)}
 body{margin:0;background:linear-gradient(180deg,#140c33 0,#2a1a6e 38%,#5b2a8c 68%,#c9477f 88%,#ff9e6b 100%);background-attachment:fixed;color:var(--skin);font:18px/1.55 "Fredoka","Avenir Next",Futura,system-ui,sans-serif}
 .wrap{max-width:44rem;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 5rem max(20px,env(safe-area-inset-left,0px))}
@@ -78,6 +78,14 @@ footer .sig{color:var(--deep)!important;font-family:"Yellowtail","Brush Script M
 .join output{display:block;font-weight:800;color:var(--gold);min-height:1.5em}
 .join .fine{font-size:.9rem;color:var(--haze)}
 .join .more{color:var(--lime);font-weight:800;text-decoration:none;border-bottom:2px solid var(--lime)}
+.lines{display:grid;gap:.8rem}
+.lines blockquote{margin:0;padding:.9rem 1.1rem;background:rgba(20,12,51,.8);border-left:6px solid var(--lip);border-radius:4px 18px 18px 4px;font-size:1.15rem;line-height:1.4;font-weight:600}
+.lines blockquote:nth-child(3n+2){border-color:var(--kelp)}.lines blockquote:nth-child(3n){border-color:var(--lime)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.stats div{background:rgba(20,12,51,.8);border:2px solid var(--gold);border-radius:18px 18px 18px 4px;padding:.9rem .7rem;min-width:0}
+.stats b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(1.5rem,7vw,2.4rem);letter-spacing:-.04em;color:var(--gold);font-variant-numeric:tabular-nums}
+.stats span{display:block;color:var(--haze);font-size:.95rem}
+h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
 </style>
 </head>
 <body>
@@ -108,16 +116,6 @@ footer .sig{color:var(--deep)!important;font-family:"Yellowtail","Brush Script M
 
 <blockquote style="max-width:60ch;margin:2.4rem auto;padding:0 1.2rem;border:0;text-align:center;font-style:italic;font-size:1.12rem;line-height:1.55;color:var(--skin)">&ldquo;The only people for me are the mad ones, the ones who are mad to live, mad to talk, mad to be saved, the ones who never yawn or say a commonplace thing, but burn, burn, burn.&rdquo;<span style="display:block;margin-top:.7rem;font-style:normal;font-weight:700;font-size:.95rem;color:var(--lime)">Jack Kerouac</span></blockquote>
 
-<h2>Write me in</h2>
-<div class="vote">
-  <p class="big">I am running for President. I will make sure the job does not exist by day three.</p>
-  <p>I am also a volunteer write-in candidate for any office, anywhere. Especially the ones where somebody is running unopposed.</p>
-  <blockquote>Give America back to the indigenous, pay reparations to anyone of African descent, invert the bank balances and the salaries, release all debt, redistribute the billionaires' income to universal basic income, empty all institutions, erase all records and offer everybody free therapy and any kind of healing modality that they may ever need for a lifetime... no taxes, other than the tax of not choosing to love your fellow man as you love yourself... Maki Katherine Kinne Lisk for president, I'll make sure the job doesn't exist by day three. It will be the shortest presidency ever and we will start again.</blockquote>
-</div>
-
-<h2>The face of the campaign</h2>
-<div class="wall"><img src="img/tiara-tile.jpg" alt="Maki in a tiara against white tile, a gold wire over one eye" loading="lazy"><img src="img/stars.jpg" alt="Maki with stars and an infinity sign drawn on her face" loading="lazy"><img src="img/tiara-car.jpg" alt="Maki in a tiara and red lipstick, at night" loading="lazy"><img src="img/tongue-teal.jpg" alt="Maki with teal hair, tongue out" loading="lazy"><img src="img/blacklight.jpg" alt="Maki in a visor under violet light" loading="lazy"><img src="img/soft.jpg" alt="Maki with dark teal hair, a small smile" loading="lazy"></div>
-
 <section class="book" aria-label="The Book of Maki">
   <h2>The Book of Maki</h2>
   <p class="booktag">The Bible, but good. Out February 14, 2027.</p>
@@ -142,6 +140,16 @@ footer .sig{color:var(--deep)!important;font-family:"Yellowtail","Brush Script M
   <a class="card k1" href="https://bluebeeisland.com"><b>Blue Bee Island</b><span>The island.</span><i>bluebeeisland.com</i></a>
 </div>
 
+<h2>Lines from the Book</h2>
+<div class="lines">
+  <blockquote>Easy mode is boring and boring is the only sin.</blockquote>
+  <blockquote>You cannot have stories about creation and leave out the funnies.</blockquote>
+  <blockquote>Paperwork can't actually hurt me.</blockquote>
+  <blockquote>Why did you arbitrarily limit yourself? Remove that. Be limitless.</blockquote>
+  <blockquote>We're going to play like we're enemies but please remember it's just play. There's nothing to fear. It's just us here.</blockquote>
+  <blockquote>Do not order my disorder. The chaos is the charm.</blockquote>
+</div>
+
 <h2 id="list">Get on my list</h2>
 <form id="join-form" class="join" novalidate>
   <p>Give me your email and you go on my list. You get the decrees, the reply-alls and the 3 am ones. There is no unsubscribe link. There has never been an unsubscribe link. You are never getting off of it again.</p>
@@ -160,6 +168,24 @@ footer .sig{color:var(--deep)!important;font-family:"Yellowtail","Brush Script M
   <p><a class="more" href="/email">This is what I can do with an email account &rarr;</a></p>
   <p class="fine">This saves the email and the name you typed, plus the time you did it. Nothing else. The page can write to my list but cannot read it back.</p>
 </form>
+
+<h2>Write me in</h2>
+<div class="vote">
+  <p class="big">I am running for President. I will make sure the job does not exist by day three.</p>
+  <p>I am also a volunteer write-in candidate for any office, anywhere. Especially the ones where somebody is running unopposed.</p>
+  <blockquote>Give America back to the indigenous, pay reparations to anyone of African descent, invert the bank balances and the salaries, release all debt, redistribute the billionaires' income to universal basic income, empty all institutions, erase all records and offer everybody free therapy and any kind of healing modality that they may ever need for a lifetime... no taxes, other than the tax of not choosing to love your fellow man as you love yourself... Maki Katherine Kinne Lisk for president, I'll make sure the job doesn't exist by day three. It will be the shortest presidency ever and we will start again.</blockquote>
+</div>
+
+<h2>The face of the campaign</h2>
+<div class="wall"><img src="img/tiara-tile.jpg" alt="Maki in a tiara against white tile, a gold wire over one eye" loading="lazy"><img src="img/stars.jpg" alt="Maki with stars and an infinity sign drawn on her face" loading="lazy"><img src="img/tiara-car.jpg" alt="Maki in a tiara and red lipstick, at night" loading="lazy"><img src="img/tongue-teal.jpg" alt="Maki with teal hair, tongue out" loading="lazy"><img src="img/blacklight.jpg" alt="Maki in a visor under violet light" loading="lazy"><img src="img/soft.jpg" alt="Maki with dark teal hair, a small smile" loading="lazy"></div>
+
+<h2>The receipts</h2>
+<div class="stats">
+  <div><b>1,693</b><span>emails sent</span></div>
+  <div><b>22,658</b><span>deliveries</span></div>
+  <div><b>5</b><span>inboxes</span></div>
+</div>
+<p class="sub" style="margin-top:1rem"><a href="/email">This is what I can do with an email account &rarr;</a></p>
 
 <h2>Things I built that you can use</h2>
 <div class="grid">
