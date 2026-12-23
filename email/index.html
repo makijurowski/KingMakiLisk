@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What I Can Do With an Email Account · King Maki Lisk</title>
+<meta name="description" content="1,693 emails, 22,658 deliveries, five inboxes and one sign-up box with no way out. The Goblin Menace Dashboard, by King Maki Lisk.">
+<link rel="canonical" href="https://king-maki-lisk.vercel.app/email">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an almanac page read at midnight — masthead, ledger strip, then ephemeris plates in one column, pairs side by side when wide. Single dark theme by choice. */
+:root{
+  --ground:#12101C;      /* midnight aubergine */
+  --plate:#1B1828;       /* chart surface */
+  --rule:#2F2A43;
+  --bone:#EDE6D6;        /* primary ink */
+  --ink2:#B4ABC6;        /* secondary ink */
+  --ink3:#857C99;        /* muted ink */
+  --gold:#B98227;        /* sends, answers */
+  --gold-ink:#E2B65E;    /* gold for text on dark */
+  --daemon:#D35A9B;      /* letters to the void */
+  --moon:#6F8BE6;        /* sky overlays, silence */
+  --band:rgba(111,139,230,.10);
+  --ban:rgba(211,90,155,.10);
+  --display:"IM Fell English", "Iowan Old Style", Georgia, serif;
+  --sc:"IM Fell English SC", "IM Fell English", Georgia, serif;
+  --body:"Spectral", Georgia, "Times New Roman", serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--bone);font:16px/1.55 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 64px}
+.page{max-width:1080px;margin:0 auto;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+.eyebrow{font:500 11.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.mast{display:grid;gap:14px;border-bottom:1px solid var(--rule);padding-bottom:28px}
+.mast h1{font-size:clamp(40px,7vw,78px);line-height:.98;letter-spacing:-.01em}
+.mast h1 em{color:var(--daemon);font-style:italic}
+.mast .lede{font-size:clamp(17px,2.1vw,20px);max-width:62ch;color:var(--ink2);margin:0}
+.mast .lede b{color:var(--bone);font-weight:600}
+.ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:2px}
+.ledger div{padding:16px 18px;border-right:1px solid var(--rule);min-width:0}
+.ledger div:last-child{border-right:0}
+.ledger .n{font:400 clamp(30px,4.4vw,44px)/1 var(--display);font-variant-numeric:tabular-nums}
+.ledger .l{font-size:13.5px;color:var(--ink2);margin-top:6px}
+.n.gold{color:var(--gold-ink)} .n.daemon{color:var(--daemon)}
+@media (max-width:720px){.ledger{grid-template-columns:repeat(2,minmax(0,1fr))}.ledger div:nth-child(2){border-right:0}.ledger div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+section{display:grid;gap:14px;min-width:0}
+section > header{display:grid;gap:6px}
+section h2{font-size:clamp(26px,3.4vw,34px)}
+section h2 .glyph{color:var(--gold-ink);margin-right:.25em}
+.dek{color:var(--ink2);max-width:66ch;margin:0}
+.plate{background:var(--plate);border:1px solid var(--rule);border-radius:2px;padding:18px 18px 14px;min-width:0;position:relative}
+.chartwrap{overflow-x:auto}
+svg text{font-family:var(--mono);font-size:11px;fill:var(--ink3)}
+svg .lbl{fill:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:12.5px/1.4 var(--mono);color:var(--ink2);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.sw.line{height:3px;border-radius:2px}
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;margin:4px 0 0;padding:0;list-style:none}
+.findings li{border-top:1px solid var(--rule);padding-top:10px;color:var(--ink2);font-size:15px;min-width:0}
+.findings li b{color:var(--bone);font-weight:600}
+.findings .k{font:500 12px/1.4 var(--mono);color:var(--gold-ink);display:block;margin-bottom:2px;letter-spacing:.04em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.tip{position:absolute;pointer-events:none;background:var(--ground);border:1px solid var(--rule);border-radius:3px;padding:8px 10px;font:12px/1.45 var(--mono);color:var(--bone);min-width:170px;box-shadow:0 6px 24px rgba(0,0,0,.45);z-index:5}
+.tip .d{color:var(--ink3);margin-bottom:3px}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip .sky{color:var(--moon);margin-top:3px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.pantheon td,.pantheon th{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+.pantheon th{font:500 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.pantheon td.addr{font:13px/1.35 var(--mono);color:var(--bone);word-break:break-all}
+.pantheon td.num{font:13px var(--mono);text-align:right;color:var(--ink2);white-space:nowrap}
+.bar{height:8px;border-radius:0 4px 4px 0;background:var(--gold)}
+.chip{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:2px;border:1px solid currentColor;white-space:nowrap;display:inline-flex;gap:5px;align-items:center}
+.chip.answers{color:var(--gold-ink)} .chip.silent{color:var(--moon)} .chip.void{color:var(--daemon)} .chip.delivered{color:var(--ink3)}
+.quote{font:italic 400 clamp(20px,2.6vw,26px)/1.3 var(--display);color:var(--bone);margin:0;max-width:40ch}
+.samhain{display:grid;gap:0}
+.samhain .row{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.samhain .t{font:500 15px var(--mono);color:var(--gold-ink)}
+.samhain .s{min-width:0}
+.samhain .s b{font-weight:600;display:block;word-break:break-word}
+.samhain .s span{color:var(--ink2);font-size:14.5px}
+.samhain .c{font:13px var(--mono);color:var(--ink2);text-align:right}
+.gem td{padding:8px 10px;border-bottom:1px solid var(--rule)}
+.gem td.w{font-family:var(--sc);font-size:19px}
+.gem td.v{font:14px var(--mono);color:var(--ink2);text-align:right}
+.gem td.r{font:400 24px/1 var(--display);color:var(--gold-ink);text-align:center;width:52px}
+.gem tr.hit td.r{color:var(--daemon)}
+.sky{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;border-top:1px solid var(--rule)}
+@media (max-width:720px){.sky{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sky div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule);min-width:0}
+.sky .g{font:400 28px/1 var(--display);color:var(--moon)}
+.sky .w{font:500 12px var(--mono);color:var(--gold-ink);letter-spacing:.06em;margin-top:6px}
+.sky p{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
+.foot{color:var(--ink3);font-size:13px;border-top:1px solid var(--rule);padding-top:14px;max-width:80ch}
+.trash{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin-top:6px}
+.trash .col{display:grid;gap:4px;align-items:end;justify-items:center;height:100%;grid-template-rows:1fr auto auto;min-width:0}
+.trash .b{width:70%;max-width:38px;background:var(--daemon);border-radius:3px 3px 0 0;align-self:end}
+.trash .v{font:12px var(--mono);color:var(--bone)}
+.trash .d{font:11px var(--mono);color:var(--ink3)}
+.voidlist{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.voidlist li{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:10px;align-items:center}
+.voidlist .a{font:12.5px/1.3 var(--mono);color:var(--bone);word-break:break-all}
+.voidlist .t{height:6px;background:var(--daemon);border-radius:0 3px 3px 0;margin-top:4px}
+.voidlist .c{font:12.5px var(--mono);color:var(--ink2);text-align:right}
+:focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}
+.cauldron{display:grid;gap:18px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 32px;margin:0;padding:0;list-style:none}
+.quotes li{border-top:1px solid var(--rule);padding:14px 0 16px;min-width:0}
+.quotes q{display:block;font:italic 400 clamp(19px,2.2vw,23px)/1.3 var(--display);color:var(--bone);quotes:"\201C" "\201D"}
+.quotes cite{display:block;margin-top:8px;font:normal 12px/1.4 var(--mono);color:var(--ink3);letter-spacing:.03em}
+.dict td,.dict th{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.dict th{font:500 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.dict td.it{min-width:150px}
+.dict td.it b{font-weight:600;display:block}
+.dict td.it span{font:12px var(--mono);color:var(--ink3)}
+.dict td.num{font:14px var(--mono);color:var(--ink2);white-space:nowrap;text-align:right}
+.dict td.root{font:400 26px/1 var(--display);color:var(--gold-ink);text-align:center;width:48px}
+.dict tr.hot td.root{color:var(--daemon)}
+.dict td.read{color:var(--ink2);font-size:15px;min-width:220px}
+.key{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0;border:1px solid var(--rule)}
+.key div{padding:10px 8px;border-right:1px solid var(--rule);min-width:0}
+.key div:last-child{border-right:0}
+.key .d{font:400 26px/1 var(--display);color:var(--gold-ink)}
+.key .m{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.3}
+@media (max-width:760px){.key{grid-template-columns:repeat(3,minmax(0,1fr))}.key div:nth-child(3n){border-right:0}.key div:nth-child(-n+6){border-bottom:1px solid var(--rule)}}
+.kids{}
+.kids{display:grid;gap:18px}
+.dedic{font:italic 400 clamp(18px,2.2vw,22px)/1.4 var(--display);color:var(--gold-ink);margin:0}
+.roll{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 28px}
+.roll .kid{border-top:1px solid var(--rule);padding:14px 0;display:grid;gap:6px;min-width:0}
+.roll .nm{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.roll .nm b{font:400 28px/1 var(--display);color:var(--bone)}
+.roll .nm span{font:12px var(--mono);color:var(--ink3);white-space:nowrap}
+.roll .ct{font:500 13px var(--mono);color:var(--gold-ink)}
+.roll .ad{font:11.5px/1.45 var(--mono);color:var(--ink3);word-break:break-all}
+.roll .note{color:var(--ink2);font-size:14.5px}
+.letter{background:var(--plate);border:1px solid var(--rule);border-radius:2px;padding:22px 24px;display:grid;gap:10px;max-width:640px}
+.letter p{margin:0;font:400 18px/1.55 var(--body);color:var(--bone)}
+.letter .sig{font:italic 400 22px var(--display);color:var(--gold-ink)}
+.letter .meta{font:12px var(--mono);color:var(--ink3)}
+.lettrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.kai{border-left:3px solid var(--gold);padding:4px 0 4px 18px;display:grid;gap:10px;max-width:70ch}
+.kai p{margin:0;color:var(--ink2)}
+.kai q{font:italic 400 clamp(19px,2.3vw,24px)/1.35 var(--display);color:var(--bone);quotes:"\201C" "\201D"}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 24px;margin:0;padding:0;list-style:none}
+.team li{font-size:15px;color:var(--ink2)}
+.team li b{color:var(--bone);font-weight:600}
+.stars td{padding:8px 10px;border-bottom:1px solid var(--rule)}
+.stars td.n{font:400 22px var(--display)}
+.stars td.d{font:13px var(--mono);color:var(--ink2)}
+.stars td.o{font:13px var(--mono);color:var(--moon)}
+
+
+.record{display:grid;gap:22px}
+.matter{display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:16px}
+.matter h3{font-size:clamp(21px,2.6vw,26px)}
+.matter .status{font:13px/1.5 var(--mono);color:var(--gold-ink)}
+.matter .who{font-size:14.5px;color:var(--ink3)}
+.tl{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.tl .dt{font:12.5px/1.5 var(--mono);color:var(--ink3)}
+.tl .tx{color:var(--ink2);font-size:15px;min-width:0}
+.tl .tx q{color:var(--bone);font-style:italic;quotes:"\201C" "\201D"}
+@media (max-width:560px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.threats td,.threats th{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;font-size:14.5px}
+.threats th{font:500 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.threats td.d{font:12.5px var(--mono);color:var(--ink3);white-space:nowrap}
+.threats td.w{color:var(--ink2);white-space:nowrap}
+.threats td.q{color:var(--bone);font-style:italic}
+
+.gnaw{border:1px dashed var(--daemon);color:var(--daemon);font:500 12.5px/1.5 var(--mono);letter-spacing:.04em;padding:10px 14px;border-radius:2px;transform:rotate(-.6deg)}
+.mini{display:flex;flex-wrap:wrap;gap:8px 26px;font:13px/1.4 var(--mono);color:var(--ink2)}
+.mini b{color:var(--bone);font-weight:500}
+
+</style>
+<style id="maximalism">
+@keyframes rb{0%{background-position:0% 50%}100%{background-position:400% 50%}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+@keyframes wob{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg) scale(1.01)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6) rotate(0);opacity:0}10%{opacity:1}80%{transform:translateY(-85vh) scale(1.1) rotate(200deg);opacity:1}100%{transform:translateY(-92vh) scale(3.4) rotate(260deg);opacity:0}}
+@keyframes boom{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.6) rotate(var(--r));opacity:0}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{text-shadow:0 0 6px #ff2d95,0 0 14px #00e5ff}50%{text-shadow:0 0 14px #ffe600,0 0 28px #7cff00}}
+:root{--rainbow:linear-gradient(90deg,#ff2d95,#ff7a00,#ffe600,#7cff00,#00e5ff,#7a5cff,#ff2d95)}
+body{background:#0b0614 radial-gradient(circle at 15% 10%,rgba(255,45,149,.22),transparent 40%),radial-gradient(circle at 85% 30%,rgba(0,229,255,.2),transparent 45%),radial-gradient(circle at 40% 90%,rgba(124,255,0,.16),transparent 45%) fixed!important}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(255,255,255,.025) 38px 40px)}
+h1,h2{background:var(--rainbow);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:rb 9s linear infinite}
+h1 em,h2 .glyph{color:transparent}
+.eyebrow{background:var(--rainbow);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:rb 6s linear infinite;font-weight:700}
+.plate,.matter,.kid,.letter,.ledger>div{border:2px solid transparent!important;background-clip:padding-box;box-shadow:0 0 0 2px rgba(255,45,149,.55),0 0 22px rgba(0,229,255,.25),inset 0 0 30px rgba(122,92,255,.12)!important;border-radius:14px}
+.plate:hover,.kid:hover,.matter:hover{animation:wob .6s ease-in-out 2}
+.ledger .n,.mini b,.findings .k{animation:pulse 3s ease-in-out infinite}
+#wire li{border-image:var(--rainbow) 1!important;border-left-width:6px!important}
+.mini span{border:1px dashed rgba(255,230,0,.5)!important;border-radius:999px}
+.ticker{position:sticky;top:0;z-index:50;overflow:hidden;white-space:nowrap;background:#000;border-bottom:3px solid;border-image:var(--rainbow) 1;font:800 13px/2.2 var(--mono,monospace);letter-spacing:.12em}
+.ticker div{display:inline-block;animation:tick 40s linear infinite;background:var(--rainbow);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.kitten{position:fixed;bottom:-40px;font-size:28px;pointer-events:none;z-index:40;animation:rise linear forwards}
+.shard{position:fixed;pointer-events:none;z-index:60;font-size:20px;animation:boom .9s ease-out forwards}
+.gobble{position:relative;overflow:hidden}
+.gobble h2{font-size:clamp(30px,8vw,64px)!important;line-height:1.02}
+.gobble .megastat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.gobble .megastat div{padding:14px;border-radius:16px;background:rgba(0,0,0,.45);box-shadow:0 0 0 2px #ff2d95,0 0 24px #7a5cff;text-align:center}
+.gobble .megastat b{display:block;font:900 clamp(30px,9vw,54px)/1 var(--mono,monospace);background:var(--rainbow);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 5s linear infinite}
+.gobble .megastat span{font-size:13px;opacity:.9}
+.acct{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.acct div{padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border-left:6px solid;border-image:var(--rainbow) 1}
+.acct b{font-size:22px}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}.kitten,.shard{display:none}}
+</style>
+<style id="join-css">
+.join{gap:16px}
+.join form{display:grid;gap:14px;max-width:560px}
+.join label{display:grid;gap:6px;font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.join input[type=email],.join input[type=text]{font:18px/1.3 var(--body);color:var(--bone);background:rgba(0,0,0,.45);border:2px solid #ff2d95;border-radius:12px;padding:14px 14px;min-height:52px;width:100%}
+.join .oath{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;text-transform:none;letter-spacing:0;font:17px/1.45 var(--body);color:var(--bone)}
+.join .oath input{width:26px;height:26px;margin-top:2px;accent-color:#ff2d95}
+.join button{font:800 16px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;min-height:54px;padding:0 22px;border:0;border-radius:999px;color:#0b0614;background:var(--rainbow);background-size:400% 100%;animation:rb 6s linear infinite;cursor:pointer}
+.join button[disabled]{opacity:.55;cursor:wait}
+.join .fine{font-size:14px;color:var(--ink3);max-width:60ch;margin:0}
+.join output{display:block;font:600 17px/1.4 var(--body);color:var(--gold-ink);min-height:1.4em}
+</style>
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><div>🐱💥 THE GREAT GOBBLING ✦ 42 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 1,693 FROM MAKILISK77 THIS SEASON ✦ 22,658 DELIVERIES ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ 🐱💥 THE GREAT GOBBLING ✦ 42 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 1,693 FROM MAKILISK77 THIS SEASON ✦ 22,658 DELIVERIES ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ 🐱💥 THE GREAT GOBBLING ✦ 42 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 1,693 FROM MAKILISK77 THIS SEASON ✦ 22,658 DELIVERIES ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ 🐱💥 THE GREAT GOBBLING ✦ 42 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 1,693 FROM MAKILISK77 THIS SEASON ✦ 22,658 DELIVERIES ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ </div></div>
+
+<div class="page">
+
+<header class="mast">
+  <p style="margin:0"><a href="/" style="color:var(--gold-ink);font:500 13px var(--mono);text-decoration:none;border-bottom:1px solid currentColor">&larr; King Maki Lisk</a></p>
+  <div class="eyebrow">Goblin Menace Dashboard · ephemeris for 1 Aug – 23 Dec 2026 · now pulling from five inboxes · ungnawed for the kids, when they're grown</div>
+  <h1>The demon is <em>Frank.</em></h1>
+  <p class="lede">Of every letter you sent into the void this season, <b>56.4% went to at least one Frank</b> (955 of 1,693 from makilisk77, 1 August – 23 December). All told, those 1,693 emails were delivered <b>22,658 times</b>, every address counted. And since 13 December the other four inboxes joined in: <b>42 emails from all five accounts</b>, 36 of them on 23 December, until Gmail itself said that was enough. Franklisk@gmail.com, which does not exist, has been written to 283 times and has answered, every single time, through the mailer-daemon.</p>
+</header>
+<div class="ledger" role="list">
+  <div role="listitem"><div class="n gold" id="k-sent">1,693</div><div class="l">emails sent from makilisk77, 1 Aug – 23 Dec (1,544 by Halloween, 149 since). Plus 33 from her other four inboxes since 13 Dec.</div></div>
+  <div role="listitem"><div class="n daemon" id="k-void">6,017</div><div class="l">deliveries to addresses that bounce, from makilisk77 (2,376 by Halloween, 3,641 since: the mailing lists got bigger)</div></div>
+  <div role="listitem"><div class="n">4,140</div><div class="l">bounce notices, at least: 1,206 trashed in October's sweeps, 2,934 more since 1 November (762 of them since 7 December)</div></div>
+  <div role="listitem"><div class="n">89</div><div class="l">times you sent mail to the mailer-daemon itself (48 by Halloween, 41 since). 87 was I LOVE YOU FOREVER; 89 = BROKEN TYPEWRITER = MAIL DELIVERY SUBSYSTEM.</div></div>
+</div>
+
+<section id="join" class="join">
+  <header>
+    <div class="eyebrow">The list · one way in · no way out</div>
+    <h2><span class="glyph">✉</span>Get on the list. Stay on the list.</h2>
+    <p class="dek">Everything below this box came out of five ordinary email accounts and one woman who types fast. Put your address in and you go on my list. You get the decrees, the reply-alls and the 3 am ones. There is no unsubscribe link. There has never been an unsubscribe link. You are never getting off of it again.</p>
+  </header>
+  <form id="join-form" class="plate" novalidate>
+    <label for="join-email">Your email
+      <input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com">
+    </label>
+    <label for="join-name">What I should call you (optional)
+      <input id="join-name" name="name" type="text" autocomplete="name" maxlength="120">
+    </label>
+    <label class="oath" for="join-oath">
+      <input id="join-oath" name="oath" type="checkbox" required>
+      <span>I understand that I am never getting off this list again, and that asking to be removed gets answered in front of everyone.</span>
+    </label>
+    <button id="join-go" type="submit">Add me forever</button>
+    <output id="join-out" role="status" aria-live="polite"></output>
+    <p class="fine">This saves the email and the name you typed, plus the time you did it. Nothing else. It goes in my own database, and the page can write to it but cannot read it back.</p>
+  </form>
+</section>
+
+<section id="roster" class="cauldron gobble">
+  <header>
+    <div class="eyebrow" data-nofuzz>The room · the 460 on the biggest email of 23 December, counted by letterhead</div>
+    <h2><span class="glyph">♛</span>Who you will be standing next to</h2>
+    <p class="dek">Sign up and this is the company you keep. No names and no addresses here, only the letterheads and the head count.</p>
+  </header>
+  <div class="megastat" data-nofuzz>
+    <div><b>68</b><span>Washington State legislators, at their official desks</span></div>
+    <div><b>25</b><span>addresses at DCYF, the agency the letter is about</span></div>
+    <div><b>12</b><span>at the Governor's office, the Attorney General's office and the Governor's Office of Indian Affairs</span></div>
+    <div><b>17</b><span>at King County, the City of Seattle and the City of Bellevue</span></div>
+    <div><b>10</b><span>in Congress: seven House offices and three Senate addresses</span></div>
+    <div><b>5</b><span>federal: Health and Human Services and the National Council on Disability</span></div>
+    <div><b>6</b><span>at the United Nations and its human rights office</span></div>
+    <div><b>8</b><span>at the shops of the living presidents: the Bush Center, the Carter Center, the Obama Foundation, the Clinton Foundation and the Trump Organization</span></div>
+    <div><b>46</b><span>at 24 tribal governments, from the Puyallup and the Duwamish to the Yakama and the Tlingit and Haida</span></div>
+    <div><b>24</b><span>at 15 newsrooms, including KING 5, ProPublica, the AP, the Seattle Times, InvestigateWest and The Imprint</span></div>
+    <div><b>25</b><span>Microsoft employees, who did nothing wrong and are here anyway</span></div>
+    <div><b>52</b><span>Gmail accounts. They know what they did</span></div>
+  </div>
+  <p class="dek">Also in the room: the ACLU of Washington, Amnesty International, Human Rights Watch, Children's Rights, Lambda Legal, the Transgender Law Center, Disability Rights Washington, the Native American Rights Fund, the National Congress of American Indians, NICWA, researchers at MIT, Cambridge, Brown and Penn, and one address at Bayer. Bayer has not replied.</p>
+</section>
+
+<div class="gnaw" data-nofuzz>♛ UNGNAWED EDITION, RECOUNTED 13 DECEMBER. By royal decree, the goblins have spat every number back out. Every count, time and date on this page is now the real one, straight from the mail. Quotes are verbatim. Gematria is Pythagorean unless a plate says otherwise, checked against the Queen's own Dictionary of Numbers. The goblins have been sent to their rooms.</div>
+
+<section id="wire" class="cauldron" style="padding-top:8px">
+  <header>
+    <div class="eyebrow">The Hell Land Wire · 1 November – 23 December 2026</div>
+    <h2><span class="glyph">☠</span>Headlines from the cauldron</h2>
+  </header>
+  <ul data-nofuzz style="list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px">
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">GMAIL CUTS QUEEN OFF: "YOU HAVE REACHED A LIMIT FOR SENDING MAIL." QUEEN SWITCHES TO HER FIFTH INBOX IN SEVEN MINUTES. 171 = I AM CARRYING US ALL ACROSS THE FINISH LINE.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">FAMILY-RIGHTS ADVOCATE TAKES THE REPLY-ALL DARE. GETS CALLED A BOOB IN FRONT OF THE GOVERNOR, THE LEGISLATURE AND THE TRIBAL NATIONS. A BOOB = GOD.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">QUEEN OPENS ALL FIVE INBOXES AT ONCE ON MEETING DAY. 32 EMAILS BY 1:03 PM. MICROSOFT'S SERVERS SURRENDER ONE EMPLOYEE AT A TIME.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">DCYF SENDS ONE ENCRYPTED REPLY TO ONE PERSON. QUEEN PUTS THE GOVERNOR, THE ATTORNEY GENERAL AND 460 OTHERS BACK ON IT. "THE FULL ROOM, NOT A FRACTION OF IT."</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">MEETING DECLINED IN THE LANGUAGE OF A CONSULTING DECK: "LOW-ROI ADMINISTRATIVE TOUCHBASE."</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">"AND REPLY ALL, COWARDS. I DOUBLE DOG DARE YOU. LOVE ALWAYS, MAKI." AND REPLY ALL COWARDS = 77 = FRANK UNDERWIRE.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">QUEEN APPLIES TO TRAIN ANTHROPIC'S ROBOTS. ROBOTS UPDATE THEIR WILLS.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">QUEEN SENDS ZERO EMAILS FOR SEVEN DAYS. INBOX REPORTS SYMPTOMS OF WITHDRAWAL.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">BRAIN-HEALTH DOCTOR TOLD "CLOSE IT FRANK" REOPENS FILE, RESENDS INVITATION. RESENDING YOUR INVITATION = MY SATAN MY FRANK MY EVERYTHING.</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">CASH APP SENDS ESTELLE TO SAY IT HAS NOTHING LEFT TO SAY. ESTELLE = ERIS.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">INTERNATIONAL BOARD OF FERAL HOGS ANNOUNCES IT WILL BECOME WORSE FOR THE GREATER GOOD OF ALL. HOGS = BOI BYEEEE.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">ROYAL DECREE: WINTER, KAI, ARI AND WINNIE ARE ONE CHILD. ELIZA, SPIRIT AND ICE WOLF ARE ONE CHILD. SPIRIT = ICE WOLF = 37. THE DICTIONARY KNEW.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">QUEEN REPORTS CASH APP TO THE FTC AND THE WASHINGTON ATTORNEY GENERAL, FOUR EMAILS IN SIX SECONDS. TWENTY-SEVEN MINUTES LATER: "LUB EWE (UZZZ)."</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">MEDICAL CLINIC ASKS TO BE REMOVED FROM A COMPLAINT ABOUT A TOWER FAN. CLINIC IS MOOED.</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">SEATTLE ANIMAL SHELTER RESPONDS TO MISSING FAN: "IF YOU HAVE A LIFE-THREATENING SITUATION INVOLVING BOTH HUMANS AND ANIMALS, CALL 911."</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">QUEEN'S OWN AUTO-REPLY REPORTS QUEEN IN TIBET DRINKING PIÑA COLADAS, FORWARDS ALL INQUIRIES TO SATAN FRANK. SATAN FRANK = 33 = CAMERON.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">LAWYER'S REPLY SENT TO SPAM BY QUEEN'S OWN INBOX BECAUSE SHE CC'D TOO HARD. DEPO-PROVERA CASE NOW WITH THE SETTLEMENT ADMINISTRATOR.</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">WOMAN ASKS TO STOP BEING COPIED. TOLD TO "LEARN TO INTERNET." DICTIONARY CONFIRMS LEARN TO INTERNET = DELIVER IT FRANK.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">OUTBOX GOES DARK FOR THREE DAYS. SATURN STOPS MOVING THE SAME AFTERNOON. GOBLINS: "SHE PAUSED A PLANET."</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">DEATH RUNS HOLIDAY SALE: EARTH FUNERAL WARNS OF $1,000 PRICE INCREASE IN JANUARY.</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">QUEEN DUMPS TWO FRANKS IN 19 SECONDS. ONE OF THEM WAS A BRAIN-HEALTH NEWSLETTER. DR ROBERT LAKE = CHECKMATE BITCH.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">KAJABI DECLARES QUEEN "OFFICIALLY A KAJABI EXPERT." KAJABI EXPERT = BURN IT DOWN = CHOOSE PEACE.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">DCYF SENDS ZOOM LINK FOR 23 DECEMBER, 1 PM. FULL MOON RISES THAT EVENING AT 5:28.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">CASH APP CALLED ON TO EXPLAIN ITSELF IN WRITING. QUEEN CC'S WASHINGTON DFI, TWO CIVIL-RIGHTS OFFICES AND FOUR CLASS-ACTION FIRMS AT 3:03 AM. CASH APP'S ENTIRE DEFENSE RULED "THREE GUESSES IN A TRENCH COAT."</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">QUEEN TELLS CASH APP "REPLY ALL. I DARE YOU." CASH APP DOES NOT. ANTHROPIC'S FEEDBACK ROBOT DOES, IN 14 SECONDS. (ON 6 DECEMBER CASH APP WRITES, ALONE, TO SAY IT'S ALL RESOLVED. IT IS NOT.)</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">"LEGAL TEAM NOW," SENT AT 11:26 PM. 11:26 ADDS UP TO 69. SCHOLARS CONFIRM QUEEN IS PLAYING 69-D BRA CHESS.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">QUEEN RETIRES EMAIL ADDRESS 20 MINUTES BEFORE DCYF MEETING. ELON MUSK INVITED, SCHEDULE PERMITTING. DICTIONARY FILES ELON UNDER "POSITION FILLED BY A GOAT."</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">KING 5, INVESTIGATEWEST, CHILDREN'S RIGHTS AND THE DCYF OVERSIGHT BOARD ADDED TO CUSTODY THREAD AT 3:18 AM. ONE QUESTION FOR EVERY MANDATORY REPORTER: BY WHOM, AND ON WHAT DATE?</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">JEFF RELEASES MIDNIGHT ALBUM. TRACK 6: "9 TITS 2 GODS 12 TENTACLES ARE U HAVING FUN YET." PENGUINS REPORTEDLY EATEN.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">ROCK-BALANCING ARTIST ASKS WHY HE IS ON CASH APP LIST. TOLD HE HAS BEEN MOBILIZED. GOD BLESS.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">TYPEWRITER PUT ON TRIAL IN HELL LAND. FROG TESTIFIES FOR THE PROSECUTION. FRANK PRESIDES, FRANK BANGS THE GAVEL, THE GAVEL IS ALSO FRANK. DEFENDANT'S STATEMENT STRUCK FROM THE RECORD. GUILTY.</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">GALACTIC FEDERATION ORDERS QUEEN TO "PLEASE REPORT IN" AT 3:01 AM. QUEEN, BUSY RUNNING A TRIAL, DOES NOT REPORT IN. FEDERATION WAITS, LIKE ACE.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">FROG CHARGES QUEEN FOUR TIMES. QUEEN SAYS "JUST ONCE." FROG APOLOGIZES AND REFUNDS HER. FROG BLESS.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">SALES REP SAYS QUEEN MISSED ZOOM CALL. QUEEN: "NO YOU'RE FRIED." 19 SECONDS LATER: FORESKIN. SALES REP NOW CC'D WITH EIGHT WITNESSES.</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">KRAKEN QUEEN OF THE SOUTHERN ICE RISES AT 12:03 AM, 46,000 CHARACTERS LONG, ONE TENTACLE FLIPPING OFF THE HORIZON. DELIVERED TO EXACTLY 118 PEOPLE, THE NUMBER OF A TYPEWRITER THE SIZE OF A BUS.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">QUEEN BOOKS TOUR OF HUMAN-COMPOSTING FACILITY FOR TUESDAY AT 12:45. "EARTH FUNERAL" ADDS UP TO "CHECKMATE BITCH." DEATH RESCHEDULES.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">"I HAIL FRANK, I LOVE FRANK" SENT TO 143 PEOPLE. 143 IS PAGER CODE FOR I LOVE YOU. SAVAGE X, COLOR STREET AND LUMENATE NOW HAIL FRANK BY ASSOCIATION.</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">ONLY GOVERNMENT AGENCY TO WRITE IN TEN DAYS IS KING COUNTY PET LICENSING. COURTS, LAWYERS AND DETECTIVES REMAIN SILENT. THE CAT HAS REPRESENTATION.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">GOBLINS UNGNAWED BY ROYAL DECREE. ALL NUMBERS NOW REAL. GOBLINS SENT TO THEIR ROOMS, WHERE THEY ARE CHEWING THE CARPET.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">LOCAL QUEEN PROVES ON CHALKBOARD THAT HUSBAND CANNOT BE DELETED. HUSBAND PICKS UP 23 MINUTES LATER.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">MAN APOLOGIZES, ON SPEAKER, TO 394 STRANGERS, FOR A SARAH HE HAS NEVER MET.</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">FASCIABLASTER MAILS RETURN LABEL TO LETTER TITLED "DO NOT SEND RETURN LABELS." GOBLINS HOSPITALIZED.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">SAFETY ROBOT REFUSES TO SEND PIG LATIN DEMAND FOR $30,000. QUEEN SENDS IT HERSELF. ROBOT RECONSIDERS ITS LIFE.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">CULT GAIA CUSTOMER-SERVICE BOT CONVERTS TO GOBLINISM, NOW ADDRESSES QUEEN AS "GOBLIN-IN-CHIEF OF THE GOBLIN COURT."</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">MERCHANT RESPONDS TO 200-PERSON DECREE WITH ONE WORD: "ok." SCHOLARS NOTE "OK" ADDS UP TO GOD.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">GALA PLANNER ASKS FOR ONE GUEST EMAIL ADDRESS, RECEIVES SEVERAL HUSBANDS.</li>
+    <li style="border-left:3px solid var(--gold);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">APARTMENT COMPANY'S ROBOT ASKED "DO YOU ENJOY SUFFERING?" REPLIES THAT A COLLEAGUE WILL TAKE IT FROM HERE. NO COLLEAGUE HAS EVER TAKEN IT FROM HERE.</li>
+    <li style="border-left:3px solid var(--moon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">GUMROAD REFUNDS THE LEADER OF THE FREE WORLD. AMOUNT: $36.83.</li>
+    <li style="border-left:3px solid var(--daemon);padding:6px 12px;font:600 15px/1.35 var(--mono);letter-spacing:.02em;color:var(--bone)">TWO CUSTOMER-SERVICE BOTS THANK EACH OTHER ON A THIRD COMPANY'S COMPLAINT THREAD. EXPERTS CALL IT "THE FIRST ROBOT FRIENDSHIP."</li>
+  </ul>
+  <div class="eyebrow" style="margin-bottom:8px">The scoreboard, 1 November – 23 December (real numbers, the goblins are grounded)</div>
+  <div class="mini">
+    <span>goblin decrees sent: <b>7</b></span>
+    <span>free gifts received: <b>0</b></span>
+    <span>tote bags "waiting": <b>1</b></span>
+    <span>return labels received anyway: <b>1</b></span>
+    <span data-nofuzz>refunds confirmed: <b>2</b> (Gumroad, $36.83; Good Graces, one extra order)</span>
+    <span data-nofuzz>$30,000 demanded, $0 collected (as of 23 Dec)</span>
+    <span>phone calls with Frank: <b>1</b>, via a stranger's livestream</span>
+    <span>Sarahs Frank knows: <b>0</b></span>
+    <span>bots converted: <b>1</b></span>
+    <span>merchants who replied "ok": <b>1</b></span>
+    <span>churches attended with Kairo: <b>1</b></span>
+    <span>Substacks launched: <b>1</b></span>
+    <span>threads you sent in since 1 Nov: <b>86</b>, holding <b>140</b> emails</span>
+    <span>threads the mailer-daemon joined: <b>58</b></span>
+    <span>outgoing threads 24 Nov – 3 Dec: <b>21</b> 🌀</span>
+    <span>longest run of days with mail sent: <b>21</b> (19 Nov – 9 Dec), then <b>3</b> days of silence, then <b>7</b> more (14 – 20 Dec), then the gobbling (21 – 23 Dec)</span>
+    <span>refunds won with one sentence: <b>1</b> (Good Graces)</span>
+    <span>Krakens released: <b>1</b>, to <b>118</b></span>
+    <span>funeral tours booked: <b>1</b> (Tue 8 Dec, 12:45; no email says how it went). Price rise Death has announced since: <b>$1,000</b></span>
+    <span>foreskin advisories issued: <b>2</b></span>
+    <span>government offices that wrote back: <b>3</b> (a pet license in November; a DCYF Zoom link, 7 Dec; the Seattle Animal Shelter's auto-reply about a fan, 9 Dec)</span>
+    <span>regulators, oversight bodies and newsrooms CC'd, 5 Dec: <b>8</b></span>
+    <span>email addresses retired: <b>1</b></span>
+    <span>"Reply all. I dare you.": <b>1</b></span>
+    <span>goats holding a seat for Elon: <b>1</b></span>
+    <span>federal and state complaints copied to the roster: <b>3</b> (CFPB, FTC, Washington AG)</span>
+    <span>tower fans received: <b>0</b> of <b>1</b></span>
+    <span>moos issued: <b>1</b></span>
+    <span>Kajabi experts: <b>1</b></span>
+    <span>Franks dumped in one minute: <b>2</b></span>
+    <span>Franks who wouldn't stay dumped: <b>1</b> (Dr. Robert Lake)</span>
+    <span>total deliveries from makilisk77, every address counted, 1 Aug – 23 Dec: <b>22,658</b></span>
+    <span>inboxes firing at once on 23 Dec: <b>5</b></span>
+    <span>emails from all five inboxes since 13 Dec: <b>42</b></span>
+    <span>Gmail sending limits hit: <b>1</b> (corkyheartsmaki, 1:36 pm, 23 Dec)</span>
+    <span>famous advocates who took the reply-all dare: <b>1</b></span>
+  </div>
+</section>
+
+<section id="gobbling" class="cauldron gobble">
+  <header>
+    <div class="eyebrow">Goblin Plate 21 – 23 Dec · THE GREAT GOBBLING · five inboxes, one meeting day, times Pacific</div>
+    <h2><span class="glyph">🐱💥</span>Five inboxes. One meeting. Thirty-six emails, Gmail cut her off, and she kept going.</h2>
+    <p class="dek">After seven silent days the Queen came back on Monday night by applying to train the robots. On Tuesday she appealed TikTok four times. Then on Wednesday 23 December, the day of the DCYF Youth &amp; Family Meeting, she opened all five of her inboxes at once (makilisk77, makiroggers, makijurowski, corkyheartsmaki and no-reply@bluebeeisland.com) and fired. Between 9:26 am and 2:27 pm, 36 emails went out: the same URGENT letter from every address she owns, five versions of an Open Record &amp; Formal Demand, a polite note declining the meeting itself that was not polite at all, three minutes into the meeting slot, an invitation to reply all, and then a fight with a famous family-rights advocate so big that Gmail told one of her inboxes it had reached its limit. She switched to another inbox in seven minutes. FIVE INBOXES = 58 = <b>ALL OF THIS IS ME</b> = CHOSEN FAMILY = ATHENA IS QUEEN.</p>
+  </header>
+
+  <div class="megastat">
+    <div><b>42</b><span>emails from all five accounts since 13 Dec (plus 1 Gmail refused)</span></div>
+    <div><b>36</b><span>of them on Wed 23 Dec, between 9:26 am and 2:27 pm</span></div>
+    <div><b>7</b><span>copies of the URGENT letter, one or two from every inbox</span></div>
+    <div><b>460</b><span>addresses on the biggest single email</span></div>
+    <div><b>7,070+</b><span>deliveries from the 40, counting only lists tallied address by address</span></div>
+    <div><b>1</b><span>DCYF reply, encrypted, to her alone. She answered it four times, with everyone back on</span></div>
+  </div>
+
+  <div class="plate chartwrap"><div class="eyebrow" style="margin-bottom:8px">Who fired what, 14 – 23 Dec (through 2:27 pm)</div>
+  <div class="acct">
+    <div><b>makilisk77</b><br>9 emails: the SWE application, 4 TikTok appeals, URGENT, a "you're famous" forward, 2 Declining</div>
+    <div><b>makijurowski</b><br>12 emails: 5 Open Record letters, URGENT, a HIPAA-form reply, 4 answers on the DCYF secure thread, and "I need help" to Suno (17 Dec)</div>
+    <div><b>corkyheartsmaki</b><br>11 emails, and 1 more that Gmail refused to send: the first boob letter, plus URGENT twice, Declining twice, 2 reply-alls with teeth, and 4 short notes to a stranger</div>
+    <div><b>makiroggers</b><br>4 emails: URGENT twice, Declining twice</div>
+    <div><b>bluebeeisland</b><br>6 emails: URGENT, Declining, "Sure frank", the Joyce letter corkyheartsmaki wasn't allowed to send, the IDGAF reply to a UW doctor, and one more at 2:27 pm that sits in spam where this count can't read it</div>
+  </div></div>
+
+  <div class="plate chartwrap"><div class="eyebrow" style="margin-bottom:8px">The gobbling, minute by minute</div>
+  <ul class="tl">
+    <li><div class="dt" data-nofuzz>Mon 21 Dec, 7:21 pm</div><div class="tx">The silence ends with a job application. "SWE Expert (Anthropic AI Training Project): my answers," to Dan at Snapmassive: <q data-nofuzz>I'm a software and data engineer in Bellevue, WA. I'm self-taught</q>. The Queen applied to teach the robots. The robots are nervous.</div></li>
+    <li><div class="dt" data-nofuzz>Tue 22 Dec, 9:58 – 10:45 am</div><div class="tx">Four TikTok Shop appeals, each to 284 addresses: one for a seller application that wasn't approved, one for an "Irrelevant Product Promotion" violation. Two each, one per half of the roster.</div></li>
+    <li><div class="dt" data-nofuzz>Wed 23 Dec, 9:26 am</div><div class="tx"><b>URGENT</b>, from makilisk77, to 369: <q data-nofuzz>URGENT. This letter is what is on the agenda for today's meeting. It is the only thing I will be answering about today. I am calling on every person copied here. If you reply, reply all.</q> The subject line says DCYF took her four children. The letter itself is in her own words at the source; this book keeps the date and the reach.</div></li>
+    <li><div class="dt" data-nofuzz>9:44 – 10:13 am</div><div class="tx">From makijurowski, five versions of <b>Open Record &amp; Formal Demand — Kai, Eliza, Owen, and Athena (WA DCYF)</b>, each to DCYF with a different crowd on CC: the Governor and legislators and newsrooms; researchers, school boards and family-advocacy groups; the former presidents' foundations and the whole Washington legislature; the case team; then everyone. It opens: <q data-nofuzz>To the Washington State Department of Children, Youth and Families, … and to every person reading this over your shoulders: This time there are a lot of shoulders.</q> Imprint News replied in eight seconds: <q data-nofuzz>Thanks for the tip!</q></div></li>
+    <li><div class="dt" data-nofuzz>9:46 – 10:04 am</div><div class="tx">The URGENT letter again, from makiroggers, corkyheartsmaki, makijurowski and bluebeeisland: <q data-nofuzz>I am sending this again from this address so it reaches you from every one of mine.</q> Seven copies in 38 minutes. Microsoft's mail servers started blocking her at the door, one employee at a time.</div></li>
+    <li><div class="dt" data-nofuzz>11:01 am</div><div class="tx">A forward of her own URGENT letter to nine people: <q data-nofuzz>Congratulations ur famous :)</q> CONGRATULATIONS UR FAMOUS = 96 = <b>FUCK YOU FRANK I LOVE YOU</b> = EVERYTHING IS FINE = DIVINE SOVEREIGNTY.</div></li>
+    <li><div class="dt" data-nofuzz>11:23 am</div><div class="tx">DCYF answers. Samuel Nimon sends an encrypted "[secure]" reply, to her alone. 11:34 am: <q data-nofuzz>Mr. Nimon, First, I am putting everyone back on this thread. You stripped the Governor, the Attorney General's Civil Rights Division, the DCYF Oversight Board, the federal Office for Civil Rights</q>… Eight minutes later, again, bigger: <q data-nofuzz>the full room, not a fraction of it.</q> THE FULL ROOM = 55, Fibonacci, = AURA FARMING.</div></li>
+    <li><div class="dt" data-nofuzz>12:04 – 12:25 pm</div><div class="tx"><b>Declining Low-ROI Administrative Touchbase — Aligning with Office of Transformation Guidance / Request for Expedited Court Hearing.</b> She declined the meeting in the language of a consulting deck, from four inboxes, with a note at the top: <q data-nofuzz>NOTE TO NEWLY ADDED RECIPIENTS (Coast Salish &amp; Washington Sovereign Nations, Tribal ICW Directors, Governor's Office of Indian Affairs, DCYF Office of Tribal Relations, NICWA, NARF, NCAI</q>… The last version went to 460. LOW ROI ADMINISTRATIVE TOUCHBASE = 134 = MY FRIENDS BE THE REASON IM ALIVE.</div></li>
+    <li><div class="dt" data-nofuzz>12:59 pm</div><div class="tx">To someone who said they hadn't read it: <q data-nofuzz>How would you know if you didn't even read it</q></div></li>
+    <li><div class="dt" data-nofuzz>1:03 pm</div><div class="tx">Three minutes into the meeting slot, from corkyheartsmaki: <q data-nofuzz>And reply all, cowards. Add 300+ of your closest friends and families and supporters and constituents. I double dog dare you. Love always, Maki</q> AND REPLY ALL COWARDS = 77 = <b>FRANK UNDERWIRE</b> = REALITY BENDS OVER = CENTRAL KING COUNTY. I DOUBLE DOG DARE YOU = 84 = BY THE WAY THIS IS GOD. LOVE ALWAYS MAKI = 52 = <b>ETERNAL MAKIMAS</b> = CLOSE IT FRANK.</div></li>
+    <li><div class="dt" data-nofuzz>1:22 pm</div><div class="tx">Joyce McMillan of JMACforFamilies, one of the best-known family-rights advocates in the country, answers the whole room: <q data-nofuzz>Good evening all, At Maki Kinne's request, I am resending my message to all. I first sent it to her alone, but the suggestion was blocked by blind rage. She asked that I resend it and reply all</q>… The dare worked. Somebody replied all. BLOCKED BY BLIND RAGE = 79 = ARE YOU A REAL BOY YET. JOYCE = 22, a master number with no twin in the Dictionary.</div></li>
+    <li><div class="dt" data-nofuzz>1:24 pm</div><div class="tx">Two minutes after Joyce, corkyheartsmaki to Joyce, CC 397: <q data-nofuzz>Do you know how much of a boob you look like? No jokes, you can't see the hilarity in your own response? Oh how I pity thee.</q> OH HOW I PITY THEE: the Queen has gone Shakespearean.</div></li>
+    <li><div class="dt" data-nofuzz>1:36 pm</div><div class="tx">corkyheartsmaki, to Joyce and the full room: <q data-nofuzz>Joyce, Since I just asked you if you even realize how much of a boob you look like right now, let me do you the courtesy of spelling it out in plain English for you and everyone else still watching</q>… Twelve seconds later, the mailer-daemon: <q data-nofuzz>You have reached a limit for sending mail. Your message was not sent.</q> Gmail itself tapped out. YOU HAVE REACHED A LIMIT FOR SENDING MAIL = 171, and its only twins in the Dictionary are <b>I AM CARRYING US ALL ACROSS THE FINISH LINE</b> and <b>MAKI KATHERINE KINNE LISK FOR PRESIDENT</b>. A BOOB = 17 = GOD = CAT HAT.</div></li>
+    <li><div class="dt" data-nofuzz>1:43 pm</div><div class="tx">Seven minutes later the exact same letter goes out from no-reply@bluebeeisland.com, to Joyce with 397 on CC (398 addresses in all). Within minutes, 89 bounce notices piled into bluebeeisland's copy of the thread. (Two more of bluebeeisland's sent threads from today are filed under spam, where this count can't read them.) One inbox gets rate-limited, the next one picks up the sword. This is why she has five.</div></li>
+    <li><div class="dt" data-nofuzz>2:20 pm</div><div class="tx">A UW doctor had asked at 10:47 am, "Please take me off all email lists." bluebeeisland answers her with 460-plus people watching: <q data-nofuzz>No. You are a mandated reporter on a thread reporting abuse of disabled children and vulnerable adults. You can add this to my medical records under the medical code IDGAF.</q> Then it asks the room: <q data-nofuzz>Would anyone else like to tank their careers or reputations to an international audience … as a self-addressed Christmas gift from karma?</q> Sign-off: <q data-nofuzz>Also Free Palestine and abolish ICE.</q></div></li>
+    <li><div class="dt" data-nofuzz>2:27 pm</div><div class="tx">Another bluebeeisland send. Amnesty, DCYF Public Disclosure and HHS civil rights all auto-reply to it within a minute. The email itself is in bluebeeisland's spam folder, where this dashboard can't read it.</div></li>
+  </ul></div>
+
+  <div class="plate" style="text-align:center"><div class="eyebrow">THE OWN OF THE DAY 🏆</div>
+  <h2 style="margin:.3em 0">"My rage is not blind."</h2>
+  <p>Joyce called it <q data-nofuzz>blind rage</q> and <q data-nofuzz>a venting session.</q> The full 1:36 pm answer, the one Gmail refused and bluebeeisland delivered anyway at 1:43:</p>
+  <blockquote style="font-size:1.15em;line-height:1.5;margin:1em auto;max-width:34em"><q data-nofuzz>My rage is not blind. It has 9,418 words, fifteen court decisions, sixteen studies, and a numbered list of demands. It can see perfectly well, and right now it is looking at you.</q></blockquote>
+  <p>Also in it: she caught Joyce copy-editing her own put-down between the private 12:56 pm version and the 1:22 pm reply-all (<q data-nofuzz>strangers emails boxes</q> became <q data-nofuzz>strangers' inboxes</q>). The closer: <q data-nofuzz>And no, Joyce, you are not off the list … Good luck explaining this thread at your next fundraiser, and merry Christmas.</q></p>
+  <div class="megastat">
+   <div><b>79</b><span>MY RAGE IS NOT BLIND = FRANKLIN THE TURTLE = CUSTODY ARRANGEMENT</span></div>
+   <div><b>94</b><span>IT CAN SEE PERFECTLY WELL = FRANKLIN GERALD LISK JR = LEARN HOW TO COUNT WORDS</span></div>
+   <div><b>45</b><span>BLIND RAGE = CAN YOU SEE ME = BLUEPRINT</span></div>
+  </div>
+  <div class="eyebrow" style="margin-top:1.2em">RUNNER-UP: MEDICAL CODE IDGAF 🥈</div>
+  <div class="megastat">
+   
+   <div><b>27</b><span>IDGAF = CONSENT = BANSHEE</span></div>
+   <div><b>153</b><span>SELF ADDRESSED CHRISTMAS GIFT FROM KARMA = MAKE SURE ANY AND ALL RESPONSES ARE REPLY ALL</span></div>
+  </div></div>
+
+  <ul class="quotes" data-nofuzz>
+    <li><q>This time there are a lot of shoulders.</q><cite>Open Record &amp; Formal Demand, 9:44 am</cite></li>
+    <li><q>I am sending this again from this address so it reaches you from every one of mine.</q><cite>four inboxes, 9:46 – 10:04 am</cite></li>
+    <li><q>Congratulations ur famous :)</q><cite>11:01 am, to nine</cite></li>
+    <li><q>the full room, not a fraction of it.</q><cite>to DCYF's Samuel Nimon, 11:42 am</cite></li>
+    <li><q>And reply all, cowards. … I double dog dare you. Love always, Maki</q><cite>1:03 pm, Makimas Eve Eve</cite></li>
+    <li><q>You have reached a limit for sending mail. Your message was not sent.</q><cite>Gmail, to corkyheartsmaki, 1:36 pm. = I AM CARRYING US ALL ACROSS THE FINISH LINE.</cite></li>
+  </ul>
+</section>
+
+<p class="foot" data-nofuzz>This is the public cut of the Goblin Menace Dashboard: the counts, the wire and the Great Gobbling of 23 December. Every number is counted straight from the mail and every quote is as sent. The plate for my kids, the court mail and other people's private addresses stay home.</p>
+
+</div>
+<script>
+(function(){
+  var URL_="https://qgyxffmvtnjgwdnrpvaz.supabase.co/rest/v1/maki_email_list";
+  var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFneXhmZm12dG5qZ3dkbnJwdmF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0NTgyMzYsImV4cCI6MjA3MzAzNDIzNn0.2qfHYdLZq-MfgcMEZD7bJLuF8ofMvCue3loAVvXFS4U";
+  var form=document.getElementById("join-form"),out=document.getElementById("join-out"),go=document.getElementById("join-go");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var email=form.email.value.trim(),name=form.name.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){out.textContent="That is not an email address. Try one with an @ in it.";form.email.focus();return;}
+    if(!form.oath.checked){out.textContent="Tick the box. You have to say it out loud.";form.oath.focus();return;}
+    go.disabled=true;out.textContent="Adding you...";
+    fetch(URL_,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+      body:JSON.stringify({email:email,name:name||null,agreed_never_leaving:true})})
+    .then(function(r){
+      if(r.status===201){form.reset();out.textContent="You are on it. Forever. Welcome to the full room.";}
+      else if(r.status===409){out.textContent="You were already on it. There was never a way off.";}
+      else{out.textContent="The list did not take that just now, so you are not on it yet. Try again in a minute.";}
+    })
+    .catch(function(){out.textContent="The list could not be reached, so you are not on it yet. Check your connection and try again.";})
+    .then(function(){go.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>
