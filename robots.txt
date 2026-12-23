@@ -9,4 +9,4 @@ Allow: /
 User-agent: archive.org_bot
 Allow: /
 
-Sitemap: https://king-maki-lisk.vercel.app/sitemap.xml
+Sitemap: https://maki-lisk.vercel.app/sitemap.xml

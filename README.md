@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://king-maki-lisk.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-king--maki--lisk.vercel.app-b6f24a?style=flat-square"></a>
+  <a href="https://maki-lisk.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-king--maki--lisk.vercel.app-b6f24a?style=flat-square"></a>
   <img alt="Build step" src="https://img.shields.io/badge/build_step-zero-5fe3d6?style=flat-square">
   <img alt="Trackers" src="https://img.shields.io/badge/trackers-also_zero-ff6fb5?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/code-MIT-ffd86b?style=flat-square">
@@ -21,7 +21,7 @@
 
 Every other website on the internet wants your email, your location, and a small blood sample before it tells you who it belongs to. This one is a single HTML file that loads, says who King Maki Lisk is and what she is running on, points you at the things she builds, and then gets out of your way. If that sounds boring, good. Boring is the feature. Boring is what you get when nobody is trying to harvest you on the way in.
 
-It is live at **[king-maki-lisk.vercel.app](https://king-maki-lisk.vercel.app)**. Every push to `main` builds and ships it, because there is nothing to build.
+It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. Every push to `main` builds and ships it, because there is nothing to build.
 
 ## Who this is for
 
