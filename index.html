@@ -264,7 +264,7 @@ footer .sig{color:var(--deep)!important;font-family:"Yellowtail","Brush Script M
   var form=document.getElementById("join-form"),out=document.getElementById("join-out"),go=document.getElementById("join-go");
   form.addEventListener("submit",function(e){
     e.preventDefault();
-    var email=form.email.value.trim(),name=form.name.value.trim();
+    var email=form.email.value.trim().toLowerCase(),name=form.name.value.trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){out.textContent="That is not an email address. Try one with an @ in it.";form.email.focus();return;}
     if(!form.oath.checked){out.textContent="Tick the box. You have to say it out loud.";form.oath.focus();return;}
     go.disabled=true;out.textContent="Adding you...";
