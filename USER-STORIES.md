@@ -13,7 +13,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 5. **The receipts.** What the email account did, in numbers, with the one door to the dashboard. It is linked once on the page.
 6. **The work.** Things I built that you can use (the three help tools first, Starwoven at the top), Code, Work. Nothing is listed twice.
 7. **The Franklin Lisk universe.**
-8. **Find me.**
+8. **Find me.** The full rolodex. The one place links are allowed to repeat.
 
 ## Friends
 
@@ -54,15 +54,15 @@ The rule for all of them: nobody should have to scroll past something they did n
 ## People looking for help
 
 **The person who is not safe at home.** As somebody whose phone gets looked through, I want a tool I can use tonight, so that I have somewhere to keep what I need.
-- Served by: If you need help right now (Deception Pass, Say This).
+- Served by: Things I built that you can use, first three cards (Deception Pass, Say This).
 - Done when: the Get help button is in the jump row, the tools are the first things in the projects, and each card says what it does in one sentence.
 
 **The trans person deciding where to live.** As a trans person, I want to know where each state stands, so that I can plan.
-- Served by: If you need help right now (TransTrackr).
+- Served by: Things I built that you can use, first three cards (TransTrackr).
 - Done when: it sits with Starwoven and Deception Pass, one tap from the top.
 
 **The person who is having the worst year of their life.** As somebody who landed here at 3 am, I want to hear from someone who lived through it.
-- Served by: If you need help right now (Starwoven), the creed, Lines from the Book, Short stories.
+- Served by: Things I built that you can use, first three cards (Starwoven), the creed, Lines from the Book, Short stories.
 - Done when: the creed is the first thing under the jump row and it talks to me, not about her.
 
 ## Fans
@@ -114,7 +114,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Every jump button lands on a section that exists.
 - The list sign-up is at the top: one field, one button, one line of fine print.
 - Starwoven is the first card in Things I built that you can use.
-- The help tools are the first three projects. Nothing on the page is listed or linked twice.
+- The help tools are the first three projects. Nothing on the page is listed or linked twice, with one exception: Find me is the rolodex at the bottom, so it repeats the contact links from Music and Work on purpose.
 - Every story page loads and has the whole story. Unfinished ones say so at the top.
 - The list sign-up is on every page.
 - 48px tap targets, 16px or bigger type, no sideways scroll at 390px.
