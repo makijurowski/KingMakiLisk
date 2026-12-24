@@ -115,6 +115,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 - The list sign-up is at the top: one field, one button, one line of fine print.
 - Starwoven is the first card in Things I built that you can use.
 - The help tools are in their own section.
-- Every story page loads and has the whole story.
+- Every story page loads and has the whole story. Unfinished ones say so at the top.
+- The list sign-up is on every page.
 - 48px tap targets, 16px or bigger type, no sideways scroll at 390px.
 - No em dashes.
