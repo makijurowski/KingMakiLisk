@@ -6,8 +6,8 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 ## The order of the page, and why
 
-1. **Who I am.** Name, portrait, one line, the jump row, the creed.
-2. **The words.** The Book of Maki, Writing, Short stories, Lines from the Book, Get on my list. Reading and subscribing are one lump: you read, you want more, the form is right there.
+1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed.
+2. **The words.** The Book of Maki, Writing, Short stories, Lines from the Book.
 3. **Music.**
 4. **The platform.** Write me in, then the face of the campaign. The pitch comes before the photos.
 5. **The receipts.** What the email account did, in numbers, with the door to the dashboard.
@@ -33,13 +33,13 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 **The one who just fell for her.** As somebody who read one thing and is gone on her, I want everything she has written and a way to never miss the next one.
 - Served by: Short stories, Writing, Lines from the Book, Get on my list.
-- Done when: the form sits directly under the writing, with nothing in between.
+- Done when: the sign-up is at the top of the page and takes one field and one tap.
 
 ## Stalkers
 
 **The one who reads everything and says nothing.** As somebody who checks this page more than I would admit, I want to see what she is doing now.
 - Served by: all of it. It is public on purpose. The list form has a box for you too.
-- Done when: nothing on the page depends on being hidden. The form says in plain words what it saves, and that there is no way off.
+- Done when: nothing on the page depends on being hidden. The form says there is no unsubscribe.
 
 ## Enemies
 
@@ -112,7 +112,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 ## Checks before any change ships
 
 - Every jump button lands on a section that exists.
-- The form is directly under the writing.
+- The list sign-up is at the top: one field, one button, one line of fine print.
 - Starwoven is the first card in Things I built that you can use.
 - The help tools are in their own section.
 - Every story page loads and has the whole story.

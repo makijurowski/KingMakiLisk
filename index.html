@@ -66,18 +66,6 @@ footer .sig{color:var(--deep)!important;font-family:"Yellowtail","Brush Script M
 .book .booklog article{margin:0 0 1.1rem}
 .book .booklog time{display:block;color:var(--skin);font-size:.82rem;opacity:.8;margin-bottom:.35rem}
 .book .booklog article:last-child{margin-bottom:0}
-.join{background:rgba(20,12,51,.82);border:3px solid var(--lip);border-radius:22px 22px 22px 6px;padding:1.3rem 1.2rem;box-shadow:8px 8px 0 var(--kelp);display:grid;gap:1rem}
-.join p{margin:0;font-size:1.12rem}
-.join label{display:grid;gap:.35rem;font-weight:800;color:var(--kelp);font-size:1rem}
-.join input[type=email],.join input[type=text]{font:inherit;font-size:1.1rem;color:var(--skin);background:var(--deep);border:2px solid var(--sequin);border-radius:14px;padding:.8rem .9rem;min-height:52px;width:100%}
-.join input:focus-visible,.join button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.join .oath{grid-template-columns:28px minmax(0,1fr);gap:.75rem;align-items:start;font-weight:600;color:var(--skin)}
-.join .oath input{width:26px;height:26px;margin-top:.15rem;accent-color:var(--lip)}
-.join button{font:inherit;font-weight:800;font-size:1.15rem;min-height:54px;padding:0 1.4rem;border:0;border-radius:999px;color:var(--deep);background:var(--lime);box-shadow:4px 4px 0 var(--lip);cursor:pointer;justify-self:start}
-.join button[disabled]{opacity:.55;cursor:wait}
-.join output{display:block;font-weight:800;color:var(--gold);min-height:1.5em}
-.join .fine{font-size:.9rem;color:var(--haze)}
-.join .more{color:var(--lime);font-weight:800;text-decoration:none;border-bottom:2px solid var(--lime)}
 .lines{display:grid;gap:.8rem}
 .lines blockquote{margin:0;padding:.9rem 1.1rem;background:rgba(20,12,51,.8);border-left:6px solid var(--lip);border-radius:4px 18px 18px 4px;font-size:1.15rem;line-height:1.4;font-weight:600}
 .lines blockquote:nth-child(3n+2){border-color:var(--kelp)}.lines blockquote:nth-child(3n){border-color:var(--lime)}
@@ -91,6 +79,15 @@ h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
 .jump a:hover,.jump a:focus-visible{background:var(--lit);outline:none;border-color:var(--lime)}
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 h2{scroll-margin-top:1rem}
+.join{margin:1.2rem 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;max-width:27rem}
+.join label{font-family:var(--head);font-weight:800;font-size:1.35rem;letter-spacing:-.03em;color:var(--lime);scroll-margin-top:1rem}
+.join .row{display:flex;gap:.5rem}
+.join input{flex:1 1 0;width:0;min-width:0;font:inherit;font-size:1.05rem;color:var(--skin);background:var(--deep);border:2px solid var(--sequin);border-radius:999px;padding:0 1.1rem;min-height:52px}
+.join button{font:inherit;font-weight:700;font-size:1.05rem;min-height:52px;padding:0 1.3rem;border:0;border-radius:999px;color:var(--deep);background:var(--lime);cursor:pointer;white-space:nowrap}
+.join input:focus-visible,.join button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.join button[disabled]{opacity:.55;cursor:wait}
+.join output{font-weight:700;color:var(--gold);font-size:1rem}.join output:empty{display:none}
+.join .fine{margin:0;font-size:.95rem;color:var(--haze)}.join .fine a{color:var(--lime)}
 </style>
 </head>
 <body>
@@ -101,6 +98,15 @@ h2{scroll-margin-top:1rem}
   <h1>King <span>Maki</span> Lisk</h1>
   <p class="jobs">Goblin queen, engineer, witch, author, narrator, candidate. One of the developers of this game, same as you.</p>
   <p style="margin:.1rem 0 1.1rem;font-size:1rem">All my code is on GitHub, open and back to 2017: <a href="https://github.com/makijurowski" style="color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)">makijurowski</a> and <a href="https://github.com/Glass-Finch" style="color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)">Glass Finch</a>.</p>
+  <form id="join-form" class="join" novalidate>
+    <label for="join-email" id="list">Get on my list</label>
+    <div class="row">
+      <input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com">
+      <button id="join-go" type="submit">Add me</button>
+    </div>
+    <output id="join-out" role="status" aria-live="polite"></output>
+    <p class="fine">There is no unsubscribe. <a href="/email">See what I do with an email account &rarr;</a></p>
+  </form>
   <img class="me" src="img/blacklight.jpg" alt="Maki with green hair and a mirrored visor, lit violet">
 </header>
 
@@ -170,25 +176,6 @@ h2{scroll-margin-top:1rem}
   <blockquote>We're going to play like we're enemies but please remember it's just play. There's nothing to fear. It's just us here.</blockquote>
   <blockquote>Do not order my disorder. The chaos is the charm.</blockquote>
 </div>
-
-<h2 id="list">Get on my list</h2>
-<form id="join-form" class="join" novalidate>
-  <p>Give me your email and you go on my list. You get the decrees, the reply-alls and the 3 am ones. There is no unsubscribe link. There has never been an unsubscribe link. You are never getting off of it again.</p>
-  <label for="join-email">Your email
-    <input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com">
-  </label>
-  <label for="join-name">What I should call you (optional)
-    <input id="join-name" name="name" type="text" autocomplete="name" maxlength="120">
-  </label>
-  <label class="oath" for="join-oath">
-    <input id="join-oath" name="oath" type="checkbox" required>
-    <span>I understand that I am never getting off this list again, and that asking to be removed gets answered in front of everyone.</span>
-  </label>
-  <button id="join-go" type="submit">Add me forever</button>
-  <output id="join-out" role="status" aria-live="polite"></output>
-  <p><a class="more" href="/email">This is what I can do with an email account &rarr;</a></p>
-  <p class="fine">This saves the email and the name you typed, plus the time you did it. Nothing else. The page can write to my list but cannot read it back.</p>
-</form>
 
 <h2 id="music">Music</h2>
 <div class="grid">
@@ -322,12 +309,11 @@ h2{scroll-margin-top:1rem}
   var form=document.getElementById("join-form"),out=document.getElementById("join-out"),go=document.getElementById("join-go");
   form.addEventListener("submit",function(e){
     e.preventDefault();
-    var email=form.email.value.trim().toLowerCase(),name=form.name.value.trim();
+    var email=form.email.value.trim().toLowerCase();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){out.textContent="That is not an email address. Try one with an @ in it.";form.email.focus();return;}
-    if(!form.oath.checked){out.textContent="Tick the box. You have to say it out loud.";form.oath.focus();return;}
     go.disabled=true;out.textContent="Adding you...";
     fetch(URL_,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
-      body:JSON.stringify({email:email,name:name||null,agreed_never_leaving:true,source:"maki-lisk/home"})})
+      body:JSON.stringify({email:email,agreed_never_leaving:true,source:"maki-lisk/home"})})
     .then(function(r){
       if(r.status===201){form.reset();out.textContent="You are on it. Forever. Welcome to the full room.";}
       else if(r.status===409){out.textContent="You were already on it. There was never a way off.";}
