@@ -59,10 +59,10 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 **The trans person deciding where to live.** As a trans person, I want to know where each state stands, so that I can plan.
 - Served by: If you need help right now (TransTrackr).
-- Done when: it sits next to Deception Pass, one tap from the top.
+- Done when: it sits with Starwoven and Deception Pass, one tap from the top.
 
 **The person who is having the worst year of their life.** As somebody who landed here at 3 am, I want to hear from someone who lived through it.
-- Served by: the creed, Lines from the Book, Short stories.
+- Served by: If you need help right now (Starwoven), the creed, Lines from the Book, Short stories.
 - Done when: the creed is the first thing under the jump row and it talks to me, not about her.
 
 ## Fans
