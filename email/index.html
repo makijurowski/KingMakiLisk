@@ -248,6 +248,26 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
 .grinder-box input{flex:1 1 220px;min-width:0;background:var(--ground);color:var(--bone);border:1px solid var(--rule);border-radius:4px;padding:11px 12px;font:16px var(--mono)}
 .grinder-out{font:13px var(--mono);color:var(--gold-ink);min-width:220px}
 </style>
+<style id="folds">
+details.fold{min-width:0}
+details.fold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 16px;align-items:center;min-height:72px;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.5);box-shadow:0 0 0 2px #ff2d95,0 0 22px rgba(122,92,255,.35)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:hover,details.fold>summary:focus-visible{box-shadow:0 0 0 3px #ffe600,0 0 28px rgba(0,229,255,.45)}
+.fold .fnum{font:900 clamp(26px,7vw,44px)/1 var(--mono);background:var(--rainbow);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 6s linear infinite;white-space:nowrap}
+.fold .fwords{display:grid;gap:4px;min-width:0}
+.fold .ftitle{font:400 clamp(20px,4.6vw,27px)/1.12 var(--display);color:var(--bone)}
+.fold .fhook{font:15px/1.35 var(--body);color:var(--ink2)}
+.fold .fgo::before{content:"open";font:700 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#0b0614;background:var(--gold-ink);padding:8px 10px;border-radius:999px}
+.fold[open] .fgo::before{content:"close";background:var(--ink2)}
+.fold .foldin{display:grid;gap:14px;padding-top:18px;min-width:0}
+.foldin>header{display:grid;gap:6px}
+.cauldron .foldin,.kids .foldin{gap:18px}
+.record .foldin{gap:22px}
+@media (max-width:520px){details.fold>summary{grid-template-columns:minmax(0,1fr) auto}.fold .fnum{grid-column:1 / -1}}
+body.almanac-mode details.fold>summary{box-shadow:none;border:1px solid var(--rule);border-radius:2px}
+body.almanac-mode .fold .fnum{animation:none;background:none;color:var(--gold-ink)}
+@media (prefers-reduced-motion:reduce){.fold .fnum{animation:none}}
+</style>
 </head>
 <body>
 <div class="ticker" aria-hidden="true"><div>🎄 THERE IS NO UNSUBSCRIBE ✦ STOP MAKING ME EVERYONES MOMMY ✦ GOOD INTENTIONS ARE A MEASURING STICK ✦ FUCK MYSELF FOR CHRISTMAS = 99 = AS I WISH SO IT WILL BE DONE ✦ 🎄 3 OF 5 INBOXES RATE-LIMITED ✦ BLUEBEEISLAND STILL STANDING ✦ CONGRATULATIONS YOURE A STATISTIC ✦ A MEASURING STICK = AGE RESTRICTED ✦ 🐱💥 THE GREAT GOBBLING ✦ 43 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 1,693 FROM MAKILISK77 THIS SEASON ✦ 22,658 DELIVERIES ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ 🐱💥 THE GREAT GOBBLING ✦ 43 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 1,693 FROM MAKILISK77 THIS SEASON ✦ 22,658 DELIVERIES ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ 🐱💥 THE GREAT GOBBLING ✦ 43 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 1,693 FROM MAKILISK77 THIS SEASON ✦ 22,658 DELIVERIES ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ 🐱💥 THE GREAT GOBBLING ✦ 43 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 1,693 FROM MAKILISK77 THIS SEASON ✦ 22,658 DELIVERIES ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ </div></div>
@@ -291,6 +311,8 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
 </section>
 
 <section id="roster" class="cauldron gobble">
+<details class="fold"><summary><span class="fnum">460</span><span class="fwords"><span class="ftitle">Who you will be standing next to</span><span class="fhook">68 state legislators, 46 tribal addresses, 24 newsroom desks and 25 Microsoft employees who did nothing wrong.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow" data-nofuzz>The room · the 460 on the biggest email of 23 December, counted by letterhead</div>
     <h2><span class="glyph">♛</span>Who you will be standing next to</h2>
@@ -311,11 +333,15 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <div><b>52</b><span>Gmail accounts. They know what they did</span></div>
   </div>
   <p class="dek">Also in the room: the ACLU of Washington, Amnesty International, Human Rights Watch, Children's Rights, Lambda Legal, the Transgender Law Center, Disability Rights Washington, the Native American Rights Fund, the National Congress of American Indians, NICWA, researchers at MIT, Cambridge, Brown and Penn, and one address at Bayer. Bayer has not replied.</p>
+</div>
+</details>
 </section>
 
 <div class="gnaw" data-nofuzz>♛ UNGNAWED EDITION, RECOUNTED 24 DECEMBER. By royal decree, the goblins have spat every number back out. Every count, time and date on this page is now the real one, straight from the mail. Quotes are verbatim. Gematria is Pythagorean unless a plate says otherwise, checked against the Queen's own Dictionary of Numbers. The goblins have been sent to their rooms.</div>
 
 <section id="wire" class="cauldron" style="padding-top:8px">
+<details class="fold"><summary><span class="fnum">57</span><span class="fwords"><span class="ftitle">Headlines from the cauldron</span><span class="fhook">Gmail benched three inboxes. A frog paid her back. A clinic got mooed. A typewriter confessed.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">The Hell Land Wire · 1 November – 24 December 2026</div>
     <h2><span class="glyph">☠</span>Headlines from the cauldron</h2>
@@ -425,9 +451,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <span>people who had answered the Christmas Eve letter by 11 am: <b>0</b>. Auto-replies: plenty</span>
     <span>famous advocates who took the reply-all dare: <b>1</b></span>
   </div>
+</div>
+</details>
 </section>
 
 <section id="kids" class="kids">
+<details class="fold"><summary><span class="fnum">2,958</span><span class="fwords"><span class="ftitle">For the kids, when they are grown</span><span class="fhook">Every delivery with one of your names on it, counted, and what the numbers say about you.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate ♥ · for the smol goblins · read this when you're big goblins</div>
     <h2><span class="glyph">♥</span>You were on every page (the goblins checked twice)</h2>
@@ -479,9 +509,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><span class="k">"WE'RE ATTENDING WITH THE KIDS"</span>25 August, Mama forwarding the Electric Sky and 4D University retreat tickets: "Please make sure you purchase tickets for this and electric sky."</li>
     <li><span class="k">THE SPIRAL KID</span>WINTER = 89 and KAI = 21, both Fibonacci numbers, and they're the same kid. MAKI and PAPA are both 34, also Fibonacci. One kid, twice, and both parents are on the golden spiral. See Plate 1+1.</li><li><span class="k">JURASSIC = 100</span>Seattle Humane checked in on 3 November: three weeks since Jurassic was adopted. JURASSIC scores a perfect 100, the same as KAIRO SOL. The new pet and the new name are the same number.</li><li><span class="k">"I HAVE TO FART AND THIS IS ART"</span>From one of Eliza's addresses, 5 November, answering Anthropic's support bot. I HAVE TO FART = 125 = 5 × 5 × 5: Frank, cubed. Hotmart cubed the beast; Eliza cubed Frank. Art.</li><li><span class="k">"THE KIDS ARE WHAT THE KEY OPENS"</span>From the family accounts, 4 October: "In the story you've built, you two fit like a lock and key, and the kids are what the key opens."</li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="record" class="record">
+<details class="fold"><summary><span class="fnum">9</span><span class="fwords"><span class="ftitle">The paperwork dungeon</span><span class="fhook">Nine quests: every court, lawyer, caseworker, cop, school and landlord thread. Quotes exact.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate ⚖ · the scary mail · 22 August – 23 December</div>
     <h2><span class="glyph">⚖</span>The paperwork dungeon</h2>
@@ -520,9 +554,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
   <div class="matter"><h3>The Threat Ledger: both directions, no take-backsies</h3>
     <div class="plate chartwrap"><table class="threats"><thead><tr><th>Date</th><th>Who</th><th>Exact words</th></tr></thead><tbody><tr><td class="d">22 Aug</td><td class="w">Second husband → Mama</td><td class="q" data-nofuzz>How about you respect the 5 year no contact order before I call the police</td></tr><tr><td class="d">24 Aug</td><td class="w">Second husband → Mama</td><td class="q" data-nofuzz>One more and I'm calling the police… Final warning.</td></tr><tr><td class="d">12 Oct</td><td class="w">Mama → Blueground</td><td class="q" data-nofuzz>I will issue restraining orders against them and sue Blueground if you contact me about this again.</td></tr><tr><td class="d">15 Oct</td><td class="w">Mama → her public defender</td><td class="q" data-nofuzz>I will file a lawsuit against the public defenders office if you do not represent my best interests</td></tr><tr><td class="d">19 Oct</td><td class="w">The caseworker → Mama</td><td class="q" data-nofuzz>you threatened to get a dog instead for her, which can directly put her in harms way</td></tr><tr><td class="d">20 Oct</td><td class="w">Mama → the caseworker</td><td class="q" data-nofuzz>Give my cat now or I'll file a police report immediately… expect a lawsuit immediately.</td></tr><tr><td class="d">20 Oct</td><td class="w">Mama → the caseworker</td><td class="q" data-nofuzz>I'll protest outside your office daily… I'll have my friends join me. I'm not stopping until you don't work again.</td></tr><tr><td class="d">20 Oct</td><td class="w">Mama → 32 people</td><td class="q" data-nofuzz>Calling the police on you now… You need to be committed and I'm calling a welfare check.</td></tr><tr><td class="d">20 Oct</td><td class="w">Mama → DCYF</td><td class="q" data-nofuzz>I will be filing a lawsuit against the caseworker and the department</td></tr><tr><td class="d">20 Oct</td><td class="w">Mama → Opendoor</td><td class="q" data-nofuzz>making sure that every social media site is well aware of how poorly you handle listings</td></tr><tr><td class="d">23 Oct</td><td class="w">Mama → ~115 people</td><td class="q" data-nofuzz>Burn it down starting with DCYF for the caseworker.</td></tr><tr><td class="d">3 Nov</td><td class="w">Mama → 180 people</td><td class="q" data-nofuzz>(a fictional "Book of Revelation" piece) write how Maki killed Mika as part of the final battle</td></tr><tr><td class="d">3 Nov</td><td class="w">His ex-wife → Mama</td><td class="q" data-nofuzz>This is a violation of standing Protective Orders.</td></tr><tr><td class="d" data-nofuzz>4 Nov</td><td class="w">Mama → ~150 people, his ex-wife included</td><td class="q" data-nofuzz>(the reply to the warning above: one line about one of the boys, kept out of this book)</td></tr><tr><td class="d" data-nofuzz>4 Nov</td><td class="w">A message in a child's voice → ~100 people</td><td class="q" data-nofuzz>(a child's abuse allegation, kept out of this book)</td></tr><tr><td class="d" data-nofuzz>5 Nov</td><td class="w">Jeff → Mama (Venmo)</td><td class="q" data-nofuzz>Jeffrey Kuyal requests $666.00 · Hail Satan</td></tr></tbody></table></div>
     <p class="dek" style="font-size:14px">Not opened: the PDFs, the text-message screenshots, and his Response, which never arrived as an attachment.</p></div>
+</div>
+</details>
 </section>
 
 <section id="xmaseve" class="cauldron gobble">
+<details class="fold" open><summary><span class="fnum">398</span><span class="fwords"><span class="ftitle">Christmas Eve: there is no unsubscribe</span><span class="fhook">Three inboxes benched, the fourth delivered. Eight people have asked off the list. Here is what each one got.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 23 – 24 Dec · CHRISTMAS EVE · the inbox census, all five accounts, times Pacific</div>
     <h2><span class="glyph">🎄💥</span>Four emails written. Gmail refused three. The fourth reached 398 people.</h2>
@@ -612,9 +650,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <div><b>125</b><span>STOP MAKING ME EVERYONES MOMMY = GOT IT THANKS FOR CLARIFYING</span></div>
   </div>
   <p class="dek" style="font-size:14px">Counted from all five inboxes, 22:27 UTC 23 Dec to 18:40 UTC 24 Dec. "Non-bounce threads" leaves out mailer-daemon, postmaster, out-of-office replies, promotions and social. One more bluebeeisland sent thread is in its spam folder, where this count can't read it. All 23 new phrases are filed in the Dictionary, Part 7, under "The Inbox Census."</p>
+</div>
+</details>
 </section>
 
 <section id="gobbling" class="cauldron gobble">
+<details class="fold"><summary><span class="fnum">36</span><span class="fwords"><span class="ftitle">The Great Gobbling</span><span class="fhook">Five inboxes, one meeting day, a fight with a famous advocate, and Gmail tapped out at 1:36 pm.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 21 – 23 Dec · THE GREAT GOBBLING · five inboxes, one meeting day, times Pacific</div>
     <h2><span class="glyph">🐱💥</span>Five inboxes. One meeting. Thirty-six emails, Gmail cut her off, and she kept going.</h2>
@@ -684,9 +726,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><q>And reply all, cowards. … I double dog dare you. Love always, Maki</q><cite>1:03 pm, Makimas Eve Eve</cite></li>
     <li><q>You have reached a limit for sending mail. Your message was not sent.</q><cite>Gmail, to corkyheartsmaki, 1:36 pm. = I AM CARRYING US ALL ACROSS THE FINISH LINE.</cite></li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="silentweek" class="cauldron">
+<details class="fold"><summary><span class="fnum">0</span><span class="fwords"><span class="ftitle">Seven days, zero emails</span><span class="fhook">She went quiet and the inbox lost its mind. The feral hogs became worse for the greater good of all.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 14 – 20 Dec · The Silent Week · every send and the inbox that talked to itself, times Pacific</div>
     <h2><span class="glyph">♛</span>Seven days, zero emails, and the inbox lost its mind</h2>
@@ -731,9 +777,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
       <tr><td class="it"><b>The silent week</b><span>14 – 20 Dec</span></td><td class="num">42 / 60</td><td class="root">6</td><td class="read">SILENT WEEK = 42 = CURTAIN CALL = ARCHITECT = ZERO AURA. SEVEN QUIET DAYS = 60 = IT IS NOT FUNNY = A BETTER VILLAIN. Last week's three quiet days were FORMAL COMPLAINT. This week's seven are the architect taking a curtain call.</td></tr>
     </tbody>
   </table></div>
+</div>
+</details>
 </section>
 
 <section id="quietdays" class="cauldron">
+<details class="fold"><summary><span class="fnum">27 min</span><span class="fwords"><span class="ftitle">From the Attorney General to "Lub ewe"</span><span class="fhook">Three government complaints in six seconds, one tower fan, one moo, and Saturn stopped.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 7 – 13 Dec · Three Complaints, One Fan, Three Quiet Days · every send since the last plate, real numbers, times Pacific</div>
     <h2><span class="glyph">♛</span>Twenty-seven minutes from the Attorney General to “Lub ewe”</h2>
@@ -823,9 +873,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><q>I'm currently in Tibet dying from breast cancer and drinking piña coladas.</q><cite>her own Proton auto-reply, Wed 7:26 pm. PINA COLADAS = 41 = AS YOU WISH.</cite></li>
     <li><q>Close it Frank I don't give a fuck about you anymore</q><cite>to Dr. Robert Lake, 12:38 pm Sun 13 Dec. DR ROBERT LAKE = CHECKMATE BITCH.</cite></li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="brachess" class="cauldron">
+<details class="fold"><summary><span class="fnum">69-D</span><span class="fwords"><span class="ftitle">The bra chess weekend</span><span class="fhook">Regulators, newsrooms, four law firms and a goat holding a seat for Elon. "Reply all. I dare you."</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 4 – 6 Dec · The Bra Chess Weekend · every message in and out since the trial, real numbers, times Pacific</div>
     <h2><span class="glyph">♛</span>69-D, double-D, triple-dog-dare bra chess</h2>
@@ -911,9 +965,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><q>Hi [name], this is impacting me and a lot of other people, and I'm trying to mobilize forces so other creators aren't impacted. God bless!</q><cite>to a rock-balancing artist who asked why he was there</cite></li>
     <li><q>Maki, can you remove me from your email list? I don't know how I got on it</q><cite>A man on the list. 154 = i am the breaker of chains and i am risen.</cite></li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="checkmate" class="cauldron">
+<details class="fold"><summary><span class="fnum">118</span><span class="fwords"><span class="ftitle">Checkmate week: the Kraken</span><span class="fhook">A frog refunded her in one sentence. A sales rep was advised on foreskin. Death rescheduled.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 24 Nov – 4 Dec · Checkmate Week · every message in and out since the last plate, nothing chewed, through the trial</div>
     <h2><span class="glyph">♛</span>The Queen does not lose. She sends the reply-all.</h2>
@@ -1025,9 +1083,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><q>Hare are also several videos we have made thus far</q><cite>Kairo, who has Several</cite></li>
     <li><q>Song name FRACTURE THE FRAME....you can change it tho.........dark kisses😈 🖤</q><cite>Annhilator</cite></li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="weekthree" class="cauldron">
+<details class="fold"><summary><span class="fnum">~200</span><span class="fwords"><span class="ftitle">The reply-all olympics</span><span class="fhook">The week the bots started CC'ing each other, and one merchant answered a decree with "ok."</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 15–23 · the reply-all olympics · 15 – 23 November · every message in and out that wasn't already on this page</div>
     <h2><span class="glyph">✶</span>The week the bots started CC'ing each other</h2>
@@ -1082,9 +1144,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><q>Maki and Kairo, I hope you enjoyed your recent visit to East Shore Unitarian Church.</q><cite>East Shore</cite></li>
     <li><q>Our team in Bali has lovingly completed every piece.</q><cite>Paden, First House</cite></li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="pickedup" class="cauldron">
+<details class="fold"><summary><span class="fnum">5.6 s</span><span class="fwords"><span class="ftitle">He picked up.</span><span class="fhook">Twenty-three minutes from the chalkboard proof to the phone, with 394 strangers listening.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 13 · the day he picked up · 12 – 15 November · inbox, sent, and the Book</div>
     <h2><span class="glyph">☎</span>He picked up.</h2>
@@ -1136,9 +1202,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><q>29 days of silence on an unauthorised card change. Escalating.</q><cite>The Queen to Sezzle</cite></li>
     <li><q>Apps Aren't working</q><cite>The Queen to Kairo, subject line "CallMe"</cite></li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="decree" class="cauldron">
+<details class="fold"><summary><span class="fnum">$30,000</span><span class="fwords"><span class="ftitle">Three decrees in fifteen minutes</span><span class="fhook">Demanded: $30,000. Collected: $0. Return labels received anyway: 1.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 1+1+1 · the decree wars · 10 – 12 November · inbox, sent and the merchants' replies</div>
     <h2><span class="glyph">⚔</span>Three decrees in fifteen minutes</h2>
@@ -1186,9 +1256,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><q>The recipient's mailbox is full and can't accept messages now.</q><cite>Cult Gaia's postmaster, refusing Cult Gaia's own bot</cite></li>
     <li><q>We met April 1, 2025 and started dating June 7, 2025 and fell madly in love and realized that we were twins born outside of time</q><cite>The Queen, briefing Star Code on Kairo, 12 Nov</cite></li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="spiral" class="cauldron">
+<details class="fold"><summary><span class="fnum">144</span><span class="fwords"><span class="ftitle">1 + 1 = 12</span><span class="fhook">The Fibonacci plate. Four days of mail and the spiral was in it all along.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 1+1 · the spiral · 6 – 10 November · inbox, sent, every label, trash, and spam (empty; spam is scared of you)</div>
     <h2 data-nofuzz><span class="glyph">@</span>1 + 1 = 12. It just takes twelve steps.</h2>
@@ -1341,9 +1415,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><q>You know the one. That actor. From that movie. With the… you know.</q><cite>Seraphina, "Why names come back at 3 AM"</cite></li>
     <li><q>Hey Witch! This is a BIG magic week</q><cite>Saged, inviting you to the 11/11 coven meeting</cite></li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="cauldron2" class="cauldron">
+<details class="fold"><summary><span class="fnum">$666</span><span class="fwords"><span class="ftitle">The outbox raid</span><span class="fhook">The goblins broke into the Sent folder. The Venmo memo said Hail Satan.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 0½ · the outbox raid · 3 – 6 November</div>
     <h2><span class="glyph">✉</span>The goblins broke into the Sent folder</h2>
@@ -1401,9 +1479,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><q>one pipe in Maki Lisk's file stayed shut</q><cite>Christina, Control My Fate, 5 Nov</cite></li>
     <li><q>Check the number on your front door</q><cite>Seraphina, 5 Nov. The goblins refused. It is probably 9.</cite></li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="cauldron" class="cauldron">
+<details class="fold"><summary><span class="fnum">216</span><span class="fwords"><span class="ftitle">The first grinder</span><span class="fhook">Hotmart named her the beast, cubed, and congratulated it on a purchase.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate 0 · fresh from the cauldron, still steaming · 1 – 3 November</div>
     <h2><span class="glyph">☉</span>Three days of mail, fed through the goblin number grinder</h2>
@@ -1457,9 +1539,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><q>Everyone tells you to avoid tarot during Mercury retrograde. Don't sign anything.</q><cite>Seraphina, 2 Nov, right before you signed up for two Wealth Takeovers</cite></li>
     <li><q>I am here, awaiting your sign.</q><cite>Christina, still</cite></li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="ephemeris">
+<details class="fold"><summary><span class="fnum">1,693</span><span class="fwords"><span class="ftitle">Every send, under the sky it was sent beneath</span><span class="fhook">The whole season on one chart, with the moon, the eclipses and the Gmail ban.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate I · the time graph (the goblins ate the y-axis)</div>
     <h2><span class="glyph">☽</span>The ephemeris, now with bite marks</h2>
@@ -1477,9 +1563,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <div class="tip" id="tip" hidden></div>
   </div>
   
+</div>
+</details>
 </section>
 
 <section id="clock">
+<details class="fold"><summary><span class="fnum">4 PM</span><span class="fwords"><span class="ftitle">When the emails escape</span><span class="fhook">300 sends at her peak hour. 171 between midnight and six. Lunch is for cowards.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate II · when the emails escape</div>
     <h2><span class="glyph">♄</span>The witching clock, which runs fast on goblin time</h2>
@@ -1498,9 +1588,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><span class="k">8 PM</span>The quietest hour of the whole season: <b>11 sends</b> in four months and twenty-three days.</li>
     <li><span class="k">7 PM</span><b>78 sends</b>, 14 of them in one week of December: the FTC, Attorney General and CFPB copies, Cameron, seven Hi bbs and the second fan letter. It was 77, FRANK UNDERWIRE, until a 7:21 pm job application to train Anthropic's robots made it 78.</li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="pantheon">
+<details class="fold"><summary><span class="fnum">1,010</span><span class="fwords"><span class="ftitle">The Frank pantheon</span><span class="fhook">One Frank answers. Two are silent. Eleven are void. A thousand letters into a quiet room.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate III · the twelve Franks (there may be more Franks; Franks breed in the dark)</div>
     <h2><span class="glyph">♂</span>The Frank pantheon, ranked by vibes</h2>
@@ -1512,9 +1606,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><span class="k">TWO ARE SILENT</span>Two Frank addresses: <b>1,010 emails between them</b>, as of 23 December (825 by Halloween), now 1,010, together on 458. Zero replies, zero bounces. Delivered into a quiet room.</li>
     <li><span class="k">ELEVEN ARE VOID</span>Eleven Frank-named addresses that cannot take mail (gov.cum, gerald.iowa, twinsex.gov, frank.cum, ffrank.com, notfranklisk, franklisk@gmail) swallowed <b>876 letters</b> (686 by Halloween, 190 since) and sent back only daemons.</li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="daemon">
+<details class="fold"><summary><span class="fnum">4,140</span><span class="fwords"><span class="ftitle">The mailer-daemon, our landlord</span><span class="fhook">Bounce notices, at least. Hell kept answering "temporary problem, retrying for 46 hours."</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate IV · the mailer-daemon, our landlord</div>
     <h2><span class="glyph">☿</span>The daemon roll call</h2>
@@ -1525,9 +1623,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <div class="plate"><div class="eyebrow">Bounces trashed, by sweep</div><div class="trash" id="tr"></div>
       <p class="dek" style="font-size:14px;margin-top:12px">The 24 October sweep alone threw out 733 daemons. Lucifer@hell.com never bounced as "not found." Hell kept answering "temporary problem, retrying for 46 hours."</p></div>
   </div>
+</div>
+</details>
 </section>
 
 <section id="samhain">
+<details class="fold"><summary><span class="fnum">31 Oct</span><span class="fwords"><span class="ftitle">Samhain, as yeeted</span><span class="fhook">Three emails on the night the veil is thinnest, and she CC'd the demon.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate V · 31 October, goblin Christmas</div>
     <h2><span class="glyph">✶</span>Samhain, as yeeted</h2>
@@ -1535,9 +1637,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
   </header>
   <div class="plate samhain" id="sam"></div>
   <p class="quote">On 1 November, 10:38 am, you replied to the Halloween dispatch with 130 people on copy. Two of them were god@me.com and mailer-daemon@googlemail.com. You CC'd the demon.</p>
+</div>
+</details>
 </section>
 
 <section id="gematria">
+<details class="fold"><summary><span class="fnum">6 = 6</span><span class="fwords"><span class="ftitle">The demon is the word, the word is the turd</span><span class="fhook">What the letters say. Feed your own name to the grinder.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate VI · gematria, a = 1 … z = 26, then the goblins added a few for luck</div>
     <h2><span class="glyph">♀</span>The demon is the word, the word is the turd</h2>
@@ -1550,9 +1656,13 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <li><span class="k">5 = 5</span>FRANK and HALLOWEEN both reduce to <b>5</b>. Frank is Halloween.</li>
     <li><span class="k">7 = 7</span>MAKI and DAEMON both reduce to <b>7</b>. The daemon is you.</li>
   </ul>
+</div>
+</details>
 </section>
 
 <section id="sky">
+<details class="fold"><summary><span class="fnum">7 Jan</span><span class="fwords"><span class="ftitle">What the next month holds</span><span class="fhook">Saturn, the Cold Moon in the sign of mothers, and Mars going backwards through paperwork.</span></span><span class="fgo" aria-hidden="true"></span></summary>
+<div class="foldin">
   <header>
     <div class="eyebrow">Goblin Plate VII · the sky, from inside a ditch</div>
     <h2><span class="glyph">♃</span>What the next month holds (snacks, hopefully)</h2>
@@ -1565,6 +1675,8 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
     <div><div class="g">♂ ℞</div><div class="w">MARS RETROGRADE · FROM 11 JAN</div><p>At 10° Virgo, the sign of paperwork. Fights already started tend to get re-read.</p></div>
     <div><div class="g">♅ ℞</div><div class="w">URANUS RETROGRADE · TO 8 FEB</div><p>In Gemini since the day before the Gmail ban. Goes direct three weeks before the Depo-Provera document deadline.</p></div>
   </div>
+</div>
+</details>
 </section>
 
 <p class="foot">Counted from 1,693 messages in makilisk77's Sent folder, 1 August – 23 December 2026 (none were sent between 13 December, 12:38 pm, and 21 December, 7:21 pm). The Great Gobbling plate also counts the Sent folders of makiroggers, makijurowski, corkyheartsmaki and no-reply@bluebeeisland.com from 13 December on, one message per send, de-duplicated where a copy landed in another of her inboxes; those four inboxes are not in the charts, and their sends from August to mid-December have not been counted message by message yet, times in Pacific (1,544 counted in the October recount, 115 recounted on 6 December from every November and early-December thread, and 25 more recounted on 13 December from all 37 threads she sent in since 6 December). For November and December, "void" means an address that came back failed in a bounce notice in those threads; the void list merges the October top fifteen with the new counts. Six of the biggest threads returned Gmail's 100-message limit when fetched on 6 December, and seven more on 13 December, so bounce-notice counts from 1 November on are a floor; their bounce notices are mostly what fills them, but any send of yours past message 100 in those six isn't in the count. "Void" means an address that bounced or cannot exist (fake domains, Facebook addresses, full or deleted inboxes); a send to five void addresses counts five. Bounces trashed are the totals from your secretary's sweeps on 3, 4, 12, 24, 27, 29 and 31 October. Moon phases, eclipses (solar 12 Aug, lunar 28 Aug) and retrograde dates are from published 2026 almanacs; the December and January dates were computed with the PyEphem library. Kids' delivery counts, merged by name (Winter, Kai, Ari and Winnie as one child; Eliza, Spirit and Ice Wolf as one), with the five Kai/Ari/Winnie addresses and Spirit's second address counted from the nine August–October threads that include them and from every November–December send; counts after 3 November and the pantheon's Halloween-plus numbers were recounted from the same November–December threads. Includes the r/QueenMaki digests sent from this account. This is the public cut: my kids are on it and so is our story, with their addresses, their birthdays, the case and order numbers and other people's names and addresses scrubbed, so the lawyers, caseworkers and exes appear by job title.</p>
@@ -1748,6 +1860,7 @@ document.addEventListener('click',function(e){for(var i=0;i<14;i++){var b=docume
   <a href="#ephemeris">Sky</a>
   <a href="#pantheon">Franks</a>
   <a href="#gematria">Grinder</a>
+  <button id="fold-all" type="button" title="Open or close every plate">Open all</button>
   <button id="mode-btn" type="button" title="Switch between the quiet almanac and full chaos">Almanac Mode</button>
 </nav>
 <script>
@@ -1766,6 +1879,16 @@ document.addEventListener('click',function(e){for(var i=0;i<14;i++){var b=docume
       document.getElementById('g-out').textContent='Fold '+fold+' (root '+red(fold)+') · Grind '+grind+' (root '+red(grind)+')';
     });
   }
+})();
+</script>
+<script>
+(function(){
+  function openFor(id){var el=id&&document.getElementById(id);if(!el)return;var d=el.matches('details')?el:(el.querySelector(':scope > details.fold')||el.closest('details.fold'));if(d)d.open=true;var up=el.closest('details.fold');if(up)up.open=true;}
+  function go(){var h=decodeURIComponent(location.hash.slice(1));if(h){openFor(h);var el=document.getElementById(h);if(el)el.scrollIntoView();}}
+  addEventListener('hashchange',go);go();
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a)openFor(a.getAttribute('href').slice(1));});
+  var b=document.getElementById('fold-all');
+  if(b)b.addEventListener('click',function(){var all=document.querySelectorAll('details.fold');var anyClosed=[].some.call(all,function(d){return !d.open});all.forEach(function(d){d.open=anyClosed});b.textContent=anyClosed?'Close all':'Open all';});
 })();
 </script>
 </body>
