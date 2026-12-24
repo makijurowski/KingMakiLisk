@@ -7,7 +7,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 ## The order of the page, and why
 
 1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed.
-2. **The words.** The Book of Maki, then Writing as one section: short stories, blogs and letters, lines from the Book.
+2. **The words.** The Book of Maki with its lines right under it, then Writing as one section: short stories, then blogs and letters.
 3. **Music.**
 4. **The platform.** Write me in, then the face of the campaign. The pitch comes before the photos.
 5. **The receipts.** What the email account did, in numbers, with the one door to the dashboard. It is linked once on the page.
