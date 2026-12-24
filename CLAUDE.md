@@ -8,3 +8,9 @@ Instructions for Claude working in this repository.
 - Every pull request references an issue ("Closes #N"). Open or find the issue before the PR.
 - **Claude may merge its own pull requests, without asking first, as long as an issue is attached to the PR.** No issue, no merge.
 - Keep each change small and clearly described so it can be reverted on its own. Reverts are the safety net.
+
+## Deploying
+
+- The live site is the Vercel project `maki-lisk` (maki-lisk.vercel.app). It is not connected to this repository, so a merge to `main` does not rebuild it.
+- After every merge to `main`, start a production deployment of `maki-lisk` from the merged commit, then read the changed page back from maki-lisk.vercel.app.
+- The repository's Git connection currently points at a second project, `king-maki-lisk`. Once `maki-lisk` is connected to this repository in Vercel, delete this section.
