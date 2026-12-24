@@ -44,9 +44,11 @@ Rule of thumb: dark room, one loud thing at a time. Lime OR lip, not both scream
 ## Type
 
 - **[Fredoka](https://fonts.google.com/specimen/Fredoka)** (400/500/600/700): everything you read. Rounded, friendly, legible at a glance, holds up at phone size.
+- **[Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque)** (700/800): headings only, since December 23, 2026, when Fredoka got fired from the headlines. Fredoka still does everything else on the home page.
+- **Georgia**, or whatever serif the phone has: the story pages at /stories/, because stories are for reading and a serif reads long.
 - **[Yellowtail](https://fonts.google.com/specimen/Yellowtail)**: the signature and the big flourish moments only. Never a paragraph. It is a garnish, not a meal.
 
-Load both from Google Fonts. On apps that forbid a runtime font fetch (looking at you, Deception Pass), fall back to a system stack and do not cry about it.
+Load them from Google Fonts. On apps that forbid a runtime font fetch (looking at you, Deception Pass), fall back to a system stack and do not cry about it.
 
 ## Photography
 
