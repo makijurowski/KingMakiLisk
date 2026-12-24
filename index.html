@@ -86,6 +86,11 @@ footer .sig{color:var(--deep)!important;font-family:"Yellowtail","Brush Script M
 .stats b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(1.5rem,7vw,2.4rem);letter-spacing:-.04em;color:var(--gold);font-variant-numeric:tabular-nums}
 .stats span{display:block;color:var(--haze);font-size:.95rem}
 h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 0}
+.jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 1rem;border:2px solid var(--kelp);border-radius:999px;color:var(--skin);text-decoration:none;font-weight:600;font-size:1rem}
+.jump a:hover,.jump a:focus-visible{background:var(--lit);outline:none;border-color:var(--lime)}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h2{scroll-margin-top:1rem}
 </style>
 </head>
 <body>
@@ -98,6 +103,10 @@ h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
   <p style="margin:.1rem 0 1.1rem;font-size:1rem">All my code is on GitHub, open and back to 2017: <a href="https://github.com/makijurowski" style="color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)">makijurowski</a> and <a href="https://github.com/Glass-Finch" style="color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)">Glass Finch</a>.</p>
   <img class="me" src="img/blacklight.jpg" alt="Maki with green hair and a mirrored visor, lit violet">
 </header>
+
+<nav class="jump" aria-label="Start where you came for">
+  <a href="#read">Read</a><a href="#stories">Stories</a><a href="#list">Get on the list</a><a href="#music">Listen</a><a href="#help">Get help</a><a href="#vote">Vote</a><a href="#receipts">The receipts</a><a href="#built">Use what I built</a><a href="#work">Hire me</a><a href="#frank">Frank</a><a href="#find">Find me</a>
+</nav>
 
 <section class="creed" aria-label="What I believe">
   <p class="loud">You are God. So am I. Somebody talked you out of knowing it.</p>
@@ -116,7 +125,7 @@ h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
 
 <blockquote style="max-width:60ch;margin:2.4rem auto;padding:0 1.2rem;border:0;text-align:center;font-style:italic;font-size:1.12rem;line-height:1.55;color:var(--skin)">&ldquo;The only people for me are the mad ones, the ones who are mad to live, mad to talk, mad to be saved, the ones who never yawn or say a commonplace thing, but burn, burn, burn.&rdquo;<span style="display:block;margin-top:.7rem;font-style:normal;font-weight:700;font-size:.95rem;color:var(--lime)">Jack Kerouac</span></blockquote>
 
-<section class="book" aria-label="The Book of Maki">
+<section id="read" class="book" aria-label="The Book of Maki">
   <h2>The Book of Maki</h2>
   <p class="booktag">The Bible, but good. Out February 14, 2027.</p>
   <p>A memoir, a love story, a holy book, a grimoire, a puzzle box and a game, all between two covers. You don't read it. You survive it: pick a genre, die in a bad timeline, get thrown back in, duel with cards, learn real magic and real code, and piece together the true story of me and Frank out of a thousand broken ones. There is no wrong way in. There are a lot of wrong ways out.</p>
@@ -139,6 +148,18 @@ h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
   <a class="card k4" href="https://cerebralmagic.co"><b>Cerebral Magic</b><span>My company. Healing, coaching and the creative work.</span><i>cerebralmagic.co</i></a>
   <a class="card k1" href="https://bluebeeisland.com"><b>Blue Bee Island</b><span>The island.</span><i>bluebeeisland.com</i></a>
 </div>
+
+<h2 id="stories">Short stories</h2>
+<div class="grid">
+  <a class="card k1" href="/stories/the-trickster.html"><b>The Trickster</b><span>The Trickster cooed at the locust in his hand and gently stroked its back, before dangling it by a leg over his mouth and biting off its upper half with jagged teeth rigid as steel.</span><i>2010 and 2026</i></a>
+  <a class="card k2" href="/stories/the-cat-in-the-tub.html"><b>AITA: The Cat in the Tub</b><span>I’m writing this from the bathtub at 1am. The shower curtain&#x27;s drawn. The door&#x27;s locked.</span><i>2026</i></a>
+  <a class="card k3" href="/stories/we-are-all-made-of-stars.html"><b>We Are All Made of Stars</b><span>I devour the banana and instantly my fingers start to tingle, spreading through my hands, up my arms, and into the rest of my body.</span><i>2009 to 2010</i></a>
+  <a class="card k4" href="/stories/we-are-a-family.html"><b>We Are a Family</b><span>Dysfunctional at times, yes, but a family all the same. We look out for each others&#x27; well being and protect our home with the gravest devotion.</span><i>2009 to 2010</i></a>
+  <a class="card k5" href="/stories/an-avoidants-worst-fear.html"><b>An Avoidant&#x27;s Worst Fear</b><span>I was in the middle of a dream, rudely awakened by the brute force of a knock, rat-a-tat-tapping on my door.</span><i>2009 to 2010</i></a>
+  <a class="card k6" href="/stories/unrequited.html"><b>Unrequited</b><span>Kenji&#x27;s feet shuffled against the faded linoleum with the enthusiasm of a convict walking to his own execution.</span><i>2009 to 2010</i></a>
+  <a class="card k7" href="/stories/misty-hawthorne.html"><b>Sequestered Oracle or Divine Schizophrenic?</b><span>&quot;Both God and the devil are raging inside me,&quot; she says impassively, staring in my direction despite the distinct impression my presence has gone unnoticed.</span><i>February 25, 2010</i></a>
+</div>
+<p class="sub" style="margin-top:1rem"><a href="/stories/">All the stories &rarr;</a></p>
 
 <h2>Lines from the Book</h2>
 <div class="lines">
@@ -169,7 +190,14 @@ h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
   <p class="fine">This saves the email and the name you typed, plus the time you did it. Nothing else. The page can write to my list but cannot read it back.</p>
 </form>
 
-<h2>Write me in</h2>
+<h2 id="music">Music</h2>
+<div class="grid">
+  <a class="card k1" href="https://www.youtube.com/@MakiLisk77"><b>King Maki</b><span>The music, on YouTube.</span><i>youtube.com/@MakiLisk77</i></a>
+  <a class="card k4" href="https://open.spotify.com/user/makijanr"><b>The playlists</b><span>On Spotify.</span><i>open.spotify.com/user/makijanr</i></a>
+  <a class="card k7" href="https://www.instagram.com/realitybendsover"><b>Reality Bends</b><span>With Kairo Sol.</span><i>@realitybendsover</i></a>
+</div>
+
+<h2 id="vote">Write me in</h2>
 <div class="vote">
   <p class="big">I am running for President. I will make sure the job does not exist by day three.</p>
   <p>I am also a volunteer write-in candidate for any office, anywhere. Especially the ones where somebody is running unopposed.</p>
@@ -179,7 +207,7 @@ h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
 <h2>The face of the campaign</h2>
 <div class="wall"><img src="img/tiara-tile.jpg" alt="Maki in a tiara against white tile, a gold wire over one eye" loading="lazy"><img src="img/stars.jpg" alt="Maki with stars and an infinity sign drawn on her face" loading="lazy"><img src="img/tiara-car.jpg" alt="Maki in a tiara and red lipstick, at night" loading="lazy"><img src="img/tongue-teal.jpg" alt="Maki with teal hair, tongue out" loading="lazy"><img src="img/blacklight.jpg" alt="Maki in a visor under violet light" loading="lazy"><img src="img/soft.jpg" alt="Maki with dark teal hair, a small smile" loading="lazy"></div>
 
-<h2>The receipts</h2>
+<h2 id="receipts">The receipts</h2>
 <div class="stats">
   <div><b>1,693</b><span>emails sent</span></div>
   <div><b>22,658</b><span>deliveries</span></div>
@@ -187,12 +215,16 @@ h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
 </div>
 <p class="sub" style="margin-top:1rem"><a href="/email">This is what I can do with an email account &rarr;</a></p>
 
-<h2>Things I built that you can use</h2>
+<h2 id="help">If you need help right now</h2>
+<div class="grid">
+  <a class="card k5" href="https://deception-pass.vercel.app"><b>Deception Pass</b><span>A vault on your own phone, with a second drawer for whoever demands to look. Plus Say This: your rights, one line at a time, in English and Spanish.</span><i>deception-pass.vercel.app</i></a>
+  <a class="card k8" href="https://transtrackr.vercel.app"><b>TransTrackr</b><span>Where each US state stands for trans people, on one map, with the date every fact was last checked.</span><i>transtrackr.vercel.app</i></a>
+</div>
+
+<h2 id="built">Things I built that you can use</h2>
 <div class="grid">
   <a class="card k7" href="https://starwoven.app"><b>Starwoven</b><span>Ask one question. Five oracles answer without seeing each other. A sixth reads them all back to you as one.</span><i>starwoven.app</i></a>
   <a class="card k3" href="/email"><b>This is what I can do with an email account</b><span>1,693 emails, 22,658 deliveries, five inboxes, and Gmail begging for mercy. The dashboard, plus a sign-up box with no exit.</span><i>maki-lisk.vercel.app/email</i></a>
-  <a class="card k5" href="https://deception-pass.vercel.app"><b>Deception Pass</b><span>A vault on your own phone, with a second drawer for whoever demands to look. Plus Say This: your rights, one line at a time, in English and Spanish.</span><i>deception-pass.vercel.app</i></a>
-  <a class="card k8" href="https://transtrackr.vercel.app"><b>TransTrackr</b><span>Where each US state stands for trans people, on one map, with the date every fact was last checked.</span><i>transtrackr.vercel.app</i></a>
   <a class="card k2" href="https://transcribe-me-site.vercel.app"><b>TranscribeMe</b><span>Photograph a page of handwriting. Get clean text back.</span><i>transcribe-me-site.vercel.app</i></a>
   <a class="card k1" href="https://fl-server-site.vercel.app"><b>Audio Queendom</b><span>Every song added to one playlist buys a piece of the internet and names it after the track.</span><i>fl-server-site.vercel.app</i></a>
   <a class="card k4" href="https://yugioh.shubadub.com"><b>Yu-Gi-Oh! Trials of the Fairies</b><span>Prove your fairy deck building mastery and win a prize. Three rounds, a timer, and a door that only opens for someone who knows the deck.</span><i>yugioh.shubadub.com</i></a>
@@ -229,7 +261,7 @@ h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
   <a class="k1" href="https://github.com/HiveCrafted/neurobytes">NeuroBytes</a>
 </div>
 
-<h2>Work</h2>
+<h2 id="work">Work</h2>
 <ol class="road">
   <li><time>Now</time><div><b>Cerebral Magic and Glass Finch</b><span>Founder and chaos goblin. Tools that keep people safe and in charge of their own data.</span></div></li>
   <li><time>2021 to 2025</time><div><b>Northwestern Mutual</b><span>Software and data engineering.</span></div></li>
@@ -239,7 +271,7 @@ h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
 </ol>
 <p class="sub" style="margin-top:1rem">The full record is on <a href="https://www.linkedin.com/in/makijurowski" >LinkedIn</a> (we/us).</p>
 
-<h2>The Franklin Lisk universe</h2>
+<h2 id="frank">The Franklin Lisk universe</h2>
 <p class="sub">Shrine after shrine after shrine. Every site I ever built was a love letter with Easter eggs in it.</p>
 <div class="grid">
   <a class="card k8" href="https://www.franklisk.com/?device=frank"><b>Frank Lisk</b><span>Line, light and wire. The portfolio I built him.</span><i>franklisk.com</i></a>
@@ -264,7 +296,7 @@ h1,h2,.creed p.loud,.vote .big,a.card b{font-family:var(--head)}
   <a class="k2" href="https://whent.online">whent.online</a>
 </div>
 
-<h2>Find me</h2>
+<h2 id="find">Find me</h2>
 <div class="pills">
   <a class="k6" href="https://www.linkedin.com/in/makijurowski">LinkedIn</a>
   <a class="k1" href="https://www.youtube.com/@MakiLisk77">YouTube: King Maki</a>
