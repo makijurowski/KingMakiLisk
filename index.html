@@ -15,7 +15,7 @@ body{margin:0;background:linear-gradient(180deg,#140c33 0,#2a1a6e 38%,#5b2a8c 68
 .wrap{max-width:44rem;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 5rem max(20px,env(safe-area-inset-left,0px))}
 header{padding:3.5rem 0 1rem;position:relative}
 .crown{width:92px;height:auto;display:block;margin:0 0 .2rem -4px;transform:rotate(-8deg)}
-.hi{font-size:2.1rem!important;color:var(--kelp)!important;font-family:"Yellowtail","Brush Script MT",cursive;font-size:1.9rem;color:var(--tiara);margin:0;transform:rotate(-2deg);display:inline-block}
+.hi{font-size:2.1rem;color:var(--kelp);font-family:"Yellowtail","Brush Script MT",cursive;margin:0;transform:rotate(-2deg);display:inline-block}
 h1{font-weight:800;font-size:clamp(3.6rem,19vw,8rem);line-height:.84;letter-spacing:-.06em;margin:.1rem 0 0;color:var(--sequin);text-shadow:0 0 34px rgba(167,139,250,.55),4px 4px 0 var(--deep);text-wrap:balance}
 h1 span{font-family:"Yellowtail","Brush Script MT",cursive;font-weight:400;letter-spacing:0;color:var(--deep);-webkit-text-stroke:3px var(--kelp);paint-order:stroke fill;text-shadow:none;font-size:1.15em;padding:0 .08em}
 .jobs{font-weight:600;color:var(--haze);margin:1.3rem 0 0;font-size:1.02rem}
@@ -24,7 +24,7 @@ h1 span{font-family:"Yellowtail","Brush Script MT",cursive;font-weight:400;lette
 .creed p.loud{font-weight:800;font-size:clamp(1.9rem,8.4vw,3rem);line-height:1.02;letter-spacing:-.04em;color:var(--lime);margin:2rem 0 1.4rem;text-wrap:balance}
 .creed p.loud.lip{color:var(--lip)}.creed p.loud.tiara{color:var(--kelp)}
 .creed em{font-style:normal;color:var(--lime);font-weight:600}
-.creed .sign{font-size:2.6rem!important;color:var(--lime)!important;font-family:"Yellowtail","Brush Script MT",cursive;font-size:2rem;color:var(--tiara);transform:rotate(-2deg);display:inline-block;margin-top:.4rem}
+.creed .sign{font-size:2.6rem;color:var(--lime);font-family:"Yellowtail","Brush Script MT",cursive;transform:rotate(-2deg);display:inline-block;margin-top:.4rem}
 h2{font-weight:800;font-size:2rem;letter-spacing:-.045em;margin:3.4rem 0 1rem;color:var(--skin)}
 h2::after{content:"";display:block;height:6px;width:4.5rem;margin-top:.35rem;border-radius:3px;background:linear-gradient(90deg,var(--kelp),var(--sequin),var(--lip),var(--gold),var(--lime))}
 .grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
@@ -43,7 +43,7 @@ ol.road b{color:var(--skin)}ol.road span{color:var(--haze);display:block}
 .pills a:hover,.pills a:focus-visible{outline:3px solid var(--skin);outline-offset:2px}
 .sub{color:var(--skin);font-size:1rem;margin:.2rem 0 .8rem}.sub a{color:var(--lime)}
 footer{margin-top:4rem;color:var(--deep);font-weight:600;font-size:.95rem}
-footer .sig{color:var(--deep)!important;font-family:"Yellowtail","Brush Script MT",cursive;font-size:1.9rem;color:var(--tiara)}
+footer .sig{color:var(--deep);font-family:"Yellowtail","Brush Script MT",cursive;font-size:1.9rem}
 .me{display:block;width:100%;max-width:27rem;aspect-ratio:3/4;object-fit:cover;object-position:60% 30%;border-radius:26px 26px 26px 6px;border:4px solid var(--kelp);box-shadow:10px 10px 0 var(--sequin);margin:1.9rem 0 0;background:var(--room)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.6rem 0 2rem}
 .pair img,.wall img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px 18px 18px 4px;background:var(--room);min-width:0;display:block}
@@ -53,7 +53,7 @@ footer .sig{color:var(--deep)!important;font-family:"Yellowtail","Brush Script M
 @media (min-width:640px){.wall{grid-template-columns:repeat(3,1fr)}}
 .vote{background:rgba(20,12,51,.82);border:3px solid var(--lime);border-radius:22px 22px 22px 6px;padding:1.3rem 1.2rem;box-shadow:8px 8px 0 var(--lip)}
 .vote p{margin:0 0 .9rem;font-size:1.12rem}.vote blockquote{margin:0;padding:0 0 0 1rem;border-left:5px solid var(--lip);font-size:1.08rem;line-height:1.5;color:var(--skin)}
-.vote .big{color:var(--lime)!important;font-weight:800;font-size:clamp(1.6rem,7vw,2.3rem);line-height:1.05;letter-spacing:-.04em;color:var(--gold);text-wrap:balance}
+.vote .big{color:var(--lime);font-weight:800;font-size:clamp(1.6rem,7vw,2.3rem);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
 @media (max-width:420px){ol.road li{grid-template-columns:1fr;gap:.1rem}}
 @media (prefers-reduced-motion:reduce){a.card:hover{transform:none}}
 .book{margin:2.4rem 0;padding:1.7rem 1.5rem;border:2px solid var(--lime);border-radius:18px;background:rgba(0,0,0,.2)}
@@ -98,7 +98,7 @@ h2{scroll-margin-top:1rem}
   <h1>King <span>Maki</span> Lisk</h1>
   <p class="jobs">Goblin queen, engineer, witch, author, narrator, candidate. One of the developers of this game, same as you.</p>
   <p style="margin:.1rem 0 1.1rem;font-size:1rem">All my code is on GitHub, open and back to 2017: <a href="https://github.com/makijurowski" style="color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)">makijurowski</a> and <a href="https://github.com/Glass-Finch" style="color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)">Glass Finch</a>.</p>
-  <form id="join-form" class="join" novalidate>
+  <form id="join-form" class="join" data-source="maki-lisk/home" novalidate>
     <label for="join-email" id="list">Get on my list</label>
     <div class="row">
       <input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com">
@@ -307,27 +307,6 @@ h2{scroll-margin-top:1rem}
 
 <footer><p class="sig">Maki and Frank</p><p>A Glass Finch build.</p></footer>
 </div>
-<script>
-(function(){
-  var URL_="https://qgyxffmvtnjgwdnrpvaz.supabase.co/rest/v1/maki_email_list";
-  var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFneXhmZm12dG5qZ3dkbnJwdmF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0NTgyMzYsImV4cCI6MjA3MzAzNDIzNn0.2qfHYdLZq-MfgcMEZD7bJLuF8ofMvCue3loAVvXFS4U";
-  var form=document.getElementById("join-form"),out=document.getElementById("join-out"),go=document.getElementById("join-go");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
-    var email=form.email.value.trim().toLowerCase();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){out.textContent="That is not an email address. Try one with an @ in it.";form.email.focus();return;}
-    go.disabled=true;out.textContent="Adding you...";
-    fetch(URL_,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
-      body:JSON.stringify({email:email,agreed_never_leaving:true,source:"maki-lisk/home"})})
-    .then(function(r){
-      if(r.status===201){form.reset();out.textContent="You are on it. Forever. Welcome to the full room.";}
-      else if(r.status===409){out.textContent="You were already on it. There was never a way off.";}
-      else{out.textContent="The list did not take that just now, so you are not on it yet. Try again in a minute.";}
-    })
-    .catch(function(){out.textContent="The list could not be reached, so you are not on it yet. Check your connection and try again.";})
-    .then(function(){go.disabled=false;});
-  });
-})();
-</script>
+<script src="/join.js" defer></script>
 </body>
 </html>

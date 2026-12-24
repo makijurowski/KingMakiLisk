@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://maki-lisk.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-king--maki--lisk.vercel.app-b6f24a?style=flat-square"></a>
+  <a href="https://maki-lisk.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-maki--lisk.vercel.app-b6f24a?style=flat-square"></a>
   <img alt="Build step" src="https://img.shields.io/badge/build_step-zero-5fe3d6?style=flat-square">
   <img alt="Trackers" src="https://img.shields.io/badge/trackers-also_zero-ff6fb5?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/code-MIT-ffd86b?style=flat-square">
@@ -34,11 +34,15 @@ It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. Every pu
 
 | Thing | What it is |
 | --- | --- |
-| `index.html` | The entire website. One page. No framework, no bundler, no build step, no forms, no analytics. Open it in a browser and you have seen the whole thing. |
+| `index.html` | The front door. No framework, no bundler, no build step, no analytics. One form: the list sign-up at the top. |
+| `email/index.html` | The Goblin Menace Dashboard: what one email account did, in charts, with its own sign-up box. |
+| `stories/` | Her short stories, one page each, as she typed them. `story.css` is the one stylesheet they share. |
+| `join.js` | The list sign-up, written once and used by the front door and every story page. It writes one row to a table the page can add to but cannot read. |
+| `USER-STORIES.md` | Who shows up, what they came for, and where the page hands it to them. |
 | `img/` | Her own photos, re-encoded with the location metadata stripped out, because a queen does not leave her coordinates in a JPEG. |
 | `robots.txt` / `sitemap.xml` | The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is her. |
 
-Fonts come from Google Fonts ([Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). Everything else lives in the one file. The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
+Fonts come from Google Fonts ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The story pages read in the phone's own serif. The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
 
 ## The family
 
@@ -56,7 +60,7 @@ This page is the front door. Here is what it opens onto, and why each one is in 
 
 ## Changing it
 
-Edit `index.html`, commit to `main`, deploy the folder as a static site. That is the entire workflow. There is no `node_modules`, there is no lockfile, there is nothing to npm-install at 2 a.m. while it quietly downloads the GDP of a small nation. If you want the house rules before you touch anything, read **[CONTRIBUTING.md](CONTRIBUTING.md)**, **[STYLE-GUIDE.md](STYLE-GUIDE.md)** (how the words are allowed to sound), and **[CODE-STYLE.md](CODE-STYLE.md)** (how the code is allowed to look).
+Edit the file, open a pull request, merge to `main`, deploy the folder as a static site. That is the entire workflow. There is no `node_modules`, there is no lockfile, there is nothing to npm-install at 2 a.m. while it quietly downloads the GDP of a small nation. If you want the house rules before you touch anything, read **[CONTRIBUTING.md](CONTRIBUTING.md)**, **[STYLE-GUIDE.md](STYLE-GUIDE.md)** (how the words are allowed to sound), and **[CODE-STYLE.md](CODE-STYLE.md)** (how the code is allowed to look).
 
 ## Why contribute
 
