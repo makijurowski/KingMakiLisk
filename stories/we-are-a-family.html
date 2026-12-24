@@ -21,6 +21,14 @@ p{margin:0 0 1.15em}hr{border:0;margin:2.2rem auto;width:4.5rem;height:6px;borde
 em{color:var(--skin)}strong{color:var(--gold)}ul{padding-left:1.2rem}
 .more{margin-top:3rem;display:grid;gap:.6rem;font:600 1rem/1.3 "Fredoka",system-ui,sans-serif}.more a{color:var(--lime);text-decoration:none;padding:.5rem 0;min-height:48px;display:block}
 .list a{display:block;text-decoration:none;color:var(--skin);border:2px solid var(--sequin);border-radius:18px 18px 18px 4px;padding:1rem 1.1rem;margin:0 0 .9rem;box-shadow:5px 5px 0 var(--sequin)}
+.join{margin:3rem 0 0;padding-top:1.6rem;border-top:2px dotted rgba(207,195,245,.3);display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;font-family:"Fredoka",system-ui,sans-serif}
+.join label{font-family:var(--head);font-weight:800;font-size:1.35rem;color:var(--lime)}
+.join .row{display:flex;gap:.5rem}
+.join input{flex:1 1 0;width:0;min-width:0;font:inherit;font-size:1.05rem;color:var(--skin);background:var(--deep);border:2px solid var(--sequin);border-radius:999px;padding:0 1.1rem;min-height:52px}
+.join button{font:inherit;font-weight:700;font-size:1.05rem;min-height:52px;padding:0 1.3rem;border:0;border-radius:999px;color:var(--deep);background:var(--lime);cursor:pointer;white-space:nowrap}
+.join input:focus-visible,.join button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.join output{font-weight:700;color:var(--gold);font-size:1rem}.join output:empty{display:none}
+.join .fine{margin:0;font-size:.95rem;color:var(--haze)}
 .list b{display:block;font-family:var(--head);font-size:1.4rem;color:var(--lime);line-height:1.1}.list i{display:block;font-style:normal;font:600 .85rem/1.3 "Fredoka",system-ui,sans-serif;color:var(--haze);margin:.3rem 0 .5rem}.list span{display:block;font-size:1rem;line-height:1.5}
 </style>
 </head>
@@ -49,7 +57,28 @@ em{color:var(--skin)}strong{color:var(--gold)}ul{padding-left:1.2rem}
 <p>Reagan thinks in bright colors and vivid images, and all of our internal landscapes have benefited much from her creativity. Her heart is large and she has a deep abiding respect towards the earth and all forms of life. She enjoys painting and sculpting, although she is so sensitive to us that we have a habit of creeping into her artistic visions. Reagan is the most disturbed by our physical form, she was distraught when she realized that people saw her manifest as Paul, but she has been much happier since we have allowed her to grow our hair out.</p>
 <p>That leaves me, Peanut. I took my name after an extreme allergic reaction that almost killed us. The others tell me that I am the most perceptive and have the neatest handwriting, so I have been elected to draft our story for us (although everyone has been more than forthcoming with their criticism as I write). I am the youngest and the smallest, but I have an important function. I mediate most of the conflicts between us and the outside world. I have no sovereignty over the others, but I'm aware of everyone's strengths and weaknesses and balance them out within our autonomy. My strongest desire is to keep our family together by any means necessary, and I never fade far from consciousness. Everyone has access to my memory, so in turn, I observe everything to keep the connection strong between us.</p>
 <p>We have our differences, and they can be quite contrasting at times. We all have our own opinions, perspectives, and responses to the world at large. Although Paul received our known identity, he is no more or less of a valid person than the rest of us. We may answer to his name, but that is only because we realize our individual capacities depend on it. We cooperate and make compromises all the time. When one is at the helm, others are encouraging, commenting, and reacting from the sidelines. When we want time to ourselves, we hide inside our private dreamscapes, but we do not wander too far in case we are needed. Since we are never truly alone, we are never lonely or bored with life. In fact, our lives bring us more fulfillment than most others we see.</p>
-<div class="more"><a href="/">&larr; King Maki Lisk</a><a href="/stories/the-trickster.html">The Trickster &rarr;</a><a href="/stories/the-cat-in-the-tub.html">AITA: The Cat in the Tub &rarr;</a><a href="/stories/we-are-all-made-of-stars.html">We Are All Made of Stars &rarr;</a><a href="/stories/an-avoidants-worst-fear.html">An Avoidant&#x27;s Worst Fear &rarr;</a><a href="/stories/unrequited.html">Unrequited &rarr;</a><a href="/stories/misty-hawthorne.html">Sequestered Oracle or Divine Schizophrenic? &rarr;</a></div>
+<div class="more"><a href="/">&larr; King Maki Lisk</a><a href="/stories/the-trickster.html">The Trickster &rarr;</a><a href="/stories/the-cat-in-the-tub.html">AITA: The Cat in the Tub &rarr;</a><a href="/stories/we-are-all-made-of-stars.html">We Are All Made of Stars &rarr;</a><a href="/stories/an-avoidants-worst-fear.html">An Avoidant&#x27;s Worst Fear &rarr;</a><a href="/stories/unrequited.html">Unrequited &rarr;</a><a href="/stories/the-way-things-are.html">The Way Things Are &rarr;</a><a href="/stories/misty-hawthorne.html">Sequestered Oracle or Divine Schizophrenic? &rarr;</a><a href="/stories/absolution.html">Absolution &rarr;</a><a href="/stories/planet-shatter.html">Planet Shatter &rarr;</a><a href="/stories/filbert.html">Filbert &rarr;</a></div>
+<form id="join-form" class="join" novalidate>
+  <label for="join-email">Get on my list</label>
+  <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
+  <output id="join-out" role="status" aria-live="polite"></output>
+  <p class="fine">There is no unsubscribe.</p>
+</form>
+<script>
+(function(){
+  var U="https://qgyxffmvtnjgwdnrpvaz.supabase.co/rest/v1/maki_email_list",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFneXhmZm12dG5qZ3dkbnJwdmF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0NTgyMzYsImV4cCI6MjA3MzAzNDIzNn0.2qfHYdLZq-MfgcMEZD7bJLuF8ofMvCue3loAVvXFS4U";
+  var f=document.getElementById("join-form"),o=document.getElementById("join-out"),g=document.getElementById("join-go");
+  f.addEventListener("submit",function(e){e.preventDefault();
+    var m=f.email.value.trim().toLowerCase();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){o.textContent="That is not an email address. Try one with an @ in it.";f.email.focus();return;}
+    g.disabled=true;o.textContent="Adding you...";
+    fetch(U,{method:"POST",headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({email:m,agreed_never_leaving:true,source:"maki-lisk/stories"})})
+    .then(function(r){if(r.status===201){f.reset();o.textContent="You are on it. Forever. Welcome to the full room.";}else if(r.status===409){o.textContent="You were already on it. There was never a way off.";}else{o.textContent="The list did not take that just now, so you are not on it yet. Try again in a minute.";}})
+    .catch(function(){o.textContent="The list could not be reached, so you are not on it yet. Check your connection and try again.";})
+    .then(function(){g.disabled=false;});
+  });
+})();
+</script>
 </div>
 </body>
 </html>
