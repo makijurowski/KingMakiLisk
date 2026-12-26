@@ -123,6 +123,7 @@ date,amount,currency,recipient,group,category,beneficiary_note,platform,recurrin
 2019-03-01,1.00,USD,Court Junkie,Creators,creator,Patreon pledge for March,Patreon,yes,paid,high,
 2019-03-03,6.00,USD,Patreon,Creators,creator,Creator membership,Patreon,yes,paid,medium,
 2019-03-18,2000.00,USD,Pat Kinne,Family,person_to_person,"Her mother; she labelled the check ""Check to Pat Kinne"" in Mint (category Travel)",check,no,paid,high,
+2019-03-20,750.00,USD,"Coastal Treatment Services, for Steven Roggers",Friends and people who asked,person_to_person,"Steven Roggers's court-ordered domestic violence evaluation, paid out of pocket on our card",card,no,paid,high,
 2019-03-25,806.48,USD,Patricia Kinne,Family,in_kind_gift,"Plane ticket for her mother Patricia Kinne, not Maki: St. Louis to Seattle Mar 29 2019, return Apr 6 (moved on Apr 4 to Apr 12 2019), Southwest, confirmation N85EKA. Fare $756.48 plus EarlyBird check-in $50, on her American Express.",Southwest Airlines,no,paid,high,
 2019-04-01,1.00,USD,Court Junkie (Patreon),Creators,creator,Monthly patron pledge to creator for April,Patreon,yes,paid,high,
 2019-04-01,5.00,USD,Casefile True Crime (Patreon),Creators,creator,Monthly patron pledge to creator for April,Patreon,yes,paid,high,
