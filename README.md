@@ -92,7 +92,7 @@ The code is **MIT**, do what you like with it. The photos and the writing are he
 
 ## Who makes this
 
-**Maki Lisk** (King Maki Lisk, Queen Maki, Maki Katherine Kinne Lisk; on GitHub, makijurowski) is a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual. She is also a data scientist, a neuroscientist, an author, an artist, a musician, an actor, a comedian, a director, a keynote speaker, a sound healer and frequency advisor, a mother of eight, and a write-in candidate for president. She designs and directs everything in this repository.
+**Maki Lisk** (King Maki Lisk, Queen Maki, Maki Katherine Kinne Lisk; on GitHub, makijurowski) is a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual. She is also a data scientist, a neuroscientist, a citizen scientist, a journalist, an author, an artist, a musician and pop star, an actor, a comedian, the showrunner of Hotel Deadland, a podcast host, a keynote speaker, a light witch, a psychic, a sound healer and frequency advisor, a cult survivor, a mother of eight, and a write-in candidate for president and for any office running unopposed. She designs and directs everything in this repository.
 
 **Glass Finch Development Studios** is her open-source studio. It builds privacy and safety tools for people who need them and gives them away under the MIT licence.
 
