@@ -259,8 +259,10 @@
 @keyframes ripplePulse{0%{r:44px;opacity:.65}100%{r:278px;opacity:0}}
 .ripple-wave{fill:none;stroke:#5fe3d6;stroke-width:1.5;pointer-events:none;animation:ripplePulse 5.5s cubic-bezier(.2,.6,.3,1) infinite}
 .ripple-wave.w2{stroke:#ff6fb5;animation-delay:2.75s}
-.r-spoke{fill:none;stroke-width:2.2;opacity:.24}
-.r-group.is-active .r-spoke{opacity:.95;stroke-width:3.6}
+.r-spoke{fill:none;opacity:.2;stroke-linecap:round}
+.r-group.is-active .r-spoke{opacity:.9}
+@keyframes leafPulse{0%,100%{opacity:.45}50%{opacity:1}}
+.r-group.is-active .leaf{animation:leafPulse 2.8s ease-in-out infinite}
 .r-node{cursor:pointer}
 .r-group.is-dim .r-node{opacity:.32}
 .r-node:focus-visible{outline:none}
@@ -275,9 +277,23 @@
 .ripple-hops li{background:rgba(12,7,38,.65);border:1px solid rgba(207,195,245,.2);border-radius:10px;padding:.65rem .75rem;font-size:1rem;color:#f7f2ff;line-height:1.42;min-width:0;overflow-wrap:anywhere}
 .ripple-hops li strong{display:block;font-size:.9rem;color:var(--active-c,#5fe3d6);margin-bottom:.2rem}
 .ripple-note{margin:.75rem 0 0;font-size:.95rem;color:#cfc3f5}
-@media(prefers-reduced-motion:reduce){.ripple-wave{display:none}}
+.deg{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1rem 0 0}
+.deg div{background:rgba(12,7,38,.65);border:1px solid rgba(207,195,245,.2);border-radius:10px;padding:.6rem .4rem;text-align:center;min-width:0}
+.deg b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(1.15rem,5.2vw,1.7rem);color:#b6f24a;font-variant-numeric:tabular-nums}
+.deg span{display:block;font-size:.9rem;color:#cfc3f5;line-height:1.25}
+.sci{display:grid;gap:.8rem;margin-top:1rem}
+
+.sci article,.scale li{color:#f7f2ff}
+.sci a{color:#5fe3d6}
+.sci article{background:rgba(20,12,51,.84);border:2px solid var(--sc,#5fe3d6);border-radius:18px 18px 18px 4px;padding:1rem 1.05rem;box-shadow:5px 5px 0 var(--sc,#5fe3d6)}
+.sci h3{font-family:var(--head);font-weight:800;font-size:1.25rem;margin:0 0 .4rem;color:var(--sc,#5fe3d6)}
+.sci p{margin:0 0 .5rem}.sci p:last-child{margin:0}
+.scale{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.6rem}
+.scale li{border-left:5px solid var(--sc,#b6f24a);background:rgba(36,22,86,.6);border-radius:4px 14px 14px 4px;padding:.7rem .9rem}
+.scale b{display:block;font-family:var(--head);font-weight:800;color:var(--sc,#b6f24a)}
+@media(prefers-reduced-motion:reduce){.ripple-wave{display:none}.r-group.is-active .leaf{animation:none}}
 </style><section id="ripples"><h2>Follow where it goes</h2>
-<p>Money parked in a foundation sits still. Money handed to a person on the day the rent, the childcare bill or the border crossing is due keeps moving. Tap a stream to follow it through three rings: what went out, what it unlocked, and where it goes next.</p>
+<p>Money parked in a foundation sits still. Money handed to a person on the day the rent, the childcare bill or the border crossing is due keeps moving. Tap a stream. Each one branches three ways and then three again, because that is how giving travels.</p>
 <div class="ripple-card">
 <div class="ripple-bar" role="toolbar" aria-label="Choose a stream" id="ripple-toolbar"></div>
 <svg class="ripple-svg" viewBox="-130 -30 880 690" role="img" aria-label="Eight streams running out from the ledger through three rings">
@@ -290,8 +306,36 @@
 <text x="310" y="324" text-anchor="middle" style="font-weight:600;font-size:13px;fill:#f7f2ff">1,262 receipts</text>
 </g></svg>
 <div class="ripple-readout" id="ripple-readout" aria-live="polite"></div>
-<p class="ripple-note">Ring 1 is counted from receipts. Rings 2 and 3 describe what the money and the hours did next. They are not counted dollars.</p>
-</div></section><script>
+<div class="deg" aria-label="Three degrees of reach">
+<div><b>248</b><span>people and causes we gave to</span></div>
+<div><b>744</b><span>one step out</span></div>
+<div><b>2,232</b><span>two steps out</span></div>
+<div><b>6,696</b><span>three steps out</span></div>
+</div>
+<p class="ripple-note">Ring 1 is every receipt. The branches follow the pattern the experiment below measured: each act reaches three people, then the nine those three meet next, out to three steps.</p>
+</div></section>
+<section id="research"><h2>Check it against the research</h2>
+<div class="sci">
+<article style="--sc:#5fe3d6"><h3>Giving spreads three people deep</h3>
+<p>James Fowler and Nicholas Christakis ran the experiment. Strangers played giving games in groups that reshuffled every round. When one person gave more, the people in that group gave more in their next groups, to people the first giver never met. It carried three steps out and it lasted for rounds afterward.</p>
+<p>Every extra dollar a person put in was tripled over the course of the experiment by the people it reached.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2851803" rel="noopener">Fowler and Christakis, Cooperative behavior cascades in human social networks, PNAS, 2010</a></p></article>
+<article style="--sc:#ff6fb5"><h3>Somebody has to go first</h3>
+<p>Martin Nowak's five rules for how cooperation survives include indirect reciprocity: I help you, you help somebody else, and the whole cluster outlasts the selfish one. It only starts if one person pays the cost before anything comes back.</p>
+<p>We sent $5 and $25 to strangers off a welfare check in 2017. That is the first move.</p>
+<p><a href="https://doi.org/10.1126/science.1133755" rel="noopener">Nowak, Five Rules for the Evolution of Cooperation, Science, 2006</a></p></article>
+<article style="--sc:#ffd86b"><h3>Energy that moves builds things</h3>
+<p>Jeremy England's physics of dissipative adaptation describes matter under a strong drive organizing into shapes that are good at taking energy in and passing it along. Lightning, river deltas, lungs and roots all branch. Nothing in nature that moves a lot of energy keeps it in a vault.</p>
+<p><a href="https://doi.org/10.1038/nnano.2015.250" rel="noopener">England, Dissipative adaptation in driven self-assembly, Nature Nanotechnology, 2015</a></p></article>
+</div></section>
+<section id="fractal"><h2>See the same shape at every size</h2>
+<ul class="scale">
+<li style="--sc:#b6f24a"><b>At five dollars</b>Five dollars off a welfare check to a stranger's baby fundraiser. Eighty cents for one meal. A dollar to a podcast.</li>
+<li style="--sc:#5fe3d6"><b>At the size of a house</b>28 households of nannies, cleaners and crews paid on time through a newborn's heart surgery. 42,773 words written so two stepsons would not be ground up in family court.</li>
+<li style="--sc:#ff6fb5"><b>At the size of a town</b>All night coding so a stranger pulled over at 2 AM, or a trans kid in a hostile state, has free armor in a pocket. A blacksmith's shop put online. Five teenagers mentored.</li>
+<li style="--sc:#ffd86b"><b>At the size of a border</b>$22,459.52 to get families out of Gaza and through a winter, in a year we earned nothing.</li>
+</ul>
+<p class="drop">A pyramid keeps it at the top. A fractal hands it on at every branch.</p></section><script>
 (function(){
 var STREAMS=[{"id": "help", "short": "Wages", "color": "#a78bfa", "amount": "$84,166.95", "hop1": "$84,166.95 paid to 28 households: nannies, a doula, dog walkers, cleaners, the lawn and snow crew, painters and contractors. Half of it is childcare.", "hop2": "Paid on time through two births, a newborn's heart surgery and a custody war, so the people doing the work never carried the shock.", "hop3": "A paycheck to a working household goes to rent, groceries and school bills in the same town."}, {"id": "partners", "short": "Partners", "color": "#ff6fb5", "amount": "$61,932.23", "hop1": "$61,932.23 to the people we loved: cash, plane tickets, furniture, and the costs of the websites we built them.", "hop2": "Runway. A way home. A site built in twelve days. Three years of a job search written for somebody else.", "hop3": "Room to make music and get steady, with no lender and no strings."}, {"id": "family", "short": "Family", "color": "#ffd86b", "amount": "$52,189.66", "hop1": "$52,189.66 to family: our mother, a sister-in-law, child support from our own account, and checks to our father toward the house he bought for our mother.", "hop2": "Bills covered across households, a move paid for, a house furnished.", "hop3": "Kids and relatives kept whole across family lines that had already split."}, {"id": "creators", "short": "Creators", "color": "#b6f24a", "amount": "$39,393.19", "hop1": "$39,393.19 across 305 payments to people who make things: podcasts, writers, streamers, musicians.", "hop2": "Most of the count is a dollar or five at a time, every month, for years.", "hop3": "Small steady money is what lets an independent artist keep going without a boss."}, {"id": "causes", "short": "Causes", "color": "#5fe3d6", "amount": "$26,210.71", "hop1": "$26,210.71 to causes: 6,031 meals through ShareTheMeal, two sponsored girls, school drives, children's hospitals, a heart-drive page for each of our kids.", "hop2": "Food delivered in six countries, a PE teacher's equipment, a team's trip to Global Finals.", "hop3": "Fed children learn. Our own children learned to choose where the money goes."}, {"id": "palestine", "short": "Palestine", "color": "#ffc2d9", "amount": "$22,459.52", "hop1": "$22,459.52 with receipts: a family's escape from Gaza, Bisan Owda's fundraising, flood relief.", "hop2": "Passage out and winter survival, sent in a year we earned nothing.", "hop3": "When a family gets out alive, every year after that still happens."}, {"id": "people", "short": "Friends", "color": "#ff9e6b", "amount": "$24,907.76", "hop1": "$24,907.76 to friends and to people who asked, starting with $5 and $25 to strangers' fundraisers while we were on public assistance.", "hop2": "The gap closed on the day it opened, with no application and no committee.", "hop3": "One covered week keeps a bad month from turning into an eviction."}, {"id": "time", "short": "Free labor", "color": "#a78bfa", "amount": "1,192 to 2,499 hours", "hop1": "1,192 to 2,499 unpaid hours, worth an estimated $163,000 to $356,000: a custody case, websites, code, moderating, mentoring.", "hop2": "A blacksmith's shop online, a seizure app for children, five teenagers mentored, a court file nobody else would build.", "hop3": "A person handed working code or a finished court file can go on to protect somebody else."}], ALL={"short": "All eight streams", "color": "#b6f24a", "amount": "$313,145.68", "hop1": "1,262 payments with a receipt across twenty years, plus 1,192 to 2,499 unpaid hours.", "hop2": "84% of the money landed straight in a named person's hands.", "hop3": "Money handed to a person keeps moving. That is the whole design."};
 var NS="http://www.w3.org/2000/svg",layers=document.getElementById("ripple-layers"),toolbar=document.getElementById("ripple-toolbar"),readout=document.getElementById("ripple-readout"),core=document.getElementById("ripple-core");
@@ -308,11 +352,13 @@ function btn(id,label,color){var b=document.createElement("button");b.type="butt
 btn("all","All streams","#b6f24a");
 STREAMS.forEach(function(s,i){var d=i*(360/STREAMS.length),p0=polar(50,d),p1=polar(R1,d),p2=polar(R2,d),p3=polar(R3,d);btn(s.id,s.short,s.color);
 var g=el("g",{"class":"r-group is-active"},layers);groups[s.id]=g;
-el("path",{"class":"r-spoke",d:"M"+p0[0].toFixed(1)+","+p0[1].toFixed(1)+" L"+p3[0].toFixed(1)+","+p3[1].toFixed(1),stroke:s.color},g);
+function seg(a,b2,w,o){el("path",{"class":"r-spoke",d:"M"+a[0].toFixed(1)+","+a[1].toFixed(1)+" L"+b2[0].toFixed(1)+","+b2[1].toFixed(1),stroke:s.color,"stroke-width":w,"data-o":o},g)}
+seg(p0,p1,3.4,1);
 var n=el("g",{"class":"r-node",tabindex:"0",role:"button","aria-label":s.short+": "+s.amount},g);
-el("circle",{"class":"hit",cx:p1[0],cy:p1[1],r:"11",fill:s.color,stroke:"#0c0726","stroke-width":"2.5"},n);
-el("circle",{cx:p2[0],cy:p2[1],r:"8",fill:"#140c33",stroke:s.color,"stroke-width":"2.5"},n);
-el("circle",{cx:p3[0],cy:p3[1],r:"6",fill:s.color,opacity:"0.88"},n);
+[-13,0,13].forEach(function(o2){var q2=polar(R2,d+o2);seg(p1,q2,2.2,2);
+[-4.4,0,4.4].forEach(function(o3){var q3=polar(R3,d+o2+o3);seg(q2,q3,1.2,3);el("circle",{cx:q3[0],cy:q3[1],r:"3.4",fill:s.color,opacity:"0.9","class":"leaf"},n)});
+el("circle",{cx:q2[0],cy:q2[1],r:"6",fill:"#140c33",stroke:s.color,"stroke-width":"2.2"},n)});
+el("circle",{"class":"hit",cx:p1[0],cy:p1[1],r:"12",fill:s.color,stroke:"#0c0726","stroke-width":"2.5"},n);
 var an=(d===0||d===180)?"middle":(d<180?"start":"end"),lx=p3[0]+(an==="start"?12:an==="end"?-12:0),ly=p3[1]+(d===0?-14:d===180?28:7);
 var t=el("text",{x:lx,y:ly,"text-anchor":an,"class":"r-label"},n);t.textContent=s.short;
 n.addEventListener("click",function(){pick(s.id)});n.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(s.id)}})});
@@ -418,12 +464,15 @@ pick("all");
 </section>
 
 <section id="jesus"><h2>Compare a stingy bitch and New Age Jesus</h2>
+<p>There are two ways to move money through a life. You can build a black hole, or you can build a fractal.</p>
 <p>One of us is the richest man who has ever lived. One of us is a mother on the open internet. Here is what each of us did with it. His column is from his foundation's own tax filings, as the press reported them.</p>
 <div class="vs">
 <div class="col him"><h3>The stingy bitch</h3>
 <p class="big"><b>$949 billion</b><span><a href="https://247wallst.com/investing/2026/12/22/in-2026-elon-musk-made-more-than-anyone-in-the-world/" rel="noopener">his net worth on Bloomberg's index</a>, Tuesday, December 22nd, 2026.</span></p>
 <ul class="plain">
 <li>His foundation gave away nearly $400 million in 2025, and <a href="https://fortune.com/2026/11/23/elon-musk-foundation-400-million-donations-2025/" rel="noopener">more than three-quarters of it went to another nonprofit he founded</a>.</li>
+<li>More than $310 million of it went to that one nonprofit, and <a href="https://www.billionaires.africa/2026/11/23/elon-musks-16-billion-foundation-gives-nearly-400-million-mostly-to-his-school-nonprofit/" rel="noopener">another $20 million went into a donor-advised fund</a>.</li>
+<li>The foundation holds about $16 billion. Its return lists three directors, and <a href="https://qz.com/elon-musk-foundation-giving-nonprofit-tax-filing-112326" rel="noopener">he reported working on it an average of one hour a week</a>.</li>
 <li>Set against the <a href="https://news.bloomberglaw.com/capital-markets/musks-fortune-soars-above-600-billion-on-new-spacex-valuation" rel="noopener">almost $638 billion he was worth that December</a>, that is about 63 cents for every $1,000. Our arithmetic.</li>
 <li>Foundations have to pay out 5% of their assets a year. His was <a href="https://fortune.com/2024/03/11/elon-musk-tesla-billionaire-charity-donation-non-profit-foundation/" rel="noopener">reported $41 million short in 2021 and another $193 million short in 2022</a>, then <a href="https://sltrib.com/news/politics/2024/12/14/musk-foundation-didnt-give-away" rel="noopener">$421 million short in 2023</a>.</li>
 <li><a href="https://fortune.com/2024/03/11/elon-musk-tesla-billionaire-charity-donation-non-profit-foundation/" rel="noopener">About half of what it gave in 2021 and 2022</a> helped his own businesses, partners or family, by the New York Times' count.</li>
