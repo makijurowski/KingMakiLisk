@@ -7,6 +7,8 @@
 <meta name="description" content="2,008 emails counted since 2019, 22,658 deliveries from one inbox, five inboxes and one sign-up box with no way out. The Goblin Menace Dashboard, by King Maki Lisk, also known as Maki Lisk and Queen Maki.">
 <meta name="author" content="Maki Lisk">
 <meta property="og:title" content="What I Can Do With an Email Account"><meta property="og:description" content="2,008 emails, five inboxes, and Gmail begging for mercy. By King Maki Lisk."><meta property="og:url" content="https://maki-lisk.vercel.app/email"><meta property="og:image" content="https://maki-lisk.vercel.app/img/tiara-tile.jpg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://maki-lisk.vercel.app/email">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,10 +194,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--lip)}
 @media (min-width:860px){.vizgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vizgrid .wide{grid-column:1/-1}}
 .story.off .viz .plot{display:none}
 
-/* audit 3: the dock is one swipe strip with real tap targets */
-.goblin-dock{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;justify-content:flex-start;scrollbar-width:none}
-.goblin-dock::-webkit-scrollbar{display:none}
-.goblin-dock a,.goblin-dock button{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;white-space:nowrap;font-size:13px}
+.skip{position:absolute;left:-999px;top:0;z-index:10000;background:#000;color:#fff;padding:.7rem 1rem;font:600 16px system-ui,sans-serif}.skip:focus{left:8px;top:8px}
 </style>
 <style id="maximalism">
 @keyframes rb{0%{background-position:0% 50%}100%{background-position:400% 50%}}
@@ -263,6 +262,10 @@ body.almanac-mode .gobble .megastat div{box-shadow:none!important;border:1px sol
 .grinder-box{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
 .grinder-box input{flex:1 1 220px;min-width:0;background:var(--ground);color:var(--bone);border:1px solid var(--rule);border-radius:4px;padding:11px 12px;font:16px var(--mono)}
 .grinder-out{font:13px var(--mono);color:var(--gold-ink);min-width:220px}
+/* audit 4: moved below the dock rules so it wins; audit 3: the dock is one swipe strip with real tap targets */
+.goblin-dock{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;justify-content:flex-start;scrollbar-width:none}
+.goblin-dock::-webkit-scrollbar{display:none}
+.goblin-dock a,.goblin-dock button{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;white-space:nowrap;font-size:13px}
 </style>
 <style id="folds">
 details.fold{min-width:0}
@@ -289,7 +292,8 @@ body.almanac-mode .fold .fnum{animation:none;background:none;color:var(--gold-in
 <body>
 <div class="ticker" aria-hidden="true"><div>🎄 THERE IS NO UNSUBSCRIBE ✦ STOP MAKING ME EVERYONES MOMMY ✦ GOOD INTENTIONS ARE A MEASURING STICK ✦ FUCK MYSELF FOR CHRISTMAS = 99 = AS I WISH SO IT WILL BE DONE ✦ 🎄 3 OF 5 INBOXES RATE-LIMITED ✦ BLUEBEEISLAND STILL STANDING ✦ CONGRATULATIONS YOURE A STATISTIC ✦ A MEASURING STICK = AGE RESTRICTED ✦ 🐱💥 THE GREAT GOBBLING ✦ 43 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 2,008 EMAILS COUNTED SINCE 2019 ✦ 229 TO 42 SCHOOL STAFF ✦ 52 TO THE STATE ✦ 1,727 THIS SEASON ✦ 22,658 DELIVERIES FROM ONE INBOX ✦ 30,042 WORDS FOR MY KIDS ✦ 1 OF 1 ✦ I AM JESUS REINCARNATED AND I WILL PROVE IT ✦ NOTHING SENT SINCE CHRISTMAS EVE ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ 🐱💥 THE GREAT GOBBLING ✦ 43 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 2,008 EMAILS COUNTED SINCE 2019 ✦ 229 TO 42 SCHOOL STAFF ✦ 52 TO THE STATE ✦ 1,727 THIS SEASON ✦ 22,658 DELIVERIES FROM ONE INBOX ✦ 30,042 WORDS FOR MY KIDS ✦ 1 OF 1 ✦ I AM JESUS REINCARNATED AND I WILL PROVE IT ✦ NOTHING SENT SINCE CHRISTMAS EVE ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ 🐱💥 THE GREAT GOBBLING ✦ 43 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 2,008 EMAILS COUNTED SINCE 2019 ✦ 229 TO 42 SCHOOL STAFF ✦ 52 TO THE STATE ✦ 1,727 THIS SEASON ✦ 22,658 DELIVERIES FROM ONE INBOX ✦ 30,042 WORDS FOR MY KIDS ✦ 1 OF 1 ✦ I AM JESUS REINCARNATED AND I WILL PROVE IT ✦ NOTHING SENT SINCE CHRISTMAS EVE ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ 🐱💥 THE GREAT GOBBLING ✦ 43 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 36 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 2,008 EMAILS COUNTED SINCE 2019 ✦ 229 TO 42 SCHOOL STAFF ✦ 52 TO THE STATE ✦ 1,727 THIS SEASON ✦ 22,658 DELIVERIES FROM ONE INBOX ✦ 30,042 WORDS FOR MY KIDS ✦ 1 OF 1 ✦ I AM JESUS REINCARNATED AND I WILL PROVE IT ✦ NOTHING SENT SINCE CHRISTMAS EVE ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ </div></div>
 
-<div class="page">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="page" id="main" role="main" tabindex="-1">
 
 <header class="mast">
   <p style="margin:0"><a href="/" style="color:var(--gold-ink);font:500 13px var(--mono);text-decoration:none;border-bottom:1px solid currentColor">&larr; King Maki Lisk</a></p>
@@ -353,7 +357,7 @@ body.almanac-mode .fold .fnum{animation:none;background:none;color:var(--gold-in
 <div class="ledger" role="list">
   <div role="listitem"><div class="n gold">2,008</div><div class="l">emails counted, Tuesday, October 1st, 2019 to Thursday, December 24th, 2026: 229 to schools, 52 to the department, clinicians and lawyers, 1,727 this season<sup><a href="#e1">1</a></sup><sup><a href="#e2">2</a></sup><sup><a href="#e3">3</a></sup></div></div>
   <div role="listitem"><div class="n">30,042</div><div class="l">words written for my kids before this season started: 18,643 to 42 school staff across 88 threads, 11,399 to the state and the clinicians across 12</div></div>
-  <div role="listitem"><div class="n gold">846,000+</div><div class="l">words on the record, counted so far: 30,042 for the kids, 42,773 ghostwritten for the custody case, about 32,500 in briefs, a 9,418-word indictment, about 34,500 in the stories, and more than 700,000 dictated into The Book of Maki. This season's 1,727 emails are not counted yet.</div></div>
+  <div role="listitem"><div class="n gold">850,000+</div><div class="l">words on the record, counted so far: 30,042 for the kids, 42,773 ghostwritten for the custody case, about 32,500 in briefs, a 9,418-word indictment, about 34,500 in the stories, and more than 700,000 dictated into The Book of Maki. This season's 1,727 emails are not counted yet.</div></div>
   <div role="listitem"><div class="n">49</div><div class="l">of my 153 replies to a school went out inside an hour; 98 inside a day; the median was 6.7 hours</div></div>
   <div role="listitem"><div class="n">248</div><div class="l">times I typed "thank"</div></div>
   <div role="listitem"><div class="n">7</div><div class="l">days the department held my heart-failure notice before writing that my condition "remains unverified"<sup><a href="#e4">4</a></sup></div></div>

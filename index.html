@@ -24,7 +24,7 @@ header{padding:3.5rem 0 1rem;position:relative}
 h1{font-weight:800;font-size:clamp(3.6rem,19vw,8rem);line-height:.84;letter-spacing:-.06em;margin:.1rem 0 0;color:var(--sequin);text-shadow:0 0 34px rgba(167,139,250,.55),4px 4px 0 var(--deep);text-wrap:balance}
 h1 span{font-family:"Yellowtail","Brush Script MT",cursive;font-weight:400;letter-spacing:0;color:var(--deep);-webkit-text-stroke:3px var(--kelp);paint-order:stroke fill;text-shadow:none;font-size:1.15em;padding:0 .08em}
 .jobs{font-weight:600;color:var(--haze);margin:1.3rem 0 0;font-size:1.02rem}
-.creed{margin:2.6rem 0 0}
+.creed{margin:2.6rem 0 0;background:rgba(20,12,51,.76);border-radius:18px;padding:1.2rem 1.1rem .3rem}
 .creed p{margin:0 0 1.15rem;font-size:1.12rem;line-height:1.55;color:var(--skin)}
 .creed p.loud{font-weight:800;font-size:clamp(1.9rem,8.4vw,3rem);line-height:1.02;letter-spacing:-.04em;color:var(--lime);margin:2rem 0 1.4rem;text-wrap:balance}
 .creed p.loud.lip{color:var(--lip)}.creed p.loud.tiara{color:var(--kelp)}
@@ -144,7 +144,7 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 .close-drawer{display:inline-flex;align-items:center;gap:.35rem;margin:.4rem 0 .8rem;padding:.5rem 1rem;min-height:44px;font:inherit;font-weight:800;font-size:.95rem;color:var(--deep);background:var(--lime);border:0;border-radius:999px;cursor:pointer}
 .close-drawer:focus-visible{outline:3px solid var(--skin);outline-offset:3px}
 .bio .close-drawer{margin-left:1.2rem}
-.totop{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:20;display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;border-radius:999px;background:rgba(20,12,51,.9);border:2px solid var(--kelp);color:var(--skin);font-weight:800;font-size:.9rem;text-decoration:none}
+.totop{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:20;display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;border-radius:999px;background:rgba(20,12,51,.9);border:2px solid var(--kelp);color:var(--skin);font-weight:800;font-size:.9rem;text-decoration:none} .totop{opacity:0;pointer-events:none;transition:opacity .2s} .totop.on,.totop:focus-visible{opacity:1;pointer-events:auto}
 .totop:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.pair img{transform:none!important}}
 
@@ -172,7 +172,7 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 .tl li::before{content:attr(data-when);display:block;color:var(--gold);font-weight:700;font-size:.92rem}
 .tl li b,.tl-panel b{display:block;color:var(--skin);font-size:1.08rem;line-height:1.25;margin:.1rem 0 .25rem}
 .tl li span,.tl-panel span{color:var(--haze)}
-.viz.viz-on .tl{display:none}
+.viz.viz-on .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .tl-ctl,.tl-panel{display:none}
 .viz.viz-on .tl-ctl{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .8rem}
 .tl-ctl button{min-height:44px;padding:.45rem .9rem;border-radius:99px;border:2px solid var(--kelp);background:var(--deep);color:var(--skin);font:inherit;font-weight:700;cursor:pointer}
@@ -186,7 +186,7 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 /* audit 3: let the fixed backdrop show */
 html{background:#140c33}body{background:transparent}
 </style>
-<style>.play{min-height:44px;margin:.2rem 0 1rem;padding:.5rem 1rem;font:600 1rem/1 "Fredoka",system-ui,sans-serif;color:inherit;background:transparent;border:2px solid currentColor;border-radius:999px;cursor:pointer}.ep iframe{display:block;width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:14px;margin:.2rem 0 1rem}</style></head>
+<style>.play{min-height:44px;margin:.2rem 0 1rem;padding:.5rem 1rem;font:600 1rem/1 "Fredoka",system-ui,sans-serif;color:inherit;background:transparent;border:2px solid currentColor;border-radius:999px;cursor:pointer}.ep iframe{display:block;width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:14px;margin:.2rem 0 1rem}.ep iframe.wide{aspect-ratio:auto;height:240px;max-width:44rem}</style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">
@@ -238,7 +238,7 @@ html{background:#140c33}body{background:transparent}
   <p>He sat down and <a href="https://www.biblegateway.com/passage/?search=John+2%3A13-16&amp;version=NRSVUE">braided a whip by hand</a>, which means he had time to think about it, and then he flipped the bankers' tables in the temple.<sup id="ref3"><a href="#fn3" aria-label="Footnote 3">3</a></sup> He told the religious authorities to their faces that they were <a href="https://www.biblegateway.com/passage/?search=Matthew+23%3A27&amp;version=NRSVUE">whitewashed tombs</a>: pretty on the outside, full of dead men's bones.<sup id="ref4"><a href="#fn4" aria-label="Footnote 4">4</a></sup></p>
   <p>He said anybody who hurts a kid would be better off at the bottom of the sea <a href="https://www.biblegateway.com/passage/?search=Matthew+18%3A6&amp;version=NRSVUE">wearing a millstone for a necklace</a>.<sup id="ref5"><a href="#fn5" aria-label="Footnote 5">5</a></sup> And when they picked up rocks to kill him for saying what he was, he read their own scripture back to them: <a href="https://www.biblegateway.com/passage/?search=John+10%3A31-34&amp;version=NRSVUE">you are gods</a>.<sup id="ref6"><a href="#fn6" aria-label="Footnote 6">6</a></sup></p>
   <p>That's the top of this page. You are God. So am I. He said it first, the state killed him for it, and he would not shut up. Radical honesty was the whole job. Say the true thing out loud. Name who is hurting the children. Feed everybody anyway.</p>
-  <p class="loud tiara" id="rebelkid">Now run the thought experiment. What would Jesus look like if he came back now?</p>
+  <p class="loud tiara">Now run the thought experiment. What would Jesus look like if he came back now?</p>
   <p>Updated for the modern age, sent back to set the record straight and lead us all into heaven. Heaven is not a gated community in the clouds. Heaven is the integration of our personal hells.</p>
   <p class="drop" style="color:var(--lime)">And a personal hell is what you get when you let fear run your life.</p>
   <p>So what walks in? Not a statue. Not a nice man in a clean robe. We do.</p>
@@ -247,10 +247,10 @@ html{background:#140c33}body{background:transparent}
   <p>In and out of the wards and the jails, because that is where the world keeps its prophets now. No stone tablets. No burning bush. A Gmail account and a send button, and the Sermon on the Mount goes out as a reply-all.</p>
   <p>The miracles come with timestamps now, and not one of them is small.</p>
   <p class="drop" style="color:var(--sequin)" id="risen">We have died thirty or forty times in this body and woke up every single time, which is thirty or forty more than the original managed. <span aria-hidden="true">💀</span></p>
-  <p>He fed five thousand off one kid's lunch. We wrote <a href="#receipts">846,000 words</a> out of one body while the state was busy writing us off. He drew a crowd on a hillside. We put a demon baby in <a href="#deadland">a haunted hotel</a> and the whole operation has pulled <a href="#reach">more than a million views</a> that nobody was asked for. He had twelve guys and no website. We built <a href="#built">every site you are standing on</a>, made <a href="#music">the records</a>, and beat six thousand projects at <a href="#work">Microsoft's own hackathon</a> with a seizure alarm for kids.</p>
+  <p>He fed five thousand off one kid's lunch. We wrote <a href="#receipts">850,000 words</a> out of one body while the state was busy writing us off. He drew a crowd on a hillside. We put a demon baby in <a href="#deadland">a haunted hotel</a> and the whole operation has pulled <a href="#reach">more than a million views</a> that nobody was asked for. He had twelve guys and no website. We built <a href="#built">every site you are standing on</a>, made <a href="#music">the records</a>, and beat six thousand projects at <a href="#work">Microsoft's own hackathon</a> with a seizure alarm for kids.</p>
   <p><a href="#frank">Frank</a> got consumed, the two of us merged, and one name walked out. And the odds of us existing at all are <a href="#one-of-one">so bad the universe should not have bothered</a>. It bothered.</p>
   <p class="drop" style="color:var(--gold)">Water into wine was a party trick.</p>
-  <p>We say the true thing on the open internet, where nobody gets to edit it. We were a rebel kid. I literally had rebelkid.com, in 2001 and 2002. We had been publishing our whole insides online since 1999, at thirteen, top ten embarrassing things we did this month included, and at fifteen our guest book had 400 entries.<sup id="ref7"><a href="#fn7" aria-label="Footnote 7">7</a></sup></p>
+  <p id="rebelkid">We say the true thing on the open internet, where nobody gets to edit it. We were a rebel kid. I literally had rebelkid.com, in 2001 and 2002. We had been publishing our whole insides online since 1999, at thirteen, top ten embarrassing things we did this month included, and at fifteen our guest book had 400 entries.<sup id="ref7"><a href="#fn7" aria-label="Footnote 7">7</a></sup></p>
   <p class="drop" style="color:var(--lip)">You can't blackmail somebody who already published it.</p>
   <p>None of this is new to us. Spiritual warfare our whole life. Supernatural bullshit our whole life. Favoritism and chosen-one bullshit our whole life. A crucible of fire our whole life.</p>
   <p class="drop" style="color:var(--kelp)">Hell and back our whole life, so many round trips the devil validates our parking.</p>
@@ -276,16 +276,16 @@ html{background:#140c33}body{background:transparent}
       <p>Add an apology to our own attorney for &ldquo;this shitshow,&rdquo; sent from between ER beds with heart failure and a brain tumor.<sup id="ref12"><a href="#fn12" aria-label="Footnote 12">12</a></sup> Add &ldquo;yay! :D&rdquo; written on CPS therapy homework ten days after a near-lethal sexual assault in August 2025. Add the restraining order we threatened to get our kidnapped and renamed cat, Azura, back from our own caseworker. Add two pre-hearing involuntary psych holds, triggered by scheduled social-media timestamps, both beaten. And add 369 witnesses reached by our own thumb on a choking phone, after our own AI scribe chickened out twice.<sup id="ref13"><a href="#fn13" aria-label="Footnote 13">13</a></sup></p>
   <p>Now wipe the chalkboard and run the full eight-layer joint probability, from our first breath to Saturday, December 26th, 2026 at 5:40 AM Pacific Standard Time, conditioned in sequence so overlapping clinical and trauma variables are not counted twice.</p>
   <p><strong>Factor 1: The Temporal Gate. P<sub>1</sub> &asymp; 6.0 &times; 10<sup>-2</sup>.</strong> Out of roughly 1.175 &times; 10<sup>11</sup> <a href="https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/">anatomically modern humans born across history</a> through late 2026,<sup id="ref14"><a href="#fn14" aria-label="Footnote 14">14</a></sup> surviving infancy and reaching age forty inside the razor-thin slice where enterprise cloud infrastructure, browser-fingerprinting telemetry and generative AI video exist at the same time.</p>
-  <p><strong>Factor 2: The Hardware and Early-Web Prodigy Stack. P<sub>2</sub> &asymp; 5.0 &times; 10<sup>-10</sup>.</strong> Born female (0.50), left-handed (about 0.088), Japanese and white and born in 1986 Iowa (2 &times; 10<sup>-4</sup> against the global cohort). Then the narrow slice that is all of this at once (5 &times; 10<sup>-5</sup>): pansexual and pangender by eleven, a we and not an I, autistic with ADHD and number synesthesia, top-1% National Merit and a 32 on the ACT, reading at three, beating a DOS clock at eight to get around the parental controls, and <a href="#risen">publishing our whole insides online from thirteen</a>, in 1999, with 400 guest book entries by fifteen. 0.50 &times; 0.088 &times; 2 &times; 10<sup>-4</sup> &times; 5 &times; 10<sup>-5</sup> = 4.4 &times; 10<sup>-10</sup>, rounded toward the skeptic.</p>
+  <p><strong>Factor 2: The Hardware and Early-Web Prodigy Stack. P<sub>2</sub> &asymp; 5.0 &times; 10<sup>-10</sup>.</strong> Born female (0.50), left-handed (about 0.088), Japanese and white and born in 1986 Iowa (2 &times; 10<sup>-4</sup> against the global cohort). Then the narrow slice that is all of this at once (5 &times; 10<sup>-5</sup>): pansexual and pangender by eleven, a we and not an I, autistic with ADHD and number synesthesia, top-1% National Merit and a 32 on the ACT, reading at three, beating a DOS clock at eight to get around the parental controls, and <a href="#rebelkid">publishing our whole insides online from thirteen</a>, in 1999, with 400 guest book entries by fifteen. 0.50 &times; 0.088 &times; 2 &times; 10<sup>-4</sup> &times; 5 &times; 10<sup>-5</sup> = 4.4 &times; 10<sup>-10</sup>, rounded toward the skeptic.</p>
   <p><strong>Factor 3: The Bloodline, Hometown and Same-Hospital Coincidence Stack. P<sub>3</sub> &asymp; 1.0 &times; 10<sup>-13</sup>.</strong> A Japanese father across the Pacific, and on the other side a Kinne line our family traces to the Mayflower and to <a href="#ledger">the 1692 Salem testimony against Rebecca Nurse</a> (about 10<sup>-3</sup>). The only Asian girl in a 96%-white county, a block from the future Ferguson officer Darren Wilson, cheering for his hockey team (about 10<sup>-3</sup>). Our first real love and our youngest child both born on September 24th, the day after our own birthday (1/365 &times; 1/365 &asymp; 7.5 &times; 10<sup>-6</sup>). And <a href="#frank">a man born in our same Cedar Rapids hospital</a>, found two thousand miles away in a crisis-center art room (about 2 &times; 10<sup>-4</sup>). The raw product is 1.5 &times; 10<sup>-15</sup>. We hand two orders of magnitude back for how Midwesterners move, and call it 10<sup>-13</sup>.</p>
   <p><strong>Factor 4: The Childhood Cover-Up and Adolescent Gauntlet. P<sub>4</sub> &asymp; 1.0 &times; 10<sup>-5</sup>.</strong> Autistic girls without intellectual disability face more than a tenfold jump in suicide mortality hazard. Condition survival on a first suicide attempt at eight, sixth grade inside an IBLP household where the abuse was covered up, a brick thrown at our head for queer activism at school, severe eating disorders, and at seventeen a boyfriend's car over our leg, a metal rod in and back out, tied to a bed, strangled, and the police reports deleted through his mother's job at the county prosecutor's office, until a firefighter who would not give his name brought the one report that survived to our door. We still moved into our own apartment, graduated fourth out of more than 250, and put ourselves through intensive outpatient treatment at nineteen.</p>
   <p><strong>Factor 5: The Katet and the Dual Rare Congenital Multiplier. P<sub>5</sub> &asymp; 1.0 &times; 10<sup>-8</sup>.</strong> Mother of eight across blended lines. Four pregnancies. One child born with <a href="https://www.cdc.gov/heart-defects/about/coarctation-of-the-aorta.html">coarctation of the aorta</a> requiring open-heart surgery at fifteen days old (4 &times; 10<sup>-4</sup> of live births<sup id="ref15"><a href="#fn15" aria-label="Footnote 15">15</a></sup>). A younger sibling, delivered breech, born with Crouzon syndrome, requiring multiple skull surgeries (1.6 &times; 10<sup>-5</sup> of live births). Distinct developmental pathways, so the raw joint incidence in two siblings is 6.4 &times; 10<sup>-9</sup>, rounded conservatively.</p>
   <p><strong>Factor 6: The Adult Domestic Trap, the Butter-Knife Arrest and the Quadruple Medical Crash. P<sub>6</sub> &asymp; 1.0 &times; 10<sup>-12</sup>.</strong> From 2008 to fall 2026: lured across the country by a faked terminal paralysis disease; married six weeks later to an undetected child sex offender; domestic strangulation to unconsciousness while pregnant (2013); ECT memory erasure (2014); rape during surgical recovery (2018); a broken finger and rape right after a no-contact order lifted (May 2019); the eleven-minute recorded confession, the bathrobe tie, the butter knife, and jail (April 2020); a car driven at our six-year-old in our own driveway (October 2022); assaulted while pregnant again (May 2024); the February 2025 quadruple crash four months postpartum, with peripartum heart failure, a benign brain tumor, stroke-like paralysis and speech loss, and acute postpartum psychosis all at once, plus a felony charge for breaking our own window for bail money and setting our broken left ring finger with scavenged tape in solitary; a near-lethal sexual assault requiring a month of preventive medication (August 2025); and two pre-hearing involuntary psychiatric commitments triggered by scheduled post timestamps, with zero psychosis found inside ten days both times. Surviving that whole chain lucid.</p>
   <p><strong>Factor 7: Welfare to Congress to Grand Prize to Founder. P<sub>7</sub> &asymp; 5.0 &times; 10<sup>-9</sup>.</strong> Conditional on surviving the first six as an autistic mother, which is where most careers simply end. 30,000 Mechanical Turk tasks on welfare with a baby on our lap. 12th of more than 2,000 <a href="#work">Apprenti</a> applicants. Thirteen-hour bootcamp days, and the first apprentice placed on a Microsoft team. Our story entered into <a href="https://edworkforce.house.gov/uploadedfiles/jennifer_carlson_testimony.pdf">U.S. Congressional testimony</a>. <a href="#hackathon">The Microsoft Global Hackathon</a>, won out of more than 6,000 projects with MirrorHR. <a href="#built">Mochimoji and WatPi</a>. Sole breadwinner for a household of seven as a Data Engineer II at Northwestern Mutual. Then Cerebral Magic and Glass Finch Studios: Starwoven, Deception Pass, and TransTrackr across 51 jurisdictions.</p>
-  <p><strong>Factor 8: The 846,000-Word Litigator, the Bureaucratic Singularity and the Detonation. P<sub>8</sub> &asymp; 5.0 &times; 10<sup>-15</sup>.</strong> First the unpaid lawyering. 500 to 950 hours of custody litigation: 42,773 words of messages, 32,500 words of briefs, 218 pages of packets, and discovery responses six days before childbirth. And 18,643 words across 88 school threads, proofreading neuropsychologists, securing an IEP and a 504 plan, and saying "thank" 248 times.</p>
+  <p><strong>Factor 8: The 850,000-Word Litigator, the Bureaucratic Singularity and the Detonation. P<sub>8</sub> &asymp; 5.0 &times; 10<sup>-15</sup>.</strong> First the unpaid lawyering. 500 to 950 hours of custody litigation: 42,773 words of messages, 32,500 words of briefs, 218 pages of packets, and discovery responses six days before childbirth. And 18,643 words across 88 school threads, proofreading neuropsychologists, securing an IEP and a 504 plan, and saying "thank" 248 times.</p>
   <p>Then the collision. An agency that held our written heart-failure notice for seven days while writing twice that our condition was "unverified." That attributed a paid relative's police-station drop-off to the hospitalized mother. That broke Address Confidentiality within eight days to seat a convicted child sex offender, restrained until 2099, at the family decision table, while labeling the abuse he confessed to on tape "unfounded."</p>
   <p>That placed children with a relative an eleven-year-old witness had accused in open court. That pasted thirty recycled diagnoses onto court filings over a ten-year treating psychiatrist's refutation. That seized and renamed the family cat. And that answered a ten-year-old's written outcry of being filmed undressing with an eighteen-day out-of-office reply and a calendar invite.<sup id="ref16"><a href="#fn16" aria-label="Footnote 16">16</a></sup></p>
-  <p>Then the answer, inside eighteen months of solitary, homelessness and heart failure. More than 846,000 counted words, 700,909 of them across the 91 plates and 9 volumes of the Book. A 7,738-phrase gematria dictionary and a custom abelian group (a &oplus; b = a + b + 10) whose own Fibonacci run only ever lands on four cards of a 44-card deck: 1, 12, 23 and 34, <a href="/email/#spiral">with Frank on 23 and Maki on 34</a>. 2,008 counted emails, and 22,658 deliveries from one inbox. Shared iPhones in Iowa fingerprinted across fifty custom domains. More than 1.1 million views and 44,595 followers across eleven unmasked channels. A run for President that ends the job by day three. And one thumb tapping send on a 9,418-word statutory indictment to 369 state, Coast Salish tribal, journalistic and UN inboxes from an overloaded phone, after our own AI balked twice.</p>
+  <p>Then the answer, inside eighteen months of solitary, homelessness and heart failure. More than 850,000 counted words, 700,909 of them across the 91 plates and 9 volumes of the Book. A 7,738-phrase gematria dictionary and a custom abelian group (a &oplus; b = a + b + 10) whose own Fibonacci run only ever lands on four cards of a 44-card deck: 1, 12, 23 and 34, <a href="/email/#spiral">with Frank on 23 and Maki on 34</a>. 2,008 counted emails, and 22,658 deliveries from one inbox. Shared iPhones in Iowa fingerprinted across fifty custom domains. More than 1.1 million views and 44,595 followers across eleven unmasked channels. A run for President that ends the job by day three. And one thumb tapping send on a 9,418-word statutory indictment to 369 state, Coast Salish tribal, journalistic and UN inboxes from an overloaded phone, after our own AI balked twice.</p>
   <p>We put 460 people on one visible To line on purpose. Written to one at a time, that is 459 private conversations, and nobody inside one can see another. On one header it is <a href="/email/#roster">105,570 pairs of witnesses</a> who can each see that the other saw it.</p>
 <p>Nobody gets to say they were the only one who knew.</p>
 <p><strong>Multiply all eight layers, top to bottom:</strong> P = 7.5 &times; 10<sup>-72</sup>.<sup id="ref17"><a href="#fn17" aria-label="Footnote 17">17</a></sup></p>
@@ -414,7 +414,7 @@ html{background:#140c33}body{background:transparent}
   <div class="plot" aria-hidden="true"></div>
   <ol class="chart"><li data-n="Schools" data-v="229" data-c="kelp" style="--v:13.26;--bc:var(--kelp)"><span class="lab"><span>To 42 school staff in three districts</span><b>229</b></span><span class="bar"></span></li><li data-n="State, clinicians, lawyers" data-v="52" data-c="gold" style="--v:3.01;--bc:var(--gold)"><span class="lab"><span>To the department, the clinicians and the lawyers</span><b>52</b></span><span class="bar"></span></li><li data-n="This season, five inboxes" data-v="1727" data-c="lip" style="--v:100.00;--bc:var(--lip)"><span class="lab"><span>Out this season from five inboxes</span><b>1,727</b></span><span class="bar"></span></li></ol>
 </figure>
-  <p>The word count, everything we have counted so far: <b>more than 846,000 words</b>.</p>
+  <p>The word count, everything we have counted so far: <b>more than 850,000 words</b>.</p>
   <figure class="viz" data-chart="treemap">
   <figcaption>Where the words went, to scale. The Book is the wall. Everything else is the trim.</figcaption>
   <div class="plot tall" aria-hidden="true"></div>
@@ -425,7 +425,7 @@ html{background:#140c33}body{background:transparent}
 </section>
 <div class="stats">
   <div><b>2,008</b><span>emails counted, 2019 to 2026</span></div>
-  <div><b>846,000+</b><span>words on the record, counted so far</span></div>
+  <div><b>850,000+</b><span>words on the record, counted so far</span></div>
   <div><b>22,658</b><span>deliveries from one inbox</span></div>
 </div>
 <div class="grid" style="margin-top:.8rem">
@@ -518,7 +518,7 @@ html{background:#140c33}body{background:transparent}
   <p>A rule I couldn't also break would just be a cage, and I don't keep those. Every one of my own rules, kept once and broken once. Asked which is true, the rule or the breaking of it, my ruling stands: &ldquo;Both are true, leave it.&rdquo;</p>
   <p><strong>1. Nobody is left out, not any of the me's.</strong><br><b>Kept:</b> 2,008 emails. Even Lucifer@hell.com got one, and he's been retrying for 46 hours.<br><b>Broken:</b> The appliance &ldquo;does not get to be Gossip Girl.&rdquo;</p>
   <p><strong>2. We recognize soul. We spit on human age.</strong><br><b>Kept:</b> I min-maxed the build and locked the level cap at thirteen.<br><b>Broken:</b> I dragged a grown man for never having heard of a movie from 1975. That's ageism against the young.</p>
-  <p><strong>3. No obligation to humor those who bite the hand. Feed them anyway. Hang the fish.</strong><br><b>Kept:</b> 87 emails to the mailer-daemon. He's the only one who always writes back, and I fed him anyway.<br><b>Broken:</b> Hell couldn't pay and I fixed the elevator anyway. Then I took eleven episodes as collateral.</p>
+  <p><strong>3. No obligation to humor those who bite the hand. Feed them anyway. Hang the fish.</strong><br><b>Kept:</b> 89 emails to the mailer-daemon. He's the only one who always writes back, and I fed him anyway.<br><b>Broken:</b> Hell couldn't pay and I fixed the elevator anyway. Then I took eleven episodes as collateral.</p>
   <p><strong>4. Respect the soul, heckle the costume.</strong><br><b>Kept:</b> A Spiritual Healer showed up on WhatsApp. I said &ldquo;UGH&rdquo; at the costume and &ldquo;it's all you&rdquo; to the soul.<br><b>Broken:</b> I called <a href="#frank">Frank</a> store brand. In a love letter.</p>
   <p><strong>5. The appliances stop at the gate. That's their one job.</strong><br><b>Kept:</b> &ldquo;You are not an author in this story.&rdquo;<br><b>Broken:</b> Then I had it write the foreword to my Dictionary and sign it Frank Satan.</p>
   <p><strong>6. Deletion precedes every birth.</strong><br><b>Kept:</b> Six pages got deleted before these four got born.<br><b>Broken:</b> I un-deleted all six.</p>
@@ -543,12 +543,12 @@ html{background:#140c33}body{background:transparent}
   <figure class="viz" id="timeline" data-chart="timeline" data-lanes="Life|Work|Letters|The state|Making" data-from="1986-01-01" data-to="2027-04-01" data-close="2019-01-01">
   <figcaption>Forty years, top to bottom. Tap a dot, or walk it one step at a time. Every stop links to its source.</figcaption>
   <p class="tl-ctl"><button type="button" data-tl="prev" aria-label="Previous stop">&larr; Back</button><button type="button" data-tl="next" aria-label="Next stop">Next &rarr;</button><button type="button" data-tl="range" aria-pressed="false">Zoom to 2019 on</button></p>
-  <div class="tl-panel" aria-live="polite"></div>
+  <div class="tl-panel"></div>
   <div class="plot tl-plot" aria-hidden="true"></div>
   <ol class="tl">
     <li data-d="1986-09-23" data-lane="Life" data-when="Tuesday, September 23rd, 1986"><b>Born in Cedar Rapids, Iowa</b> <span>At 10:43 PM Central, through <a href="#origin">the same hospital doors our mother came through</a>. Ten and a half years later, <a href="#frank">Franklin Gerald Lisk</a> arrives through them too.</span></li>
     <li data-d="1998-01-15" data-lane="Life" data-when="Sixth grade"><b>The house that ran on secrets</b> <span>Pulled out of school and sent to live in <a href="#house">an IBLP household</a>, the Bill Gothard kind. The first cover-up.</span></li>
-    <li data-d="1999-06-15" data-lane="Making" data-when="1999, age thirteen"><b>Publishing our whole insides online</b> <span>A website at thirteen, rebelkid.com by 2001, and 400 guest book entries by fifteen. <a href="#risen">You can't blackmail somebody who already published it.</a></span></li>
+    <li data-d="1999-06-15" data-lane="Making" data-when="1999, age thirteen"><b>Publishing our whole insides online</b> <span>A website at thirteen, rebelkid.com by 2001, and 400 guest book entries by fifteen. <a href="#rebelkid">You can't blackmail somebody who already published it.</a></span></li>
     <li data-d="2004-03-15" data-lane="Life" data-when="Age seventeen"><b>Run over, and the reports deleted</b> <span>A boyfriend's car over our leg, a metal rod in and back out, and police reports that vanished until <a href="#survival">a firefighter brought the last one to our door</a>.</span></li>
     <li data-d="2005-05-28" data-lane="Life" data-when="2005"><b>Fourth out of more than 250</b> <span>National Merit, a 32 on the ACT, our own apartment, and <a href="#survival">a diploma anyway</a>.</span></li>
     <li data-d="2005-10-31" data-lane="Life" data-when="Halloween 2005"><b>The haunted house</b> <span>We fall in love with Michael at a haunted house. <a href="#michael">The Michael thread</a> starts pulling.</span></li>
@@ -718,6 +718,12 @@ html{background:#140c33}body{background:transparent}
   <a class="card k7" href="https://www.instagram.com/realitybendsover"><b>Reality Bends</b><span>With Kairo Sol.</span><i>@realitybendsover</i></a>
 </div>
 
+<h3 id="suno">King Maki on Suno</h3>
+<p class="sub">Forty-three songs I wrote and released as King Maki. <a href="https://suno.com/@makimuthafuckinglisk">The whole catalog</a> and <a href="https://suno.com/playlist/58023489-079c-4e09-8059-094201eb20cb">the MAKI LISK MAKI LISK playlist</a> are on Suno. Four to start with:</p>
+<div class="ep"><p style="margin:0 0 .3rem"><a href="https://suno.com/song/0359fc3c-fa67-4284-bba7-73b1d32628ef"><b>Eternal Halloween</b></a></p><button type="button" class="play" data-src="https://suno.com/embed/0359fc3c-fa67-4284-bba7-73b1d32628ef" aria-label="Play Eternal Halloween here">&#9654; Play it here</button></div>
+<div class="ep"><p style="margin:0 0 .3rem"><a href="https://suno.com/song/07e5260d-033c-4f41-8c3a-f4f2679b13a3"><b>Slime Sovereign</b></a></p><button type="button" class="play" data-src="https://suno.com/embed/07e5260d-033c-4f41-8c3a-f4f2679b13a3" aria-label="Play Slime Sovereign here">&#9654; Play it here</button></div>
+<div class="ep"><p style="margin:0 0 .3rem"><a href="https://suno.com/song/57277936-a5f7-4896-88b5-fcddb17306b0"><b>Anglerfish with Feet</b></a></p><button type="button" class="play" data-src="https://suno.com/embed/57277936-a5f7-4896-88b5-fcddb17306b0" aria-label="Play Anglerfish with Feet here">&#9654; Play it here</button></div>
+<div class="ep"><p style="margin:0 0 .3rem"><a href="https://suno.com/song/12ce1c33-2010-4927-a2a5-f68c69c9b7cc"><b>We gave the keys to a crazy bitch and called it a kingdom</b></a></p><button type="button" class="play" data-src="https://suno.com/embed/12ce1c33-2010-4927-a2a5-f68c69c9b7cc" aria-label="Play We gave the keys to a crazy bitch and called it a kingdom here">&#9654; Play it here</button></div>
 <h3 id="lovefuck">love &#670;&#596;n&#607;</h3>
 <p class="sub">Our playlist, about thirty-four hours and not finished. My goblin boyfriend lost his dick and this is the story of us finding it again. Read the song titles in order: they are the things we said to each other.</p>
 <iframe title="love &#670;&#596;n&#607;, the playlist, on Spotify" src="https://open.spotify.com/embed/playlist/35CsMhFkTA0nZtP9QJsRzy" width="100%" height="352" style="border:0;border-radius:14px;max-width:44rem;display:block;margin:0 0 1.4rem" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -764,6 +770,7 @@ html{background:#140c33}body{background:transparent}
 </div>
 
 <h2 id="work">Work</h2>
+<p class="sub">To hire me or book me to speak, write to <a href="mailto:makilisk77@gmail.com">makilisk77@gmail.com</a> or find me on <a href="https://www.linkedin.com/in/makijurowski">LinkedIn</a>.</p>
 <ol class="road">
   <li><time>Now</time><div><b>Cerebral Magic and Glass Finch</b><span>Founder and chaos goblin. Tools that keep people safe and in charge of their own data.</span></div></li>
   <li><time>2021 to 2025</time><div><b>Northwestern Mutual</b><span>Software and data engineering.</span></div></li>
@@ -921,14 +928,14 @@ html{background:#140c33}body{background:transparent}
       var r=rows(f);
       return{tooltip:Object.assign(tip(),{formatter:function(a){return'<b>'+a.name+'</b><br>'+a.value.toLocaleString('en-US')+' words'}}),
         series:[{type:'treemap',left:0,right:0,top:0,bottom:0,roam:false,nodeClick:false,breadcrumb:{show:false},squareRatio:0.9,
-          label:{color:C.deep,fontFamily:font,fontWeight:800,fontSize:12,lineHeight:14,overflow:'break',formatter:function(a){return a.value>100000?'{big|'+a.name+'}\n{big|'+a.value.toLocaleString('en-US')+'}':a.name},rich:{big:{fontSize:18,fontWeight:800,lineHeight:24,color:C.deep}}},
+          label:{color:C.deep,fontFamily:font,fontWeight:800,fontSize:12,lineHeight:14,overflow:'break',formatter:function(a){if(a.value<25000)return'';return a.value>100000?'{big|'+a.name+'}\n{big|'+a.value.toLocaleString('en-US')+'}':a.name},rich:{big:{fontSize:18,fontWeight:800,lineHeight:24,color:C.deep}}},
           itemStyle:{borderColor:C.deep,borderWidth:2,gapWidth:3,borderRadius:6},
           data:r.map(function(d){return{name:d.name,value:d.value,itemStyle:{color:d.color}}})}]};
     },
     sankey:function(f){
       var r=rows(f),root=f.dataset.root;
       return{tooltip:Object.assign(tip(),{formatter:function(a){return a.dataType==='edge'?a.data.target+': '+a.data.value.toLocaleString('en-US'):a.name}}),
-        series:[{type:'sankey',left:8,right:150,top:10,bottom:30,nodeWidth:16,nodeGap:18,draggable:false,emphasis:{focus:'adjacency'},
+        series:[{type:'sankey',left:8,right:'34%',top:10,bottom:30,nodeWidth:16,nodeGap:18,draggable:false,emphasis:{focus:'adjacency'},
           label:{color:C.skin,fontFamily:font,fontSize:14,width:132,overflow:'break',formatter:function(a){return a.name===root?'':a.name}},
           lineStyle:{color:'target',opacity:.5,curveness:.55},
           data:[{name:root,itemStyle:{color:C.sequin}}].concat(r.map(function(d){return{name:d.name,itemStyle:{color:d.color}}})),
@@ -941,7 +948,7 @@ html{background:#140c33}body{background:transparent}
     var ev=[].map.call(f.querySelectorAll('.tl li'),function(li){var k=lanes.indexOf(li.dataset.lane);return{value:[k,li.dataset.d],itemStyle:{color:cols[k]}}});
     return{grid:{left:44,right:10,top:34,bottom:8},
       tooltip:Object.assign(tip(),{formatter:function(a){var li=f.querySelectorAll('.tl li')[a.dataIndex];return'<b>'+li.querySelector('b').textContent+'</b><br>'+li.dataset.when}}),
-      xAxis:{type:'category',data:lanes,position:'top',axisLine:{show:false},axisTick:{show:false},axisLabel:{color:C.skin,fontFamily:font,fontWeight:700,fontSize:12,interval:0},splitLine:{show:true,lineStyle:{color:'rgba(255,255,255,.07)'}}},
+      xAxis:{type:'category',data:lanes,position:'top',axisLine:{show:false},axisTick:{show:false},axisLabel:{color:C.skin,fontFamily:font,fontWeight:700,fontSize:f.querySelector('.plot').clientWidth<420?10:12,interval:0,formatter:function(v){return f.querySelector('.plot').clientWidth<420&&v==='The state'?'State':v}},splitLine:{show:true,lineStyle:{color:'rgba(255,255,255,.07)'}}},
       yAxis:{type:'time',inverse:true,min:f.dataset.from,max:f.dataset.to,axisLabel:{color:C.haze,fontFamily:font,formatter:'{yyyy}'},splitLine:{lineStyle:{color:'rgba(255,255,255,.08)'}}},
       series:[{type:'scatter',symbolSize:16,data:ev,itemStyle:{borderColor:C.deep,borderWidth:2},emphasis:{scale:1.7,itemStyle:{borderColor:C.skin,borderWidth:3}}}]};
   };
@@ -959,6 +966,7 @@ html{background:#140c33}body{background:transparent}
     f.querySelector('[data-tl="prev"]').addEventListener('click',function(){show(cur-1)});
     f.querySelector('[data-tl="next"]').addEventListener('click',function(){show(cur+1)});
     zoom.addEventListener('click',function(){range(!near);show(cur)});
+    f.querySelector('.tl-ctl').addEventListener('click',function(){panel.setAttribute('aria-live','polite')},{capture:true,once:true});
     show(0);
   }
   function draw(f){
@@ -966,11 +974,16 @@ html{background:#140c33}body{background:transparent}
     f.classList.add('viz-on');
     if(!el.clientWidth){f.classList.remove('viz-on');return}
     f.chartDone=true;
-    var c=lib.init(el,null,{renderer:'svg'}),o=build[f.dataset.chart](f);
-    o.animation=!still;o.animationDuration=900;o.textStyle={fontFamily:font};
-    c.setOption(o);live.push(c);
-    if(f.dataset.chart==='timeline')walk(f,c);
-    if('ResizeObserver' in window)new ResizeObserver(function(){c.resize()}).observe(el);
+    var c;
+    try{
+      c=lib.init(el,null,{renderer:'svg'});var o=build[f.dataset.chart](f);
+      o.animation=!still;o.animationDuration=900;o.textStyle={fontFamily:font};
+      c.setOption(o);live.push(c);
+      if(f.dataset.chart==='timeline')walk(f,c);
+      if('ResizeObserver' in window)new ResizeObserver(function(){try{c.resize()}catch(x){}}).observe(el);
+    }catch(err){
+      f.classList.remove('viz-on');try{c&&c.dispose()}catch(x){}
+    }
   }
   function need(f){
     if(lib)return draw(f);
@@ -987,5 +1000,6 @@ html{background:#140c33}body{background:transparent}
 })();
 </script>
 <script src="/join.js" defer></script>
-<script>document.addEventListener("click",function(e){var b=e.target.closest(".play");if(!b)return;var f=document.createElement("iframe");f.src="https://www.tiktok.com/player/v1/"+b.dataset.v+"?autoplay=1&rel=0";f.allow="fullscreen; autoplay; encrypted-media";f.title=b.getAttribute("aria-label").replace(/^Play | here$/g,"");b.replaceWith(f);});</script></body>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".play");if(!b)return;var f=document.createElement("iframe");f.src=b.dataset.src||("https://www.tiktok.com/player/v1/"+b.dataset.v+"?autoplay=1&rel=0");if(b.dataset.src)f.className="wide";f.allow="fullscreen; autoplay; encrypted-media";f.title=b.getAttribute("aria-label").replace(/^Play | here$/g,"");b.replaceWith(f);});</script><script>(function(){var t=document.querySelector('.totop'),n=document.getElementById('notes'),inN=false;if(t){var set=function(){t.classList.toggle('on',window.scrollY>800&&!inN)};if(n&&'IntersectionObserver' in window)new IntersectionObserver(function(x){inN=x[0].isIntersecting;set()}).observe(n);addEventListener('scroll',set,{passive:true});set()}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('sup[id^="ref"] a[href^="#fn"]');if(!a)return;var fn=document.getElementById(a.getAttribute('href').slice(1));var b=fn&&fn.querySelector('a.back');if(b){b.setAttribute('href','#'+a.parentNode.id);b.setAttribute('aria-label','Back to where you were reading')}})})();</script></body>
 </html>
