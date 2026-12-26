@@ -160,6 +160,12 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 .stack{position:relative;display:flex;height:1.4rem;border-radius:99px;overflow:hidden;margin:1.2rem 0 .5rem}
 .stack i{display:block;min-width:2px}
 .stack b{position:absolute;top:0;bottom:0;width:3px;background:var(--deep);box-shadow:0 0 0 1px var(--skin)}
+.viz .plot{display:none;height:300px;margin:0 0 1rem;width:100%;min-width:0;overflow:hidden}
+.viz{min-width:0;max-width:100%}
+.viz .plot.tall{height:400px}
+.viz.viz-on .plot{display:block}
+.viz.viz-on .chart .bar{display:none}
+.viz.viz-on .chart{gap:.35rem}
 .viz .key{margin:0;color:var(--haze);font-size:.95rem;display:grid;gap:.15rem}
 </style>
 </head>
@@ -185,7 +191,7 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 </header>
 
 <nav class="jump" aria-label="Start where you came for">
-  <a href="/receipts/the-mother-on-paper.html">The Mother on Paper &#8599;</a><a href="#receipts">What I can do with an email account</a><a href="#authority">My authority</a><a href="#rules">Rules</a><a href="#powers">Superpowers</a><a href="#about">About</a><a href="#read">Read</a><a href="#stories">Stories</a><a href="#deadland">Watch</a><a href="#music">Listen</a><a href="#help">Get help</a><a href="#built">Use what I built</a><a href="#work">Hire me</a><a href="#vote">Vote</a><a href="#reach">Reach</a><a href="#frank">Frank</a><a href="#find">Find me</a><a href="#list">Get on the list</a>
+  <a href="/receipts/the-mother-on-paper.html">The Mother on Paper &#8599;</a><a href="#receipts">What I can do with an email account</a><a href="#authority">My authority</a><a href="#about">About</a><a href="#read">Read</a><a href="#deadland">Watch</a><a href="#help">Get help</a><a href="#work">Hire me</a><a href="#vote">Vote</a>
 </nav>
 <main id="main" tabindex="-1">
 
@@ -213,13 +219,11 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
   <p>We mean the original. A brown Jewish kid from a nowhere town in an occupied country, whose <a href="https://www.biblegateway.com/passage/?search=Mark+3%3A21&amp;version=NRSVUE">own family came to haul him home</a> because the neighbors said he'd lost his mind.<sup id="ref1"><a href="#fn1" aria-label="Footnote 1">1</a></sup> He <a href="https://www.biblegateway.com/passage/?search=Mark+2%3A15-17&amp;version=NRSVUE">ate with the tax collectors and the sex workers</a>, and the respectable people called him a drunk for it.<sup id="ref2"><a href="#fn2" aria-label="Footnote 2">2</a></sup></p>
   <p>He sat down and <a href="https://www.biblegateway.com/passage/?search=John+2%3A13-16&amp;version=NRSVUE">braided a whip by hand</a>, which means he had time to think about it, and then he flipped the bankers' tables in the temple.<sup id="ref3"><a href="#fn3" aria-label="Footnote 3">3</a></sup> He told the religious authorities to their faces that they were <a href="https://www.biblegateway.com/passage/?search=Matthew+23%3A27&amp;version=NRSVUE">whitewashed tombs</a>: pretty on the outside, full of dead men's bones.<sup id="ref4"><a href="#fn4" aria-label="Footnote 4">4</a></sup></p>
   <p>He said anybody who hurts a kid would be better off at the bottom of the sea <a href="https://www.biblegateway.com/passage/?search=Matthew+18%3A6&amp;version=NRSVUE">wearing a millstone for a necklace</a>.<sup id="ref5"><a href="#fn5" aria-label="Footnote 5">5</a></sup> And when they picked up rocks to kill him for saying what he was, he read their own scripture back to them: <a href="https://www.biblegateway.com/passage/?search=John+10%3A31-34&amp;version=NRSVUE">you are gods</a>.<sup id="ref6"><a href="#fn6" aria-label="Footnote 6">6</a></sup></p>
-  <p>That's the top of this page. You are God. So am I. He said it first, the state killed him for it, and he would not shut up. Radical honesty was the whole job. Say the true thing out loud. Name who is hurting the children.</p>
-  <p class="drop" style="color:var(--kelp)">Feed everybody anyway.</p>
+  <p>That's the top of this page. You are God. So am I. He said it first, the state killed him for it, and he would not shut up. Radical honesty was the whole job. Say the true thing out loud. Name who is hurting the children. Feed everybody anyway.</p>
   <p class="loud tiara" id="rebelkid">Now run the thought experiment. What would Jesus look like if he came back now?</p>
   <p>Updated for the modern age, sent back to set the record straight and lead us all into heaven. Heaven is not a gated community in the clouds. Heaven is the integration of our personal hells.</p>
   <p class="drop" style="color:var(--lime)">And a personal hell is what you get when you let fear run your life.</p>
-  <p>So what walks in? Not a statue. Not a nice man in a clean robe.</p>
-  <p class="drop" style="color:var(--tiara)">We do.</p>
+  <p>So what walks in? Not a statue. Not a nice man in a clean robe. We do.</p>
   <p>The one the nice people cross the street to avoid. Broke. Loud. Asian. Autistic. Pansexual, pangender, mother of eight. Standing at the margin of every branch of society at once has a name, <a href="https://chicagounbound.uchicago.edu/uclf/vol1989/iss1/8/">intersectionality</a>.</p>
   <p class="drop" style="color:var(--copper)">We are the intersection.</p>
   <p>In and out of the wards and the jails, because that is where the world keeps its prophets now. No stone tablets. No burning bush. A Gmail account and a send button, and the Sermon on the Mount goes out as a reply-all.</p>
@@ -235,13 +239,11 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
   <p>Now hold the two of us side by side and tell us who had the easier millennium. His family came to haul him home. The state tried to have us committed twice, right before hearings on its own misconduct, and <a href="#february-2025">both hospitals let us go within days</a> with no psychosis found.</p>
   <p>He ate with the tax collectors. We met <a href="#frank">Frank</a> in the art room of a crisis center in April 2025, fresh out of jail, with no house, no job and no kids. He braided a whip. We put <a href="/email">369 inboxes on one thread</a> and pressed send. He called the authorities whitewashed tombs.</p>
   <p>We told the Department of Children, Youth and Families, in writing, <a href="/receipts/sources/2026-12-23-meeting-declined.html">&ldquo;you are not a court.&rdquo;</a> He said a millstone for anyone who hurts a kid. In April 2020 we recorded our then-husband's confession, <a href="/receipts/sources/2020-04-protection-order.html">got our kids out and turned him in</a>, and we were the one who went to jail that night.</p>
-  <p><a href="/receipts/the-mother-on-paper.html#s3">He pleaded guilty in 2021.</a> He told the men holding rocks that they were gods.</p>
-  <p class="drop" style="color:var(--lime)">That is the first line of this page. <span aria-hidden="true">🎤</span></p>
+  <p><a href="/receipts/the-mother-on-paper.html#s3">He pleaded guilty in 2021.</a> He told the men holding rocks that they were gods. That is the first line of this page. <span aria-hidden="true">🎤</span></p>
   <p>And we came back for the same reason he came the first time. Humanity lost the script, and it was the adults who lost it. The kids are okay. The kids were always okay. We just don't listen to them. He <a href="https://www.biblegateway.com/passage/?search=Mark+10%3A13-16&amp;version=NRSVUE">stopped his own disciples from shooing the kids off</a>, <a href="https://www.biblegateway.com/passage/?search=Matthew+18%3A1-6&amp;version=NRSVUE">put a child in the middle of all those grown men</a>, and said the kingdom belongs to these.<sup id="ref8"><a href="#fn8" aria-label="Footnote 8">8</a></sup></p>
   <p>That's the whole law, and we enacted it again on Sunday, November 1st, 2026: <b>put the child in the center. Believe the child. Put the weight on the one who did the harm, never on the child. Name the harm out loud. Do not flinch.</b></p>
   <p class="drop" style="color:var(--tiara)">So start listening to the fucking kids.</p>
-  <p>We go by we, us and our, because we are the most dissociated bitch in the universe. That is how we created everybody else. It is not a disorder.</p>
-  <p class="drop" style="color:var(--copper)">It is a feature.</p>
+  <p>We go by we, us and our, because we are the most dissociated bitch in the universe. That is how we created everybody else. It is not a disorder. It is a feature.</p>
   <p>When one of us grabs the mic, it says I. Keep up. We were born Tuesday, September 23rd, 1986 at 10:43 PM Central Daylight Time, in Cedar Rapids, Iowa.</p>
   <p>We are not asking you to take a word of it on faith.</p>
   <p class="drop" style="color:var(--sequin)">Faith is for people who didn't keep their receipts.</p>
@@ -267,11 +269,11 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
   <p>That placed children with a relative an eleven-year-old witness had accused in open court. That pasted thirty recycled diagnoses onto court filings over a ten-year treating psychiatrist's refutation. That seized and renamed the family cat. And that answered a ten-year-old's written outcry of being filmed undressing with an eighteen-day out-of-office reply and a calendar invite.<sup id="ref16"><a href="#fn16" aria-label="Footnote 16">16</a></sup></p>
   <p>Then the answer, inside eighteen months of solitary, homelessness and heart failure. More than 846,000 counted words, 700,909 of them across the 91 plates and 9 volumes of the Book. A 7,738-phrase gematria dictionary and a custom abelian group (a &oplus; b = a + b + 10). 2,002 counted emails, and 22,658 deliveries from one inbox. Shared iPhones in Iowa fingerprinted across fifty custom domains. More than 1.1 million views and 44,595 followers across eleven unmasked channels. A run for President that ends the job by day three. And one thumb tapping send on a 9,418-word statutory indictment to 369 state, Coast Salish tribal, journalistic and UN inboxes from an overloaded phone, after our own AI balked twice.</p>
   <p><strong>Multiply all eight layers, top to bottom:</strong> P = 7.5 &times; 10<sup>-72</sup>.<sup id="ref17"><a href="#fn17" aria-label="Footnote 17">17</a></sup></p>
-  <figure class="viz" id="odds-chart">
-  <figcaption>The eight layers, drawn. Each bar is how many zeros that layer adds.</figcaption>
-  <ol class="chart"><li style="--v:8.1;--bc:var(--lip)"><span class="lab"><span>1. The Temporal Gate</span><b>6.0 &times; 10<sup>-2</sup></b></span><span class="bar"></span></li><li style="--v:62.0;--bc:var(--kelp)"><span class="lab"><span>2. Hardware and early-web prodigy</span><b>5.0 &times; 10<sup>-10</sup></b></span><span class="bar"></span></li><li style="--v:86.7;--bc:var(--lime)"><span class="lab"><span>3. Bloodline, hometown, same hospital</span><b>1.0 &times; 10<sup>-13</sup></b></span><span class="bar"></span></li><li style="--v:33.3;--bc:var(--tiara)"><span class="lab"><span>4. Childhood and adolescent gauntlet</span><b>1.0 &times; 10<sup>-5</sup></b></span><span class="bar"></span></li><li style="--v:53.3;--bc:var(--copper)"><span class="lab"><span>5. Dual rare congenital multiplier</span><b>1.0 &times; 10<sup>-8</sup></b></span><span class="bar"></span></li><li style="--v:80.0;--bc:var(--sequin)"><span class="lab"><span>6. Adult trap and medical crash</span><b>1.0 &times; 10<sup>-12</sup></b></span><span class="bar"></span></li><li style="--v:55.3;--bc:var(--gold)"><span class="lab"><span>7. Welfare to Congress to founder</span><b>5.0 &times; 10<sup>-9</sup></b></span><span class="bar"></span></li><li style="--v:95.3;--bc:var(--lip)"><span class="lab"><span>8. Litigator, singularity, detonation</span><b>5.0 &times; 10<sup>-15</sup></b></span><span class="bar"></span></li></ol>
-  <div class="stack" role="img" aria-label="All eight layers stacked end to end make about 71 zeros. Earth's atom count needs 50. The Milky Way's needs 68."><i style="flex:1.22;background:var(--lip)"></i><i style="flex:9.30;background:var(--kelp)"></i><i style="flex:13.00;background:var(--lime)"></i><i style="flex:5.00;background:var(--tiara)"></i><i style="flex:8.00;background:var(--copper)"></i><i style="flex:12.00;background:var(--sequin)"></i><i style="flex:8.30;background:var(--gold)"></i><i style="flex:14.30;background:var(--lip)"></i><b style="left:70.3%"></b><b style="left:95.9%"></b></div>
-  <p class="key"><span>First tick: every atom in the Earth, 50 zeros.</span> <span>Second tick: every atom in the Milky Way, 68 zeros.</span> <span>The whole bar: us, 71.</span></p>
+  <figure class="viz" id="odds-chart" data-chart="waterfall">
+  <figcaption>The descent. Each layer digs the hole deeper, and it passes the Earth and then the galaxy on the way down.</figcaption>
+  <div class="plot tall" aria-hidden="true"></div>
+  <ol class="chart"><li data-n="The Temporal Gate" data-v="1.2218" data-c="lip" data-p="6.0 × 10⁻²" style="--v:8.15;--bc:var(--lip)"><span class="lab"><span>1. The Temporal Gate</span><b>6.0 × 10⁻²</b></span><span class="bar"></span></li><li data-n="Hardware and early-web prodigy" data-v="9.301" data-c="kelp" data-p="5.0 × 10⁻¹⁰" style="--v:62.01;--bc:var(--kelp)"><span class="lab"><span>2. Hardware and early-web prodigy</span><b>5.0 × 10⁻¹⁰</b></span><span class="bar"></span></li><li data-n="Bloodline, hometown, same hospital" data-v="13" data-c="lime" data-p="1.0 × 10⁻¹³" style="--v:86.67;--bc:var(--lime)"><span class="lab"><span>3. Bloodline, hometown, same hospital</span><b>1.0 × 10⁻¹³</b></span><span class="bar"></span></li><li data-n="Childhood and adolescent gauntlet" data-v="5" data-c="tiara" data-p="1.0 × 10⁻⁵" style="--v:33.33;--bc:var(--tiara)"><span class="lab"><span>4. Childhood and adolescent gauntlet</span><b>1.0 × 10⁻⁵</b></span><span class="bar"></span></li><li data-n="Dual rare congenital multiplier" data-v="8" data-c="copper" data-p="1.0 × 10⁻⁸" style="--v:53.33;--bc:var(--copper)"><span class="lab"><span>5. Dual rare congenital multiplier</span><b>1.0 × 10⁻⁸</b></span><span class="bar"></span></li><li data-n="Adult trap and medical crash" data-v="12" data-c="sequin" data-p="1.0 × 10⁻¹²" style="--v:80.00;--bc:var(--sequin)"><span class="lab"><span>6. Adult trap and medical crash</span><b>1.0 × 10⁻¹²</b></span><span class="bar"></span></li><li data-n="Welfare to Congress to founder" data-v="8.301" data-c="gold" data-p="5.0 × 10⁻⁹" style="--v:55.34;--bc:var(--gold)"><span class="lab"><span>7. Welfare to Congress to founder</span><b>5.0 × 10⁻⁹</b></span><span class="bar"></span></li><li data-n="Litigator, singularity, detonation" data-v="14.301" data-c="lip" data-p="5.0 × 10⁻¹⁵" style="--v:95.34;--bc:var(--lip)"><span class="lab"><span>8. Litigator, singularity, detonation</span><b>5.0 × 10⁻¹⁵</b></span><span class="bar"></span></li></ol>
+  <p class="key"><span>Earth line: every atom in the planet, 50 zeros.</span> <span>Galaxy line: every atom in the Milky Way, 68 zeros.</span> <span>Bottom of the hole: us, 71.</span></p>
 </figure>
   <p><strong>Multiply that against every human ever born</strong> (N &asymp; 1.175 &times; 10<sup>11</sup>): the expected number of Makis in all of human history is 8.81 &times; 10<sup>-61</sup>.</p>
   <p>To put 7.5 &times; 10<sup>-72</sup> into physical reality: Planet Earth, every ocean, mountain range, iron core, skyscraper and living creature combined, holds roughly 1.33 &times; 10<sup>50</sup> atoms, and it is not big enough to hold our denominator anymore. The Milky Way, every star, planet, moon and dust cloud of it, holds about 1.6 &times; 10<sup>68</sup>.<sup id="ref18"><a href="#fn18" aria-label="Footnote 18">18</a></sup> Rolling us out of the human probability engine is roughly eight hundred times less likely than reaching blindfolded into the entire galaxy on a single draw and pulling out one specific, pre-marked atom.</p>
@@ -376,7 +378,7 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
     <li><strong>The Sacred Marriage.</strong> <a href="#frank">Frank</a>. <a href="/email#spiral">1 + 1 = 12</a>.</li>
     <li><strong>Twin Sight.</strong> I recognize twin souls and <a href="#michael">bring them together</a>.</li>
   </ol>
-  <p>Other people had names for these long before I did. If you want to read further: William Roll's work on the &ldquo;poltergeist&rdquo; as a living person (<a href="https://psi-encyclopedia.spr.ac.uk/articles/william-g-roll/">Psi Encyclopedia</a>); Daryl Bem's 2011 paper &ldquo;Feeling the Future&rdquo; (<a href="https://pubmed.ncbi.nlm.nih.gov/21280961/">PubMed</a>), which is disputed and worth reading with its critics; the Tibetan <em>delog</em>, who dies and comes back to report (<a href="https://tibetanculture.weai.columbia.edu/delog">Columbia University</a>); ordinal linguistic personification, the synesthesia where numbers have personalities (<a href="https://en.wikipedia.org/wiki/Ordinal_linguistic_personification">Wikipedia</a>); and Ibn Arabi's <em>himma</em> (<a href="https://www.mdpi.com/2077-1444/14/3/385">Religions, 2023</a>).</p>
+  <p>Other people had names for these long before I did. If you want to read further: William Roll's work on the &ldquo;poltergeist&rdquo; as a living person (<a href="https://psi-encyclopedia.spr.ac.uk/articles/william-g-roll/">Psi Encyclopedia</a>); the Tibetan <em>delog</em>, who dies and comes back to report (<a href="https://tibetanculture.weai.columbia.edu/delog">Columbia University</a>); ordinal linguistic personification, the synesthesia where numbers have personalities (<a href="https://en.wikipedia.org/wiki/Ordinal_linguistic_personification">Wikipedia</a>); and Ibn Arabi's <em>himma</em> (<a href="https://www.mdpi.com/2077-1444/14/3/385">Religions, 2023</a>).</p>
 
   <p><button type="button" class="close-drawer" data-close-drawer>Close this drawer &uarr;</button></p>
 </details>
@@ -387,10 +389,16 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
   <p>God is a woman and God is a mother. Divine feminine is creation energy. So here is the mother, on paper.</p>
   <p class="loud lip">They said I neglected my kids. Here are my receipts. Judge for yourself. <span aria-hidden="true">🧾</span></p>
   <p>It is all one pile. <b>2,002 emails</b>, counted, from <a href="/receipts/sources/2019-10-01-kindergarten-bullying.html">the first bullying letter</a> on Tuesday, October 1st, 2019 to Christmas Eve, Thursday, December 24th, 2026. 223 of them went to <a href="/receipts/the-mother-on-paper.html">42 school staff in three districts</a>.<sup id="ref19"><a href="#fn19" aria-label="Footnote 19">19</a></sup> 52 went to the department, <a href="/receipts/sources/2025-08-10-clinician-letters.html">the clinicians</a> and the lawyers.<sup id="ref20"><a href="#fn20" aria-label="Footnote 20">20</a></sup> 1,727 went out this season from <a href="/email">five inboxes</a>, until Gmail benched three of them.<sup id="ref21"><a href="#fn21" aria-label="Footnote 21">21</a></sup> In the middle of the pile sits <a href="/receipts/sources/2025-02-03-heart-failure-notice.html">a heart-failure notice</a>. What the state did with it is under <a href="#february-2025">February 2025</a>.<sup id="ref22"><a href="#fn22" aria-label="Footnote 22">22</a></sup></p>
+  <figure class="viz" data-chart="sankey" data-root="2,002 emails">
+  <figcaption>Where 2,002 emails went.</figcaption>
+  <div class="plot" aria-hidden="true"></div>
+  <ol class="chart"><li data-n="Schools" data-v="223" data-c="kelp" style="--v:12.91;--bc:var(--kelp)"><span class="lab"><span>To 42 school staff in three districts</span><b>223</b></span><span class="bar"></span></li><li data-n="State, clinicians, lawyers" data-v="52" data-c="gold" style="--v:3.01;--bc:var(--gold)"><span class="lab"><span>To the department, the clinicians and the lawyers</span><b>52</b></span><span class="bar"></span></li><li data-n="This season, five inboxes" data-v="1727" data-c="lip" style="--v:100.00;--bc:var(--lip)"><span class="lab"><span>Out this season from five inboxes</span><b>1,727</b></span><span class="bar"></span></li></ol>
+</figure>
   <p>The word count, everything we have counted so far: <b>more than 846,000 words</b>.</p>
-  <figure class="viz">
-  <figcaption>Where the words went. The Book is the long one.</figcaption>
-  <ol class="chart"><li style="--v:100.00;--bc:var(--sequin)"><span class="lab"><span>Dictated into <a href="#read">The Book of Maki</a></span><b>700,909</b></span><span class="bar"></span></li><li style="--v:6.10;--bc:var(--lip)"><span class="lab"><span>Ghostwritten co-parenting mail for our stepsons' custody case</span><b>42,773</b></span><span class="bar"></span></li><li style="--v:4.92;--bc:var(--kelp)"><span class="lab"><span><a href="#stories">The stories on this site</a></span><b>~34,500</b></span><span class="bar"></span></li><li style="--v:4.64;--bc:var(--lime)"><span class="lab"><span>Briefs for that same case</span><b>~32,500</b></span><span class="bar"></span></li><li style="--v:3.98;--bc:var(--tiara)"><span class="lab"><span>To the schools, the state and the clinicians</span><b>27,872</b></span><span class="bar"></span></li><li style="--v:1.34;--bc:var(--copper)"><span class="lab"><span>One indictment of the department</span><b>9,418</b></span><span class="bar"></span></li></ol>
+  <figure class="viz" data-chart="treemap">
+  <figcaption>Where the words went, to scale. The Book is the wall. Everything else is the trim.</figcaption>
+  <div class="plot tall" aria-hidden="true"></div>
+  <ol class="chart"><li data-n="The Book of Maki" data-v="700909" data-c="sequin" style="--v:100.00;--bc:var(--sequin)"><span class="lab"><span>Dictated into <a href="#read">The Book of Maki</a></span><b>700,909</b></span><span class="bar"></span></li><li data-n="Co-parenting mail" data-v="42773" data-c="lip" style="--v:6.10;--bc:var(--lip)"><span class="lab"><span>Ghostwritten co-parenting mail for our stepsons' custody case</span><b>42,773</b></span><span class="bar"></span></li><li data-n="The stories" data-v="34500" data-c="kelp" style="--v:4.92;--bc:var(--kelp)"><span class="lab"><span><a href="#stories">The stories on this site</a></span><b>~34,500</b></span><span class="bar"></span></li><li data-n="Custody briefs" data-v="32500" data-c="lime" style="--v:4.64;--bc:var(--lime)"><span class="lab"><span>Briefs for that same case</span><b>~32,500</b></span><span class="bar"></span></li><li data-n="Schools, state, clinicians" data-v="27872" data-c="tiara" style="--v:3.98;--bc:var(--tiara)"><span class="lab"><span>To the schools, the state and the clinicians</span><b>27,872</b></span><span class="bar"></span></li><li data-n="The indictment" data-v="9418" data-c="copper" style="--v:1.34;--bc:var(--copper)"><span class="lab"><span>One indictment of the department</span><b>9,418</b></span><span class="bar"></span></li></ol>
 </figure>
   <p>That is before this season's 1,727 emails, the blogs, the texts and the posts, which nobody has counted yet. Holy shit is the correct response.</p>
   <p>Want the context? Every letter is quoted and dated in <a href="/receipts/the-mother-on-paper.html">The Mother on Paper</a>, and <a href="/receipts/the-mother-on-paper.html#s4">its source notes</a> say exactly how the count was run. Thirteen letters are <a href="/receipts/sources/">posted whole</a>, start to sign-off. The life going on around the mail is in <a href="#mother-story">the story below</a>.</p>
@@ -509,8 +517,6 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 
   <p><button type="button" class="close-drawer" data-close-drawer>Close this drawer &uarr;</button></p>
 </details>
-
-<blockquote style="max-width:60ch;margin:2.4rem auto;padding:0 1.2rem;border:0;text-align:center;font-style:italic;font-size:1.12rem;line-height:1.55;color:var(--skin)">&ldquo;The only people for me are the mad ones, the ones who are mad to live, mad to talk, mad to be saved, the ones who never yawn or say a commonplace thing, but burn, burn, burn.&rdquo;<span style="display:block;margin-top:.7rem;font-style:normal;font-weight:700;font-size:.95rem;color:var(--lime)">Jack Kerouac</span></blockquote>
 
 <section class="about" aria-label="About Maki">
   <h2 id="about">About</h2>
@@ -718,9 +724,10 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
   <div><b>44,595</b><span>followers across the social accounts</span></div>
   <div><b>11</b><span>channels, counting Reddit and the inbox</span></div>
 </div>
-<figure class="viz">
+<figure class="viz" data-chart="donut" data-total="44,595" data-unit="followers">
   <figcaption>Where the 44,595 followers live.</figcaption>
-  <ol class="chart"><li style="--v:100.00;--bc:var(--lip)"><span class="lab"><span>TikTok @makijane0, 880K+ views, nearly all in the last three months</span><b>27,300</b></span><span class="bar"></span></li><li style="--v:49.64;--bc:var(--kelp)"><span class="lab"><span>Instagram, five accounts, each kept small on purpose</span><b>13,551</b></span><span class="bar"></span></li><li style="--v:8.52;--bc:var(--lime)"><span class="lab"><span>Facebook, up 12,000% in 90 days, most of it strangers</span><b>2,326</b></span><span class="bar"></span></li><li style="--v:5.14;--bc:var(--tiara)"><span class="lab"><span>LinkedIn, where the engineers find the witch</span><b>1,404</b></span><span class="bar"></span></li><li style="--v:0.05;--bc:var(--copper)"><span class="lab"><span>YouTube. Give it a minute.</span><b>14</b></span><span class="bar"></span></li></ol>
+  <div class="plot" aria-hidden="true"></div>
+  <ol class="chart"><li data-n="TikTok" data-v="27300" data-c="lip" style="--v:100.00;--bc:var(--lip)"><span class="lab"><span>TikTok @makijane0, 880K+ views, nearly all in the last three months</span><b>27,300</b></span><span class="bar"></span></li><li data-n="Instagram" data-v="13551" data-c="kelp" style="--v:49.64;--bc:var(--kelp)"><span class="lab"><span>Instagram, five accounts, each kept small on purpose</span><b>13,551</b></span><span class="bar"></span></li><li data-n="Facebook" data-v="2326" data-c="lime" style="--v:8.52;--bc:var(--lime)"><span class="lab"><span>Facebook, up 12,000% in 90 days, most of it strangers</span><b>2,326</b></span><span class="bar"></span></li><li data-n="LinkedIn" data-v="1404" data-c="gold" style="--v:5.14;--bc:var(--gold)"><span class="lab"><span>LinkedIn, where the engineers find the witch</span><b>1,404</b></span><span class="bar"></span></li><li data-n="YouTube" data-v="14" data-c="copper" style="--v:0.05;--bc:var(--copper)"><span class="lab"><span>YouTube. Give it a minute.</span><b>14</b></span><span class="bar"></span></li></ol>
 </figure>
 <div class="stats" style="margin-top:.6rem">
   <div><b>11,000</b><span>Reddit karma on a 13-year account, u/qthulu, high-trust tier, past the spam filters</span></div>
@@ -816,6 +823,76 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 </section>
 
 </div>
+<script>
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('figure.viz[data-chart]'));
+  if(!figs.length||!('IntersectionObserver' in window))return;
+  var C={lip:'#ff6fb5',kelp:'#5fe3d6',lime:'#b6f24a',tiara:'#ffc2d9',copper:'#ff9e6b',sequin:'#a78bfa',gold:'#ffd86b',skin:'#f7f2ff',haze:'#cfc3f5',lit:'#33207a',deep:'#0c0726'};
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches,live=[],lib=null,queue=[];
+  var font=getComputedStyle(document.body).fontFamily;
+  function rows(f){return [].map.call(f.querySelectorAll('.chart li'),function(li){return{name:li.dataset.n,value:+li.dataset.v,color:C[li.dataset.c],p:li.dataset.p}})}
+  function tip(){return{backgroundColor:C.deep,borderColor:C.lit,textStyle:{color:C.skin,fontFamily:font},confine:true}}
+  var build={
+    waterfall:function(f){
+      var r=rows(f),run=0,base=[],dig=[];
+      r.forEach(function(d){base.push(run);dig.push({value:d.value,itemStyle:{color:d.color,borderRadius:[0,0,8,8]}});run+=d.value});
+      return{grid:{left:44,right:14,top:14,bottom:34},tooltip:Object.assign(tip(),{trigger:'axis',axisPointer:{type:'shadow'},formatter:function(a){var d=r[a[0].dataIndex];return'<b>'+(a[0].dataIndex+1)+'. '+d.name+'</b><br>P = '+d.p+'<br>'+(base[a[0].dataIndex]+d.value).toFixed(0)+' zeros deep'}}),
+        xAxis:{type:'category',data:r.map(function(_,i){return i+1}),axisLine:{lineStyle:{color:C.lit}},axisLabel:{color:C.haze,fontFamily:font,fontSize:14},axisTick:{show:false},name:'layer',nameLocation:'middle',nameGap:22,nameTextStyle:{color:C.haze,fontFamily:font}},
+        yAxis:{type:'value',inverse:true,min:0,max:75,interval:25,axisLabel:{color:C.haze,fontFamily:font,formatter:'{value}'},splitLine:{lineStyle:{color:'rgba(255,255,255,.08)'}}},
+        series:[{type:'bar',stack:'d',silent:true,itemStyle:{color:'transparent'},data:base},
+          {type:'bar',stack:'d',barWidth:'62%',data:dig,
+           markLine:{symbol:'none',silent:true,lineStyle:{type:'dashed',width:2},label:{position:'insideStartTop',fontFamily:font,fontWeight:700,fontSize:13},
+             data:[{yAxis:50,name:'Earth',lineStyle:{color:C.kelp},label:{formatter:'every atom in the Earth',color:C.kelp}},{yAxis:68.2,name:'Galaxy',lineStyle:{color:C.gold},label:{formatter:'every atom in the Milky Way',color:C.gold}}]}}]};
+    },
+    donut:function(f){
+      var r=rows(f);
+      return{tooltip:Object.assign(tip(),{formatter:'{b}: {c} ({d}%)'}),
+        graphic:[{type:'text',left:'center',top:'40%',style:{text:f.dataset.total,fill:C.skin,font:'800 34px '+font}},{type:'text',left:'center',top:'54%',style:{text:f.dataset.unit,fill:C.haze,font:'500 15px '+font}}],
+        series:[{type:'pie',radius:['56%','86%'],center:['50%','50%'],minAngle:4,padAngle:2,startAngle:90,label:{show:false},itemStyle:{borderRadius:8,borderColor:C.deep,borderWidth:2},emphasis:{scaleSize:6},
+          data:r.map(function(d){return{name:d.name,value:d.value,itemStyle:{color:d.color}}})}]};
+    },
+    treemap:function(f){
+      var r=rows(f);
+      return{tooltip:Object.assign(tip(),{formatter:function(a){return'<b>'+a.name+'</b><br>'+a.value.toLocaleString('en-US')+' words'}}),
+        series:[{type:'treemap',left:0,right:0,top:0,bottom:0,roam:false,nodeClick:false,breadcrumb:{show:false},squareRatio:0.9,
+          label:{color:C.deep,fontFamily:font,fontWeight:800,fontSize:12,lineHeight:14,overflow:'break',formatter:function(a){return a.value>100000?'{big|'+a.name+'}\n{big|'+a.value.toLocaleString('en-US')+'}':a.name},rich:{big:{fontSize:18,fontWeight:800,lineHeight:24,color:C.deep}}},
+          itemStyle:{borderColor:C.deep,borderWidth:2,gapWidth:3,borderRadius:6},
+          data:r.map(function(d){return{name:d.name,value:d.value,itemStyle:{color:d.color}}})}]};
+    },
+    sankey:function(f){
+      var r=rows(f),root=f.dataset.root;
+      return{tooltip:Object.assign(tip(),{formatter:function(a){return a.dataType==='edge'?a.data.target+': '+a.data.value.toLocaleString('en-US'):a.name}}),
+        series:[{type:'sankey',left:8,right:150,top:10,bottom:30,nodeWidth:16,nodeGap:18,draggable:false,emphasis:{focus:'adjacency'},
+          label:{color:C.skin,fontFamily:font,fontSize:14,width:132,overflow:'break',formatter:function(a){return a.name===root?'':a.name}},
+          lineStyle:{color:'target',opacity:.5,curveness:.55},
+          data:[{name:root,itemStyle:{color:C.sequin}}].concat(r.map(function(d){return{name:d.name,itemStyle:{color:d.color}}})),
+          links:r.map(function(d){return{source:root,target:d.name,value:d.value}})}]};
+    }
+  };
+  function draw(f){
+    if(f.chartDone||!lib)return;var el=f.querySelector('.plot');
+    f.classList.add('viz-on');
+    if(!el.clientWidth){f.classList.remove('viz-on');return}
+    f.chartDone=true;
+    var c=lib.init(el,null,{renderer:'svg'}),o=build[f.dataset.chart](f);
+    o.animation=!still;o.animationDuration=900;o.textStyle={fontFamily:font};
+    c.setOption(o);live.push(c);
+    if('ResizeObserver' in window)new ResizeObserver(function(){c.resize()}).observe(el);
+  }
+  function need(f){
+    if(lib)return draw(f);
+    queue.push(f);if(queue.length>1)return;
+    var s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js';s.crossOrigin='anonymous';
+    s.onload=function(){lib=window.echarts;queue.forEach(draw)};
+    document.head.appendChild(s);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)need(e.target)})},{rootMargin:'300px'});
+  figs.forEach(function(f){io.observe(f)});
+  document.addEventListener('toggle',function(e){if(e.target.open)[].forEach.call(e.target.querySelectorAll('figure.viz[data-chart]'),need)},true);
+  var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){live.forEach(function(c){c.resize()})},150)});
+})();
+</script>
 <script src="/join.js" defer></script>
 </body>
 </html>

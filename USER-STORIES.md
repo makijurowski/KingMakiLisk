@@ -162,3 +162,5 @@ The rule for all of them: nobody should have to scroll past something they did n
 - No biography paragraph runs past about 130 words.
 - The 1 of 1 math is the eight-cluster version: 7.5 x 10^-72, 8.81 x 10^-61, measured against the atoms of the Milky Way, every product checked by script.
 - Numbers that have a shape get drawn: the eight layers, where the followers live, where the words went.
+- The charts are real charts and no two are the same kind: a waterfall for the odds, a flow for the mail, a treemap for the words, a ring for the followers. With scripts off, the same numbers show as plain bars.
+- The jump bar holds nine doors, not eighteen.
