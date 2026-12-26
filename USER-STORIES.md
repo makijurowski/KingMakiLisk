@@ -150,3 +150,4 @@ The rule for all of them: nobody should have to scroll past something they did n
 - The Jesus section is as specific about Maki now as it is about him then, and it never calls a miracle small.
 - Three emoji on the whole front page, each where it hits: the mic, the receipt, the skull. No more.
 - Yellow is one color of seven, never the default.
+- The Jesus section is short paragraphs. Every mic-drop line stands alone as its own paragraph, in the heading face.
