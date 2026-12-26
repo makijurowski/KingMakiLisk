@@ -165,3 +165,5 @@ The rule for all of them: nobody should have to scroll past something they did n
 - The charts are real charts and no two are the same kind: a waterfall for the odds, a flow for the mail, a treemap for the words, a ring for the followers. With scripts off, the same numbers show as plain bars.
 - The jump bar holds nine doors, not eighteen.
 - About opens with a timeline a thumb can walk: forty years, five lanes, 29 stops, each with its date and its sources, inside the site and out.
+- Every sub-page reads in the same two faces as the home page: the stories, The Mother on Paper, the source letters and the email dashboard.
+- The email dashboard opens its numbers as pictures: a calendar, a running total, a 24-hour dial, a dot for every day, a rose of Franks and a map of dead letters.
