@@ -5,6 +5,7 @@
   var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFneXhmZm12dG5qZ3dkbnJwdmF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0NTgyMzYsImV4cCI6MjA3MzAzNDIzNn0.2qfHYdLZq-MfgcMEZD7bJLuF8ofMvCue3loAVvXFS4U";
   var form=document.getElementById("join-form");
   if(!form)return;
+  window.joinReady=true;
   var out=document.getElementById("join-out"),go=document.getElementById("join-go");
   form.addEventListener("submit",function(e){
     e.preventDefault();

@@ -156,3 +156,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 - All 66 superpowers link to the section that backs them up, and no two say the same thing.
 - Work links out to the press: Microsoft, the Garage, Forbes, the House testimony, and the listings under older names.
 - The ancestry claims link to the public record: the Salem court file and the published Kinne genealogies.
+- A keyboard or screen-reader visitor gets a skip link, a main landmark, a heading for every movement, focus that follows a jump into a drawer, and emoji that stay silent.
+- Every footnote has a way back to the sentence it came from, and every footnote number is big enough for a thumb.
+- Every drawer has the same arrow, the same shadow and a close button at its bottom. A Top button rides along.
+- No biography paragraph runs past about 130 words.
