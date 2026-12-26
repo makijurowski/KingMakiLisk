@@ -281,6 +281,11 @@
 .deg div{background:rgba(12,7,38,.65);border:1px solid rgba(207,195,245,.2);border-radius:10px;padding:.6rem .4rem;text-align:center;min-width:0}
 .deg b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(1.15rem,5.2vw,1.7rem);color:#b6f24a;font-variant-numeric:tabular-nums}
 .deg span{display:block;font-size:.9rem;color:#cfc3f5;line-height:1.25}
+.model{display:grid;gap:.35rem;margin-top:1.1rem}
+.model label{font-size:1rem;color:#f7f2ff}
+.model input{width:100%;min-height:44px;accent-color:#b6f24a}
+.reach{margin:.8rem 0 0;font-size:1.05rem;color:#f7f2ff}
+.reach b{color:#ffd86b;font-family:var(--head);font-weight:800;font-size:1.25rem}
 .sci{display:grid;gap:.8rem;margin-top:1rem}
 
 .sci article,.scale li{color:#f7f2ff}
@@ -306,13 +311,21 @@
 <text x="310" y="324" text-anchor="middle" style="font-weight:600;font-size:13px;fill:#f7f2ff">1,262 receipts</text>
 </g></svg>
 <div class="ripple-readout" id="ripple-readout" aria-live="polite"></div>
-<div class="deg" aria-label="Three degrees of reach">
-<div><b>248</b><span>people and causes we gave to</span></div>
-<div><b>744</b><span>one step out</span></div>
-<div><b>2,232</b><span>two steps out</span></div>
-<div><b>6,696</b><span>three steps out</span></div>
+<div class="model">
+<label for="rk">Each person passes it on to <b id="rkv">3</b> people</label>
+<input type="range" id="rk" min="2" max="3" step="0.5" value="3">
+<label for="ro">People who would have been reached anyway: <b id="rov">0%</b></label>
+<input type="range" id="ro" min="0" max="30" step="10" value="0">
 </div>
-<p class="ripple-note">Ring 1 is every receipt. The branches follow the pattern the experiment below measured: each act reaches three people, then the nine those three meet next, out to three steps.</p>
+<div class="deg" aria-live="polite" data-seed="248">
+<div><b id="d1">248</b><span>people and causes we gave to</span></div>
+<div><b id="d2"></b><span>one step out</span></div>
+<div><b id="d3"></b><span>two steps out</span></div>
+<div><b id="d4"></b><span>three steps out</span></div>
+</div>
+<p class="reach"><b id="dsum"></b> people inside three steps of this ledger.</p>
+<p class="reach">In the experiment every dollar given was tripled by the people it reached. At two to three times, <b>$626,291 to $939,437</b> set in motion.</p>
+<p class="ripple-note">The first box is counted from the receipts. Three people and no overlap is the experiment as it ran. Move the sliders to test a harder world.</p>
 </div></section>
 <section id="research"><h2>Check it against the research</h2>
 <div class="sci">
@@ -364,6 +377,12 @@ var t=el("text",{x:lx,y:ly,"text-anchor":an,"class":"r-label"},n);t.textContent=
 n.addEventListener("click",function(){pick(s.id)});n.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(s.id)}})});
 core.addEventListener("click",function(){pick("all")});core.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick("all")}});
 pick("all");
+var rk=document.getElementById("rk"),ro=document.getElementById("ro"),dg=document.querySelector(".deg");
+function f(n){return Math.round(n).toLocaleString("en-US")}
+function model(){var k=parseFloat(rk.value),o=parseInt(ro.value,10)/100,r=k*(1-o),s0=parseInt(dg.getAttribute("data-seed"),10),a=s0*r,b=a*r,c=b*r;
+document.getElementById("rkv").textContent=String(k);document.getElementById("rov").textContent=ro.value+"%";
+document.getElementById("d2").textContent=f(a);document.getElementById("d3").textContent=f(b);document.getElementById("d4").textContent=f(c);document.getElementById("dsum").textContent=f(s0+a+b+c)}
+rk.addEventListener("input",model);ro.addEventListener("input",model);model();
 })();
 </script>
 <section id="legal" class="grp" style="--c:var(--lip)"><h2>Do the legal work for free</h2>
