@@ -21,21 +21,25 @@
 
 Every other website on the internet wants your email, your location, and a small blood sample before it tells you who it belongs to. This one is a single HTML file that loads, says who King Maki Lisk is and what she is running on, points you at the things she builds, and then gets out of your way. If that sounds boring, good. Boring is the feature. Boring is what you get when nobody is trying to harvest you on the way in.
 
-It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. Every push to `main` builds and ships it, because there is nothing to build.
+It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. Every merge to `main` is deployed to the `maki-lisk` project from the merged commit and read back, as [CLAUDE.md](CLAUDE.md) says. There is nothing to build.
 
 ## Who this is for
 
 - **A stranger who just met her online** and wants the whole person in one minute, in her own words, not a bio someone sanded down for her.
 - **A voter** sizing up a write-in candidate before they write her in.
 - **Someone having the worst week of their life** who needs to find the tools she builds without digging through a feed.
+- **A skeptic** who read "I am Jesus reincarnated" and wants her to prove it. The proof opens right under the sentence.
+- **A lawyer, a judge or a caseworker's boss** who was handed the link and needs each letter, its date and its context.
 - **A recruiter or a collaborator** who wants the work history and the code in the same place, which is here.
 
 ## What is actually in this repo
 
 | Thing | What it is |
 | --- | --- |
-| `index.html` | The front door. No framework, no bundler, no build step, no analytics. One form: the list sign-up at the top. |
-| `email/index.html` | The Goblin Menace Dashboard: what one email account did, in charts, with its own sign-up box. |
+| `index.html` | The front door. No framework, no bundler, no build step, no analytics. One form: the list sign-up at the top. In order: who she is, the creed, her authority (the Jesus introduction, the 1 of 1 math and all 66 superpowers, signed King Maki Lisk), what she can do with an email account, her rules and how she broke them, the whole story, then the work. Footnotes are the last thing on the page, numbered from the top. |
+| `email/index.html` | The Goblin Menace Dashboard: 2,002 emails counted since 2019. The sign-up comes first, then who is in the room, the numbers, the charts, the wire, the record, and the weeks newest first. |
+| `receipts/the-mother-on-paper.html` | Seven years of her letters for her children, counted and quoted, with source notes. |
+| `receipts/sources/` | Thirteen of those letters, posted whole. |
 | `stories/` | Her short stories, one page each, as she typed them. `story.css` is the one stylesheet they share. |
 | `join.js` | The list sign-up, written once and used by the front door and every story page. It writes one row to a table the page can add to but cannot read. |
 | `USER-STORIES.md` | Who shows up, what they came for, and where the page hands it to them. |
@@ -58,6 +62,18 @@ This page is the front door. Here is what it opens onto, and why each one is in 
 | **[TranscribeMe](https://github.com/makijurowski/transcribe-me-site)** | Photograph a page of handwriting and get clean text back, with nothing kept. | Preservation with no data grab. The notebooks and the letters from your grandmother, saved before the paper fades. |
 | **[The Frank Network](https://github.com/Glass-Finch/fl-domain-site)** | One engineer running a whole device-aware network of live domains, a self-writing AI blog, and a newsletter. | Owning your corner of the internet at scale, no platform in the middle. Home of [franklisk.com](https://franklisk.com/?device=frank) and the **Letters from a Ghost** chronicle at [summersavefile.com](https://summersavefile.com/?device=frank). |
 
+## House rules for the words
+
+- Every full date reads weekday, month, ordinal day, year. A timed stamp carries its local time zone: Tuesday, September 23rd, 1986 at 10:43 PM Central Daylight Time.
+- Nothing is told twice. Her birth date is on the front page once.
+- A thing is linked where it is named, and the footnote at the bottom carries the full source.
+- Every mention of Frank links to the Franklin Lisk universe.
+- No em dashes. Funny first, specific always.
+
+## Where the decisions are written down
+
+Every change rides a pull request that closes an issue, and the issue quotes what Maki asked for as its acceptance criteria. The run that built the current front page and dashboard: [#78](https://github.com/makijurowski/KingMakiLisk/issues/78), [#80](https://github.com/makijurowski/KingMakiLisk/issues/80), [#82](https://github.com/makijurowski/KingMakiLisk/issues/82), [#84](https://github.com/makijurowski/KingMakiLisk/issues/84), [#86](https://github.com/makijurowski/KingMakiLisk/issues/86), [#88](https://github.com/makijurowski/KingMakiLisk/issues/88), [#90](https://github.com/makijurowski/KingMakiLisk/issues/90), [#92](https://github.com/makijurowski/KingMakiLisk/issues/92), [#94](https://github.com/makijurowski/KingMakiLisk/issues/94), [#96](https://github.com/makijurowski/KingMakiLisk/issues/96), [#98](https://github.com/makijurowski/KingMakiLisk/issues/98), [#100](https://github.com/makijurowski/KingMakiLisk/issues/100), [#102](https://github.com/makijurowski/KingMakiLisk/issues/102). Who the page is for is in [USER-STORIES.md](USER-STORIES.md).
+
 ## Changing it
 
 Edit the file, open a pull request, merge to `main`, deploy the folder as a static site. That is the entire workflow. There is no `node_modules`, there is no lockfile, there is nothing to npm-install at 2 a.m. while it quietly downloads the GDP of a small nation. If you want the house rules before you touch anything, read **[CONTRIBUTING.md](CONTRIBUTING.md)**, **[STYLE-GUIDE.md](STYLE-GUIDE.md)** (how the words are allowed to sound), and **[CODE-STYLE.md](CODE-STYLE.md)** (how the code is allowed to look).
@@ -76,7 +92,7 @@ The code is **MIT**, do what you like with it. The photos and the writing are he
 
 ## Who makes this
 
-**Maki Lisk** (King Maki Lisk) is a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual. She is also an author, an artist, a mother of eight, and a write-in candidate for president. She designs and directs everything in this repository.
+**Maki Lisk** (King Maki Lisk, Queen Maki, Maki Katherine Kinne Lisk; on GitHub, makijurowski) is a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual. She is also a data scientist, a neuroscientist, an author, an artist, a musician, an actor, a comedian, a director, a keynote speaker, a sound healer and frequency advisor, a mother of eight, and a write-in candidate for president. She designs and directs everything in this repository.
 
 **Glass Finch Development Studios** is her open-source studio. It builds privacy and safety tools for people who need them and gives them away under the MIT licence.
 
