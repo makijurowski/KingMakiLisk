@@ -170,3 +170,6 @@ The rule for all of them: nobody should have to scroll past something they did n
 - A link to any page unfurls with a title, a line and the tiara when it is pasted into a chat.
 - A reader of a source letter can walk to the next letter, the one before, or home, without the back button.
 - Clicking a button or a chart on the dashboard does not set off the kittens.
+- A reader who cannot do the math still gets why the Makifrankenacci run matters: four cards out of forty-four, and every number one past a multiple of eleven.
+- A reader of the Hotel Deadland page can tap straight into each new episode on TikTok.
+- A reporter sees why 460 people on one To line is different from 460 separate emails.
