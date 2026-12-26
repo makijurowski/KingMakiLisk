@@ -160,3 +160,5 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Every footnote has a way back to the sentence it came from, and every footnote number is big enough for a thumb.
 - Every drawer has the same arrow, the same shadow and a close button at its bottom. A Top button rides along.
 - No biography paragraph runs past about 130 words.
+- The 1 of 1 math is the eight-cluster version: 7.5 x 10^-72, 8.81 x 10^-61, measured against the atoms of the Milky Way, every product checked by script.
+- Numbers that have a shape get drawn: the eight layers, where the followers live, where the words went.
