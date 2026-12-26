@@ -29,3 +29,5 @@ sup a{display:inline-flex;align-items:center;justify-content:center;min-width:24
 .skip{position:absolute;left:-9999px;top:.5rem;z-index:999;background:var(--lime);color:var(--deep);font-weight:800;padding:.7rem 1.2rem;border-radius:999px;text-decoration:none}.skip:focus{left:1rem}
 .pn{display:flex;justify-content:space-between;gap:1rem;margin:2.4rem 0 0;font-weight:600}.pn a{color:var(--lime);text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
 ul,ol{padding-left:1.35rem}li{margin:0 0 .45rem}
+
+.back{display:inline-block;min-width:24px;min-height:24px;text-align:center;text-decoration:none}
