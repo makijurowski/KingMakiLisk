@@ -48,7 +48,7 @@ ol.road{list-style:none;padding:0;margin:0}
 ol.road{background:rgba(20,12,51,.8);border-radius:18px;padding:.4rem 1rem}ol.road li{display:grid;grid-template-columns:6.8rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:2px dotted rgba(201,184,230,.25)}
 ol.road time{color:var(--lime);font-weight:800;font-variant-numeric:tabular-nums}
 ol.road b{color:var(--skin)}ol.road span{color:var(--haze);display:block}
-.pills{display:flex;flex-wrap:wrap;gap:.55rem}
+.pills{display:flex;flex-wrap:wrap;gap:.55rem}.soc{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.8rem}.soc a{display:flex;align-items:center;gap:.65rem;min-height:64px;padding:.6rem .8rem;text-decoration:none;color:var(--deep);background:var(--kc,var(--lime));border-radius:20px 20px 20px 5px;box-shadow:5px 5px 0 rgba(255,243,230,.3);transition:transform .15s ease,box-shadow .15s ease}.soc a:nth-child(odd){transform:rotate(-1.2deg)}.soc a:nth-child(even){transform:rotate(1deg)}.soc a:hover,.soc a:focus-visible{transform:rotate(0) translate(-2px,-2px);box-shadow:8px 8px 0 var(--skin);outline:3px solid var(--skin);outline-offset:2px}.soc svg{flex:0 0 auto;width:40px;height:40px;padding:8px;border-radius:50%;background:var(--deep);color:var(--kc,var(--lime));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.soc span{min-width:0}.soc b{display:block;font-family:var(--head,inherit);font-weight:800;font-size:1.05rem;line-height:1.1}.soc i{display:block;font-style:normal;font-weight:600;font-size:.8rem;line-height:1.2;overflow-wrap:anywhere}@media (prefers-reduced-motion:reduce){.soc a{transition:none}}
 .pills a{text-decoration:none;color:var(--deep);background:var(--kc);border-radius:999px;padding:.55rem 1rem;font-weight:800;font-size:1rem;box-shadow:3px 3px 0 rgba(255,243,230,.25)}
 .pills a:hover,.pills a:focus-visible{outline:3px solid var(--skin);outline-offset:2px}
 .yt{position:relative;aspect-ratio:16/9;margin:0 0 1rem;border:2px solid var(--lime);border-radius:18px 18px 18px 4px;overflow:hidden;box-shadow:5px 5px 0 var(--lime);background:#000}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -823,7 +823,7 @@ html{background:#140c33}body{background:transparent}
 <p class="sub">Shrine after shrine after shrine. Every site I ever built was a love letter with Easter eggs in it.</p>
 <div class="grid">
   <a class="card k8" href="https://www.franklisk.com/?device=frank"><b>Frank Lisk</b><span>Line, light and wire. The portfolio I built him.</span><i>franklisk.com</i></a>
-  <a class="card k6" href="https://www.fucktheseahawks.com/?device=frank"><b>Fuck the Seahawks</b><span>A spite blog by May "Maqqi" Q. L&uuml;ck. It was never about football.</span><i>fucktheseahawks.com</i></a>
+  <a class="card k6" href="https://www.fucktheseahawks.com/?device=frank"><b>Fuck the Seahawks</b><span>A spite blog by May "Maqqi" Q. L&uuml;ck. It is as much a coded love letter as it is anything else.</span><i>fucktheseahawks.com</i></a>
   <a class="card k3" href="https://www.summersavefile.com/?device=frank"><b>Summer Save File</b><span>The newsletter of one summer, saved.</span><i>summersavefile.com</i></a>
   <a class="card k5" href="https://www.notfranklisk.com/?device=frank"><b>Not Frank Lisk</b><span>Definitely somebody else.</span><i>notfranklisk.com</i></a>
   <a class="card k2" href="https://www.forcemeetsobject.com/?device=frank"><b>Force Meets Object</b><span>Unstoppable, meet immovable.</span><i>forcemeetsobject.com</i></a>
@@ -846,20 +846,18 @@ html{background:#140c33}body{background:transparent}
 
 <h2 id="find">Find me</h2>
 <p class="aka">Pronouns: we/us/our. Also answers to: King Maki, Queen Maki, Maki Kinne, Maki Jurowski, Maki Roggers, Maqqi, makijane0, qthulu, MakiLisk77. Same goblin every time. On the record under older names: <a href="https://seattlestartupweek2017.sched.com/directory/attendees/15">Maki Roggers, Software Development Apprentice at Microsoft via WTIA, 2017</a>; <a href="https://github.com/WatPi/WatPi">WatPi, the Coding Dojo project, as Maki Roggers</a>; <a href="https://medium.com/@makiroggers">Maki Roggers on Medium</a>.</p>
-<div class="pills">
-  <a class="k3" href="https://suno.com/@makimuthafuckinglisk">Suno</a> <a class="k6" href="https://www.linkedin.com/in/makijurowski">LinkedIn</a>
-  <a class="k1" href="https://www.youtube.com/@MakiLisk77">YouTube: King Maki</a>
-  <a class="k5" href="https://www.tiktok.com/@makijane0">TikTok</a>
-  <a class="k4" href="https://open.spotify.com/user/makijanr">Spotify</a>
-  <a class="k2" href="https://www.reddit.com/user/Qthulu">Reddit</a>
-</div>
-<p class="sub" style="margin-top:1.2rem">Instagram, all five of me</p>
-<div class="pills">
-  <a class="k8" href="https://www.instagram.com/makimotherfuckinglisk">@makimotherfuckinglisk</a>
-  <a class="k7" href="https://www.instagram.com/realitybendsover">@realitybendsover</a>
-  <a class="k3" href="https://www.instagram.com/dirtybirdatsea">@dirtybirdatsea</a>
-  <a class="k6" href="https://www.instagram.com/liskmaki">@liskmaki</a>
-  <a class="k2" href="https://www.instagram.com/neurobytespod">@neurobytespod</a>
+<div class="soc">
+  <a class="k3" href="https://suno.com/@makimuthafuckinglisk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12v0M7 8v8M11 4v16M15 7v10M19 10v4"/></svg><span><b>Suno</b><i>@makimuthafuckinglisk</i></span></a>
+  <a class="k1" href="https://www.youtube.com/@MakiLisk77"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span><b>YouTube</b><i>King Maki</i></span></a>
+  <a class="k5" href="https://www.tiktok.com/@makijane0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 17.5V5l10-2v12.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg><span><b>TikTok</b><i>@makijane0</i></span></a>
+  <a class="k4" href="https://open.spotify.com/user/makijanr"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2.2"/><rect x="16.5" y="14" width="5" height="7" rx="2.2"/></svg><span><b>Spotify</b><i>makijanr</i></span></a>
+  <a class="k8" href="https://www.instagram.com/makimotherfuckinglisk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg><span><b>Instagram</b><i>@makimotherfuckinglisk</i></span></a>
+  <a class="k7" href="https://www.instagram.com/realitybendsover"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg><span><b>Instagram</b><i>@realitybendsover</i></span></a>
+  <a class="k3" href="https://www.instagram.com/dirtybirdatsea"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg><span><b>Instagram</b><i>@dirtybirdatsea</i></span></a>
+  <a class="k6" href="https://www.instagram.com/liskmaki"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg><span><b>Instagram</b><i>@liskmaki</i></span></a>
+  <a class="k2" href="https://www.instagram.com/neurobytespod"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg><span><b>Instagram</b><i>@neurobytespod</i></span></a>
+  <a class="k6" href="https://www.linkedin.com/in/makijurowski"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="12.5" rx="3"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 13h18"/></svg><span><b>LinkedIn</b><i>makijurowski</i></span></a>
+  <a class="k2" href="https://www.reddit.com/user/Qthulu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-8l-5 4v-4H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/><circle cx="9" cy="11.5" r="1.1" fill="currentColor"/><circle cx="15" cy="11.5" r="1.1" fill="currentColor"/></svg><span><b>Reddit</b><i>Qthulu</i></span></a>
 </div>
 
 
