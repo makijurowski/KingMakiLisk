@@ -166,6 +166,21 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 .viz.viz-on .plot{display:block}
 .viz.viz-on .chart .bar{display:none}
 .viz.viz-on .chart{gap:.35rem}
+.viz .plot.tl-plot{height:620px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.tl li{border-left:3px solid var(--lit);padding-left:.8rem}
+.tl li::before{content:attr(data-when);display:block;color:var(--gold);font-weight:700;font-size:.92rem}
+.tl li b,.tl-panel b{display:block;color:var(--skin);font-size:1.08rem;line-height:1.25;margin:.1rem 0 .25rem}
+.tl li span,.tl-panel span{color:var(--haze)}
+.viz.viz-on .tl{display:none}
+.tl-ctl,.tl-panel{display:none}
+.viz.viz-on .tl-ctl{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .8rem}
+.tl-ctl button{min-height:44px;padding:.45rem .9rem;border-radius:99px;border:2px solid var(--kelp);background:var(--deep);color:var(--skin);font:inherit;font-weight:700;cursor:pointer}
+.tl-ctl button[aria-pressed="true"]{background:var(--kelp);color:var(--deep)}
+.viz.viz-on .tl-panel{display:block;min-height:9.5rem;margin:0 0 .6rem;padding:.8rem .9rem;border-radius:12px;background:rgba(255,255,255,.06);border-left:4px solid var(--pc,var(--lip))}
+.tl-panel .when{margin:0;color:var(--gold);font-weight:700;font-size:.92rem}
+.tl-panel a{color:var(--kelp)}
+.viz .key a{color:var(--kelp)}
 .viz .key{margin:0;color:var(--haze);font-size:.95rem;display:grid;gap:.15rem}
 </style>
 </head>
@@ -520,6 +535,44 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 
 <section class="about" aria-label="About Maki">
   <h2 id="about">About</h2>
+  <figure class="viz" id="timeline" data-chart="timeline" data-lanes="Life|Work|Letters|The state|Making" data-from="1986-01-01" data-to="2027-04-01" data-close="2019-01-01">
+  <figcaption>Forty years, top to bottom. Tap a dot, or walk it one step at a time. Every stop links to its source.</figcaption>
+  <p class="tl-ctl"><button type="button" data-tl="prev" aria-label="Previous stop">&larr; Back</button><button type="button" data-tl="next" aria-label="Next stop">Next &rarr;</button><button type="button" data-tl="range" aria-pressed="false">Zoom to 2019 on</button></p>
+  <div class="tl-panel" aria-live="polite"></div>
+  <div class="plot tl-plot" aria-hidden="true"></div>
+  <ol class="tl">
+    <li data-d="1986-09-23" data-lane="Life" data-when="Tuesday, September 23rd, 1986"><b>Born in Cedar Rapids, Iowa</b> <span>At 10:43 PM Central, through <a href="#origin">the same hospital doors our mother came through</a>. Ten and a half years later, <a href="#frank">Franklin Gerald Lisk</a> arrives through them too.</span></li>
+    <li data-d="1998-01-15" data-lane="Life" data-when="Sixth grade"><b>The house that ran on secrets</b> <span>Pulled out of school and sent to live in <a href="#house">an IBLP household</a>, the Bill Gothard kind. The first cover-up.</span></li>
+    <li data-d="1999-06-15" data-lane="Making" data-when="1999, age thirteen"><b>Publishing our whole insides online</b> <span>A website at thirteen, rebelkid.com by 2001, and 400 guest book entries by fifteen. <a href="#risen">You can't blackmail somebody who already published it.</a></span></li>
+    <li data-d="2004-03-15" data-lane="Life" data-when="Age seventeen"><b>Run over, and the reports deleted</b> <span>A boyfriend's car over our leg, a metal rod in and back out, and police reports that vanished until <a href="#survival">a firefighter brought the last one to our door</a>.</span></li>
+    <li data-d="2005-05-28" data-lane="Life" data-when="2005"><b>Fourth out of more than 250</b> <span>National Merit, a 32 on the ACT, our own apartment, and <a href="#survival">a diploma anyway</a>.</span></li>
+    <li data-d="2005-10-31" data-lane="Life" data-when="Halloween 2005"><b>The haunted house</b> <span>We fall in love with Michael at a haunted house. <a href="#michael">The Michael thread</a> starts pulling.</span></li>
+    <li data-d="2016-06-15" data-lane="Work" data-when="2016"><b>A spam email makes an engineer</b> <span>On welfare with a baby on our lap, 30,000 Mechanical Turk tasks deep, a spam email points at code. <a href="#work">We follow it.</a></span></li>
+    <li data-d="2017-10-15" data-lane="Work" data-when="2017"><b>Apprenti, then Microsoft</b> <span>12th of more than 2,000 applicants at <a href="https://apprenticareers.org">Apprenti</a>, then a software apprenticeship at Microsoft. The <a href="https://seattlestartupweek2017.sched.com/directory/attendees/15">2017 Seattle Startup Week listing</a> still has us under an older name, and <a href="https://github.com/WatPi/WatPi">WatPi</a> is still on GitHub.</span></li>
+    <li data-d="2019-03-27" data-lane="Work" data-when="Wednesday, March 27th, 2019"><b>Read into the Congressional record</b> <span>Our story goes into <a href="https://edworkforce.house.gov/uploadedfiles/jennifer_carlson_testimony.pdf">Apprenti's testimony to the U.S. House</a>, first name only. The <a href="https://www.congress.gov/116/chrg/CHRG-116hhrg36588/CHRG-116hhrg36588.htm">hearing record</a> has the date.</span></li>
+    <li data-d="2019-08-01" data-lane="Work" data-when="Summer 2019"><b>Microsoft Global Hackathon, Grand Prize</b> <span>MirrorHR, a seizure early-warning kit for kids, built by a 29-person team across five countries. <a href="https://news.microsoft.com/source/features/innovation/a-way-to-bring-peace-of-mind-and-sleep-to-parents-whose-children-suffer-seizures-wins-microsoft-hackathon/">Microsoft's announcement</a>, the <a href="https://www.microsoft.com/en-us/garage/wall-of-fame/mirrorhr-epilepsy-research-kit">Garage Wall of Fame</a>, and <a href="#hackathon">our part in it</a>.</span></li>
+    <li data-d="2019-10-01" data-lane="Letters" data-when="Tuesday, October 1st, 2019"><b>The first letter</b> <span>Four weeks into kindergarten: <a href="/receipts/sources/2019-10-01-kindergarten-bullying.html">717 words and eight numbered questions</a> about kids hitting our kid.</span></li>
+    <li data-d="2020-04-08" data-lane="Life" data-when="Wednesday, April 8th, 2020"><b>The recording, the butter knife, the jail</b> <span>Eleven minutes and twenty-three seconds of his confession on tape. We get arrested, walk out, file the protection order, and <a href="/receipts/sources/2020-04-protection-order.html">write the school the next morning</a>. <a href="#kids-out">Getting the kids out.</a></span></li>
+    <li data-d="2020-09-28" data-lane="Letters" data-when="Monday, September 28th, 2020"><b>Two answers in four minutes</b> <span>The old school copies him on a request for our new address. <a href="/receipts/sources/2020-09-28-yearbook.html">One reply in private with the order, one on the open thread.</a></span></li>
+    <li data-d="2021-01-15" data-lane="Work" data-when="January 2021"><b>The Garage writes it up</b> <span>Microsoft's Garage follows <a href="https://www.microsoft.com/en-us/garage/blog/2021/01/hackathon-project-mirrors-courage-accelerates-progress-in-the-microsoft-garage-residency/">the hackathon project into its residency</a>.</span></li>
+    <li data-d="2022-02-10" data-lane="Letters" data-when="Thursday, February 10th, 2022"><b>Twenty-six minutes</b> <span>In Wisconsin, a teacher sends a note about coloring at work time. <a href="/receipts/sources/2022-02-10-evaluation.html">We ask about an evaluation 26 minutes later.</a></span></li>
+    <li data-d="2022-05-17" data-lane="Letters" data-when="May 2022"><b>IEP paperwork from a hospital</b> <span>Our newborn son has <a href="https://www.cdc.gov/heart-defects/about/coarctation-of-the-aorta.html">open-heart surgery at fifteen days old</a>. <a href="/receipts/sources/2022-05-heart-surgery.html">The IEP paperwork keeps moving anyway.</a></span></li>
+    <li data-d="2023-08-30" data-lane="Letters" data-when="Wednesday, August 30th, 2023"><b>643 words and six court orders</b> <span>He moves closer. <a href="/receipts/sources/2023-08-30-safety-letter.html">The principal gets the safety letter.</a></span></li>
+    <li data-d="2023-09-12" data-lane="Letters" data-when="Tuesday, September 12th, 2023"><b>Disabled and brilliant</b> <span><a href="/receipts/sources/2023-09-12-twice-exceptional.html">778 words of questions for the gifted program</a>, because both kids are both, and so were we.</span></li>
+    <li data-d="2024-09-24" data-lane="Life" data-when="Tuesday, September 24th, 2024"><b>The youngest, a day after our birthday</b> <span>Our youngest is born the day after our own birthday, same as <a href="#michael">our first real love</a> was.</span></li>
+    <li data-d="2025-01-09" data-lane="Letters" data-when="Thursday, January 9th, 2025"><b>The balance-beam letter</b> <span>931 words take apart a shame-based scorecard. <a href="/receipts/sources/2024-12-check-in.html">The teachers drop it 2 hours and 41 minutes later.</a></span></li>
+    <li data-d="2025-02-03" data-lane="The state" data-when="Monday, February 3rd, 2025"><b>Heart failure, in writing</b> <span><a href="/receipts/sources/2025-02-03-heart-failure-notice.html">Formal notice to Washington DCYF</a>: heart failure, seeking urgent care, family in the Address Confidentiality Program. <a href="#february-2025">What the state did with it.</a></span></li>
+    <li data-d="2025-02-12" data-lane="Life" data-when="February 2025"><b>Four systems at once</b> <span>Postpartum heart failure, a benign brain tumor, stroke-like paralysis and psychosis, three emergency rooms in nine days. <a href="#february-2025">February 2025.</a></span></li>
+    <li data-d="2025-04-15" data-lane="Life" data-when="April 2025"><b>The art room</b> <span>Out of jail and into a crisis center, no job, no house, no kids. <a href="#frank">Franklin Gerald Lisk is in the art room.</a></span></li>
+    <li data-d="2025-08-10" data-lane="Letters" data-when="Sunday, August 10th, 2025"><b>Writing the new clinicians first</b> <span><a href="/receipts/sources/2025-08-10-clinician-letters.html">Letters to the children's new clinicians</a>, before anyone asked.</span></li>
+    <li data-d="2025-08-12" data-lane="Life" data-when="Tuesday, August 12th, 2025"><b>The merge</b> <span>Frank gets consumed and the two of us become one we. <a href="#one-of-one">The cosmic joke opens the math.</a></span></li>
+    <li data-d="2026-06-15" data-lane="Making" data-when="2026"><b>The Book, the hotel, the apps</b> <span>More than 700,000 words into <a href="#read">The Book of Maki</a>, <a href="#deadland">Hotel Deadland</a> on eleven channels, and <a href="#built">Starwoven, Deception Pass and TransTrackr</a> shipped under Glass Finch.</span></li>
+    <li data-d="2026-12-20" data-lane="The state" data-when="December 2026"><b>The indictment</b> <span>A 9,418-word indictment of the department, sent by thumb to 369 inboxes. <a href="/email">The dashboard has every send.</a></span></li>
+    <li data-d="2026-12-23" data-lane="The state" data-when="Wednesday, December 23rd, 2026"><b>No judge, no meeting</b> <span><a href="/receipts/sources/2026-12-23-meeting-declined.html">We decline a meeting with no judge in it</a> and ask for a hearing that has one.</span></li>
+    <li data-d="2026-12-26" data-lane="Making" data-when="Saturday, December 26th, 2026"><b>The announcement</b> <span><a href="#vote">A write-in for President</a>, and <a href="#authority">Jesus reincarnated, with the math attached</a>.</span></li>
+  </ol>
+  <p class="key"><span>Prologue, 1692: an ancestor testifies against Rebecca Nurse at Salem. The <a href="https://salem.lib.virginia.edu/n94.html">court record</a> is online, and <a href="#ledger">the ledger</a> is in the story.</span></p>
+</figure>
   <details class="bio">
     <summary>The whole story of my life, unsoftened, with sources</summary>
     <div class="bio-body">
@@ -869,6 +922,32 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
           links:r.map(function(d){return{source:root,target:d.name,value:d.value}})}]};
     }
   };
+  build.timeline=function(f){
+    var lanes=f.dataset.lanes.split('|'),cols=[C.lip,C.lime,C.kelp,C.gold,C.sequin];
+    f.cols=cols;f.lanes=lanes;
+    var ev=[].map.call(f.querySelectorAll('.tl li'),function(li){var k=lanes.indexOf(li.dataset.lane);return{value:[k,li.dataset.d],itemStyle:{color:cols[k]}}});
+    return{grid:{left:44,right:10,top:34,bottom:8},
+      tooltip:Object.assign(tip(),{formatter:function(a){var li=f.querySelectorAll('.tl li')[a.dataIndex];return'<b>'+li.querySelector('b').textContent+'</b><br>'+li.dataset.when}}),
+      xAxis:{type:'category',data:lanes,position:'top',axisLine:{show:false},axisTick:{show:false},axisLabel:{color:C.skin,fontFamily:font,fontWeight:700,fontSize:12,interval:0},splitLine:{show:true,lineStyle:{color:'rgba(255,255,255,.07)'}}},
+      yAxis:{type:'time',inverse:true,min:f.dataset.from,max:f.dataset.to,axisLabel:{color:C.haze,fontFamily:font,formatter:'{yyyy}'},splitLine:{lineStyle:{color:'rgba(255,255,255,.08)'}}},
+      series:[{type:'scatter',symbolSize:16,data:ev,itemStyle:{borderColor:C.deep,borderWidth:2},emphasis:{scale:1.7,itemStyle:{borderColor:C.skin,borderWidth:3}}}]};
+  };
+  function walk(f,c){
+    var lis=f.querySelectorAll('.tl li'),panel=f.querySelector('.tl-panel'),zoom=f.querySelector('[data-tl="range"]'),cur=0,near=false;
+    function range(on){near=on;zoom.setAttribute('aria-pressed',on?'true':'false');zoom.textContent=on?'Show all forty years':'Zoom to 2019 on';c.setOption({yAxis:{min:on?f.dataset.close:f.dataset.from}})}
+    function show(i){
+      cur=(i+lis.length)%lis.length;var li=lis[cur];
+      if(near&&li.dataset.d<f.dataset.close)range(false);
+      panel.style.setProperty('--pc',f.cols[f.lanes.indexOf(li.dataset.lane)]);
+      panel.innerHTML='<p class="when">'+li.dataset.when+' &middot; '+(cur+1)+' of '+lis.length+'</p>'+li.innerHTML;
+      c.setOption({series:[{symbolSize:function(v,a){return a.dataIndex===cur?28:15}}]});
+    }
+    c.on('click',function(a){show(a.dataIndex)});
+    f.querySelector('[data-tl="prev"]').addEventListener('click',function(){show(cur-1)});
+    f.querySelector('[data-tl="next"]').addEventListener('click',function(){show(cur+1)});
+    zoom.addEventListener('click',function(){range(!near);show(cur)});
+    show(0);
+  }
   function draw(f){
     if(f.chartDone||!lib)return;var el=f.querySelector('.plot');
     f.classList.add('viz-on');
@@ -877,6 +956,7 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
     var c=lib.init(el,null,{renderer:'svg'}),o=build[f.dataset.chart](f);
     o.animation=!still;o.animationDuration=900;o.textStyle={fontFamily:font};
     c.setOption(o);live.push(c);
+    if(f.dataset.chart==='timeline')walk(f,c);
     if('ResizeObserver' in window)new ResizeObserver(function(){c.resize()}).observe(el);
   }
   function need(f){

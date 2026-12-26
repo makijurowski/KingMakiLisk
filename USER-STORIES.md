@@ -164,3 +164,4 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Numbers that have a shape get drawn: the eight layers, where the followers live, where the words went.
 - The charts are real charts and no two are the same kind: a waterfall for the odds, a flow for the mail, a treemap for the words, a ring for the followers. With scripts off, the same numbers show as plain bars.
 - The jump bar holds nine doors, not eighteen.
+- About opens with a timeline a thumb can walk: forty years, five lanes, 29 stops, each with its date and its sources, inside the site and out.
