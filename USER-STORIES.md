@@ -153,3 +153,5 @@ The rule for all of them: nobody should have to scroll past something they did n
 - The Jesus section is short paragraphs. Every mic-drop line stands alone as its own paragraph, in the heading face.
 - The candidate line at the top links straight to the platform. The miracles are the big ones, each linked to its own section, and the resurrection leads.
 - The full legal name is not recited. It appears once, in the platform, in Maki's own words.
+- All 66 superpowers link to the section that backs them up, and no two say the same thing.
+- Work links out to the press: Microsoft, the Garage, Forbes, the House testimony, and the listings under older names.
