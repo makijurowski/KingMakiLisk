@@ -144,3 +144,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 - The proof reads "and here I prove it," never "I will."
 - No em dashes. Her voice: funny first, specific, human. The word fuck is seasoning, not the meal.
 - On /email, the sign-up is the first thing on the page.
+- Pronouns are we/us/our. No page calls Maki "she" or "her," and no page talks about Maki in the third person where "we" will do. Her dictated first-person lines stay as dictated. Other people keep their own pronouns, and quoted mail stays as it was written.
+- The list under the name is 50 words at most, commas only, no periods, no duplicates, in the full rainbow, built from her own identifiers.
+- Bold text and drawer headings cycle through the same rainbow. Body text is one size from top to bottom, and every heading is bigger than the text under it.
+- The Jesus section is as specific about Maki now as it is about him then, and it never calls a miracle small.
