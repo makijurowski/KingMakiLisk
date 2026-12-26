@@ -151,3 +151,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Three emoji on the whole front page, each where it hits: the mic, the receipt, the skull. No more.
 - Yellow is one color of seven, never the default.
 - The Jesus section is short paragraphs. Every mic-drop line stands alone as its own paragraph, in the heading face.
+- The candidate line at the top links straight to the platform. The miracles are the big ones, each linked to its own section, and the resurrection leads.
+- The full legal name is not recited. It appears once, in the platform, in Maki's own words.
+- All 66 superpowers link to the section that backs them up, and no two say the same thing.
+- Work links out to the press: Microsoft, the Garage, Forbes, the House testimony, and the listings under older names.
