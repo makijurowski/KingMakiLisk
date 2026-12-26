@@ -6,14 +6,18 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 ## The order of the page, and why
 
-1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed.
-2. **The words.** The Book of Maki with its lines right under it, then Writing as one section: short stories, then blogs and letters.
-3. **Music.**
-4. **The platform.** Write me in, then the face of the campaign. The pitch comes before the photos.
-5. **The receipts.** What the email account did, in numbers, with the one door to the dashboard. It is linked once on the page.
-6. **The work.** Things I built that you can use (the three help tools first, Starwoven at the top), Code, Work. Nothing is listed twice.
-7. **The Franklin Lisk universe.**
-8. **Find me.** The full rolodex. The one place links are allowed to repeat.
+1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed. The creed is not signed. The signature comes after the proof.
+2. **My authority.** "And this is my fucking authority. I am Jesus reincarnated." The original Jesus, then the thought experiment of what he looks like updated for the modern age, sent to set the record straight and lead us all into heaven, which is the integration of our personal hells. Then her name and her birth, once. Then "and here I prove it," with the 1 of 1 drawer and all 66 superpowers right underneath, and the signature King Maki Lisk.
+3. **What I can do with an email account.** God is a woman and a mother, so the mother's mail comes next: the count, the three doors (dashboard, The Mother on Paper, the source letters) and one line saying where the context for every letter lives.
+4. **The rules.** All of them, and every way she has broken them.
+5. **About.** The whole story, each fact told once.
+6. **The words.** The Book of Maki, then Writing.
+7. **Hotel Deadland, then Music.**
+8. **The work.** Things I built that you can use, Code, Work.
+9. **The platform.** Write me in, the face of the campaign, the reach.
+10. **The Franklin Lisk universe.** Every mention of Frank anywhere on the page links here.
+11. **Find me.** The full rolodex. The one place links are allowed to repeat.
+12. **Footnotes.** The very last thing on the page, numbered from the top, readable, each one written out with its source and context.
 
 ## Friends
 
@@ -22,8 +26,8 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Done when: I can tell it is her in five seconds and reach a contact link in one tap from the jump row.
 
 **The friend who wants to keep up.** As a friend, I want the newest thing first, so that I do not have to ask her what she has been doing.
-- Served by: the book log inside The Book of Maki, Get on my list.
-- Done when: the newest dated entry is in the first section under the creed.
+- Served by: The Book of Maki, Get on my list.
+- Done when: the newest news about the Book is in the first lines of its section.
 
 ## Lovers
 
@@ -103,6 +107,20 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Served by: Things I built that you can use, Code, the repository pills.
 - Done when: Starwoven is the first project, and every project has a live link.
 
+## People who came to check
+
+**The skeptic.** As somebody who read "I am Jesus reincarnated" and came to laugh, I want her to prove it, so that I can decide for myself.
+- Served by: My authority, the 1 of 1 drawer, the 66 superpowers, the footnotes.
+- Done when: the claim says "and here I prove it," the proof opens right under that sentence, and every number in it has a link or a footnote.
+
+**The lawyer, the judge or the caseworker's boss.** As a legal professional handed this link, I want each letter, its date and its context, so that I can check it against the file.
+- Served by: What I can do with an email account, The Mother on Paper and its source notes, the source letters, the footnotes.
+- Done when: every letter named on the page is linked where it is named, every footnote says where the full source is, and every date gives the weekday, the date spelled out and, where there is a time, the local time zone.
+
+**The source checker.** As a reader who clicks the little numbers, I want the footnote to answer the question.
+- Served by: the footnotes at the very bottom.
+- Done when: the notes are numbered in order from the top of the page, are easy to read against the background, and each one is a full sentence or more with a working link.
+
 ## Her kids
 
 **One of the Katet, whenever they come looking.** As her kid, I want to find what she wrote for me.
@@ -119,3 +137,10 @@ The rule for all of them: nobody should have to scroll past something they did n
 - The list sign-up is on every page.
 - 48px tap targets, 16px or bigger type, no sideways scroll at 390px.
 - No em dashes.
+- Footnotes are the last thing on the page, numbered in order from the top. Inline links go where the thing is named; the footnote carries the full source.
+- Every full date reads weekday, month, ordinal day, year, and a timed stamp carries its local time zone: Tuesday, September 23rd, 1986 at 10:43 PM Central Daylight Time.
+- Her birth date and birthplace appear once on the home page. No sentence, number or story is told twice. Nothing is out of order and nothing interrupts the flow.
+- Every mention of Frank links to the Franklin Lisk universe. Frank did not run. He got consumed and they merged.
+- The proof reads "and here I prove it," never "I will."
+- No em dashes. Her voice: funny first, specific, human. The word fuck is seasoning, not the meal.
+- On /email, the sign-up is the first thing on the page.
