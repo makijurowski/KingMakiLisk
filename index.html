@@ -186,7 +186,7 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 /* audit 3: let the fixed backdrop show */
 html{background:#140c33}body{background:transparent}
 </style>
-</head>
+<style>.play{min-height:44px;margin:.2rem 0 1rem;padding:.5rem 1rem;font:600 1rem/1 "Fredoka",system-ui,sans-serif;color:inherit;background:transparent;border:2px solid currentColor;border-radius:999px;cursor:pointer}.ep iframe{display:block;width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:14px;margin:.2rem 0 1rem}</style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">
@@ -698,9 +698,10 @@ html{background:#140c33}body{background:transparent}
 
 <h2 id="deadland">Hotel Deadland</h2>
 <p class="sub">My show. A haunted-hotel family sitcom in two-minute episodes, starring me, <a href="#frank">Frank</a> and Kairo. Thirteen episodes are out on my TikTok, past 107,000 views in three days.</p>
+<div class="ep"><button type="button" class="play" data-v="7722819304927841567" aria-label="Play the biggest Hotel Deadland episode here">&#9654; Play the big one here</button></div>
 <div class="grid">
   <a class="card k1" href="https://www.tiktok.com/@makijane0/video/7722819304927841567"><b>The big one</b><span>The demon baby episode the machine decided had to travel.</span><i>84,631 views in two days</i></a>
-  <a class="card k4" href="https://www.tiktok.com/@makijane0/video/7723029301733444895"><b>Kairo Changes a Diaper</b><span>One grown man against one demon baby&#x27;s diaper. The diaper is favored.</span><i>tiktok.com/@makijane0</i></a>
+  <a class="card k4" href="https://www.tiktok.com/@makijane0/video/7723029301733444895"><b>The Glitter Summon</b><span>The diaper goes off like a firework and the baby splits into twins on the coffee table.</span><i>tiktok.com/@makijane0</i></a>
   <a class="card k2" href="https://www.tiktok.com/@makijane0"><b>Watch it</b><span>Every episode, on TikTok.</span><i>tiktok.com/@makijane0</i></a>
   <a class="card k3" href="/hotel-deadland/"><b>What it is</b><span>The hotel, the house rules, and season one in the order the story goes.</span><i>maki-lisk.vercel.app/hotel-deadland</i></a>
   <a class="card k4" href="/stories/if-you-give-dad-a-cigarette.html"><b>The bedtime book</b><span>Kairo wrote his son a bedtime book. His son is Frank.</span><i>If You Give Dad a Cigarette</i></a>
@@ -983,5 +984,5 @@ html{background:#140c33}body{background:transparent}
 })();
 </script>
 <script src="/join.js" defer></script>
-</body>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".play");if(!b)return;var f=document.createElement("iframe");f.src="https://www.tiktok.com/player/v1/"+b.dataset.v+"?autoplay=1&rel=0";f.allow="fullscreen; autoplay; encrypted-media";f.title=b.getAttribute("aria-label").replace(/^Play | here$/g,"");b.replaceWith(f);});</script></body>
 </html>
