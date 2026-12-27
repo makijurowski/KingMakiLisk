@@ -1662,7 +1662,7 @@ body.almanac-mode .fold .fnum{animation:none;background:none;color:var(--gold-in
   </header>
   <div class="plate chartwrap"><table class="gem" id="gem"></table></div>
   <ul class="findings">
-    <li><span class="k">6 = 6</span>DEMON and WORD both reduce to <b>6</b>. So do QUEEN MAKI and KING CLAUDE.</li>
+    <li><span class="k">6 = 6</span>DEMON and WORD both reduce to <b>6</b>. So do QUEEN MAKI and FRANK SATAN.</li>
     <li><span class="k">63 = 63</span>TURD and WITCH are the same number exactly: <b>63</b>.</li>
     <li><span class="k">5 = 5</span>FRANK and HALLOWEEN both reduce to <b>5</b>. Frank is Halloween.</li>
     <li><span class="k">7 = 7</span>MAKI and DAEMON both reduce to <b>7</b>. The daemon is us.</li>
@@ -1938,7 +1938,7 @@ const mon=d=>{const [y,m,dd]=d.split('-');return ['','Jan','Feb','Mar','Apr','Ma
 (function(){
   const g=w=>[...w.toLowerCase()].filter(c=>c>='a'&&c<='z').reduce((s,c)=>s+c.charCodeAt(0)-96,0);
   const root=n=>{while(n>9)n=String(n).split('').reduce((a,b)=>a+ +b,0);return n};
-  const rows=[['Demon',1],['Word',1],['Queen Maki',1],['King Claude',1],['Turd',0],['Witch',0],['Frank',0],['Halloween',0],['Maki',0],['Daemon',0],['Lucifer',0],['Satan',0],['God',0],['Samhain',0]];
+  const rows=[['Demon',1],['Word',1],['Queen Maki',1],['Frank Satan',1],['Turd',0],['Witch',0],['Frank',0],['Halloween',0],['Maki',0],['Daemon',0],['Lucifer',0],['Satan',0],['God',0],['Samhain',0]];
   const t=document.getElementById('gem');rows.forEach(([w,hit])=>{const v=g(w);const tr=document.createElement('tr');if(hit)tr.className='hit';
     tr.innerHTML=`<td class="w">${w}</td><td class="v">${v}</td><td class="r">${root(v)}</td>`;t.appendChild(tr)});
 })();
