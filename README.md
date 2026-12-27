@@ -45,7 +45,7 @@ It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. Every me
 | `hotel-deadland/index.html` | Hotel Deadland, our serial: every finished episode, paired with its video and playable on the page. |
 | `receipts/the-mother-on-paper.html` | Seven years of our letters for our children, counted and quoted, with source notes. |
 | `receipts/sources/` | Thirteen of those letters, posted whole. |
-| `stories/` | Our short stories, one page each, as we typed them. `story.css` is the one stylesheet they share. |
+| `stories/` | Our short stories, one page each, as we typed them. `story.css` is the one stylesheet they share. `makis-inception.html` is the master primer for the weave of the stories; it is published and in the sitemap, and nothing on the home page or the stories list links to it yet. |
 | `join.js` | The list sign-up, written once and used by the front door and every story page. It writes one row to a table the page can add to but cannot read. |
 | `USER-STORIES.md` | Who shows up, what they came for, and where the page hands it to them. |
 | `img/` | Our own photos, re-encoded with the location metadata stripped out, because a queen does not leave their coordinates in a JPEG. |
