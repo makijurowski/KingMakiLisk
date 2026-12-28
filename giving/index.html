@@ -92,7 +92,54 @@ details.raw{margin:.4rem 0 1.2rem}details.raw>summary{cursor:pointer;min-height:
 .meter i{position:absolute;left:0;top:0;bottom:0;border-radius:11px}.m1{background:var(--lip)}.m2{background:var(--lime)}
 .shares p{margin:0;font-size:1rem}
 @media(min-width:44rem){.vs{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.vsrec{list-style:none;margin:1.2rem 0;padding:0;display:grid;gap:1rem}.vsrec li{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;padding:1rem;border-radius:18px 18px 18px 5px;background:rgba(255,255,255,.05)}.vsrec b{font-family:var(--head);font-weight:800;font-size:1.25rem;color:var(--gold)}.vsrec span{display:block;padding:.2rem 0 .2rem .8rem;border:0;border-left:4px solid var(--lip)}.vsrec .us{border-left-color:var(--lime)}.vsrec .him:before{content:'Elon Musk. ';font-weight:700;color:var(--lip)}.vsrec .us:before{content:'Maki Lisk. ';font-weight:700;color:var(--lime)}.who small{display:block;font-size:.9rem;opacity:.8}@media(min-width:720px){.vsrec li{grid-template-columns:1fr 1fr}.vsrec b{grid-column:1/-1}}</style>
+.vsrec{list-style:none;margin:1.2rem 0;padding:0;display:grid;gap:1rem}.vsrec li{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;padding:1rem;border-radius:18px 18px 18px 5px;background:rgba(255,255,255,.05)}.vsrec b{font-family:var(--head);font-weight:800;font-size:1.25rem;color:var(--gold)}.vsrec span{display:block;padding:.2rem 0 .2rem .8rem;border:0;border-left:4px solid var(--lip)}.vsrec .us{border-left-color:var(--lime)}.vsrec .him:before{content:'Elon Musk. ';font-weight:600;color:var(--lip)}.vsrec .us:before{content:'Maki Lisk. ';font-weight:600;color:var(--lime)}.who small{display:block;font-size:.9rem;opacity:.8}@media(min-width:720px){.vsrec li{grid-template-columns:1fr 1fr}.vsrec b{grid-column:1/-1}}</style>
+<style>
+.rip{border:2px solid var(--sequin);border-radius:22px 22px 22px 5px;box-shadow:6px 6px 0 var(--lit,#33207a);padding:1rem;margin:1.2rem 0;background:rgba(12,7,38,.6)}
+.rip canvas{display:block;width:100%;aspect-ratio:1;max-width:34rem;margin:0 auto;touch-action:manipulation}
+.pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .9rem}
+.pill{min-height:44px;padding:.45rem .9rem;border-radius:999px;border:2px solid var(--rc,var(--kelp));background:transparent;color:var(--skin);font:600 1rem/1 inherit;font-family:inherit;cursor:pointer}
+.pill:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.pill[aria-pressed="true"]{background:var(--rc,var(--kelp));color:#0c0726}
+.rip .stats{margin:1rem 0 0}
+.rip .stats b{font-size:clamp(1.25rem,6vw,1.7rem)}
+.rip .stats li{border-left:5px solid var(--dc,var(--gold))}
+.model{display:grid;gap:.3rem;margin-top:1rem}
+.model label{font-size:1rem}
+.model input{width:100%;min-height:44px;accent-color:var(--lime)}
+.chk{display:flex;gap:.6rem;align-items:center;min-height:44px}.chk input{width:22px;height:22px;min-height:0;accent-color:var(--lip);flex:none}
+.legend{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.3rem;font-size:.98rem}
+.legend li{padding-left:1.3rem;position:relative}.legend li::before{content:'';position:absolute;left:0;top:.35em;width:.8rem;height:.8rem;border-radius:3px;background:var(--dc)}
+.legend li[hidden]{display:none}
+.rip .bars{margin:1rem 0}
+.rip .bt{height:20px;border-radius:10px}
+.said{margin:1rem 0 0;padding:.8rem 1rem;border-left:5px solid var(--ac,var(--lime));background:rgba(255,255,255,.06);border-radius:4px 16px 16px 4px}
+.said h3{margin:0 0 .3rem;color:var(--ac,var(--lime))}
+.said p{margin:0 0 .4rem}.said p:last-child{margin:0}
+.sci{display:grid;gap:.8rem;margin-top:1rem}
+.sci article{border:2px solid var(--c);border-radius:18px 18px 18px 4px;padding:.9rem 1rem;box-shadow:4px 4px 0 var(--c)}
+.sci h3{margin:0 0 .4rem;color:var(--c)}
+.sci p{margin:0 0 .5rem}.sci p:last-child{margin:0}
+.scale{list-style:none;margin:1rem 0;padding:0 0 0 1rem;border-left:3px solid var(--sequin);display:grid;gap:1rem}
+.scale b{display:block;font-family:var(--head);font-weight:800;font-size:1.3rem;color:var(--c)}
+.per{display:grid;gap:1.2rem;margin:1.2rem 0}
+.per figure{margin:0}
+.per svg{display:block;width:100%;height:auto;border-radius:10px}
+.per figcaption{margin-top:.5rem}
+.per figcaption b{font-family:var(--head);font-weight:800;font-size:clamp(1.6rem,8vw,2.4rem);line-height:1;display:block}
+.tape{display:grid;gap:.9rem;margin:1.2rem 0}
+.tape .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.3rem .6rem}
+.tape .row>b{grid-column:1/-1;font-size:.85rem;font-weight:600;color:var(--haze)}
+.tape .c{display:block;padding:.6rem .7rem;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.05);min-width:0;overflow-wrap:anywhere}
+.tape .c strong{display:block;font-family:var(--head);font-weight:800;font-size:1.2rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.tape .c span{display:block;font-size:.85rem;color:var(--haze);margin-top:.2rem}
+.tape .c.h strong{color:var(--haze)}.tape .c.u strong{color:var(--lime)}
+.tape .head .c{background:none;padding:0 .7rem;font-family:var(--head);font-weight:800}.tape .head .h{color:var(--haze)}.tape .head .u{color:var(--lip)}
+.mile{margin:1.4rem 0}
+.mile p{margin:0 0 .3rem}
+.mile .meter{height:30px}
+.mile .tick{display:block;font-size:.95rem;color:var(--haze);margin:0 0 1rem}
+@media(min-width:44rem){.per{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" class="isym" aria-hidden="true" focusable="false"><defs>
@@ -216,7 +263,6 @@ details.raw{margin:.4rem 0 1.2rem}details.raw>summary{cursor:pointer;min-height:
 <input type="range" id="ct" min="1" max="2" step="0.05" value="1.35">
 <label for="cvv">What each dollar becomes: <b id="cvo"></b></label>
 <input type="range" id="cvv" min="2" max="5" step="0.1" value="3.2">
-<input type="checkbox" id="cs" checked hidden>
 </div>
 </div>
 <p class="drop">A family that gets out alive is not half a ripple. Every year they live is downstream of it.</p>
@@ -380,10 +426,8 @@ details.raw{margin:.4rem 0 1.2rem}details.raw>summary{cursor:pointer;min-height:
 
 </details></section>
 <section id="money"><h2>Now the money, which is its own thing</h2>
-<details class="fold"><summary>Open this part</summary>
-
 <p>Everything above is what we made and did, priced at what it is worth. This part is the dollars: $376,163.13 across 1,623 payments with a receipt, and $62,000 more in gifts. It is the smallest part of what we gave, and every cent of it went to somebody else.</p>
-</details></section>
+</section>
 <section id="share"><h2>Measure it against what we made</h2>
 <details class="fold"><summary>Open this part</summary>
 
@@ -553,60 +597,14 @@ details.raw{margin:.4rem 0 1.2rem}details.raw>summary{cursor:pointer;min-height:
 </ul>
 <p>That is the downstream part. Kids who have already given money away with their own names on the letter.</p>
 </details></section>
-<style>
-.rip{border:2px solid var(--sequin);border-radius:22px 22px 22px 5px;box-shadow:6px 6px 0 var(--lit,#33207a);padding:1rem;margin:1.2rem 0;background:rgba(12,7,38,.6)}
-.rip canvas{display:block;width:100%;aspect-ratio:1;max-width:34rem;margin:0 auto;touch-action:manipulation}
-.pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .9rem}
-.pill{min-height:44px;padding:.45rem .9rem;border-radius:999px;border:2px solid var(--rc,var(--kelp));background:transparent;color:var(--skin);font:600 1rem/1 inherit;font-family:inherit;cursor:pointer}
-.pill:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.pill[aria-pressed="true"]{background:var(--rc,var(--kelp));color:#0c0726}
-.rip .stats{margin:1rem 0 0}
-.rip .stats b{font-size:clamp(1.25rem,6vw,1.7rem)}
-.rip .stats li{border-left:5px solid var(--dc,var(--gold))}
-.model{display:grid;gap:.3rem;margin-top:1rem}
-.model label{font-size:1rem}
-.model input{width:100%;min-height:44px;accent-color:var(--lime)}
-.chk{display:flex;gap:.6rem;align-items:center;min-height:44px}.chk input{width:22px;height:22px;min-height:0;accent-color:var(--lip);flex:none}
-.legend{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.3rem;font-size:.98rem}
-.legend li{padding-left:1.3rem;position:relative}.legend li::before{content:'';position:absolute;left:0;top:.35em;width:.8rem;height:.8rem;border-radius:3px;background:var(--dc)}
-.legend li[hidden]{display:none}
-.rip .bars{margin:1rem 0}
-.rip .bt{height:20px;border-radius:10px}
-.said{margin:1rem 0 0;padding:.8rem 1rem;border-left:5px solid var(--ac,var(--lime));background:rgba(255,255,255,.06);border-radius:4px 16px 16px 4px}
-.said h3{margin:0 0 .3rem;color:var(--ac,var(--lime))}
-.said p{margin:0 0 .4rem}.said p:last-child{margin:0}
-.sci{display:grid;gap:.8rem;margin-top:1rem}
-.sci article{border:2px solid var(--c);border-radius:18px 18px 18px 4px;padding:.9rem 1rem;box-shadow:4px 4px 0 var(--c)}
-.sci h3{margin:0 0 .4rem;color:var(--c)}
-.sci p{margin:0 0 .5rem}.sci p:last-child{margin:0}
-.scale{list-style:none;margin:1rem 0;padding:0 0 0 1rem;border-left:3px solid var(--sequin);display:grid;gap:1rem}
-.scale b{display:block;font-family:var(--head);font-weight:800;font-size:1.3rem;color:var(--c)}
-.per{display:grid;gap:1.2rem;margin:1.2rem 0}
-.per figure{margin:0}
-.per svg{display:block;width:100%;height:auto;border-radius:10px}
-.per figcaption{margin-top:.5rem}
-.per figcaption b{font-family:var(--head);font-weight:800;font-size:clamp(1.6rem,8vw,2.4rem);line-height:1;display:block}
-.tape{display:grid;gap:.9rem;margin:1.2rem 0}
-.tape .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.3rem .6rem}
-.tape .row>b{grid-column:1/-1;font-size:.85rem;font-weight:600;color:var(--haze)}
-.tape .c{display:block;padding:.6rem .7rem;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.05);min-width:0;overflow-wrap:anywhere}
-.tape .c strong{display:block;font-family:var(--head);font-weight:800;font-size:1.2rem;line-height:1.15;font-variant-numeric:tabular-nums}
-.tape .c span{display:block;font-size:.85rem;color:var(--haze);margin-top:.2rem}
-.tape .c.h strong{color:var(--haze)}.tape .c.u strong{color:var(--lime)}
-.tape .head .c{background:none;padding:0 .7rem;font-family:var(--head);font-weight:800}.tape .head .h{color:var(--haze)}.tape .head .u{color:var(--lip)}
-.mile{margin:1.4rem 0}
-.mile p{margin:0 0 .3rem}
-.mile .meter{height:30px}
-.mile .tick{display:block;font-size:.95rem;color:var(--haze);margin:0 0 1rem}
-@media(min-width:44rem){.per{grid-template-columns:1fr 1fr}}
-</style>
+
 
 <script>
 (function(){
 var D={"streams": [{"id": "help", "short": "Wages", "hop1": "38 households: nannies, a doula, dog walkers, cleaners, the lawn and snow crew, painters and contractors. Half of it is childcare.", "hop2": "Paid on time through two births, a newborn's heart surgery and a custody war, so the people doing the work never carried the shock.", "hop3": "A paycheck to a working household goes to rent, groceries and school bills in the same town.", "color": "#a78bfa", "amount": "$113,943.14", "n": 38}, {"id": "partners", "short": "Partners", "hop1": "Cash, plane tickets, furniture, and the costs of the websites we built them.", "hop2": "Runway. A way home. A site built in twelve days. Three years of a job search written for somebody else.", "hop3": "Room to make music and get steady, with no lender and no strings.", "color": "#ff6fb5", "amount": "$73,453.84", "n": 5}, {"id": "family", "short": "Family", "hop1": "Our mother, a sister-in-law, child support from our own account, and checks to our father toward the house he bought for our mother.", "hop2": "Bills covered across households, and fourteen flights so a grandmother could see her grandchildren.", "hop3": "Kids and relatives kept whole across family lines that had already split.", "color": "#ffd86b", "amount": "$61,597.34", "n": 18}, {"id": "creators", "short": "Creators", "hop1": "328 payments to people who make things: podcasts, writers, streamers, musicians.", "hop2": "Most of the count is a dollar or five at a time, every month, for years.", "hop3": "Small steady money is what lets an independent artist keep going without a boss.", "color": "#b6f24a", "amount": "$40,648.75", "n": 55}, {"id": "causes", "short": "Causes", "hop1": "6,031 meals, two sponsored girls, school drives, children's hospitals, the schools and teachers we paid to learn from, and the hosting for everything we give away free.", "hop2": "Food delivered in six countries, a PE teacher's equipment, a team's trip to Global Finals.", "hop3": "Fed children learn. Our own children learned to choose where the money goes.", "color": "#5fe3d6", "amount": "$36,351.32", "n": 156}, {"id": "palestine", "short": "Palestine", "hop1": "A family's escape from Gaza, Bisan Owda's fundraising, flood relief.", "hop2": "Passage out and winter survival, sent in a year we earned nothing.", "hop3": "When a family gets out alive, every year after that still happens.", "color": "#ffc2d9", "amount": "$22,459.52", "n": 7}, {"id": "people", "short": "Friends", "hop1": "Friends and people who asked, starting with $5 and $25 to strangers' fundraisers while we were on public assistance.", "hop2": "The gap closed on the day it opened, with no application and no committee.", "hop3": "One covered week keeps a bad month from turning into an eviction.", "color": "#ff9e6b", "amount": "$25,523.56", "n": 22}], "extra": [{"id": "code", "short": "The code", "color": "#a78bfa", "amount": "about $127,429,000", "hop1": "372,679 lines in 46 public repositories, open for anyone to read, copy and run.", "hop2": "A seizure alarm for children, a civil-rights vault, a tracker across 51 jurisdictions, a way to reach five oracles at once.", "hop3": "A person handed working code can go on to protect somebody else, and the code is still there for the next one."}, {"id": "human", "short": "Work for people", "color": "#5fe3d6", "amount": "about $16,150,000", "hop1": "Twenty years of advocacy, therapy and crisis holding, consulting, research, peer counseling and tech help, for people who could not pay.", "hop2": "A coworker promoted, a mother talked through the night, a teenager mentored, a stranger's box of diapers.", "hop3": "People who were held learn how to hold. That is how it travels."}, {"id": "writing", "short": "The writing", "color": "#ffd86b", "amount": "about $512,000", "hop1": "738,906 words in the Book and twelve stories, published first and under our own name.", "hop2": "A reader who sees their own house in ours.", "hop3": "A record nobody else would keep, kept where nobody can edit it."}, {"id": "time", "short": "The legal work", "color": "#ff6fb5", "amount": "about $488,000", "hop1": "1,148 hours across three cases, with no bar card.", "hop2": "A court file nobody else would build.", "hop3": "A finished court file can go on to protect the next family."}], "seedusd": 145017163, "engines": [{"name": "Free code, epilepsy tech and legal work", "color": "#5fe3d6", "seed": 4200, "damp": 1}, {"name": "Holding the room: 50,000 mothers, the autism streams", "color": "#a78bfa", "seed": 14000, "damp": 0.75}, {"name": "Money, payroll, Gaza and meals", "color": "#ffd86b", "seed": 1500, "damp": 1}, {"name": "The open record: 1.3 million views, 460 inboxes", "color": "#ff6fb5", "seed": 85000, "damp": 0.65, "sig": true}], "all": {"short": "All of it", "color": "#b6f24a", "amount": "about $145,017,163", "hop1": "About $144,579,000 of work, most of it code open to anyone, and $438,163 in money across 1,623 payments with a receipt and $62,000 more in gifts.", "hop2": "The work went to strangers and to humanity. 84% of the money landed straight in a named person's hands.", "hop3": "What is given keeps moving. That is the whole design."}};
 var cv=document.getElementById("ripcv");if(!cv||!cv.getContext)return;
 var ctx=cv.getContext("2d"),still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,raf=0,t0=0,L=null;
-var rI=document.getElementById("cr"),tI=document.getElementById("ct"),vI=document.getElementById("cvv"),sI=document.getElementById("cs"),bars=document.getElementById("cbars");
+var rI=document.getElementById("cr"),tI=document.getElementById("ct"),vI=document.getElementById("cvv"),bars=document.getElementById("cbars");
 function f(n){return Math.round(n).toLocaleString("en-US")}
 function fm(n){return n>=1e6?"$"+(n/1e6).toFixed(2)+" million":"$"+f(n)}
 function calc(){
@@ -648,8 +646,8 @@ function play(){cancelAnimationFrame(raf);if(still){draw(1);return}t0=0;
 function size(){var w=Math.round(cv.clientWidth*(window.devicePixelRatio||1));if(w&&cv.width!==w){cv.width=w;cv.height=w}}
 function refresh(){size();calc();play()}
 function quiet(){size();calc();cancelAnimationFrame(raf);draw(1)}
-[rI,tI,vI].forEach(function(el){el.addEventListener("input",quiet)});sI.addEventListener("change",refresh);
-document.querySelectorAll("[data-pre]").forEach(function(b){b.addEventListener("click",function(){var a=b.getAttribute("data-pre").split(",");rI.value=a[0];tI.value=a[1];vI.value=a[2];sI.checked=a[3]==="1";
+[rI,tI,vI].forEach(function(el){el.addEventListener("input",quiet)});
+document.querySelectorAll("[data-pre]").forEach(function(b){b.addEventListener("click",function(){var a=b.getAttribute("data-pre").split(",");rI.value=a[0];tI.value=a[1];vI.value=a[2];
  document.querySelectorAll("[data-pre]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});refresh()})});
 cv.addEventListener("click",play);cv.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();play()}});
 var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(quiet,150)});
@@ -710,7 +708,7 @@ if("IntersectionObserver" in window){var seen=false;size();calc();draw(still?1:0
 <div class="meter" role="img" aria-label="His: seven inches of a mile"><i class="m1" style="width:2px"></i></div>
 <span class="tick">He gave seven inches.</span>
 </div>
-<p class="fine">Ours is mostly work, priced the way this page prices it. His is money. We are setting them side by side on purpose, and saying so.</p>
+<p class="fine">Ours is mostly work, priced the way this page prices it. His is money.</p>
 
 <div class="vs">
 <div class="col him"><h3>Elon Musk, the stingy bitch</h3>
