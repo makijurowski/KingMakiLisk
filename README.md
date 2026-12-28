@@ -60,7 +60,7 @@ It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. There is
 | `frank/index.html` | Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him. |
 | `dick-ai/index.html` | Dick AI 2052: a comic campaign page. A typewriter runs for President on thirteen planks and seven rules, inspired by our son Kai, and loses to Maki. |
 | `receipts/the-mother-on-paper.html` | Seven years of our letters for our children, counted and quoted, with source notes. |
-| `receipts/sources/` | Thirteen of those letters, posted whole. |
+| `receipts/sources/` | Fifteen letters, posted whole: thirteen of those, the math email, and the Cash App answer with its 42 emails. |
 | `stories/` | Our short stories, one page each, as we typed them. `story.css` is the one stylesheet they share. `makis-inception.html` is the master primer for the weave of the stories; it is published, in the sitemap, and first on both the home page story shelf and the stories list. |
 | `join.js` | The list sign-up, written once and used by every page. It writes one row to a table the page can add to but cannot read. |
 | `USER-STORIES.md` | Who shows up, what they came for, where the page hands it to them, and which test holds us to it. |
