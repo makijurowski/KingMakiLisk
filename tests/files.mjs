@@ -131,6 +131,16 @@ function readCsv(text) {
   return rows.filter((r) => r.length > 1);
 }
 
+function inWords(n) {
+  const small = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+  const tens = "twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+  if (n < 20) return small[n];
+  if (n < 100) return tens[Math.floor(n / 10) - 2] + (n % 10 ? `-${small[n % 10]}` : "");
+  const [size, name] = n < 1000 ? [100, "hundred"] : [1000, "thousand"];
+  const rest = n % size;
+  return `${inWords(Math.floor(n / size))} ${name}${rest ? (rest < 100 ? " and " : " ") + inWords(rest) : ""}`;
+}
+
 function checkNumbers() {
   const giving = pages.get("giving/index.html"), home = pages.get("index.html"), email = pages.get("email/index.html");
   const start = giving.indexOf('"wheel":') + 8;
@@ -155,6 +165,16 @@ function checkNumbers() {
   const said = { 16: "sixteen", 17: "seventeen", 18: "eighteen", 19: "nineteen", 20: "twenty" }[letters];
   const mother = readFileSync(join(ROOT, "receipts/the-mother-on-paper.html"), "utf8");
   if (!said || !mother.includes(`All ${said} source letters`)) fail("receipts/the-mother-on-paper.html", `does not say there are ${letters} source letters`);
+
+  // The Trickster spells out how many letters went after Frank. The dashboard keeps that count.
+  const data = email.match(/^const DATA = (\{.*\});?$/m)?.[1];
+  if (!data) fail("email/index.html", "no longer has its chart data on one line, so The Trickster's count cannot be checked");
+  else {
+    const quiet = JSON.parse(data).franks.filter(([name]) => name.startsWith("a quiet Frank")).reduce((sum, [, n]) => sum + n, 0);
+    const letters = `${inWords(quiet)} letters went after it`;
+    if (!quiet) fail("email/index.html", "counts no letters to the quiet Franks");
+    if (!pages.get("stories/the-trickster.html").includes(letters)) fail("stories/the-trickster.html", `should say "${letters}"`);
+  }
 
   const emails = home.match(/([\d,]+) counted emails/)?.[1];
   if (!emails) fail("index.html", "no longer states the counted emails, so this check needs a new sentence to read");
