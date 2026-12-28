@@ -1,5 +1,6 @@
-// The list sign-up. One copy, used by the front door and every story page.
+// The list sign-up. One copy, used by every page.
 // The form says where it lives with data-source, so the list knows which door you used.
+// The dashboard also asks for a name and a ticked box. A form without them skips both.
 (function(){
   var URL_="https://qgyxffmvtnjgwdnrpvaz.supabase.co/rest/v1/maki_email_list";
   var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFneXhmZm12dG5qZ3dkbnJwdmF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0NTgyMzYsImV4cCI6MjA3MzAzNDIzNn0.2qfHYdLZq-MfgcMEZD7bJLuF8ofMvCue3loAVvXFS4U";
@@ -11,9 +12,12 @@
     e.preventDefault();
     var email=form.email.value.trim().toLowerCase();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){out.textContent="That is not an email address. Try one with an @ in it.";form.email.focus();return;}
+    if(form.oath&&!form.oath.checked){out.textContent="Tick the box. You have to say it out loud.";form.oath.focus();return;}
+    var row={email:email,agreed_never_leaving:true,source:form.getAttribute("data-source")||"maki-lisk"},name=form.elements.namedItem("name");
+    if(name&&name.value.trim())row.name=name.value.trim();
     go.disabled=true;out.textContent="Adding you...";
     fetch(URL_,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
-      body:JSON.stringify({email:email,agreed_never_leaving:true,source:form.getAttribute("data-source")||"maki-lisk"})})
+      body:JSON.stringify(row)})
     .then(function(r){
       if(r.status===201||r.status===409){form.reset();out.textContent="You are on it. Forever. Welcome to the full room.";}
       else{out.textContent="The list did not take that just now, so you are not on it yet. Try again in a minute.";}

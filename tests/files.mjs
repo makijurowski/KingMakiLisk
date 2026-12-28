@@ -1,0 +1,174 @@
+// Reads every page as a file and fails on anything broken. No dependencies, because
+// Vercel runs this before each deployment: if it fails, the last good site stays up.
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { join, posix } from "node:path";
+import { fileURLToPath } from "node:url";
+import { FOOTER, MARKED } from "../scripts/footer.mjs";
+
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const SITE = "https://maki-lisk.vercel.app";
+const SKIP = new Set(["node_modules", ".git", ".github", ".vercel", "tests", "scripts", "test-results", "playwright-report"]);
+// Letters and stories copied exactly as they were written keep the punctuation they had.
+const VERBATIM = [/^receipts\/sources\//, /^stories\/the-way-things-are\.html$/, /^stories\/unrequited\.html$/];
+const VOID = new Set("area base br col embed hr img input link meta source track wbr path circle rect line use stop polyline polygon ellipse".split(" "));
+// HTML lets these close by themselves, so a missing end tag is not a mistake.
+const OPTIONAL = new Set("p li dt dd td th tr tbody thead tfoot option colgroup html head body".split(" "));
+
+const problems = [];
+const fail = (file, message) => problems.push(`${file}: ${message}`);
+
+function walk(dir = "") {
+  return readdirSync(join(ROOT, dir)).flatMap((name) => {
+    if (SKIP.has(name)) return [];
+    const path = posix.join(dir, name);
+    return statSync(join(ROOT, path)).isDirectory() ? walk(path) : [path];
+  });
+}
+
+const files = walk();
+const pages = new Map(files.filter((f) => f.endsWith(".html")).map((f) => [f, readFileSync(join(ROOT, f), "utf8")]));
+const withoutCode = (html) => html.replace(/<!--[\s\S]*?-->/g, "").replace(/(<(script|style)\b[^>]*>)[\s\S]*?(<\/\2>)/gi, "$1$3");
+const idsOf = (html) => [...html.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/gi)].map((m) => m[1]);
+const ids = new Map([...pages].map(([f, html]) => [f, new Set(idsOf(withoutCode(html)))]));
+const addressOf = (file) => `${SITE}/${file.replace(/(^|\/)index\.html$/, "$1")}`;
+
+function checkTags(file, html) {
+  const open = [];
+  for (const [, slash, rawName, rest] of html.matchAll(/<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/g)) {
+    const name = rawName.toLowerCase();
+    if (OPTIONAL.has(name)) continue;
+    if (!slash) {
+      if (!VOID.has(name) && !rest.endsWith("/")) open.push([name, rest.trim().slice(0, 60)]);
+      continue;
+    }
+    if (VOID.has(name)) continue;
+    const last = open.pop();
+    if (!last || last[0] !== name) {
+      fail(file, `</${name}> closes ${last ? `<${last[0]} ${last[1]}>` : "nothing"}. A tag above it is missing or doubled.`);
+      return;
+    }
+  }
+  if (open.length) fail(file, `<${open.at(-1)[0]} ${open.at(-1)[1]}> is never closed`);
+}
+
+function resolve(file, href) {
+  const url = new URL(href, `${SITE}/${file}`);
+  if (url.origin !== SITE) return null;
+  let path = decodeURIComponent(url.pathname).slice(1);
+  if (path === "" || path.endsWith("/")) path += "index.html";
+  else if (existsSync(join(ROOT, path)) && statSync(join(ROOT, path)).isDirectory()) path += "/index.html";
+  return { path, hash: decodeURIComponent(url.hash.slice(1)) };
+}
+
+function checkPage(file, source) {
+  const html = withoutCode(source);
+  checkTags(file, html);
+
+  const seen = new Set();
+  for (const id of idsOf(html)) seen.has(id) ? fail(file, `id "${id}" is used twice`) : seen.add(id);
+
+  const h1 = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1 !== 1) fail(file, `has ${h1} main headings, needs exactly 1`);
+  if (!/<html[^>]*\slang="/.test(html)) fail(file, "does not say what language it is in");
+  if (!/<title>[^<]+<\/title>/.test(html)) fail(file, "has no title");
+  if (!/<meta name="description" content="[^"]+/.test(html)) fail(file, "has no description for search and link previews");
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical !== addressOf(file)) fail(file, `canonical address is ${canonical}, should be ${addressOf(file)}`);
+
+  for (const [, , href] of html.matchAll(/\s(href|src)="([^"]*)"/g)) {
+    if (!href) { fail(file, "has an empty link"); continue; }
+    if (/^(https?:|mailto:|tel:|sms:|data:)/.test(href) && !href.startsWith(SITE)) continue;
+    const target = resolve(file, href.replaceAll("&amp;", "&"));
+    if (!target) continue;
+    if (!existsSync(join(ROOT, target.path))) fail(file, `links to ${href}, which does not exist`);
+    else if (target.hash && ids.has(target.path) && !ids.get(target.path).has(target.hash)) fail(file, `links to ${href}, and there is no such place on that page`);
+  }
+
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+    if (!/\salt="/.test(tag)) fail(file, `picture has no alt text: ${tag.slice(0, 80)}`);
+    if (!/\swidth="/.test(tag) || !/\sheight="/.test(tag)) fail(file, `picture has no size, so the page jumps as it loads: ${tag.slice(0, 80)}`);
+  }
+  for (const [tag] of html.matchAll(/<iframe\b[^>]*>/g)) {
+    if (!/\stitle="/.test(tag)) fail(file, "embedded player has no title");
+    if (!/loading="lazy"/.test(tag)) fail(file, "embedded player loads before anyone scrolls to it");
+  }
+
+  if (!VERBATIM.some((r) => r.test(file)) && /\u2014|&mdash;|&#8212;/.test(html)) fail(file, "has an em dash");
+  // Maki is we, us and our. Frank narrates the Introduction, so his "she" is his.
+  const narrated = html.replace(/<details class="drawer" id="introduction">[\s\S]*?<\/details>/, "").replace(/<(q|blockquote)\b[\s\S]*?<\/\1>/g, "");
+  if (!/^stories\//.test(file) && /\bMaki\b[^.<]*\.\s+(She|Her)\b/.test(narrated)) fail(file, 'calls Maki "she"');
+  if (!/id="join-form"/.test(html)) fail(file, "has no list sign-up");
+  else if (!/<form id="join-form"[^>]*joinReady/.test(html)) fail(file, "sign-up form reloads the page if someone is faster than the script");
+  if (!/src="\/join\.js"/.test(html)) fail(file, "does not use the one sign-up script");
+  if (file !== "index.html" && source.match(MARKED)?.[0] !== FOOTER) fail(file, "footer is missing or out of step. Run npm run footer.");
+
+  for (const [, json] of source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { JSON.parse(json); } catch (e) { fail(file, `structured data does not parse: ${e.message}`); }
+  }
+}
+
+function checkSecrets(file, text) {
+  if (/magicLinkToken|sb_secret_|-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_\w{30,}|\bsk-[\w-]{20,}/.test(text)) fail(file, "looks like it holds a secret");
+  for (const [token] of text.matchAll(/eyJ[\w-]+\.eyJ[\w-]+\.[\w-]+/g)) {
+    const role = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString()).role;
+    if (role !== "anon") fail(file, `holds a "${role}" key. Only the public one belongs in a page.`);
+  }
+}
+
+// Reads quoted commas and line breaks, which a plain split gets wrong.
+function readCsv(text) {
+  const rows = [[""]];
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], row = rows.at(-1);
+    if (quoted) {
+      if (c !== '"') row[row.length - 1] += c;
+      else if (text[i + 1] === '"') { row[row.length - 1] += '"'; i++; }
+      else quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") row.push("");
+    else if (c === "\n") rows.push([""]);
+    else if (c !== "\r") row[row.length - 1] += c;
+  }
+  return rows.filter((r) => r.length > 1);
+}
+
+function checkNumbers() {
+  const giving = pages.get("giving/index.html"), home = pages.get("index.html"), email = pages.get("email/index.html");
+  const start = giving.indexOf('"wheel":') + 8;
+  const wheel = JSON.parse(giving.slice(start, giving.indexOf(',"wheat"', start)));
+  const total = wheel.reduce((sum, slice) => sum + slice.value, 0);
+  const printed = Number(giving.match(/<p class="hero"><b>[^$]*\$([\d,]+)/)[1].replaceAll(",", ""));
+  if (total !== printed) fail("giving/index.html", `the wheel adds to ${total}, the headline says ${printed}`);
+  const money = `$${printed.toLocaleString("en-US")}`;
+  if (!home.includes(money)) fail("index.html", `does not carry the giving page's total, ${money}`);
+
+  const [head, ...rows] = readCsv(readFileSync(join(ROOT, "giving/ledger.csv"), "utf8"));
+  const amount = head.indexOf("amount"), date = head.indexOf("date");
+  for (const r of rows) {
+    if (r.length !== head.length) fail("giving/ledger.csv", `row dated ${r[date]} has ${r.length} columns, needs ${head.length}`);
+    else if (!Number.isFinite(Number(r[amount])) || r[amount] === "") fail("giving/ledger.csv", `row dated ${r[date]} has no amount`);
+  }
+
+  const emails = home.match(/([\d,]+) counted emails/)?.[1];
+  if (!emails) fail("index.html", "no longer states the counted emails, so this check needs a new sentence to read");
+  else if (!email.includes(emails)) fail("email/index.html", `does not carry the home page's email count, ${emails}`);
+}
+
+function checkSitemap() {
+  const listed = new Set([...readFileSync(join(ROOT, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  const real = new Set([...pages.keys()].map(addressOf));
+  for (const a of real) if (!listed.has(a)) fail("sitemap.xml", `is missing ${a}`);
+  for (const a of listed) if (!real.has(a)) fail("sitemap.xml", `lists ${a}, which does not exist`);
+}
+
+for (const [file, html] of pages) checkPage(file, html);
+for (const file of files.filter((f) => /\.(html|js|mjs|json|md|css|csv|txt|xml)$/.test(f))) checkSecrets(file, readFileSync(join(ROOT, file), "utf8"));
+checkNumbers();
+checkSitemap();
+
+if (problems.length) {
+  console.error(`${problems.length} broken:\n` + problems.map((p) => `  ${p}`).join("\n"));
+  process.exit(1);
+}
+console.log(`${pages.size} pages read. Nothing broken.`);

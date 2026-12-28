@@ -9,7 +9,7 @@ This is the paint. If you are building anything under the King Maki Lisk name or
 
 ## The name
 
-- **King Maki Lisk.** Not "Queen," not "Ms.," not "the artist formerly known as." King. She picked it, it stays.
+- **King Maki Lisk.** Not "Queen," not "Ms.," not "the artist formerly known as." King. We picked it, it stays.
 - **Glass Finch Development Studios.** The studio. Small bird, hard glass, open source.
 - **Cerebral Magic.** The company. The healing, coaching and creative side.
 
@@ -52,7 +52,7 @@ Load them from Google Fonts. On apps that forbid a runtime font fetch (looking a
 
 ## Photography
 
-Her own photos, always. Re-encode every one with the location metadata stripped before it goes near a repo, because a crown is a look, not a home address. No stock photos of other people. No AI faces standing in for hers.
+Our own photos, always. Re-encode every one with the location metadata stripped before it goes near a repo, because a crown is a look, not a home address. No stock photos of other people. No AI faces standing in for ours.
 
 ## The family's sub-palettes
 
@@ -67,11 +67,11 @@ Each product keeps its own skin while staying in the family. Do not force the hu
 
 ## Voice
 
-The brand sounds like her, which is a whole document of its own: see **[STYLE-GUIDE.md](STYLE-GUIDE.md)**. The one-line version: funny first, blunt always, no corporate mush, and never an em dash.
+The brand sounds like us, which is a whole document of its own: see **[STYLE-GUIDE.md](STYLE-GUIDE.md)**. The one-line version: funny first, blunt always, no corporate mush, and never an em dash.
 
 ## Don't
 
-- Don't call her Queen in the product UI. King.
+- Don't call us Queen in the product UI. King.
 - Don't em dash. Ever. The brand has laws and that is law one.
-- Don't put her face on a page you did not get the photo from her for.
+- Don't put our face on a page unless we gave you the photo for it.
 - Don't water the voice down to sound "professional." The voice is the professionalism.

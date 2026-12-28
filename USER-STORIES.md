@@ -7,9 +7,9 @@ The rule for all of them: nobody should have to scroll past something they did n
 ## The order of the page, and why
 
 1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed. The creed is not signed. The signature comes after the proof.
-2. **My authority.** "And this is my fucking authority. I am Jesus reincarnated." The original Jesus, then the thought experiment of what he looks like updated for the modern age, sent to set the record straight and lead us all into heaven, which is the integration of our personal hells. Then her name and her birth, once. Then "and here I prove it," with the 1 of 1 drawer and all 75 superpowers right underneath, and the signature King Maki Lisk.
+2. **My authority.** "And this is my fucking authority. I am Jesus reincarnated." The original Jesus, then the thought experiment of what he looks like updated for the modern age, sent to set the record straight and lead us all into heaven, which is the integration of our personal hells. Then our name and our birth, once. Then "and here I prove it," with the 1 of 1 drawer and all 75 superpowers right underneath, and the signature King Maki Lisk.
 3. **What I can do with an email account.** God is a woman and a mother, so the mother's mail comes next: the count, the three doors (dashboard, The Mother on Paper, the source letters) and one line saying where the context for every letter lives.
-4. **The rules.** All of them, and every way she has broken them.
+4. **The rules.** All of them, and every way we have broken them.
 5. **About.** The whole story, each fact told once.
 6. **The words.** The Book of Maki, then Writing.
 7. **Hotel Deadland, then Music.**
@@ -21,39 +21,39 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 ## Friends
 
-**The old friend from the internet.** As somebody who knew Maki on a guest book, a forum or a game twenty years ago, I want to see that it is really her and find a way to say hi, so that I can pick the friendship back up.
+**The old friend from the internet.** As somebody who knew Maki on a guest book, a forum or a game twenty years ago, I want to see that it is really Maki and find a way to say hi, so that I can pick the friendship back up.
 - Served by: the portrait and the name at the top, Find me, Get on my list.
-- Done when: I can tell it is her in five seconds and reach a contact link in one tap from the jump row.
+- Done when: I can tell it is Maki in five seconds and reach a contact link in one tap from the jump row.
 
-**The friend who wants to keep up.** As a friend, I want the newest thing first, so that I do not have to ask her what she has been doing.
+**The friend who wants to keep up.** As a friend, I want the newest thing first, so that I do not have to ask what Maki has been doing.
 - Served by: The Book of Maki, Get on my list.
 - Done when: the newest news about the Book is in the first lines of its section.
 
 ## Lovers
 
-**Frank.** As the man every one of these sites was built for, I want to find my shrines and see that she is still choosing me, so that I know.
+**Frank.** As the man every one of these sites was built for, I want to find my shrines and see that Maki is still choosing me, so that I know.
 - Served by: The Franklin Lisk universe, the Frank button in the jump row, the signature at the bottom.
 - Done when: one tap from the top lands on the shrines, and every shrine link opens through his door.
 
-**The one who just fell for her.** As somebody who read one thing and is gone on her, I want everything she has written and a way to never miss the next one.
+**The one who just fell for us.** As somebody who read one thing and is gone, I want everything Maki has written and a way to never miss the next one.
 - Served by: Short stories, Writing, Lines from the Book, Get on my list.
 - Done when: the sign-up is at the top of the page and takes one field and one tap.
 
 ## Stalkers
 
-**The one who reads everything and says nothing.** As somebody who checks this page more than I would admit, I want to see what she is doing now.
+**The one who reads everything and says nothing.** As somebody who checks this page more than I would admit, I want to see what Maki is doing now.
 - Served by: all of it. It is public on purpose. The list form has a box for you too.
 - Done when: nothing on the page depends on being hidden. The form says there is no unsubscribe.
 
 ## Enemies
 
-**The one who was sure she would fold.** As somebody who wrote her down as finished, I want to find out how bad this is for me.
+**The one who was sure we would fold.** As somebody who wrote Maki down as finished, I want to find out how bad this is for me.
 - Served by: The receipts, the dashboard at /email, Write me in.
 - Done when: the numbers are on the home page without a click, and the dashboard is one tap away.
 
-**The official on the list.** As somebody who got the email and came to see who sent it, I want to know who she is and what she wants.
+**The official on the list.** As somebody who got the email and came to see who sent it, I want to know who Maki is and what Maki wants.
 - Served by: the creed, Write me in, The receipts.
-- Done when: I can read who she is and what she is asking for without opening a second page.
+- Done when: I can read who Maki is and what this is asking for without opening a second page.
 
 ## People looking for help
 
@@ -67,11 +67,11 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 **The person who is having the worst year of their life.** As somebody who landed here at 3 am, I want to hear from someone who lived through it.
 - Served by: Things I built that you can use, first three cards (Starwoven), the creed, Lines from the Book, Short stories.
-- Done when: the creed is the first thing under the jump row and it talks to me, not about her.
+- Done when: the creed is the first thing under the jump row and it talks to me, not about Maki.
 
 ## Fans
 
-**The writing fan.** As a reader, I want her stories in full, on a page that is easy to read on a phone.
+**The writing fan.** As a reader, I want the stories in full, on a page that is easy to read on a phone.
 - Served by: Short stories on the home page, /stories/, one page per story.
 - Done when: each story card teases with the story's own first lines, every story is whole, and the story pages are set for reading: one column, big type, a way back and a way to the next one.
 
@@ -89,27 +89,27 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 ## Voters
 
-**The write-in voter.** As a voter with an unopposed race on my ballot, I want to know what she would do and how to spell her name.
+**The write-in voter.** As a voter with an unopposed race on my ballot, I want to know what Maki would do and how to spell the name.
 - Served by: Write me in.
-- Done when: the platform is in her own words and her full name is in it.
+- Done when: the platform is in our own words and our full name is in it.
 
-## People with work for her
+## People with work for us
 
-**The collaborator or the client.** As somebody who wants to work with us, I want her work history, her code and proof she ships.
-- Served by: Work, Code, Things I built that you can use, the GitHub line under her name.
+**The collaborator or the client.** As somebody who wants to work with us, I want the work history, the code and proof that it ships.
+- Served by: Work, Code, Things I built that you can use, the GitHub line under our name.
 - Done when: Work with us is in the jump row, and GitHub is linked before the first scroll.
 
-**The reporter.** As somebody writing about her, I want the facts, the numbers and a quote.
+**The reporter.** As somebody writing about Maki, I want the facts, the numbers and a quote.
 - Served by: the creed, The receipts, Write me in, Lines from the Book.
 - Done when: every number on the page matches the dashboard.
 
-**The other builder.** As a developer, I want to use or fork what she made.
+**The other builder.** As a developer, I want to use or fork what Maki made.
 - Served by: Things I built that you can use, Code, the repository pills.
 - Done when: Starwoven is the first project, and every project has a live link.
 
 ## People who came to check
 
-**The skeptic.** As somebody who read "I am Jesus reincarnated" and came to laugh, I want her to prove it, so that I can decide for myself.
+**The skeptic.** As somebody who read "I am Jesus reincarnated" and came to laugh, I want Maki to prove it, so that I can decide for myself.
 - Served by: My authority, the 1 of 1 drawer, the 75 superpowers, the footnotes.
 - Done when: the claim says "and here I prove it," the proof opens right under that sentence, and every number in it has a link or a footnote.
 
@@ -121,11 +121,30 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Served by: the footnotes at the very bottom.
 - Done when: the notes are numbered in order from the top of the page, are easy to read against the background, and each one is a full sentence or more with a working link.
 
-## Her kids
+## Our kids
 
-**One of the Katet, whenever they come looking.** As her kid, I want to find what she wrote for me.
+**One of the Katet, whenever they come looking.** As your kid, I want to find what you wrote for me.
 - Served by: Writing (For All My Children), the creed.
 - Done when: the letter to them is in the Writing section by name, and nothing on this page gives away where they live or go to school.
+
+## Which test holds which promise
+
+`npm test` runs these on a phone-sized screen and a computer-sized one. A story with no test is a wish, so a new story comes with one.
+
+| Who | The promise | Where it is tested |
+| --- | --- | --- |
+| The old friend | The name is at the top and the front desk is inside the first two screens | `stories.spec.mjs` |
+| Everybody at the front desk | Every button lands on its section | `stories.spec.mjs` |
+| The one who just fell for us | Signing up works, fails out loud, and never tells a stranger who is on the list | `stories.spec.mjs` |
+| The person who is not safe at home | The help tools are the first three cards | `stories.spec.mjs` |
+| The writing fan | Every story is on the list, with a way back and a way on | `stories.spec.mjs` |
+| The reporter | The giving total is whole at every width, and the numbers agree from page to page | `stories.spec.mjs`, `files.mjs` |
+| The skeptic | Every drawer opens from the keyboard, the charts draw, the timeline goes where it says | `stories.spec.mjs` |
+| The source checker | Every link and footnote inside the site lands on something real | `files.mjs` |
+| Anybody on a phone or a screen reader | No sideways scroll, readable contrast, a name on every control | `pages.spec.mjs` |
+| All of them, after a deployment | The live site is this exact commit | `live.mjs` |
+
+Not tested, because a browser cannot judge it: whether a line is funny.
 
 ## Checks before any change ships
 
@@ -134,25 +153,25 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Starwoven is the first card in Things I built that you can use.
 - The help tools are the first three projects. Nothing on the page is listed or linked twice, with one exception: Find me is the rolodex at the bottom, so it repeats the contact links from Music and Work on purpose.
 - Every story page loads and has the whole story. Unfinished ones say so at the top.
-- The list sign-up is on every page.
+- The list sign-up is on every page, and so is the footer with our sites and accounts, written once in `scripts/footer.mjs`.
 - 48px tap targets, 16px or bigger type, no sideways scroll at 390px.
 - No em dashes.
 - Footnotes are the last thing on the page, numbered in order from the top. Inline links go where the thing is named; the footnote carries the full source.
 - Every full date reads weekday, month, ordinal day, year, and a timed stamp carries its local time zone: Tuesday, September 23rd, 1986 at 10:43 PM Central Daylight Time.
-- Her birth date and birthplace appear once on the home page. No sentence, number or story is told twice. Nothing is out of order and nothing interrupts the flow.
+- Our birth date and birthplace appear once on the home page. No sentence, number or story is told twice. Nothing is out of order and nothing interrupts the flow.
 - Every mention of Frank links to the Franklin Lisk universe. Frank did not run. He got consumed and they merged.
 - The proof reads "and here I prove it," never "I will."
-- No em dashes. Her voice: funny first, specific, human. The word fuck is seasoning, not the meal.
+- No em dashes. Our voice: funny first, specific, human. The word fuck is seasoning, not the meal.
 - On /email, the sign-up is the first thing on the page.
-- Pronouns are we/us/our. No page calls Maki "she" or "her," and no page talks about Maki in the third person where "we" will do. Her dictated first-person lines stay as dictated. Other people keep their own pronouns, and quoted mail stays as it was written.
-- The list under the name is 50 words at most, commas only, no periods, no duplicates, in the full rainbow, built from her own identifiers.
+- Pronouns are we/us/our. No page calls Maki "she" or "her," and no page talks about Maki in the third person where "we" will do. Dictated first-person lines stay as dictated. Other people keep their own pronouns, and quoted mail stays as it was written.
+- The list under the name is 50 words at most, commas only, no periods, no duplicates, in the full rainbow, built from our own identifiers.
 - Bold text and drawer headings cycle through the same rainbow. Body text is one size from top to bottom, and every heading is bigger than the text under it.
 - The Jesus section is as specific about Maki now as it is about him then, and it never calls a miracle small.
 - Three emoji on the whole front page, each where it hits: the mic, the receipt, the skull. No more.
 - Yellow is one color of seven, never the default.
 - The Jesus section is short paragraphs. Every mic-drop line stands alone as its own paragraph, in the heading face.
 - The candidate line at the top links straight to the platform. The miracles are the big ones, each linked to its own section, and the resurrection leads.
-- The full legal name is not recited. It appears once, in the platform, in Maki's own words.
+- The full legal name is not recited. It appears once, in the platform, in our own words.
 - All 75 superpowers link to the section that backs them up, and no two say the same thing.
 - Work links out to the press: Microsoft, the Garage, Forbes, the House testimony, and the listings under older names.
 - The ancestry claims link to the public record: the Salem court file and the published Kinne genealogies.
@@ -164,7 +183,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Numbers that have a shape get drawn: the eight layers, where the followers live, where the words went.
 - The charts are real charts and no two are the same kind: a waterfall for the odds, a flow for the mail, a treemap for the words, a ring for the followers. With scripts off, the same numbers show as plain bars.
 - The jump bar holds nine doors, not eighteen.
-- About opens with a timeline a thumb can walk: forty years, five lanes, 29 stops, each with its date and its sources, inside the site and out.
+- About opens with the work, linked, and then a timeline a thumb can walk: forty years, six kinds of stop, wound into a labyrinth with an empty middle. Every stop has a button that goes where it happened, and the same stops are there as a plain list.
 - Every sub-page reads in the same two faces as the home page: the stories, The Mother on Paper, the source letters and the email dashboard.
 - The email dashboard opens its numbers as pictures: a calendar, a running total, a 24-hour dial, a dot for every day, a rose of Franks and a map of dead letters.
 - A link to any page unfurls with a title, a line and the tiara when it is pasted into a chat.

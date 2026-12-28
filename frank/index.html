@@ -90,6 +90,19 @@
 <p>He is in <a href="/#read">the Book</a>, which is dedicated to him and carries his name on the writing. He is in <a href="/hotel-deadland/">the show</a>. He is in <a href="/email/#pantheon">the Franks</a> on the dashboard. He is in <a href="/#introduction">the introduction</a> on the front page.</p>
 <p><strong>Maki and Frank, always in that order.</strong></p>
 <div class="more"><a href="/#frank">Back to Frank&rsquo;s universe &rarr;</a><a href="/hotel-deadland/">Hotel Deadland &rarr;</a></div>
+<form id="join-form" class="join" data-source="maki-lisk/frank" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
+  <label for="join-email">Get on our list</label>
+  <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
+  <output id="join-out" role="status" aria-live="polite"></output>
+  <p class="fine">There is no unsubscribe.</p>
+</form>
+<script src="/join.js" defer></script>
 </div>
+<!-- footer: edit scripts/footer.mjs, then npm run footer -->
+<footer class="site-foot">
+<nav aria-label="Our sites"><p>Our sites</p><ul><li><a href="/">King Maki Lisk</a></li><li><a href="https://starwoven.app">Starwoven</a></li><li><a href="https://deception-pass.vercel.app">Deception Pass</a></li><li><a href="https://transtrackr.vercel.app">TransTrackr</a></li><li><a href="https://transcribe-me-site.vercel.app">TranscribeMe</a></li><li><a href="https://fl-server-site.vercel.app">Audio Queendom</a></li><li><a href="https://lettersfromaghost.com">Letters from a Ghost</a></li><li><a href="https://www.summersavefile.com/">Summer Save File</a></li><li><a href="https://www.fucktheseahawks.com/">Fuck the Seahawks</a></li><li><a href="https://www.franklisk.com/">Frank Lisk</a></li><li><a href="https://www.notfranklisk.com/">Not Frank Lisk</a></li><li><a href="https://toallmychildren.wordpress.com">For All My Children</a></li><li><a href="https://tesarthecat.wordpress.com">Tesar the Cat</a></li></ul></nav>
+<nav aria-label="Find us"><p>Find us</p><ul><li><a href="https://www.tiktok.com/@makijane0">TikTok</a></li><li><a href="https://www.youtube.com/@MakiLisk77">YouTube</a></li><li><a href="https://www.instagram.com/makimotherfuckinglisk">Instagram</a></li><li><a href="https://www.instagram.com/liskmaki">Instagram, @liskmaki</a></li><li><a href="https://www.linkedin.com/in/makijurowski">LinkedIn</a></li><li><a href="https://www.reddit.com/user/Qthulu">Reddit</a></li><li><a href="https://github.com/makijurowski">GitHub</a></li><li><a href="https://github.com/Glass-Finch">Glass Finch</a></li></ul></nav>
+</footer>
+<!-- /footer -->
 </body>
 </html>

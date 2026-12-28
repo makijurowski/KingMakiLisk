@@ -1,0 +1,23 @@
+# After Vercel publishes maki-lisk, read the live site and prove it is this commit.
+name: Live site
+on:
+  deployment_status:
+permissions:
+  contents: read
+jobs:
+  read-back:
+    name: Read it back
+    # The leading space keeps the second project, king-maki-lisk, from matching.
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      startsWith(github.event.deployment.environment, 'Production') &&
+      endsWith(github.event.deployment.environment, ' maki-lisk')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tests/live.mjs

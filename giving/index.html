@@ -16,10 +16,10 @@
 <link rel="stylesheet" href="/stories/story.css">
 <style>
 .wrap{max-width:40rem}
-.hero b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,9.4vw,4.6rem);line-height:.95;letter-spacing:-.05em;color:var(--lime);white-space:nowrap}
+.hero b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(1.5rem,11.4cqi,4.6rem);line-height:.95;letter-spacing:-.05em;color:var(--lime);white-space:nowrap}
 .verse{margin:.9rem 0 1.1rem;padding:.2rem 0 .2rem .9rem;border-left:4px solid var(--gold);font-size:1.08rem;font-style:italic;color:var(--haze)}.verse cite{display:block;font-style:normal;font-size:.85rem;margin-top:.25rem;opacity:.85}
 .hero span{display:block;font-size:1.05rem;color:var(--haze);margin-top:.5rem}
-.hero{margin:1.2rem 0 1.6rem;padding:1.1rem 1.2rem;border:2px solid var(--lime);border-radius:22px 22px 22px 5px;box-shadow:6px 6px 0 var(--sequin)}
+.hero{container-type:inline-size;margin:1.2rem 0 1.6rem;padding:1.1rem 1.2rem;border:2px solid var(--lime);border-radius:22px 22px 22px 5px;box-shadow:6px 6px 0 var(--sequin)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:0 0 1.6rem;padding:0;list-style:none}
 .stats li{background:rgba(255,255,255,.06);border-radius:16px 16px 16px 4px;padding:.8rem .9rem}
 .stats b{display:block;font-family:var(--head);font-weight:800;font-size:1.7rem;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -843,5 +843,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.matches('details.fold')&&e.target.open){var b=e.target.querySelector('summary');if(b)b.textContent='Close this part';setTimeout(function(){dispatchEvent(new Event('resize'))},30)}else if(e.target.matches&&e.target.matches('details.fold')){var c=e.target.querySelector('summary');if(c)c.textContent='Open this part'}},true);
 })();
 </script>
+<!-- footer: edit scripts/footer.mjs, then npm run footer -->
+<footer class="site-foot">
+<nav aria-label="Our sites"><p>Our sites</p><ul><li><a href="/">King Maki Lisk</a></li><li><a href="https://starwoven.app">Starwoven</a></li><li><a href="https://deception-pass.vercel.app">Deception Pass</a></li><li><a href="https://transtrackr.vercel.app">TransTrackr</a></li><li><a href="https://transcribe-me-site.vercel.app">TranscribeMe</a></li><li><a href="https://fl-server-site.vercel.app">Audio Queendom</a></li><li><a href="https://lettersfromaghost.com">Letters from a Ghost</a></li><li><a href="https://www.summersavefile.com/">Summer Save File</a></li><li><a href="https://www.fucktheseahawks.com/">Fuck the Seahawks</a></li><li><a href="https://www.franklisk.com/">Frank Lisk</a></li><li><a href="https://www.notfranklisk.com/">Not Frank Lisk</a></li><li><a href="https://toallmychildren.wordpress.com">For All My Children</a></li><li><a href="https://tesarthecat.wordpress.com">Tesar the Cat</a></li></ul></nav>
+<nav aria-label="Find us"><p>Find us</p><ul><li><a href="https://www.tiktok.com/@makijane0">TikTok</a></li><li><a href="https://www.youtube.com/@MakiLisk77">YouTube</a></li><li><a href="https://www.instagram.com/makimotherfuckinglisk">Instagram</a></li><li><a href="https://www.instagram.com/liskmaki">Instagram, @liskmaki</a></li><li><a href="https://www.linkedin.com/in/makijurowski">LinkedIn</a></li><li><a href="https://www.reddit.com/user/Qthulu">Reddit</a></li><li><a href="https://github.com/makijurowski">GitHub</a></li><li><a href="https://github.com/Glass-Finch">Glass Finch</a></li></ul></nav>
+</footer>
+<!-- /footer -->
 </body>
 </html>
