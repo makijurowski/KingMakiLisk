@@ -304,4 +304,28 @@ test("the numbers in the math drawer are the ones the rule makes", async ({ page
   expect(text).toContain([0, 1, 2, 3, 4, 5, 6, 7].map((n) => real[-n]).join(", "));
   const seats = [...new Set(Object.values(run))].sort((a, b) => a - b);
   expect(text).toContain(`cards ${seats.slice(0, 3).join(", ")} and ${seats[3]}`);
+  // Exact integers: every odd step past 1 is the product the page prints, and ten is the only bond that does it.
+  const fib = [0n, 1n];
+  while (fib.length < 402) fib.push(fib.at(-1) + fib.at(-2));
+  const odd = (k) => {
+    const [a, b] = [fib[k], fib[k + 1]];
+    return k % 2 ? [3n * b - a, 7n * b - a] : [3n * a + b, 7n * a + b];
+  };
+  for (let k = 1; k <= 200; k++) {
+    const [p, q] = odd(k);
+    expect(p > 1n && q > 1n && p * q === 11n * fib[2 * k + 1] - 10n).toBe(true);
+  }
+  for (const k of [3, 8]) {
+    const [p, q] = odd(k);
+    expect(text).toContain(`${(p * q).toLocaleString("en-US")} = ${p} \u00d7 ${q}`);
+  }
+  const bonds = [];
+  for (let c = 1; c <= 5000; c++) {
+    const d = (c - 4) ** 2 - 20;
+    if (d >= 0 && Number.isInteger(Math.sqrt(d))) bonds.push(c);
+  }
+  expect(bonds).toEqual([10]);
+  expect(text).toContain(`at c = ${bonds[0]}`);
+  const steps = text.match(/steps (4, 16, [\d, ]+) and (\d+)/);
+  expect(`${steps[1]}, ${steps[2]}`.split(", ").every((n) => n % 2 === 0)).toBe(true);
 });
