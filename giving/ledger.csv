@@ -841,7 +841,7 @@ date,amount,currency,recipient,group,category,beneficiary_note,platform,recurrin
 2023-06-02,315.91,USD,Amy Harrison,Family,person_to_person,Amy Harrison (Sandon's sister). Paid from the Venmo account at jurowski@gmail.com (Sandon Jurowski's account; mail lands in this mailbox).,Venmo,no,paid,low,
 2023-06-03,627.95,USD,MovingHelp movers,People we paid to keep the house standing,paid_help,Movers,Citi,no,paid,high,
 2023-06-04,500.00,USD,Pat Kinne,Family,person_to_person,"Her mother; logged as ""Poplar - Moving & cat expenses""; support she gave her (her ruling 12/26/2026)",Venmo,no,paid,high,
-2023-06-05,80.00,USD,House for me and my brother!,Causes and charities,crowdfunding,GoFundMe fundraiser,GoFundMe,no,paid,high,
+2023-06-05,80.00,USD,House for me and my brother!,Causes and charities,crowdfunding,GoFundMe fundraiser organized by Nicole Parish for a house for her and her brother. https://www.gofundme.com/f/house-for-me-and-my-brother,GoFundMe,no,paid,high,
 2023-06-05,500.00,USD,Patricia Kinne,Family,person_to_person,"her mother; family support; memo: ""Moving and cat expenses""",Venmo,no,paid,high,
 2023-06-05,150.00,USD,Nick Obot,People we paid to keep the house standing,paid_help,"dog care; memo: ""🐾 x 6, thank you!""",Venmo,no,paid,high,
 2023-06-06,31.65,USD,Linda TeStrake (Linda Bartsch),Friends and people who asked,mlm_support,Color Play Club monthly box; stylist named on shipment notice; order #[number removed],Color Street,yes,paid,high,
