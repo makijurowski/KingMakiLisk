@@ -95,9 +95,9 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 ## People with work for her
 
-**The recruiter or the client.** As somebody hiring, I want her work history, her code and proof she ships.
+**The collaborator or the client.** As somebody who wants to work with us, I want her work history, her code and proof she ships.
 - Served by: Work, Code, Things I built that you can use, the GitHub line under her name.
-- Done when: Hire me is in the jump row, and GitHub is linked before the first scroll.
+- Done when: Work with us is in the jump row, and GitHub is linked before the first scroll.
 
 **The reporter.** As somebody writing about her, I want the facts, the numbers and a quote.
 - Served by: the creed, The receipts, Write me in, Lines from the Book.
