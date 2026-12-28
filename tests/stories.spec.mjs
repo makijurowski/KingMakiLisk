@@ -390,6 +390,7 @@ test("active battles: the drop-down opens, and every thread it links to is reall
   expect(links).toContain("/email/#second-husband");
   expect(links).toContain("/email/#freedom");
   await expect(page.locator("#battles")).toContainText("he got the restraining orders uncontested");
+  await expect(page.locator("#battles")).toContainText("It was self-defense. We asked him to leave.");
   for (const href of links) {
     const answer = await page.goto(href);
     if (answer) expect(answer.status(), href).toBe(200);
