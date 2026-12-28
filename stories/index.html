@@ -38,7 +38,7 @@
 <a href="/stories/planet-shatter.html"><b>Planet Shatter</b><i>2009 to 2010</i><span>Bob smoked a cigarette on his break, and savored his fifteen minutes with deliberate inhales and exhales.</span></a>
 <a href="/stories/filbert.html"><b>Filbert</b><i>2009 to 2010</i><span>Tick-tock. Tick-tock. Tick-tock. The clock is mocking me, with its unfettered expression, hands moving full circle in motion while I&#x27;m tethered like a bear caught in a trap.</span></a>
 </div>
-<form id="join-form" class="join" data-source="maki-lisk/stories" novalidate>
+<form id="join-form" class="join" data-source="maki-lisk/stories" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
   <label for="join-email">Get on our list</label>
   <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
   <output id="join-out" role="status" aria-live="polite"></output>

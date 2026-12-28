@@ -216,7 +216,7 @@
 <li id="s6">A letter marked "held by us" is not posted on this site. Some name people who have not been charged with anything, and some are another person's words. They are in the record we give to lawyers and oversight bodies. <a class="back" href="#sr6" aria-label="Back to the text at note 6">&#8617;</a></li> <li id="s7">Three accounts on this page are not from our letters: our daughter's account to us in 2026, our son's testimony on February 13, 2025, and our husband's journal entry of October 27, 2022. Each is marked where it appears with whose account it is. Nobody has been charged in any of the three, so the people they are about are not named here. <a class="back" href="#sr7" aria-label="Back to the text at note 7">&#8617;</a></li>
 </ol>
 
-<form id="join-form" class="join" data-source="maki-lisk/receipts" novalidate>
+<form id="join-form" class="join" data-source="maki-lisk/receipts" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
   <label for="join-email">Get on our list</label>
   <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
   <output id="join-out" role="status" aria-live="polite"></output>
