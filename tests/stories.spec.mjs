@@ -341,3 +341,24 @@ test("our brother is in the life story, with a footnote, and in the math drawer"
   await page.locator('#fn39 a[href="#yuta"]').click();
   await expect(page.locator("#yuta")).toBeVisible();
 });
+
+test("the dashboard's totals are the sums of its own chart data, and the home page agrees", async ({ page }) => {
+  await page.goto("/email/");
+  const sum = await page.evaluate(() => DATA.days.reduce((t, d) => ({ n: t.n + d.n, to: t.to + d.recips, back: t.back + d.dead }), { n: 0, to: 0, back: 0 }));
+  const clock = await page.evaluate(() => [DATA.hours, DATA.heat.flat()].map((a) => a.reduce((x, y) => x + y, 0)));
+  const say = (n) => n.toLocaleString("en-US");
+  expect(clock).toEqual([sum.n, sum.n]);
+  await expect(page.locator("#k-sent")).toHaveText(say(sum.n));
+  await expect(page.locator("#k-void")).toHaveText(say(sum.back));
+  await page.goto("/");
+  await expect(page.locator("#fn21")).toContainText(`Those ${say(sum.n)} were delivered ${say(sum.to)} times`);
+});
+
+test("the math mail plate opens from its link, and its table adds up to the number on it", async ({ page }) => {
+  await page.goto("/email/#mathmail");
+  await page.locator("#mathmail details").evaluate((d) => { d.open = true; });
+  const cells = await page.locator("#mathmail tbody td:last-child").allInnerTexts();
+  const total = cells.reduce((t, c) => t + Number(c), 0);
+  await expect(page.locator("#mathmail .fnum")).toHaveText(String(total));
+  await expect(page.locator("#mathmail .megastat b").nth(1)).toHaveText((total * (total - 1) / 2).toLocaleString("en-US"));
+});

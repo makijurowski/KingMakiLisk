@@ -52,7 +52,7 @@ It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. There is
 | Thing | What it is |
 | --- | --- |
 | `index.html` | The front door. No framework, no bundler, no build step, no analytics. One form: the list sign-up at the top. In order: who we are, the creed, our authority (the Jesus introduction, the 1 of 1 math and all 75 superpowers, signed King Maki Lisk), what we can do with an email account, our rules and how we broke them, the whole story, then the work. Footnotes are the last thing on the page, numbered from the top. |
-| `email/index.html` | The Goblin Menace Dashboard: 2,095 emails counted since 2019. The sign-up comes first, then who is in the room, the numbers, the charts, the wire, the record, and the weeks newest first. |
+| `email/index.html` | The Goblin Menace Dashboard: 2,097 emails counted since 2019. The sign-up comes first, then who is in the room, the numbers, the charts, the wire, the record, and the weeks newest first. |
 | `giving/index.html` | **The Giving Ledger.** The first time we have ever added it up: every gift, tip, wage, sponsorship and unpaid hour across twenty years, counted from our own mailboxes, Drives and bank exports. One number at the top with the math under it, what the money did, who it went to by name, our share of income against the tithe, the comparison with Elon Musk with a source on every line, and how it was counted. |
 | `giving/ledger.csv` | Every counted payment, one row each: date, amount, who, what for. The page is built from this file. |
 | `giving/receipts/` | The receipts behind the payments of $1,000 or more, one page per group: Franklin, Tavian, Sandon, family, friends, workers, creators, Gaza, meals, and what was given away. |

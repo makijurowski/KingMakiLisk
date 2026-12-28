@@ -194,3 +194,4 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - A reader who cannot do the math still gets why the Makifrankenacci run matters: four cards out of forty-four, and every number one past a multiple of eleven.
 - A reader of the Hotel Deadland page can tap straight into each new episode on TikTok.
 - A reporter sees why 460 people on one To line is different from 460 separate emails.
+- A mathematician who got the math email can find it on the dashboard at `/email/#mathmail`: who else got it by field, when it went, and what came back. No names and no addresses.
