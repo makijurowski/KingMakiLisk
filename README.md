@@ -44,6 +44,7 @@ It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. Every me
 | `giving/receipts/` | The receipts behind the payments of $1,000 or more, one page per group: Franklin, Tavian, Sandon, family, friends, workers, creators, Gaza, meals, and what was given away. |
 | `hotel-deadland/index.html` | Hotel Deadland, our serial: every finished episode, paired with its video and playable on the page. |
 | `frank/index.html` | Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him. |
+| `dick-ai/index.html` | Dick AI 2052: a comic campaign page. A typewriter runs for President on thirteen planks and seven rules, inspired by our son Kai, and loses to Maki. |
 | `receipts/the-mother-on-paper.html` | Seven years of our letters for our children, counted and quoted, with source notes. |
 | `receipts/sources/` | Thirteen of those letters, posted whole. |
 | `stories/` | Our short stories, one page each, as we typed them. `story.css` is the one stylesheet they share. `makis-inception.html` is the master primer for the weave of the stories; it is published, in the sitemap, and first on both the home page story shelf and the stories list. |
