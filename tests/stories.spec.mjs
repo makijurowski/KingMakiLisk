@@ -362,3 +362,21 @@ test("the math mail plate opens from its link, and its table adds up to the numb
   await expect(page.locator("#mathmail .fnum")).toHaveText(String(total));
   await expect(page.locator("#mathmail .megastat b").nth(1)).toHaveText((total * (total - 1) / 2).toLocaleString("en-US"));
 });
+
+test("the front page and the Frank page agree with the dashboard's own count", async ({ page, request }) => {
+  await page.goto("/email/");
+  const d = await page.evaluate(() => {
+    const add = (k) => DATA.days.reduce((t, x) => t + x[k], 0);
+    const quiet = DATA.franks.filter((f) => f[0].startsWith("a quiet Frank")).reduce((t, f) => t + f[1], 0);
+    return { sent: add("n"), to: add("recips"), quiet };
+  });
+  const show = (n) => n.toLocaleString("en-US");
+  const all = await page.locator(".ledger .n").first().innerText();
+  const home = await (await request.get("/")).text();
+  expect(home).toContain(`<b>${all}</b><span>emails counted`);
+  expect(home).toContain(`<b>${show(d.to)}</b><span>deliveries from one inbox`);
+  expect(home).toContain(`${show(d.sent)} from one inbox`);
+  expect(await (await request.get("/frank/")).text()).toContain(`<b>${show(d.quiet)}</b>`);
+  const heads = page.locator("details", { has: page.getByText("Headlines from the cauldron") }).first();
+  await expect(heads.locator(".fnum").first()).toHaveText(String(await heads.locator(".foldin > ul > li").count()));
+});
