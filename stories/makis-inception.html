@@ -252,7 +252,7 @@
 <p>Then, because the pencil is his and the paper is ours, we write one more line and leave it on the desk.</p>
 <p>WHO IS IN 203.</p>
 <div class="more"><a href="/">&larr; King Maki Lisk</a><a href="/stories/filbert.html">Filbert &rarr;</a><a href="/stories/the-cat-in-the-tub.html">AITA: The Cat in the Tub &rarr;</a><a href="/stories/we-are-all-made-of-stars.html">We Are All Made of Stars &rarr;</a><a href="/hotel-deadland/">Hotel Deadland &rarr;</a></div>
-<form id="join-form" class="join" data-source="maki-lisk/stories" novalidate>
+<form id="join-form" class="join" data-source="maki-lisk/stories" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
   <label for="join-email">Get on our list</label>
   <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
   <output id="join-out" role="status" aria-live="polite"></output>
