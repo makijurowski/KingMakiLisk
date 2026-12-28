@@ -72,7 +72,7 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
 test("nobody gets stuck: the same small menu is on every page", async ({ page }) => {
   for (const path of allPages) {
     await page.goto(path);
-    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Get help"]);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Deadland", "Frank", "Get help"]);
   }
 });
 
@@ -177,7 +177,7 @@ for (const [path, ids] of [["/giving/", ["c-all", "c-wheel"]], ["/email/", ["dra
   test(`the charts on ${path} draw`, async ({ page }) => {
     await page.goto(path);
     for (const id of ids) {
-      await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+      await page.locator(`figure:has(#${id}), section#${id}`).first().scrollIntoViewIfNeeded();
       await expect(page.locator(`#${id} canvas, #${id} svg`).first()).toBeVisible();
     }
   });
@@ -243,4 +243,57 @@ test("a keyboard visitor can skip to the page", async ({ page }) => {
   await expect(page.locator("a.skip")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main")).toBeFocused();
+});
+
+test("the giving page's drawers say what is in them, open or shut", async ({ page }) => {
+  await page.goto("/giving/");
+  const names = await page.locator("details.fold > summary").allTextContents();
+  expect(new Set(names).size, "two drawers have the same name").toBe(names.length);
+  const first = page.locator("details.fold > summary").first();
+  await expect(first).toHaveText(/^Open: /);
+  await first.click();
+  await expect(first).toHaveText(/^Close: /);
+});
+
+test("each room has its own surface", async ({ page }) => {
+  for (const [path, room] of [["/hotel-deadland/", "deadland"], ["/stories/filbert.html", "story"], ["/receipts/the-mother-on-paper.html", "record"]]) {
+    await page.goto(path);
+    await expect(page.locator("body")).toHaveClass(room);
+  }
+});
+
+test("no heading is plain white, on any page", async ({ page }) => {
+  const plain = [];
+  for (const path of allPages) {
+    await page.goto(path);
+    plain.push(...(await page.evaluate(() => [...document.querySelectorAll("h1,h2")].filter((h) => !h.closest(".vh") && !h.matches(".vh")).filter((h) => {
+      const s = getComputedStyle(h);
+      return s.backgroundImage === "none" && Math.min(...s.color.match(/[\d.]+/g).slice(0, 3).map(Number)) > 225;
+    }).map((h) => location.pathname + " " + h.textContent.trim().slice(0, 40)))));
+  }
+  expect(plain).toEqual([]);
+});
+
+test("the menu and the ticker never cover each other in full chaos", async ({ page }) => {
+  await page.goto("/email/?mode=chaos");
+  for (const y of [0, 1500]) {
+    await page.evaluate((y) => scrollTo(0, y), y);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(y);
+    const menu = await page.locator("nav.hall").boundingBox(), ticker = await page.locator(".ticker").first().boundingBox();
+    expect(menu.y).toBe(0);
+    expect(ticker.y).toBeGreaterThanOrEqual(menu.y + menu.height - 1);
+  }
+});
+
+test("the crown fits inside the labyrinth, even at the top of the outer ring", async ({ page }) => {
+  await page.goto("/");
+  const next = page.getByRole("button", { name: /next/i }).first();
+  const over = async () => page.evaluate(() => {
+    const svg = document.querySelector("#timeline svg"), top = svg.getBoundingClientRect().top;
+    return Math.min(...[...svg.querySelectorAll("*")].map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => r.top)) - top;
+  });
+  const stops = await page.locator("#timeline svg .dot").count();
+  let worst = 0;
+  for (let i = 0; i < stops; i++) { await next.click(); worst = Math.min(worst, await over()); }
+  expect(worst).toBeGreaterThan(-1);
 });
