@@ -271,3 +271,23 @@ test("the crown fits inside the labyrinth, even at the top of the outer ring", a
   for (let i = 0; i < stops; i++) { await next.click(); worst = Math.min(worst, await over()); }
   expect(worst).toBeGreaterThan(-1);
 });
+
+test("on a computer, a dot's card opens beside the spiral, where it can be seen", async ({ page }) => {
+  test.skip(page.viewportSize().width < 1000, "the card sits under the spiral on a phone");
+  await page.goto("/");
+  const spiral = await page.locator("#timeline .tl-spiral").boundingBox(), card = await page.locator("#timeline .tl-panel").boundingBox();
+  expect(card.x).toBeGreaterThanOrEqual(spiral.x + spiral.width);
+  expect(card.y).toBeLessThan(spiral.y + spiral.height / 2);
+});
+
+test("the miracle log's numbers stay inside their borders at every width", async ({ page }) => {
+  await page.goto("/giving/");
+  for (const width of [390, 720, 800, 1000, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const over = await page.locator(".trophies li").evaluateAll(cards => cards.filter(card => {
+      const words = document.createRange(); words.selectNodeContents(card.querySelector("b"));
+      return words.getBoundingClientRect().right > card.getBoundingClientRect().right;
+    }).map(card => card.innerText));
+    expect(over, `at ${width}px`).toEqual([]);
+  }
+});
