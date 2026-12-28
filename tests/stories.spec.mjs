@@ -291,3 +291,17 @@ test("the miracle log's numbers stay inside their borders at every width", async
     expect(over, `at ${width}px`).toEqual([]);
   }
 });
+
+test("the numbers in the math drawer are the ones the rule makes", async ({ page }) => {
+  await page.goto("/");
+  const text = (await page.locator("#math").textContent()).replace(/\u2212/g, "-");
+  const run = { 1: 1, 2: 1 };
+  for (let n = 3; n <= 300; n++) run[n] = (run[n - 1] + run[n - 2] + 10) % 44;
+  const real = { 1: 1, 2: 1 };
+  for (let n = 3; n <= 7; n++) real[n] = real[n - 1] + real[n - 2] + 10;
+  for (let n = 0; n >= -7; n--) real[n] = real[n + 2] - real[n + 1] - 10;
+  expect(text).toContain([1, 2, 3, 4, 5, 6, 7].map((n) => real[n]).join(", "));
+  expect(text).toContain([0, 1, 2, 3, 4, 5, 6, 7].map((n) => real[-n]).join(", "));
+  const seats = [...new Set(Object.values(run))].sort((a, b) => a - b);
+  expect(text).toContain(`cards ${seats.slice(0, 3).join(", ")} and ${seats[3]}`);
+});
