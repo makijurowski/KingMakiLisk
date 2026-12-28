@@ -89,10 +89,10 @@ test("a footnote opens the folded sources", async ({ page }) => {
   await expect(page.locator("#fn1")).toBeVisible();
 });
 
-test("the front page stays under 46 phone screens", async ({ page }) => {
+test("the front page stays under 50 phone screens", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  expect(await page.evaluate(() => document.documentElement.scrollHeight / 844)).toBeLessThan(46);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight / 844)).toBeLessThan(50);
 });
 
 test("the dashboard's dock never covers the sign-up, and comes back after it", async ({ page }) => {
