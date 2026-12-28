@@ -13,3 +13,14 @@ for (const path of allPages) {
     expect(scan.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target[0]).join(", ")}`)).toEqual([]);
   });
 }
+
+test("words keep a margin on both sides, on every page", async ({ page }) => {
+  const touching = [];
+  for (const path of allPages) {
+    await page.goto(path);
+    touching.push(...(await page.evaluate(() => [...document.querySelectorAll("h1,h2,p,li")].filter((e) => e.checkVisibility() && !e.closest(".skip,.vh,.ticker") && !e.matches(".vh"))
+      .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && (r.left < 12 || r.right > innerWidth - 12); })
+      .slice(0, 2).map((e) => location.pathname + " " + e.textContent.trim().slice(0, 40)))));
+  }
+  expect(touching).toEqual([]);
+});

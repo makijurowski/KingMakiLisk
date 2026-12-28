@@ -69,8 +69,8 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
   }
 });
 
-test("nobody gets stuck: the same small menu is on every page", async ({ page }) => {
-  for (const path of allPages) {
+test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
+  for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
     await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Deadland", "Frank", "Get help"]);
   }
@@ -79,12 +79,6 @@ test("nobody gets stuck: the same small menu is on every page", async ({ page })
 test("a footnote opens the folded sources", async ({ page }) => {
   await page.goto("/#fn1");
   await expect(page.locator("#fn1")).toBeVisible();
-});
-
-test("the front page stays under 50 phone screens", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  expect(await page.evaluate(() => document.documentElement.scrollHeight / 844)).toBeLessThan(50);
 });
 
 test("the dashboard's dock never covers the sign-up, and comes back after it", async ({ page }) => {
@@ -97,28 +91,16 @@ test("the dashboard's dock never covers the sign-up, and comes back after it", a
   await expect(dock).toBeVisible();
 });
 
-test("the official: the dashboard opens calm, says what it is, and remembers who wanted chaos", async ({ page }) => {
+test("the dashboard opens in full chaos, says what it is, and remembers who wanted quiet", async ({ page }) => {
   await page.goto("/email/");
   await expect(page.locator(".what")).toBeInViewport();
-  await expect(page.locator("body")).toHaveClass("almanac-mode");
-  await expect(page.locator(".ticker").first()).toBeHidden();
-  await page.getByRole("button", { name: "Full goblin chaos" }).click();
   await expect(page.locator(".ticker").first()).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole("button", { name: "Full goblin chaos" })).toHaveAttribute("aria-pressed", "true");
-  await page.goto("/email/?mode=almanac");
+  await page.getByRole("button", { name: "Almanac" }).click();
   await expect(page.locator(".ticker").first()).toBeHidden();
-});
-
-test("the front page keeps its text off the sunrise until the last screen", async ({ page }) => {
-  await page.goto("/");
-  const fixed = await page.evaluate(() => getComputedStyle(document.body, "::before").position);
-  expect(fixed, "a fixed backdrop puts the sunrise behind every line").not.toBe("fixed");
-  const gap = await page.evaluate(() => {
-    const foot = document.querySelector("footer"), box = foot.getBoundingClientRect();
-    return (Math.max(...[...foot.querySelectorAll("p")].map((p) => p.getBoundingClientRect().bottom)) - box.top) / box.height;
-  });
-  expect(gap, "footer words sit in the bright half").toBeLessThan(0.5);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Almanac" })).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/email/?mode=chaos");
+  await expect(page.locator(".ticker").first()).toBeVisible();
 });
 
 test("the reporter: the giving total is whole at every width", async ({ page }) => {

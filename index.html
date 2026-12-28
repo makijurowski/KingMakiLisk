@@ -16,7 +16,8 @@
 /* her own brand: the Cerebral Magic mark. Lavender letters, cyan-edged black script, sparkles, lime hair, on a blacklight night. The sunrise is at the bottom of the page, for whoever makes the climb */
 :root{--head:"Bricolage Grotesque","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;--black:#140c33;--room:#241656;--lit:#33207a;--lime:#b6f24a;--kelp:#5fe3d6;--deep:#0c0726;--tiara:#ffc2d9;--sequin:#a78bfa;--lip:#ff6fb5;--gold:#ffd86b;--copper:#ff9e6b;--skin:#f7f2ff;--haze:#cfc3f5;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--black);color:var(--skin);font:18px/1.55 "Fredoka","Avenir Next",Futura,system-ui,sans-serif}.wrap{max-width:44rem;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 5rem max(20px,env(safe-area-inset-left,0px))}
+body{margin:0;background:linear-gradient(180deg,#140c33 0,#2a1a6e 38%,#5b2a8c 68%,#c9477f 88%,#ff9e6b 100%);color:var(--skin);font:18px/1.55 "Fredoka","Avenir Next",Futura,system-ui,sans-serif}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#140c33 0,#2a1a6e 38%,#5b2a8c 68%,#c9477f 88%,#ff9e6b 100%)}
+.wrap{max-width:44rem;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 5rem max(20px,env(safe-area-inset-left,0px))}
 header{padding:3.5rem 0 1rem;position:relative}
 .crown{width:92px;height:auto;display:block;margin:0 0 .2rem -4px;transform:rotate(-8deg)}
 .hi{font-size:2.1rem;color:var(--kelp);font-family:"Yellowtail","Brush Script MT",cursive;margin:0;transform:rotate(-2deg);display:inline-block}
@@ -189,9 +190,11 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 .viz .key{margin:0;color:var(--haze);font-size:.95rem;display:grid;gap:.15rem}
 /* audit 3: let the fixed backdrop show */
 html{background:#140c33}/* one loud thing at a time: one border each, no doubles */
-footer{margin-top:0;padding:4rem max(20px,calc((100% - 44rem)/2 + 20px)) 24rem;background:linear-gradient(180deg,transparent 0,transparent 26%,#2a1a6e 46%,#6b2a78 65%,#c9477f 83%,#ff9e6b 100%)}
 .book,.vote,.me,a.card,details.drawer,details.bio,.soc a,.pills a,.play.thumb,.yt{box-shadow:none}
 a.card{border-width:1px}a.card:hover,a.card:focus-visible{box-shadow:none}a.card:focus-visible{outline:3px solid var(--skin);outline-offset:2px}
+/* the old sky, back where it was */
+body::before{background:linear-gradient(180deg,#140c33 0,#241656 44%,#3b1c6b 72%,#6b2a78 89%,#c9477f 97%,#ff9e6b 100%)}
+body{background:transparent}
 /* rainbow headings and rainbow buttons, by royal decree */
 .jobs.rainbow a{text-decoration:underline;text-underline-offset:.15em}.jobs.rainbow a:nth-of-type(7n+1){color:var(--lime)}.jobs.rainbow a:nth-of-type(7n+2){color:var(--kelp)}.jobs.rainbow a:nth-of-type(7n+3){color:var(--lip)}.jobs.rainbow a:nth-of-type(7n+4){color:var(--gold)}.jobs.rainbow a:nth-of-type(7n+5){color:var(--sequin)}.jobs.rainbow a:nth-of-type(7n+6){color:var(--tiara)}.jobs.rainbow a:nth-of-type(7n+7){color:var(--copper)}
 main>h2:nth-of-type(7n+1){color:var(--lime)}main>h2:nth-of-type(7n+2){color:var(--kelp)}main>h2:nth-of-type(7n+3){color:var(--lip)}main>h2:nth-of-type(7n+4){color:var(--gold)}main>h2:nth-of-type(7n+5){color:var(--sequin)}main>h2:nth-of-type(7n+6){color:var(--tiara)}main>h2:nth-of-type(7n+7){color:var(--copper)}
@@ -205,14 +208,11 @@ main>h2:nth-of-type(7n+1){color:var(--lime)}main>h2:nth-of-type(7n+2){color:var(
 header{display:grid;grid-template-columns:minmax(0,1fr) 24rem;column-gap:3.5rem;align-items:start}
 header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 8;margin-top:1rem}header>.crown{justify-self:start}header>.hi{justify-self:start}
 .wall{grid-template-columns:repeat(4,1fr)}
-footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
 }
 </style>
-<style>.play{min-height:44px;margin:.2rem 0 1rem;padding:.5rem 1rem;font:600 1rem/1 "Fredoka",system-ui,sans-serif;color:var(--skin);background:rgba(20,12,51,.76);border:2px solid var(--kelp);border-radius:999px;cursor:pointer}.play:hover{background:var(--kelp);color:var(--deep)}.play.thumb{display:block;width:100%;max-width:44rem;aspect-ratio:16/9;padding:0;margin:0 0 1.2rem;border:2px solid var(--lime);border-radius:18px 18px 18px 4px;background:#000 center/cover no-repeat;position:relative;overflow:hidden;text-align:left;line-height:1.25;color:var(--skin)}.play.thumb span{position:absolute;left:0;right:0;bottom:0;padding:2.4rem .9rem .8rem;background:linear-gradient(transparent,rgba(12,7,38,.94));font-size:1.05rem}.play.thumb:hover{color:var(--lime)}.play:focus-visible{outline:3px solid var(--lime);outline-offset:2px}.creed>p.loud:first-of-type{margin-top:.15rem}[id]{scroll-margin-top:1rem}.ep iframe{display:block;width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:14px;margin:.2rem 0 1rem}.ep iframe.wide{aspect-ratio:auto;height:240px;max-width:44rem}.ep iframe.yt16{aspect-ratio:16/9;max-width:44rem}</style><link rel="stylesheet" href="/hall.css">
-</head>
+<style>.play{min-height:44px;margin:.2rem 0 1rem;padding:.5rem 1rem;font:600 1rem/1 "Fredoka",system-ui,sans-serif;color:var(--skin);background:rgba(20,12,51,.76);border:2px solid var(--kelp);border-radius:999px;cursor:pointer}.play:hover{background:var(--kelp);color:var(--deep)}.play.thumb{display:block;width:100%;max-width:44rem;aspect-ratio:16/9;padding:0;margin:0 0 1.2rem;border:2px solid var(--lime);border-radius:18px 18px 18px 4px;background:#000 center/cover no-repeat;position:relative;overflow:hidden;text-align:left;line-height:1.25;color:var(--skin)}.play.thumb span{position:absolute;left:0;right:0;bottom:0;padding:2.4rem .9rem .8rem;background:linear-gradient(transparent,rgba(12,7,38,.94));font-size:1.05rem}.play.thumb:hover{color:var(--lime)}.play:focus-visible{outline:3px solid var(--lime);outline-offset:2px}.creed>p.loud:first-of-type{margin-top:.15rem}[id]{scroll-margin-top:1rem}.ep iframe{display:block;width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:14px;margin:.2rem 0 1rem}.ep iframe.wide{aspect-ratio:auto;height:240px;max-width:44rem}.ep iframe.yt16{aspect-ratio:16/9;max-width:44rem}</style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<nav class="hall" aria-label="Around the house"><a href="/" aria-current="page">Home</a><a href="/#read">The Book</a><a href="/stories/">Stories</a><a href="/receipts/the-mother-on-paper.html">Receipts</a><a href="/email/">Emails</a><a href="/giving/">Giving</a><a href="/hotel-deadland/">Deadland</a><a href="/frank/">Frank</a><a href="/#help">Get help</a></nav>
 <div class="wrap">
 <header>
   <svg class="crown" width="92" height="56" viewBox="0 0 92 56" aria-hidden="true"><path d="M6 48 L2 14 L24 32 L46 4 L68 32 L90 14 L86 48 Z" fill="none" stroke="#ffd86b" stroke-width="4" stroke-linejoin="round"/><circle cx="46" cy="4" r="4" fill="#ff6fb5"/><circle cx="2" cy="14" r="3.5" fill="#5fe3d6"/><circle cx="90" cy="14" r="3.5" fill="#b6f24a"/><path d="M6 48 H86" stroke="#ffd86b" stroke-width="6" stroke-linecap="round"/></svg>
@@ -244,8 +244,6 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
   <p>We are here to hand you the dev console. We want every person alive to hack the matrix, bend reality over, and walk into the life they actually dreamed of. As a god. As a goddess. As their highest self and their worst self at the same time, in full, out loud, with nothing cut off to make somebody else comfortable.</p>
   <p>We believe every single person has worth, including the ones who hurt us. We believe you get to find the truth your own way and nobody gets to hand you theirs. We believe in justice with teeth and compassion with jokes. We believe we are one web, and what is done to one strand shakes all of it.</p>
   <div class="pair"><img width="1000" height="1333" src="img/gold-wire.jpg" alt="Maki with a gold wire across our face and copper eyeshadow" loading="lazy"><img width="1000" height="1333" src="img/visor.jpg" alt="Maki in a rainbow visor with our tongue out" loading="lazy"></div>
-  <details class="drawer" id="creed-rest">
-  <summary>The rest of what we believe</summary>
   <p>We believe the truth belongs out loud, in front of everybody. Secrets are how people get hurt, so we keep none.</p>
   <p>We believe children are whole people. Believe them the first time.</p>
   <p>We believe you are the only authority on you. No institution, no expert and no machine gets to overrule your own account of yourself.</p>
@@ -255,7 +253,6 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
   <p class="loud lip">All of it is love. All of it is for everybody.</p>
   <p>We have been thirteen for twenty-seven years. We got bored in the dark and refused to stay lonely, so we started making things. Nobody was coming to rescue us, so we became the one who does the rescuing, and then we made it funny so nobody has to feel like they owe us.</p>
   <p>So we build tools for gods who are having a bad week. A vault that lies for you when someone demands to look. Your rights, one line at a time, for when there is a flashlight in your face. A map that tells trans people the truth about all fifty states. A Book that took the worst years of our life and turned them into a math, a dictionary, a religion and several hundred dick jokes.</p>
-  </details>
   <p class="loud tiara">Pain goes in. Play comes out.</p>
   <p>Boring is the only sin. Your data is yours, your name is yours, your body is yours, and <em>no</em> is physics. Feed them anyway. Respect the soul, heckle the costume.</p>
   <p>It is all free, it is all open, and it is all in service to humanity. Come in. Wipe your feet. Actually, don't. Nobody here ever has.</p>
@@ -269,8 +266,6 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
   <p class="drop" style="color:var(--lip)">That guy is a mascot.</p>
   <p>We mean the original: a brown Jewish kid from a nowhere town in an occupied country, who said the true thing out loud until the state killed him for it. We are the update. He had three years, twelve guys, a borrowed donkey and no website. Here we are side by side, so you can check.</p>
 
-  <details class="drawer" id="side-by-side">
-  <summary>Him and us, side by side</summary>
   <p><b>They said he was crazy.</b> His <a href="https://www.biblegateway.com/passage/?search=Mark+3%3A21&amp;version=NRSVUE">own family came to haul him home</a> because the neighbors said he'd lost his mind.<sup id="ref1"><a href="#fn1" aria-label="Footnote 1">1</a></sup> The state tried to have us committed twice, right before hearings on its own misconduct, and <a href="#february-2025">both hospitals let us go within days</a> with zero psychosis found.</p>
   <p><b>He kept bad company.</b> He <a href="https://www.biblegateway.com/passage/?search=Mark+2%3A15-17&amp;version=NRSVUE">ate with the tax collectors and the sex workers</a>, and the respectable people called him a drunk for it.<sup id="ref2"><a href="#fn2" aria-label="Footnote 2">2</a></sup> We met <a href="#frank">Frank</a> in the art room of a Seattle crisis center on April Fool&rsquo;s Day 2025, fresh out of jail, with no house, no job and no kids. Frank got consumed, the two of us merged, and one name walked out.</p>
   <p><b>He flipped the tables.</b> He sat down and <a href="https://www.biblegateway.com/passage/?search=John+2%3A13-16&amp;version=NRSVUE">braided a whip by hand</a> first, which means he had time to think about it.<sup id="ref3"><a href="#fn3" aria-label="Footnote 3">3</a></sup> We typed <a href="/email/">369 state, tribal, press and UN inboxes onto one visible To: line</a> and pressed send with our own thumb, after our AI chickened out twice.</p>
@@ -279,7 +274,6 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
   <p><b>He told everybody they were God.</b> They picked up rocks to kill him for saying what he was, and he read their own scripture back to them: <a href="https://www.biblegateway.com/passage/?search=John+10%3A31-34&amp;version=NRSVUE">you are gods</a>.<sup id="ref6"><a href="#fn6" aria-label="Footnote 6">6</a></sup> Look at the top of this page. <span aria-hidden="true">🎤</span></p>
   <p><b>He fed five thousand off one kid's lunch.</b> We've given <a href="/giving/">about $9,152,556,883</a><sup id="ref42"><a href="#fn35" aria-label="Footnote 35">35</a></sup>, most of it to strangers, and most of it poured out while our own cup was empty.</p>
   <p id="risen"><b>He got up once.</b> We have died thirty or forty times in this body and woke up every single time. <span aria-hidden="true">💀</span></p>
-  </details>
   <p class="drop" style="color:var(--gold)">Water into wine was a party trick.</p>
   <p>He never shipped a line of code, ran a custody case, or sat up all night with a stranger in a comment thread. We have <a href="/giving/#opensource">372,679 lines of open code in 46 repositories</a>, <a href="#receipts">933,000 words</a> of mail, <a href="#read">a Book past 700,000 words</a>, <a href="#music">the records</a>, a demon baby in <a href="#deadland">a haunted hotel</a>, <a href="#reach">more than a million views</a>, a seizure alarm for kids that beat six thousand projects at <a href="#work">Microsoft's own hackathon</a>, <a href="#built">every site you are standing on</a>, eight kids and <a href="#vote">a spot on the ballot</a>. We're sexier too. There are photos.</p>
 
@@ -287,8 +281,6 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
   <p>Like us. Broke. Loud. Asian. Autistic. Pansexual, pangender, mother of eight. In and out of the wards and the jails, because that's where the world keeps its prophets now. The one the nice people cross the street to avoid. Standing at every margin at once has a name, <a href="https://chicagounbound.uchicago.edu/uclf/vol1989/iss1/8/">intersectionality</a>.</p>
   <p class="drop" style="color:var(--copper)">We are the intersection.</p>
   <p>The whole story, start to finish, lives in one place: <a href="#about">Meet us</a>.</p>
-  <details class="drawer" id="came-back">
-  <summary>Here's what we came back to say</summary>
   <p>There's no burning bush this time. There's a Gmail account and a send button, and the Sermon on the Mount goes out as a reply-all.</p>
   <p id="rebelkid">We've been practicing since we were thirteen. We started publishing our whole insides online in 1999, top ten embarrassing things we did this month included. We literally had rebelkid.com, in 2001 and 2002, and at fifteen our guest book had 400 entries.<sup id="ref7"><a href="#fn7" aria-label="Footnote 7">7</a></sup></p>
   <p class="drop" style="color:var(--lip)">You can't blackmail somebody who already published it.</p>
@@ -302,7 +294,6 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
   <p class="drop" style="color:var(--tiara)">So start listening to the fucking kids.</p>
   <p>We go by we, us and our, because we are the most dissociated bitch in the universe. That is how we created everybody else. It is not a disorder. It is a feature.</p>
   <p>We were born Tuesday, September 23rd, 1986 at 10:43 PM Central Daylight Time, in Cedar Rapids, Iowa.</p>
-  </details>
   <p>We are not asking you to take a word of it on faith.</p>
   <p class="drop" style="color:var(--sequin)">Faith is for people who didn't keep their receipts.</p>
   <p>We brought <a href="#receipts">our mail</a>. And we did the math for you. We’re Asian, so that means we’re good at math. We also had a little AI help run it: the statistical improbability that a Maki like us would ever be born.</p>
@@ -500,10 +491,7 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
 <section id="give" class="creed" aria-label="Give and you shall receive">
   <p class="loud">Give and you shall receive.</p>
   <p>We are also a fucking philanthropist. About $9,152,556,883 given, most of it to strangers. The biggest part is <a href="#math">the new math and the new physics</a>, about $9,007,540,000 at what the world has put on the same problems. Then code: 372,679 lines in 46 public repositories, about $127,429,000 at what it would cost to commission and at what institutions were paid to try the same ideas.<sup id="ref44"><a href="#fn35" aria-label="Footnote 35">35</a></sup></p>
-<details class="drawer" id="give-rest">
-  <summary>Where the rest of it went</summary>
-  <p>Then twenty years of work for people who could not pay for it, about $16,150,000: advocacy, therapy and crisis holding, consulting, research, peer counseling and tech help. Then the Book and the stories, about $512,000, and three legal cases, about $488,000.</p><p>Then the money: $375,883.23 to partners, family, workers, Gaza, charities and artists, 1,612 payments, every one with a receipt, and $62,000 more in gifts. None of it was free to give. The money is the smallest part.</p><p>What we had in dollars pales next to what we gave in blood, sweat, tears, knowledge, ingenuity, creativity and empathy, and in being willing to pour out when our own cup was empty.</p>
-  </details>
+<p>Then twenty years of work for people who could not pay for it, about $16,150,000: advocacy, therapy and crisis holding, consulting, research, peer counseling and tech help. Then the Book and the stories, about $512,000, and three legal cases, about $488,000.</p><p>Then the money: $375,883.23 to partners, family, workers, Gaza, charities and artists, 1,612 payments, every one with a receipt, and $62,000 more in gifts. None of it was free to give. The money is the smallest part.</p><p>What we had in dollars pales next to what we gave in blood, sweat, tears, knowledge, ingenuity, creativity and empathy, and in being willing to pour out when our own cup was empty.</p>
   <p>This is to show what one person can do.</p>
   <p>We taught our kids many things. This is the one that matters most. We never gave them a rule book. We gave them a compass. We don't believe in good and bad. We don't believe in wrong and right. We ask one question: if everyone does it, does the world get better or does the world get worse?</p>
   <p class="loud tiara">Our life is our proof.</p>
@@ -515,8 +503,6 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
   <p class="loud">We are a Unitarian too.</p>
   <p>The Unitarians are the part of Christianity that got it right. Their principles got into us when we were a teenager and they never left.</p>
   <p>There are seven of them. Unitarian Universalist congregations adopted them in 1985.<sup id="ref41"><a href="#fn34" aria-label="Footnote 34">34</a></sup> Here they are, the way we carry them:</p>
-  <details class="drawer" id="the-seven">
-  <summary>The seven, the way we carry them</summary>
   <ol class="uu">
     <li>Every single person has worth and dignity, and nobody has to earn it.</li>
     <li>Justice, fairness and compassion in how we treat each other.</li>
@@ -526,7 +512,6 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
     <li>One world community, with peace, liberty and justice for all of it.</li>
     <li>Respect for the web of all existence. We are one strand of it and it holds every one of us.</li>
   </ol>
-  </details>
   <p>That is the whole creed, and there is no hell in it. <a href="https://worshipweb.uua.org/7-principles-uu" rel="noopener">The Unitarian Universalist Association has them in its own words.</a></p>
 </section>
 <h2 id="receipts">Count our emails</h2>
@@ -1092,9 +1077,7 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
   <a class="card k1" href="/stories/the-trickster.html"><b>The Trickster</b><span>The Trickster cooed at the locust in his hand and gently stroked its back, before dangling it by a leg over his mouth and biting off its upper half with jagged teeth rigid as steel.</span><i>2010 and 2026</i></a>
   <a class="card k2" href="/stories/the-cat-in-the-tub.html"><b>AITA: The Cat in the Tub</b><span>I’m writing this from the bathtub at 1am. The shower curtain&#x27;s drawn. The door&#x27;s locked.</span><i>2026</i></a>
 </div>
-<details class="drawer" id="old-stories">
-  <summary>The ones we typed in 2009 and 2010</summary>
-  <div class="grid">
+<div class="grid">
   <a class="card k3" href="/stories/we-are-all-made-of-stars.html"><b>We Are All Made of Stars</b><span>I devour the banana and instantly my fingers start to tingle, spreading through my hands, up my arms, and into the rest of my body.</span><i>2009 to 2010</i></a>
   <a class="card k4" href="/stories/we-are-a-family.html"><b>We Are a Family</b><span>Dysfunctional at times, yes, but a family all the same. We look out for each others&#x27; well being and protect our home with the gravest devotion.</span><i>2009 to 2010</i></a>
   <a class="card k5" href="/stories/an-avoidants-worst-fear.html"><b>An Avoidant&#x27;s Worst Fear</b><span>I was in the middle of a dream, rudely awakened by the brute force of a knock, rat-a-tat-tapping on my door.</span><i>2009 to 2010</i></a>
@@ -1105,7 +1088,6 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
   <a class="card k2" href="/stories/planet-shatter.html"><b>Planet Shatter</b><span>Bob smoked a cigarette on his break, and savored his fifteen minutes with deliberate inhales and exhales.</span><i>2009 to 2010</i></a>
   <a class="card k3" href="/stories/filbert.html"><b>Filbert</b><span>Tick-tock. Tick-tock. Tick-tock. The clock is mocking me, with its unfettered expression, hands moving full circle in motion while I&#x27;m tethered like a bear caught in a trap.</span><i>2009 to 2010</i></a>
   </div>
-</details>
 <p class="sub" style="margin-top:1rem"><a href="/stories/">All the stories &rarr;</a></p>
 
 <h3>Blogs, letters and the rest</h3>
@@ -1239,9 +1221,10 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
 </ol>
   </details>
   </section>
-</div>
 <footer><p class="sig">Maki and <a href="#frank">Frank</a></p><p>A Glass Finch build.</p><script>(function(){function jump(focus){try{var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=document.getElementById(id);if(!el)return;var p=el;while(p){if(p.tagName==='DETAILS'&&!p.open)p.open=true;p=p.parentElement}el.scrollIntoView({block:'start'});if(focus){if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}}catch(e){}}addEventListener('hashchange',function(){jump(true)});addEventListener('DOMContentLoaded',function(){jump(false)});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-close-drawer]');if(b){var d=b.closest('details');if(d){d.open=false;var s=d.querySelector('summary');if(s){s.scrollIntoView({block:'nearest'});s.focus()}}return}var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)setTimeout(function(){jump(true)},0)})})();</script>
 </footer>
+
+</div>
 <script>
 // The timeline is a labyrinth: it winds outward from an empty middle and never closes.
 (function(){
