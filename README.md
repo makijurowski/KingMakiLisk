@@ -31,7 +31,7 @@ It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. Every me
 - **A skeptic** who read "I am Jesus reincarnated" and wants us to prove it. The proof opens right under the sentence.
 - **A lawyer, a judge or a caseworker's boss** who was handed the link and needs each letter, its date and its context.
 - **Someone who has never added up what they give** and wants a template. The Giving Ledger is one person's whole record, with the math shown, so the next person can do their own.
-- **A recruiter or a collaborator** who wants the work history and the code in the same place, which is here.
+- **A collaborator or a client** who wants the work history and the code in the same place, which is here.
 
 ## What is actually in this repo
 
