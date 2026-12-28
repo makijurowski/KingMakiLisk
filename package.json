@@ -7,8 +7,7 @@
     "test": "npm run test:files && npm run test:browser",
     "test:files": "node tests/files.mjs",
     "test:browser": "playwright test",
-    "test:live": "node tests/live.mjs",
-    "footer": "git ls-files '*.html' | grep -v '^index.html$' | xargs node scripts/footer.mjs"
+    "test:live": "node tests/live.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",

@@ -153,7 +153,7 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - Starwoven is the first card in Things I built that you can use.
 - The help tools are the first three projects. Nothing on the page is listed or linked twice, with one exception: Find me is the rolodex at the bottom, so it repeats the contact links from Music and Work on purpose.
 - Every story page loads and has the whole story. Unfinished ones say so at the top.
-- The list sign-up is on every page, and so is the footer with our sites and accounts, written once in `scripts/footer.mjs`.
+- The list sign-up is on every page.
 - 48px tap targets, 16px or bigger type, no sideways scroll at 390px.
 - No em dashes.
 - Footnotes are the last thing on the page, numbered in order from the top. Inline links go where the thing is named; the footnote carries the full source.

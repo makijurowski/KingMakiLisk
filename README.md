@@ -64,7 +64,6 @@ It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. There is
 | `stories/` | Our short stories, one page each, as we typed them. `story.css` is the one stylesheet they share. `makis-inception.html` is the master primer for the weave of the stories; it is published, in the sitemap, and first on both the home page story shelf and the stories list. |
 | `join.js` | The list sign-up, written once and used by every page. It writes one row to a table the page can add to but cannot read. |
 | `USER-STORIES.md` | Who shows up, what they came for, where the page hands it to them, and which test holds us to it. |
-| `scripts/footer.mjs` | The footer, written once. `npm run footer` puts it on every page. |
 | `tests/` and `.github/workflows/` | The checks, and the two robots that run them. |
 | `img/` | Our own photos, re-encoded with the location metadata stripped out, because a queen does not leave their coordinates in a JPEG. |
 | `robots.txt` / `sitemap.xml` | The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is us. |
@@ -131,3 +130,14 @@ It makes proof that God exists and a way in for everyone, websites built around 
 Every line is open source and free, so anyone can read exactly what it does: [github.com/Glass-Finch](https://github.com/Glass-Finch).
 
 **Cerebral Magic** is the company we founded in 2026. It is the home of our healing, coaching and creative work: [CerebralMagic.co](https://cerebralmagic.co).
+
+<!-- The same footer closes every README we have. -->
+---
+
+**Use it:** [Starwoven](https://starwoven.app) | [Deception Pass](https://deception-pass.vercel.app) | [TransTrackr](https://transtrackr.vercel.app) | [TranscribeMe](https://transcribe-me-site.vercel.app) | [Audio Queendom](https://fl-server-site.vercel.app) | [Trials of the Fairies](https://yugioh.shubadub.com)
+
+**Read it:** [King Maki Lisk](https://maki-lisk.vercel.app) | [The Book of Maki](https://maki-lisk.vercel.app/#read) | [Short stories](https://maki-lisk.vercel.app/stories/) | [The Mother on Paper](https://maki-lisk.vercel.app/receipts/the-mother-on-paper.html) | [The Giving Ledger](https://maki-lisk.vercel.app/giving/) | [Letters from a Ghost](https://lettersfromaghost.com)
+
+**Watch it:** [Hotel Deadland](https://maki-lisk.vercel.app/hotel-deadland/) | [YouTube](https://www.youtube.com/@MakiLisk77) | [TikTok](https://www.tiktok.com/@makijane0)
+
+**Find us:** [LinkedIn](https://www.linkedin.com/in/makijurowski) | [Instagram](https://www.instagram.com/makimotherfuckinglisk) | [Reddit](https://www.reddit.com/user/Qthulu) | [makijurowski](https://github.com/makijurowski) | [Glass Finch](https://github.com/Glass-Finch)

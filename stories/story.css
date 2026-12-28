@@ -31,10 +31,3 @@ sup a{display:inline-flex;align-items:center;justify-content:center;min-width:24
 ul,ol{padding-left:1.35rem}li{margin:0 0 .45rem}
 
 .back{display:inline-block;min-width:24px;min-height:24px;text-align:center;text-decoration:none}
-/* The footer on every page but the front door. The dashboard carries its own copy of these rules. */
-.site-foot{max-width:44rem;margin:3rem auto 0;padding:1.4rem max(1.1rem,env(safe-area-inset-right)) calc(6rem + env(safe-area-inset-bottom)) max(1.1rem,env(safe-area-inset-left));border-top:2px solid rgba(255,255,255,.18);font-size:1rem}
-.site-foot p{margin:.6rem 0 .2rem;font-weight:700;color:#ffd86b}
-.site-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.1rem}
-.site-foot li{margin:0;padding:0}
-.site-foot a{display:inline-flex;align-items:center;min-height:44px;color:#5fe3d6;font-weight:400}
-.site-foot a:focus-visible{outline:3px solid #b6f24a;outline-offset:2px}

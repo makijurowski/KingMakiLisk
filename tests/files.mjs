@@ -3,11 +3,10 @@
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FOOTER, MARKED } from "../scripts/footer.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE = "https://maki-lisk.vercel.app";
-const SKIP = new Set(["node_modules", ".git", ".github", ".vercel", "tests", "scripts", "test-results", "playwright-report"]);
+const SKIP = new Set(["node_modules", ".git", ".github", ".vercel", "tests", "test-results", "playwright-report"]);
 // Letters and stories copied exactly as they were written keep the punctuation they had.
 const VERBATIM = [/^receipts\/sources\//, /^stories\/the-way-things-are\.html$/, /^stories\/unrequited\.html$/];
 const VOID = new Set("area base br col embed hr img input link meta source track wbr path circle rect line use stop polyline polygon ellipse".split(" "));
@@ -100,7 +99,6 @@ function checkPage(file, source) {
   if (!/id="join-form"/.test(html)) fail(file, "has no list sign-up");
   else if (!/<form id="join-form"[^>]*joinReady/.test(html)) fail(file, "sign-up form reloads the page if someone is faster than the script");
   if (!/src="\/join\.js"/.test(html)) fail(file, "does not use the one sign-up script");
-  if (file !== "index.html" && source.match(MARKED)?.[0] !== FOOTER) fail(file, "footer is missing or out of step. Run npm run footer.");
 
   for (const [, json] of source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(json); } catch (e) { fail(file, `structured data does not parse: ${e.message}`); }
