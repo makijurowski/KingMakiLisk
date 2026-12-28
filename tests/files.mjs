@@ -138,6 +138,9 @@ function checkNumbers() {
   const total = wheel.reduce((sum, slice) => sum + slice.value, 0);
   const printed = Number(giving.match(/<p class="hero"><b>[^$]*\$([\d,]+)/)[1].replaceAll(",", ""));
   if (total !== printed) fail("giving/index.html", `the wheel adds to ${total}, the headline says ${printed}`);
+  for (const [name, found] of [["counting headline", giving.match(/\bT=(\d+);/)], ["ripple seed", giving.match(/"seedusd": (\d+)/)]]) {
+    if (Number(found?.[1]) !== printed) fail("giving/index.html", `the ${name} says ${found?.[1]}, the headline says ${printed}`);
+  }
   const money = `$${printed.toLocaleString("en-US")}`;
   if (!home.includes(money)) fail("index.html", `does not carry the giving page's total, ${money}`);
 
@@ -147,6 +150,11 @@ function checkNumbers() {
     if (r.length !== head.length) fail("giving/ledger.csv", `row dated ${r[date]} has ${r.length} columns, needs ${head.length}`);
     else if (!Number.isFinite(Number(r[amount])) || r[amount] === "") fail("giving/ledger.csv", `row dated ${r[date]} has no amount`);
   }
+
+  const letters = [...pages.keys()].filter((f) => f.startsWith("receipts/sources/") && !f.endsWith("index.html")).length;
+  const said = { 16: "sixteen", 17: "seventeen", 18: "eighteen", 19: "nineteen", 20: "twenty" }[letters];
+  const mother = readFileSync(join(ROOT, "receipts/the-mother-on-paper.html"), "utf8");
+  if (!said || !mother.includes(`All ${said} source letters`)) fail("receipts/the-mother-on-paper.html", `does not say there are ${letters} source letters`);
 
   const emails = home.match(/([\d,]+) counted emails/)?.[1];
   if (!emails) fail("index.html", "no longer states the counted emails, so this check needs a new sentence to read");
