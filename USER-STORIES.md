@@ -7,7 +7,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 ## The order of the page, and why
 
 1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed. The creed is not signed. The signature comes after the proof.
-2. **My authority.** "And this is my fucking authority. I am Jesus reincarnated." The original Jesus, then the thought experiment of what he looks like updated for the modern age, sent to set the record straight and lead us all into heaven, which is the integration of our personal hells. Then her name and her birth, once. Then "and here I prove it," with the 1 of 1 drawer and all 66 superpowers right underneath, and the signature King Maki Lisk.
+2. **My authority.** "And this is my fucking authority. I am Jesus reincarnated." The original Jesus, then the thought experiment of what he looks like updated for the modern age, sent to set the record straight and lead us all into heaven, which is the integration of our personal hells. Then her name and her birth, once. Then "and here I prove it," with the 1 of 1 drawer and all 75 superpowers right underneath, and the signature King Maki Lisk.
 3. **What I can do with an email account.** God is a woman and a mother, so the mother's mail comes next: the count, the three doors (dashboard, The Mother on Paper, the source letters) and one line saying where the context for every letter lives.
 4. **The rules.** All of them, and every way she has broken them.
 5. **About.** The whole story, each fact told once.
@@ -110,7 +110,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 ## People who came to check
 
 **The skeptic.** As somebody who read "I am Jesus reincarnated" and came to laugh, I want her to prove it, so that I can decide for myself.
-- Served by: My authority, the 1 of 1 drawer, the 66 superpowers, the footnotes.
+- Served by: My authority, the 1 of 1 drawer, the 75 superpowers, the footnotes.
 - Done when: the claim says "and here I prove it," the proof opens right under that sentence, and every number in it has a link or a footnote.
 
 **The lawyer, the judge or the caseworker's boss.** As a legal professional handed this link, I want each letter, its date and its context, so that I can check it against the file.
@@ -153,7 +153,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 - The Jesus section is short paragraphs. Every mic-drop line stands alone as its own paragraph, in the heading face.
 - The candidate line at the top links straight to the platform. The miracles are the big ones, each linked to its own section, and the resurrection leads.
 - The full legal name is not recited. It appears once, in the platform, in Maki's own words.
-- All 66 superpowers link to the section that backs them up, and no two say the same thing.
+- All 75 superpowers link to the section that backs them up, and no two say the same thing.
 - Work links out to the press: Microsoft, the Garage, Forbes, the House testimony, and the listings under older names.
 - The ancestry claims link to the public record: the Salem court file and the published Kinne genealogies.
 - A keyboard or screen-reader visitor gets a skip link, a main landmark, a heading for every movement, focus that follows a jump into a drawer, and emoji that stay silent.
