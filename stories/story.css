@@ -9,7 +9,7 @@ h2,h3{font-family:var(--head);color:var(--kelp);line-height:1.1;margin:2rem 0 .6
 p{margin:0 0 1.15em}hr{border:0;margin:2.2rem auto;width:4.5rem;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--kelp),var(--sequin),var(--lip),var(--gold),var(--lime))}
 em{color:var(--skin)}strong{color:var(--gold)}ul{padding-left:1.2rem}
 .more{margin-top:3rem;display:grid;gap:.6rem;font:600 1rem/1.3 "Plus Jakarta Sans",system-ui,sans-serif}.more a{color:var(--lime);text-decoration:none;padding:.5rem 0;min-height:48px;display:block}
-.list a{display:block;text-decoration:none;color:var(--skin);border:2px solid var(--sequin);border-radius:18px 18px 18px 4px;padding:1rem 1.1rem;margin:0 0 .9rem;box-shadow:5px 5px 0 var(--sequin)}
+.list a{display:block;text-decoration:none;color:var(--skin);border:1px solid var(--sequin);border-radius:18px 18px 18px 4px;padding:1rem 1.1rem;margin:0 0 .9rem}
 .join{margin:3rem 0 0;padding-top:1.6rem;border-top:2px dotted rgba(207,195,245,.3);display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 .join label{font-family:var(--head);font-weight:800;font-size:1.35rem;color:var(--lime)}
 .join .row{display:flex;gap:.5rem}
@@ -31,3 +31,19 @@ sup a{display:inline-flex;align-items:center;justify-content:center;min-width:24
 ul,ol{padding-left:1.35rem}li{margin:0 0 .45rem}
 
 .back{display:inline-block;min-width:24px;min-height:24px;text-align:center;text-decoration:none}
+
+/* three rooms, three surfaces. The record is a file folder, the stories are a book, the hotel is brass and bad carpet. */
+body.record h1,body.record h2,body.record h3{letter-spacing:-.02em}
+body.record h2{border-top:1px solid rgba(207,195,245,.35);padding-top:1.1rem}
+body.record hr{width:auto;height:1px;border-radius:0;background:rgba(207,195,245,.35)}
+body.record blockquote{border-radius:0;border-left:2px solid var(--haze);background:rgba(255,255,255,.05)}
+body.record .list a{border:1px solid rgba(207,195,245,.45);border-radius:3px;box-shadow:none}
+@media(min-width:900px){body.record .wrap{max-width:42rem}}
+body.story .wrap>p:not(.by),body.story .wrap>blockquote,body.story .wrap>ul,body.story .wrap>ol{font-family:"Literata",Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.7}
+body.deadland{--black:#1d0a1a;--deep:#12050f;--sequin:#d9a441;--kelp:#e7c176;--haze:#e6cfc0}
+body.deadland h1{color:#e7c176;text-shadow:0 2px 0 #5a2d0c}
+body.deadland .list a{background:#2a0f24;border:2px solid #d9a441;border-radius:3px;box-shadow:inset 0 0 0 4px #1d0a1a,inset 0 0 0 5px rgba(217,164,65,.55)}
+body.deadland hr{border-radius:0;height:2px;background:#d9a441}
+/* rainbow headings and rainbow buttons, by royal decree */
+.wrap h2:nth-of-type(5n+1){color:var(--kelp)}.wrap h2:nth-of-type(5n+2){color:var(--lip)}.wrap h2:nth-of-type(5n+3){color:var(--gold)}.wrap h2:nth-of-type(5n+4){color:var(--lime)}.wrap h2:nth-of-type(5n+5){color:var(--sequin)}
+.join button{background:linear-gradient(90deg,#5fe3d6,#a78bfa,#ff6fb5,#ffd86b,#b6f24a)}

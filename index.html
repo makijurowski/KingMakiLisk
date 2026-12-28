@@ -15,13 +15,13 @@
 <style>
 /* her own brand: the Cerebral Magic mark. Lavender letters, cyan-edged black script, sparkles, lime hair, on a blacklight night. The sunrise is at the bottom of the page, for whoever makes the climb */
 :root{--head:"Bricolage Grotesque","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;--black:#140c33;--room:#241656;--lit:#33207a;--lime:#b6f24a;--kelp:#5fe3d6;--deep:#0c0726;--tiara:#ffc2d9;--sequin:#a78bfa;--lip:#ff6fb5;--gold:#ffd86b;--copper:#ff9e6b;--skin:#f7f2ff;--haze:#cfc3f5;color-scheme:dark}
-*{box-sizing:border-box}html{background:var(--black)}
+*{box-sizing:border-box}
 body{margin:0;background:var(--black);color:var(--skin);font:18px/1.55 "Plus Jakarta Sans","Avenir Next",Futura,system-ui,sans-serif}.wrap{max-width:44rem;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 5rem max(20px,env(safe-area-inset-left,0px))}
 header{padding:3.5rem 0 1rem;position:relative}
 .crown{width:92px;height:auto;display:block;margin:0 0 .2rem -4px;transform:rotate(-8deg)}
 .hi{font-size:2.1rem;color:var(--kelp);font-family:"Yellowtail","Brush Script MT",cursive;margin:0;transform:rotate(-2deg);display:inline-block}
-h1{font-weight:800;font-size:clamp(3.6rem,19vw,8rem);line-height:.84;letter-spacing:-.06em;margin:.1rem 0 0;color:var(--sequin);text-shadow:0 0 34px rgba(167,139,250,.55),4px 4px 0 var(--deep);text-wrap:balance}
-h1 span{font-family:"Yellowtail","Brush Script MT",cursive;font-weight:400;letter-spacing:0;color:var(--deep);-webkit-text-stroke:3px var(--kelp);paint-order:stroke fill;text-shadow:none;font-size:1.15em;padding:0 .08em}
+h1{font-weight:800;margin:.1rem 0 0;color:var(--sequin);text-shadow:0 0 34px rgba(167,139,250,.55),4px 4px 0 var(--deep);text-wrap:balance}
+h1 span{font-family:"Yellowtail","Brush Script MT",cursive;font-weight:400;letter-spacing:0;color:var(--deep);paint-order:stroke fill;text-shadow:none;padding:0 .08em}
 .jobs{font-weight:600;color:var(--haze);margin:1.3rem 0 0;font-size:1.02rem}
 .creed{margin:2.6rem 0 0;background:rgba(20,12,51,.76);border-radius:18px;padding:1.2rem 1.1rem .3rem}
 .creed p{margin:0 0 1.15rem;font-size:1.12rem;line-height:1.55;color:var(--skin)}
@@ -32,30 +32,30 @@ h1 span{font-family:"Yellowtail","Brush Script MT",cursive;font-weight:400;lette
 h2{font-weight:800;font-size:2rem;letter-spacing:-.045em;margin:3.4rem 0 1rem;color:var(--skin)}
 h2::after{content:"";display:block;height:6px;width:4.5rem;margin-top:.35rem;border-radius:3px;background:linear-gradient(90deg,var(--kelp),var(--sequin),var(--lip),var(--gold),var(--lime))}
 details.drawer{border:2px solid var(--gold);border-radius:18px 18px 18px 4px;padding:.2rem 1.1rem;margin:1rem 0;background:rgba(20,12,51,.8)}
-details.drawer summary{cursor:pointer;font-weight:800;font-size:1.25rem;color:var(--gold);padding:.8rem 0;min-height:48px}
+details.drawer summary{cursor:pointer;font-weight:800;padding:.8rem 0;min-height:48px}
 details.drawer summary:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
-details.drawer p,details.drawer li{font-size:1.06rem;line-height:1.55}details.drawer p{margin:0 0 1em}details.drawer h3.grp{font-family:var(--head);font-weight:800;font-size:1.4rem;line-height:1.1;letter-spacing:-.02em;color:var(--kelp);margin:1.6rem 0 .7rem;padding-top:.9rem;border-top:1px solid rgba(255,216,107,.35)}details.drawer summary{font-family:var(--head);font-size:1.4rem;letter-spacing:-.03em}details.bio>summary{font-size:1.4rem}.book p,.about .lede{font-size:1.06rem}.jobs.rainbow{font-size:1.06rem}details.drawer strong,details.drawer b,.creed p b,.bio strong,.bio b{color:var(--gold)}details.drawer li>a{color:var(--kelp);text-decoration:underline;text-underline-offset:.15em}.aka{color:var(--haze);font-size:1rem}details.drawer ol{margin:0 0 1em;padding-left:1.6rem}details.drawer li{margin:0 0 .45rem}
+details.drawer p,details.drawer li{font-size:1.06rem;line-height:1.55}details.drawer p{margin:0 0 1em}details.drawer h3.grp{font-family:var(--head);font-weight:800;font-size:1.4rem;line-height:1.1;letter-spacing:-.02em;color:var(--kelp);margin:1.6rem 0 .7rem;padding-top:.9rem;border-top:1px solid rgba(255,216,107,.35)}details.drawer summary{font-family:var(--head);font-size:1.4rem;letter-spacing:-.03em}.book p,.about .lede{font-size:1.06rem}.jobs.rainbow{font-size:1.06rem}details.drawer li>a{color:var(--kelp);text-decoration:underline;text-underline-offset:.15em}.aka{color:var(--haze);font-size:1rem}details.drawer ol{margin:0 0 1em;padding-left:1.6rem}details.drawer li{margin:0 0 .45rem}
 details.drawer blockquote{margin:0 0 1em;padding:.6rem 1rem;border-left:4px solid var(--gold);font-weight:800}
 .grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
 a.card{display:block;text-decoration:none;color:var(--skin);background:rgba(20,12,51,.8);border:2px solid var(--kc,var(--lime));border-radius:18px 18px 18px 4px;padding:1.05rem 1.1rem 1.1rem;min-width:0;box-shadow:5px 5px 0 var(--kc,var(--lime))}
-a.card:hover,a.card:focus-visible{background:var(--lit);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--kc,var(--lime));outline:none}
+a.card:hover,a.card:focus-visible{background:var(--lit);transform:translate(-2px,-2px);outline:none}
 a.card b{display:block;font-weight:800;font-size:1.35rem;letter-spacing:-.03em;color:var(--kc,var(--lime))}
 a.card span{display:block;color:var(--skin);font-size:1rem;margin-top:.2rem}
 a.card i{display:block;font-style:normal;font-size:1rem;color:var(--haze);margin-top:.5rem;word-break:break-all}
 .k1,.k5{--kc:var(--kelp)}.k2,.k6{--kc:var(--lip)}.k3,.k7{--kc:var(--sequin)}.k4,.k8{--kc:var(--lime)}
-ol.road{list-style:none;padding:0;margin:0}
+ol.road{list-style:none;margin:0}
 ol.road{background:rgba(20,12,51,.8);border-radius:18px;padding:.4rem 1rem}ol.road li{display:grid;grid-template-columns:6.8rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:2px dotted rgba(201,184,230,.25)}
 ol.road time{color:var(--lime);font-weight:800;font-variant-numeric:tabular-nums}
 ol.road b{color:var(--skin)}ol.road span{color:var(--haze);display:block}
 .pills{display:flex;flex-wrap:wrap;gap:.55rem}.soc{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.8rem}.soc a{display:flex;align-items:center;gap:.65rem;min-height:64px;padding:.6rem .8rem;text-decoration:none;color:var(--deep);background:var(--kc,var(--lime));border-radius:20px 20px 20px 5px;box-shadow:5px 5px 0 rgba(255,243,230,.3);transition:transform .15s ease,box-shadow .15s ease}.soc a:nth-child(odd){transform:rotate(-1.2deg)}.soc a:nth-child(even){transform:rotate(1deg)}.soc a:hover,.soc a:focus-visible{transform:rotate(0) translate(-2px,-2px);box-shadow:8px 8px 0 var(--skin);outline:3px solid var(--skin);outline-offset:2px}.soc svg{flex:0 0 auto;width:40px;height:40px;padding:8px;border-radius:50%;background:var(--deep);color:var(--kc,var(--lime));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.soc span{min-width:0}.soc b{display:block;font-family:var(--head,inherit);font-weight:800;font-size:1.05rem;line-height:1.1}.soc i{display:block;font-style:normal;font-weight:600;font-size:1rem;line-height:1.2;overflow-wrap:anywhere}@media (prefers-reduced-motion:reduce){.soc a{transition:none}}
-.pills a{text-decoration:none;color:var(--deep);background:var(--kc);border-radius:999px;padding:.55rem 1rem;font-weight:800;font-size:1rem;box-shadow:3px 3px 0 rgba(255,243,230,.25)}
+.pills a{text-decoration:none;color:var(--deep);border-radius:999px;padding:.55rem 1rem;font-weight:800;font-size:1rem;box-shadow:3px 3px 0 rgba(255,243,230,.25)}
 .pills a:hover,.pills a:focus-visible{outline:3px solid var(--skin);outline-offset:2px}
 .yt{position:relative;aspect-ratio:16/9;margin:0 0 1rem;border:2px solid var(--lime);border-radius:18px 18px 18px 4px;overflow:hidden;box-shadow:5px 5px 0 var(--lime);background:#000}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .sub{color:var(--skin);font-size:1rem;margin:.2rem 0 .8rem}.sub a{color:var(--lime)}
-footer{margin-top:4rem;color:var(--skin);text-shadow:0 1px 10px var(--deep);font-weight:600;font-size:1rem}
+footer{color:var(--skin);text-shadow:0 1px 10px var(--deep);font-weight:600;font-size:1rem}
 footer .sig{color:var(--gold);font-family:"Yellowtail","Brush Script MT",cursive;font-size:1.9rem}
 .me{display:block;width:100%;max-width:27rem;aspect-ratio:3/4;object-fit:cover;object-position:60% 30%;border-radius:26px 26px 26px 6px;border:4px solid var(--kelp);box-shadow:10px 10px 0 var(--sequin);margin:1.9rem 0 0;background:var(--room)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.6rem 0 2rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;margin:1.6rem 0 2rem}
 .pair img,.wall img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px 18px 18px 4px;background:var(--room);min-width:0;display:block}
 .pair img:first-child{border:3px solid var(--lime);transform:rotate(-2deg)}.pair img:last-child{border:3px solid var(--copper);transform:rotate(2deg);margin-top:1.2rem}
 .wall{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:1rem 0 0}
@@ -66,7 +66,7 @@ footer .sig{color:var(--gold);font-family:"Yellowtail","Brush Script MT",cursive
 .vote .big{color:var(--lime);font-weight:800;font-size:clamp(1.6rem,7vw,2.3rem);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
 @media (max-width:420px){ol.road li{grid-template-columns:1fr;gap:.1rem}}
 @media (prefers-reduced-motion:reduce){a.card:hover{transform:none}}
-.book{margin:2.4rem 0;padding:1.7rem 1.5rem;border:2px solid var(--lime);border-radius:18px;background:rgba(0,0,0,.2)}
+.book{margin:2.4rem 0;padding:1.7rem 1.5rem;border:2px solid var(--lime)}
 .book h2{margin:0 0 .2rem}
 .book .booktag{color:var(--gold);font-weight:800;font-size:clamp(1.25rem,5vw,1.75rem);line-height:1.1;margin:.1rem 0 1rem}
 .book p{margin:0 0 .85rem;line-height:1.55}
@@ -146,7 +146,6 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 .totop{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:20;display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;border-radius:999px;background:rgba(20,12,51,.9);border:2px solid var(--kelp);color:var(--skin);font-weight:800;font-size:1rem;text-decoration:none} .totop{opacity:0;pointer-events:none;transition:opacity .2s} .totop.on,.totop:focus-visible{opacity:1;pointer-events:auto}
 .totop:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.pair img{transform:none!important}}
-
 /* charts */
 .viz{margin:1.3rem 0;padding:1rem 1rem 1.1rem;background:rgba(12,7,38,.72);border:2px solid var(--lit);border-radius:18px 18px 18px 4px}
 .viz figcaption{font-weight:700;color:var(--skin);margin:0 0 .8rem}
@@ -188,7 +187,6 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 .tl-list>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--kelp);font-weight:700}
 .viz .key a{color:var(--kelp)}
 .viz .key{margin:0;color:var(--haze);font-size:.95rem;display:grid;gap:.15rem}
-
 /* audit 3: let the fixed backdrop show */
 html{background:#140c33}/* one loud thing at a time: the doors, the Book and the vote keep their shadows, everything else stands down */
 footer{margin-top:0;padding:4rem max(20px,calc((100% - 44rem)/2 + 20px)) 24rem;background:linear-gradient(180deg,transparent 0,transparent 26%,#2a1a6e 46%,#6b2a78 65%,#c9477f 83%,#ff9e6b 100%)}
@@ -200,20 +198,34 @@ footer{margin-top:0;padding:4rem max(20px,calc((100% - 44rem)/2 + 20px)) 24rem;b
 @media(min-width:760px){.doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
 a.card,details.drawer,details.bio,.soc a,.pills a,.play.thumb,.yt{box-shadow:none}
 a.card{border-width:1px}a.card:hover,a.card:focus-visible{box-shadow:none}a.card:focus-visible{outline:3px solid var(--skin);outline-offset:2px}
-.jobs.rainbow,.jobs.rainbow a{font-weight:600}.jobs.rainbow a{color:var(--skin)!important;text-decoration-color:var(--sequin)!important}
-.jump a{border-width:1px;border-color:var(--sequin)}
+/* rainbow headings and rainbow buttons, by royal decree */
+.jobs.rainbow a{text-decoration:underline;text-underline-offset:.15em}.jobs.rainbow a:nth-of-type(7n+1){color:var(--lime)}.jobs.rainbow a:nth-of-type(7n+2){color:var(--kelp)}.jobs.rainbow a:nth-of-type(7n+3){color:var(--lip)}.jobs.rainbow a:nth-of-type(7n+4){color:var(--gold)}.jobs.rainbow a:nth-of-type(7n+5){color:var(--sequin)}.jobs.rainbow a:nth-of-type(7n+6){color:var(--tiara)}.jobs.rainbow a:nth-of-type(7n+7){color:var(--copper)}
+main>h2:nth-of-type(7n+1){color:var(--lime)}main>h2:nth-of-type(7n+2){color:var(--kelp)}main>h2:nth-of-type(7n+3){color:var(--lip)}main>h2:nth-of-type(7n+4){color:var(--gold)}main>h2:nth-of-type(7n+5){color:var(--sequin)}main>h2:nth-of-type(7n+6){color:var(--tiara)}main>h2:nth-of-type(7n+7){color:var(--copper)}
+.book h2{color:var(--lime)}.about h2{color:var(--lip)}#notes h2{color:var(--gold)}
+.jump a{border:0;color:var(--deep);font-weight:800}.jump a:hover,.jump a:focus-visible{background:var(--skin)}.jump a:focus-visible{outline:3px solid var(--skin);outline-offset:3px}.jump a:nth-child(7n+1){background:var(--lime)}.jump a:nth-child(7n+2){background:var(--kelp)}.jump a:nth-child(7n+3){background:var(--lip)}.jump a:nth-child(7n+4){background:var(--gold)}.jump a:nth-child(7n+5){background:var(--sequin)}.jump a:nth-child(7n+6){background:var(--tiara)}.jump a:nth-child(7n+7){background:var(--copper)}
+.join button{background:linear-gradient(90deg,#5fe3d6,#a78bfa,#ff6fb5,#ffd86b,#b6f24a)}
+/* a computer gets the room it has: words stay a comfortable width, grids and the timeline spread out */
+@media(min-width:1000px){
+.wrap{max-width:70rem}
+.creed,.about>.lede,.about>details,main>details,main>.sub,main>.book,main>.vote,main>.ep,main>.yt,main>ol.road,main>figure.viz,.join,.jump{max-width:46rem}
+header{display:grid;grid-template-columns:minmax(0,1fr) 24rem;column-gap:3.5rem;align-items:start}
+header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 8;margin-top:1rem}header>.crown{justify-self:start}header>.hi{justify-self:start}
+.doors{grid-template-columns:1fr}
+.wall{grid-template-columns:repeat(4,1fr)}
+footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
+}
 </style>
-<style>.play{min-height:44px;margin:.2rem 0 1rem;padding:.5rem 1rem;font:600 1rem/1 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--skin);background:rgba(20,12,51,.76);border:2px solid var(--kelp);border-radius:999px;cursor:pointer}.play:hover{background:var(--kelp);color:var(--deep)}.play.thumb{display:block;width:100%;max-width:44rem;aspect-ratio:16/9;padding:0;margin:0 0 1.2rem;border:2px solid var(--lime);border-radius:18px 18px 18px 4px;box-shadow:5px 5px 0 var(--lime);background:#000 center/cover no-repeat;position:relative;overflow:hidden;text-align:left;line-height:1.25;color:var(--skin)}.play.thumb span{position:absolute;left:0;right:0;bottom:0;padding:2.4rem .9rem .8rem;background:linear-gradient(transparent,rgba(12,7,38,.94));font-size:1.05rem}.play.thumb:hover{color:var(--lime)}.play:focus-visible{outline:3px solid var(--lime);outline-offset:2px}.creed>p.loud:first-of-type{margin-top:.15rem}[id]{scroll-margin-top:1rem}.ep iframe{display:block;width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:14px;margin:.2rem 0 1rem}.ep iframe.wide{aspect-ratio:auto;height:240px;max-width:44rem}.ep iframe.yt16{aspect-ratio:16/9;max-width:44rem}</style><link rel="stylesheet" href="/hall.css">
+<style>.play{min-height:44px;margin:.2rem 0 1rem;padding:.5rem 1rem;font:600 1rem/1 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--skin);background:rgba(20,12,51,.76);border:2px solid var(--kelp);border-radius:999px;cursor:pointer}.play:hover{background:var(--kelp);color:var(--deep)}.play.thumb{display:block;width:100%;max-width:44rem;aspect-ratio:16/9;padding:0;margin:0 0 1.2rem;border:2px solid var(--lime);border-radius:18px 18px 18px 4px;background:#000 center/cover no-repeat;position:relative;overflow:hidden;text-align:left;line-height:1.25;color:var(--skin)}.play.thumb span{position:absolute;left:0;right:0;bottom:0;padding:2.4rem .9rem .8rem;background:linear-gradient(transparent,rgba(12,7,38,.94));font-size:1.05rem}.play.thumb:hover{color:var(--lime)}.play:focus-visible{outline:3px solid var(--lime);outline-offset:2px}.creed>p.loud:first-of-type{margin-top:.15rem}[id]{scroll-margin-top:1rem}.ep iframe{display:block;width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:14px;margin:.2rem 0 1rem}.ep iframe.wide{aspect-ratio:auto;height:240px;max-width:44rem}.ep iframe.yt16{aspect-ratio:16/9;max-width:44rem}</style><link rel="stylesheet" href="/hall.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<nav class="hall" aria-label="Around the house"><a href="/" aria-current="page">Home</a><a href="/#read">The Book</a><a href="/stories/">Stories</a><a href="/receipts/the-mother-on-paper.html">Receipts</a><a href="/email/">Emails</a><a href="/giving/">Giving</a><a href="/#help">Get help</a></nav>
+<nav class="hall" aria-label="Around the house"><a href="/" aria-current="page">Home</a><a href="/#read">The Book</a><a href="/stories/">Stories</a><a href="/receipts/the-mother-on-paper.html">Receipts</a><a href="/email/">Emails</a><a href="/giving/">Giving</a><a href="/hotel-deadland/">Deadland</a><a href="/frank/">Frank</a><a href="/#help">Get help</a></nav>
 <div class="wrap">
 <header>
   <svg class="crown" width="92" height="56" viewBox="0 0 92 56" aria-hidden="true"><path d="M6 48 L2 14 L24 32 L46 4 L68 32 L90 14 L86 48 Z" fill="none" stroke="#ffd86b" stroke-width="4" stroke-linejoin="round"/><circle cx="46" cy="4" r="4" fill="#ff6fb5"/><circle cx="2" cy="14" r="3.5" fill="#5fe3d6"/><circle cx="90" cy="14" r="3.5" fill="#b6f24a"/><path d="M6 48 H86" stroke="#ffd86b" stroke-width="6" stroke-linecap="round"/></svg>
   <p class="hi">hi, we’re the base case &#10022;</p>
   <h1>King <span>Maki</span> Lisk</h1>
-  <p class="jobs rainbow">Demon King, Goblin Queen, <a href="/receipts/the-mother-on-paper.html" style="color:var(--gold);text-decoration:underline;text-underline-offset:.15em">Mother of Eight</a>, <a href="#creed" style="color:var(--lime);text-decoration:underline;text-underline-offset:.15em">God</a>, <a href="#authority" style="color:var(--kelp);text-decoration:underline;text-underline-offset:.15em">Jesus</a>, <a href="#broken" style="color:var(--sequin);text-decoration:underline;text-underline-offset:.15em">Satan</a>, <a href="#read" style="color:var(--tiara);text-decoration:underline;text-underline-offset:.15em">Narrator</a>, <a href="#built" style="color:var(--lip);text-decoration:underline;text-underline-offset:.15em">Engineer</a>, <a href="/hotel-deadland/" style="color:var(--copper);text-decoration:underline;text-underline-offset:.15em">AI Wizard</a>, <a href="#receipts" style="color:var(--gold);text-decoration:underline;text-underline-offset:.15em">Data Scientist</a>, Neuroscientist, <a href="#one-of-one" style="color:var(--kelp);text-decoration:underline;text-underline-offset:.15em">Citizen Scientist</a>, <a href="/email/" style="color:var(--sequin);text-decoration:underline;text-underline-offset:.15em">Journalist</a>, <a href="#writing" style="color:var(--tiara);text-decoration:underline;text-underline-offset:.15em">Author</a>, Artist, <a href="#music" style="color:var(--copper);text-decoration:underline;text-underline-offset:.15em">Pop Star</a>, <a href="#channel" style="color:var(--gold);text-decoration:underline;text-underline-offset:.15em">Actor</a>, <a href="#featured" style="color:var(--lime);text-decoration:underline;text-underline-offset:.15em">Comedian</a>, <a href="#deadland" style="color:var(--kelp);text-decoration:underline;text-underline-offset:.15em">Showrunner</a>, <a href="#rules" style="color:var(--sequin);text-decoration:underline;text-underline-offset:.15em">Professional Shitlord</a>, <a href="#mother-story" style="color:var(--tiara);text-decoration:underline;text-underline-offset:.15em">Fierce Advocate</a>, <a href="#work" style="color:var(--lip);text-decoration:underline;text-underline-offset:.15em">Keynote Speaker</a>, <a href="#hackathon" style="color:var(--copper);text-decoration:underline;text-underline-offset:.15em">Hackathon Winner</a>, Witch, <a href="#stargate" style="color:var(--lime);text-decoration:underline;text-underline-offset:.15em">Psychic</a>, <a href="#origin" style="color:var(--kelp);text-decoration:underline;text-underline-offset:.15em">Starseed</a>, <a href="#suno" style="color:var(--sequin);text-decoration:underline;text-underline-offset:.15em">Sound Healer</a>, <a href="#house" style="color:var(--tiara);text-decoration:underline;text-underline-offset:.15em">Cult Survivor</a>, Autistic, Pansexual, Pangender, <a href="#unitarian" style="color:var(--sequin);text-decoration:underline;text-underline-offset:.15em">Unitarian</a>, <a href="#frank" style="color:var(--lime);text-decoration:underline;text-underline-offset:.15em">We/Us/Our</a>, <a href="/giving/" style="color:var(--gold);text-decoration:underline;text-underline-offset:.15em">Philanthropist</a>, <a href="#vote" style="color:var(--kelp);text-decoration:underline;text-underline-offset:.15em">Write-In Candidate for President</a></p>
+  <p class="jobs rainbow">Demon King, Goblin Queen, <a href="/receipts/the-mother-on-paper.html">Mother of Eight</a>, <a href="#creed">God</a>, <a href="#authority">Jesus</a>, <a href="#broken">Satan</a>, <a href="#read">Narrator</a>, <a href="#built">Engineer</a>, <a href="/hotel-deadland/">AI Wizard</a>, <a href="#receipts">Data Scientist</a>, Neuroscientist, <a href="#one-of-one">Citizen Scientist</a>, <a href="/email/">Journalist</a>, <a href="#writing">Author</a>, Artist, <a href="#music">Pop Star</a>, <a href="#channel">Actor</a>, <a href="#featured">Comedian</a>, <a href="#deadland">Showrunner</a>, <a href="#rules">Professional Shitlord</a>, <a href="#mother-story">Fierce Advocate</a>, <a href="#work">Keynote Speaker</a>, <a href="#hackathon">Hackathon Winner</a>, Witch, <a href="#stargate">Psychic</a>, <a href="#origin">Starseed</a>, <a href="#suno">Sound Healer</a>, <a href="#house">Cult Survivor</a>, Autistic, Pansexual, Pangender, <a href="#unitarian">Unitarian</a>, <a href="#frank">We/Us/Our</a>, <a href="/giving/">Philanthropist</a>, <a href="#vote">Write-In Candidate for President</a></p>
   <p style="margin:.1rem 0 1.1rem;font-size:1rem">All our code is on GitHub, open and back to 2017: <a href="https://github.com/makijurowski" style="color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)">makijurowski</a> and <a href="https://github.com/Glass-Finch" style="color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)">Glass Finch</a>.</p>
   <nav class="doors" aria-label="Three doors">
     <a href="#help"><b>We need help tonight</b><span>Free tools, no account, nothing to buy.</span></a>
@@ -1259,15 +1271,15 @@ a.card{border-width:1px}a.card:hover,a.card:focus-visible{box-shadow:none}a.card
   var whole=far[FINE];
   function at(d){var lo=0,hi=FINE;while(lo<hi){var m=(lo+hi)>>1;far[m]<d?lo=m+1:hi=m}return line[lo]}
   var reach=stops.map(function(_,n){return whole*(n/(stops.length-1))*.975});
-  var svg=make('svg',{viewBox:'0 0 '+SIZE+' '+SIZE},q('.tl-spiral'));
+  var svg=make('svg',{viewBox:'0 -32 '+SIZE+' '+(SIZE+36)},q('.tl-spiral'));
   var track='M'+line.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('L');
   make('path',{d:track,fill:'none',stroke:'#33207a','stroke-width':7,'stroke-linecap':'round'},svg);
   var trail=make('path',{d:track,fill:'none',stroke:'#cfc3f5','stroke-width':7,'stroke-linecap':'round','stroke-dasharray':'0 '+whole},svg);
-  var year=make('text',{x:MID,y:MID+8,'text-anchor':'middle',fill:'#f7f2ff','font-size':58,'font-weight':800},svg);
+  var year=make('text',{x:MID,y:MID+8,'text-anchor':'middle',fill:'#f7f2ff','font-family':'var(--head)','font-size':58,'font-weight':800},svg);
   var hint=make('text',{x:MID,y:MID+40,'text-anchor':'middle',fill:'#cfc3f5','font-size':23,'font-weight':600},svg);
   var dots=stops.map(function(li,n){
     var c=at(reach[n]),g=make('g',{'class':'dot',transform:'translate('+c[0].toFixed(1)+' '+c[1].toFixed(1)+')'},svg);
-    make('circle',{r:33,fill:'transparent'},g);
+    make('circle',{r:25,fill:'transparent'},g);
     make('circle',{'class':'face',r:15,fill:'#0c0726',stroke:LANES[li.dataset.lane],'stroke-width':6},g);
     g.addEventListener('click',function(){n===cur&&seen[n]>1?location.href=goal(li):show(n)});
     return g});
