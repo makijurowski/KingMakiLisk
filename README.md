@@ -68,7 +68,7 @@ It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. There is
 | `img/` | Our own photos, re-encoded with the location metadata stripped out, because a queen does not leave their coordinates in a JPEG. |
 | `robots.txt` / `sitemap.xml` | The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is us. |
 
-Fonts come from Google Fonts ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) for the body, [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) for the counts on the dashboard, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
+Fonts come from Google Fonts ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
 
 ## The family
 

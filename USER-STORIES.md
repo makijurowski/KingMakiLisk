@@ -2,11 +2,11 @@
 
 Who shows up at maki-lisk.vercel.app, what they came for, and where the page hands it to them. The home page is built to these. If a change breaks one, the change is wrong.
 
-The rule for all of them: nobody should have to scroll past something they did not come for to reach the thing they did. The three doors at the top are the front desk, and the jump row under the portrait is the rest of it. Every story below has a button there. The same small menu runs along the top of every page, so nobody gets stuck in a room.
+The rule for all of them: nobody should have to scroll past something they did not come for to reach the thing they did. The jump row under the portrait is the front desk. Every story below has a button there. The same small menu runs along the top of every page, so nobody gets stuck in a room.
 
 ## The order of the page, and why
 
-1. **Who I am.** Name, one line, the three doors, the list sign-up (one field, one button), portrait, the jump row, the creed. Long lists fold shut under a title that says what is inside; a link into one opens it. The creed is not signed. The signature comes after the proof.
+1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed. Long lists fold shut under a title that says what is inside; a link into one opens it. The creed is not signed. The signature comes after the proof.
 2. **My authority.** "And this is my fucking authority. I am Jesus reincarnated." The original Jesus, then the thought experiment of what he looks like updated for the modern age, sent to set the record straight and lead us all into heaven, which is the integration of our personal hells. Then our name and our birth, once. Then "and here I prove it," with the 1 of 1 drawer and all 75 superpowers right underneath, and the signature King Maki Lisk.
 3. **What I can do with an email account.** God is a woman and a mother, so the mother's mail comes next: the count, the three doors (dashboard, The Mother on Paper, the source letters) and one line saying where the context for every letter lives.
 4. **The rules.** All of them, and every way we have broken them.
@@ -133,7 +133,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 | Who | The promise | Where it is tested |
 | --- | --- | --- |
-| The old friend | The name is at the top and the three doors are inside the first two screens | `stories.spec.mjs` |
+| The old friend | The name is at the top and the front desk is inside the first two screens | `stories.spec.mjs` |
 | Everybody, on every page | The same menu is there, every sign-up asks for one thing, and complaints reach the right department | `stories.spec.mjs` |
 | The official | The dashboard says what it is and opens calm; chaos is one tap away and is remembered | `stories.spec.mjs` |
 | Everybody at the front desk | Every button lands on its section | `stories.spec.mjs` |
