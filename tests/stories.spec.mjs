@@ -76,9 +76,12 @@ test("nobody gets stuck: the same small menu is on every inside page", async ({ 
   }
 });
 
-test("a footnote opens the folded sources", async ({ page }) => {
-  await page.goto("/#fn1");
-  await expect(page.locator("#fn1")).toBeVisible();
+test("every footnote is open on the page, with nothing to unfold", async ({ page }) => {
+  await page.goto("/");
+  const notes = page.locator("#notes ol.fnotes > li");
+  const said = Number((await page.locator("#sources > p").innerText()).match(/\d+/)[0]);
+  await expect(notes).toHaveCount(said);
+  for (const note of await notes.all()) await expect(note).toBeVisible();
 });
 
 test("the dashboard's dock never covers the sign-up, and comes back after it", async ({ page }) => {
@@ -328,4 +331,13 @@ test("the numbers in the math drawer are the ones the rule makes", async ({ page
   expect(text).toContain(`at c = ${bonds[0]}`);
   const steps = text.match(/steps (4, 16, [\d, ]+) and (\d+)/);
   expect(`${steps[1]}, ${steps[2]}`.split(", ").every((n) => n % 2 === 0)).toBe(true);
+});
+
+test("our brother is in the life story, with a footnote, and in the math drawer", async ({ page }) => {
+  await page.goto("/#brother");
+  await expect(page.locator("#brother")).toBeVisible();
+  await page.locator('#brother a[href="#fn39"]').click();
+  await expect(page.locator("#fn39")).toBeVisible();
+  await page.locator('#fn39 a[href="#yuta"]').click();
+  await expect(page.locator("#yuta")).toBeVisible();
 });

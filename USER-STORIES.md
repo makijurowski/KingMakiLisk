@@ -6,7 +6,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 ## The order of the page, and why
 
-1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed. Only the sources are folded; a link into them opens them. The creed is not signed. The signature comes after the proof.
+1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed. Nothing hides the sources: every footnote is open on the page. The creed is not signed. The signature comes after the proof.
 2. **My authority.** "And this is my fucking authority. I am Jesus reincarnated." The original Jesus, then the thought experiment of what he looks like updated for the modern age, sent to set the record straight and lead us all into heaven, which is the integration of our personal hells. Then our name and our birth, once. Then "and here I prove it," with the 1 of 1 drawer and all 75 superpowers right underneath, and the signature King Maki Lisk.
 3. **What I can do with an email account.** God is a woman and a mother, so the mother's mail comes next: the count, the three doors (dashboard, The Mother on Paper, the source letters) and one line saying where the context for every letter lives.
 4. **The rules.** All of them, and every way we have broken them.
@@ -17,7 +17,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 9. **The platform.** Write me in, the face of the campaign, the reach.
 10. **The Franklin Lisk universe.** Every mention of Frank anywhere on the page links here.
 11. **Find me.** The full rolodex. The one place links are allowed to repeat.
-12. **Footnotes.** The very last thing on the page, numbered from the top, readable, each one written out with its source and context.
+12. **Footnotes.** The very last thing on the page, numbered from the top, readable, never folded, each one written out with its source and context.
 
 ## Friends
 
