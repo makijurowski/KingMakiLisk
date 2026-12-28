@@ -388,6 +388,7 @@ test("active battles: the drop-down opens, and every thread it links to is reall
   expect(links).toContain("/email/#dcyf");
   expect(links).toContain("/email/#cashapp");
   expect(links).toContain("/email/#second-husband");
+  expect(links).toContain("/email/#freedom");
   for (const href of links) {
     const answer = await page.goto(href);
     if (answer) expect(answer.status(), href).toBe(200);
