@@ -76,7 +76,7 @@ footer .sig{color:var(--gold);font-family:"Yellowtail","Brush Script MT",cursive
 .lines{display:grid;gap:.8rem}
 .lines blockquote{margin:0;padding:.9rem 1.1rem;background:rgba(20,12,51,.8);border-left:6px solid var(--lip);border-radius:4px 18px 18px 4px;font-size:1.15rem;line-height:1.4;font-weight:600}
 .lines blockquote:nth-child(3n+2){border-color:var(--kelp)}.lines blockquote:nth-child(3n){border-color:var(--lime)}
-#notes{background:var(--deep);border-top:3px solid var(--lime);margin-top:3rem;padding:2rem max(16px,env(safe-area-inset-right,0px)) 3rem max(16px,env(safe-area-inset-left,0px))}#notes h2{color:var(--skin);margin:0 0 1rem}ol.fnotes{margin:0;padding-left:1.8rem;font-size:1.02rem;line-height:1.65;color:var(--skin);max-width:46rem}ol.fnotes li{margin:0 0 .9rem;padding:.15rem .3rem;border-radius:4px}ol.fnotes li:target{background:var(--lit);outline:2px solid var(--lime)}ol.fnotes a{color:var(--lime);text-decoration:underline;text-underline-offset:.15em}.creed p>a,details.drawer p>a,.bio p>a,footer a{color:var(--kelp);text-decoration:underline;text-underline-offset:.15em}.creed sup a,details.drawer sup a{color:var(--lime);text-decoration:none;font-weight:700;font-size:.72em;padding:0 .12em}
+#notes{background:var(--deep);border-top:3px solid var(--lime);margin-top:3rem;padding:2rem max(16px,env(safe-area-inset-right,0px)) 3rem max(16px,env(safe-area-inset-left,0px))}#notes h2{color:var(--skin);margin:0 0 1rem}ol.fnotes{margin:0;padding-left:1.8rem;font-size:1.02rem;line-height:1.65;color:var(--skin);max-width:46rem}ol.fnotes li{margin:0 0 .9rem;padding:.15rem .3rem;border-radius:4px}ol.fnotes li:target{background:var(--lit);outline:2px solid var(--lime)}ol.fnotes a{color:var(--lime);text-decoration:underline;text-underline-offset:.15em}.creed p>a:not(.card),details.drawer p>a,.bio p>a,footer a{color:var(--kelp);text-decoration:underline;text-underline-offset:.15em}.creed sup a,details.drawer sup a{color:var(--lime);text-decoration:none;font-weight:700;font-size:.72em;padding:0 .12em}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem}
 .stats div{background:rgba(20,12,51,.8);border:2px solid var(--gold);border-radius:18px 18px 18px 4px;padding:.9rem .7rem;min-width:0}
 .stats b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(1.5rem,7vw,2.4rem);letter-spacing:-.04em;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -134,7 +134,7 @@ h2,.sub,.aka{text-shadow:0 2px 10px rgba(12,7,38,.9)}
 img[width]{height:auto}
 .pills a{background:var(--kc,var(--lime))}
 details.drawer{box-shadow:6px 6px 0 var(--dc,var(--gold))}
-details#one-of-one{--dc:var(--kelp)}details#powers{--dc:var(--lip)}details#rules{--dc:var(--lime)}details#broken{--dc:var(--copper)}
+details#one-of-one{--dc:var(--kelp)}details#math{border-color:var(--gold);--dc:var(--gold)}details#names{border-color:var(--sequin);--dc:var(--sequin)}details#who-is-frank{border-color:var(--lip);--dc:var(--lip)}details#powers{--dc:var(--lip)}details#rules{--dc:var(--lime)}details#broken{--dc:var(--copper)}
 details.drawer>summary{list-style:none;display:flex;align-items:center;gap:.6rem}
 details.drawer>summary::-webkit-details-marker{display:none}
 details.drawer>summary::after{content:"\25B8";margin-left:auto;color:var(--lime);transition:transform .2s ease}
@@ -488,7 +488,7 @@ html{background:#140c33}body{background:transparent}
   <h3>What did not come up</h3>
   <p>This site. The Book. Hotel Deadland. Any news story under any of the four names. The search engines have the paperwork and not the person yet.</p>
   <p>One stranger did come up beside us: an actress named Maki, born in Kirkland, Washington three months after we were.</p>
-  </details>
+  <p><button type="button" class="close-drawer" data-close-drawer>Close this drawer &uarr;</button></p></details>
   <p class="sign">King Maki Lisk</p>
 </section>
 
@@ -763,7 +763,7 @@ html{background:#140c33}body{background:transparent}
       <p>Refusing the timeline where the story ends in erasure, we typed a bigger universe. In a single year we founded Glass Finch Studios; shipped Deception Pass, an offline civil-rights defense app, and TransTrackr across 51 jurisdictions; produced music as King Maki; dictated more than 700,000 words across the bound plates of The Book of Maki; directed Hotel Deadland; and sent a 9,418-word indictment of DCYF to 369 inboxes, on a thread that grew to 460 officials, Tribal Nations, press and human-rights bodies the same day.</p>
       <h3>What it comes to</h3>
       <p>We added it up for the first time in December 2026. About $9,152,556,883 given, most of it to strangers.<sup id="ref45"><a href="#fn35" aria-label="Footnote 35">35</a></sup></p>
-<p>The breakdown is <a href="#authority">up the page</a>, and <a href="/giving/">the Giving Ledger has every line.</a></p>
+<p>The breakdown is <a href="#give">up the page</a>, and <a href="/giving/">the Giving Ledger has every line.</a></p>
       <p>The record keeps filling in. We have been on Reddit as u/qthulu since 2013: 990 comments and 70 posts in the full export, with 976 comments, 58 posts and 76 private messages still standing. The first post asks strangers to help name our first child. On Christmas night in 2015, nine months pregnant, we asked a room of strangers whether anyone cared, two months after we had offered one of them our own inbox.</p>
 <p>We volunteered for Rock the Vote in 2003 and 2004, before we could vote. And there is Danny Lorberbaum, the writer, our friend since we were teenagers on stlpunk, who brought us Murakami, and whose story &ldquo;The Way Things Are&rdquo; sits in our papers beside our own.</p>
       <p>We broke the machine the only way it breaks: we published first, under our own name, and kept the ledger no one else would keep. Then we put our name on the ballot as <a href="#vote">a write-in for President</a>, and on Saturday, December 26th, 2026 we announced at the top of this page that <a href="#authority">we are Jesus reincarnated</a>, with the math attached.<sup id="ref39"><a href="#fn24" aria-label="Footnote 24">24</a></sup></p>
