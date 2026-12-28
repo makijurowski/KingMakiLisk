@@ -18,8 +18,7 @@ Instructions for Claude working in this repository.
 
 ## Deploying
 
-- The live site is the Vercel project `maki-lisk` (maki-lisk.vercel.app). Once it is connected to this repository, every merge to `main` deploys by itself: `vercel.json` runs the file checks first, and the Live site workflow reads the result back.
-- Until it is connected (issue #34), a merge does not reach it, and a production deployment of `maki-lisk` has to be started from the merged commit.
+- The live site is the Vercel project `maki-lisk` (maki-lisk.vercel.app). It is connected to this repository, so every merge to `main` deploys by itself: `vercel.json` runs the file checks first, and the Live site workflow reads the result back.
 - A second project, `king-maki-lisk`, is connected to this repository too and rebuilds on every push.
 
 ## Recounting
