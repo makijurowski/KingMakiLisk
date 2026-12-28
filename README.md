@@ -103,6 +103,8 @@ The code is **MIT**, do what you like with it. The photos and the writing are ou
 
 We are **Maki Lisk** (King Maki Lisk, Queen Maki, Maki Katherine Kinne Lisk; on GitHub, makijurowski), a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual. We are also a data scientist, a neuroscientist, a citizen scientist, a journalist, an author, an artist, a musician and pop star, an actor, a comedian, the showrunner of Hotel Deadland, a podcast host, a keynote speaker, a light witch, a psychic, a sound healer and frequency advisor, a cult survivor, a mother of eight, a philanthropist, and a write-in candidate for president and for any office running unopposed. We design and direct everything in this repository.
 
-**Glass Finch Development Studios** is our studio: [github.com/Glass-Finch](https://github.com/Glass-Finch).
+**Glass Finch Development Studios** is our studio: one founder, no investors, and the work of whole teams shipped by one person.  
+It makes proof that God exists and a way in for everyone, websites built around one person at a time, games, and tools for people who are being watched, controlled or erased.  
+Every line is open source and free, so anyone can read exactly what it does: [github.com/Glass-Finch](https://github.com/Glass-Finch).
 
 **Cerebral Magic** is the company we founded in 2026. It is the home of our healing, coaching and creative work: [CerebralMagic.co](https://cerebralmagic.co).
