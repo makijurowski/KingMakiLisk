@@ -9,9 +9,9 @@ const signUp = async (page, address) => {
 test("the old friend: name, face and front desk are at the top", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/King\s*Maki\s*Lisk/);
-  const jump = page.locator("nav.doors");
+  const jump = page.locator("nav.jump");
   const top = await jump.evaluate((e) => e.getBoundingClientRect().top + scrollY);
-  expect(top, "the three doors start more than two screens down").toBeLessThan(2 * page.viewportSize().height);
+  expect(top, "the jump row starts more than two screens down").toBeLessThan(2 * page.viewportSize().height);
 });
 
 test("every button at the front desk lands where it says", async ({ page }) => {
@@ -74,14 +74,6 @@ test("nobody gets stuck: the same small menu is on every page", async ({ page })
     await page.goto(path);
     await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Deadland", "Frank", "Get help"]);
   }
-});
-
-test("the three doors are on the first two screens and open", async ({ page }) => {
-  await page.goto("/");
-  const box = await page.locator(".doors").boundingBox();
-  expect(box.y).toBeLessThan(page.viewportSize().height * 2);
-  await page.locator(".doors a").first().click();
-  await expect(page.locator("#help")).toBeInViewport();
 });
 
 test("a footnote opens the folded sources", async ({ page }) => {

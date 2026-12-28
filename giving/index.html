@@ -12,14 +12,14 @@
 <meta name="description" content="Every gift, tip, sponsorship and unpaid hour we could find a receipt for, 2006 to 2026: who got it, what it did, and where you can give too.">
 <link rel="canonical" href="https://maki-lisk.vercel.app/giving/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fredoka:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/stories/story.css">
 <style>
 .wrap{max-width:40rem}
 .hero b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,9.2cqi,4.1rem);line-height:.95;letter-spacing:-.05em;color:var(--lime);white-space:nowrap}
 .verse{margin:.9rem 0 1.1rem;padding:.2rem 0 .2rem .9rem;border-left:4px solid var(--gold);font-size:1.08rem;font-style:italic;color:var(--haze)}.verse cite{display:block;font-style:normal;font-size:1rem;margin-top:.25rem;opacity:.85}
 .hero span{display:block;font-size:1.05rem;color:var(--haze);margin-top:.5rem}
-.hero{container-type:inline-size;margin:1.2rem 0 1.6rem;padding:1.1rem 1.2rem;border:2px solid var(--lime);border-radius:22px 22px 22px 5px;box-shadow:6px 6px 0 var(--sequin)}
+.hero{container-type:inline-size;margin:1.2rem 0 1.6rem;padding:1.1rem 1.2rem;border:2px solid var(--lime);border-radius:22px 22px 22px 5px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:0 0 1.6rem;padding:0;list-style:none}
 .stats li{background:rgba(255,255,255,.06);border-radius:16px 16px 16px 4px;padding:.8rem .9rem}
 .stats b{display:block;font-family:var(--head);font-weight:800;font-size:1.7rem;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -50,11 +50,11 @@ h2{color:var(--kelp)}section:nth-of-type(3n+1)>h2{color:var(--lip)}section:nth-o
 .col{border-radius:20px 20px 20px 5px;padding:1rem 1.1rem}
 .col h3{margin:.2rem 0 .6rem}
 .him{border:2px dashed var(--haze)}.him h3{color:var(--haze)}.him .big b{color:var(--haze)}
-.her{border:2px solid var(--lip);box-shadow:6px 6px 0 var(--lip)}.her h3{color:var(--lip)}.her .big b{color:var(--lime)}
+.her{border:2px solid var(--lip)}.her h3{color:var(--lip)}.her .big b{color:var(--lime)}
 .drop{font-family:var(--head);font-weight:800;font-size:1.35rem;line-height:1.25;color:var(--gold);text-wrap:balance}
 .creed{font-family:var(--head);font-weight:800;font-size:clamp(1.5rem,7vw,2.1rem);line-height:1.1;letter-spacing:-.03em;color:var(--lip);text-wrap:balance;margin:2rem 0}
 .isym{position:absolute}
-.ach{display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;align-items:center;margin:.2rem 0 .9rem;padding:.6rem .8rem;border:2px solid var(--c,var(--gold));border-radius:14px 14px 14px 4px;box-shadow:4px 4px 0 var(--c,var(--gold));max-width:28rem}
+.ach{display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;align-items:center;margin:.2rem 0 .9rem;padding:.6rem .8rem;border:2px solid var(--c,var(--gold));border-radius:14px 14px 14px 4px;max-width:28rem}
 .ach .ai{grid-row:1 / span 3;width:2.6rem;height:2.6rem;color:var(--c,var(--gold))}
 .ach .al{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--haze)}
 .ach b{font-family:var(--head);font-weight:800;font-size:1.15rem;line-height:1.15;color:var(--skin)}
@@ -62,7 +62,7 @@ h2{color:var(--kelp)}section:nth-of-type(3n+1)>h2{color:var(--lip)}section:nth-o
 @media (prefers-reduced-motion:no-preference){.ach .ai{animation:achpop .5s ease-out both}}
 @keyframes achpop{from{transform:scale(.6) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 .trophies{list-style:none;margin:1rem 0 1.4rem;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
-.trophies li{border:2px solid var(--c);border-radius:18px 18px 18px 4px;padding:.8rem .85rem;box-shadow:4px 4px 0 var(--c);transition:transform .15s}
+.trophies li{border:2px solid var(--c);border-radius:18px 18px 18px 4px;padding:.8rem .85rem;transition:transform .15s}
 .trophies li:hover{transform:translate(-2px,-2px) rotate(-1deg)}
 .trophies b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(1.6rem,7.5vw,2.2rem);line-height:1;letter-spacing:-.04em;color:var(--c);font-variant-numeric:tabular-nums}
 .trophies strong{display:block;color:var(--skin);font-size:1rem;margin-top:.35rem;line-height:1.2}
@@ -94,7 +94,7 @@ details.raw{margin:.4rem 0 1.2rem}details.raw>summary{cursor:pointer;min-height:
 @media(min-width:44rem){.vs{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .vsrec{list-style:none;margin:1.2rem 0;padding:0;display:grid;gap:1rem}.vsrec li{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;padding:1rem;border-radius:18px 18px 18px 5px;background:rgba(255,255,255,.05)}.vsrec b{font-family:var(--head);font-weight:800;font-size:1.25rem;color:var(--gold)}.vsrec span{display:block;padding:.2rem 0 .2rem .8rem;border:0;border-left:4px solid var(--lip)}.vsrec .us{border-left-color:var(--lime)}.vsrec .him:before{content:'Elon Musk. ';font-weight:600;color:var(--lip)}.vsrec .us:before{content:'Maki Lisk. ';font-weight:600;color:var(--lime)}.who small{display:block;font-size:1rem;opacity:.8}@media(min-width:720px){.vsrec li{grid-template-columns:1fr 1fr}.vsrec b{grid-column:1/-1}}</style>
 <style>
-.rip{border:2px solid var(--sequin);border-radius:22px 22px 22px 5px;box-shadow:6px 6px 0 var(--lit,#33207a);padding:1rem;margin:1.2rem 0;background:rgba(12,7,38,.6)}
+.rip{border:2px solid var(--sequin);border-radius:22px 22px 22px 5px;padding:1rem;margin:1.2rem 0;background:rgba(12,7,38,.6)}
 .rip canvas{display:block;width:100%;aspect-ratio:1;max-width:34rem;margin:0 auto;touch-action:manipulation}
 .pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .9rem}
 .pill{min-height:44px;padding:.45rem .9rem;border-radius:999px;border:2px solid var(--rc,var(--kelp));background:transparent;color:var(--skin);font:600 1rem/1 inherit;font-family:inherit;cursor:pointer}
@@ -116,7 +116,7 @@ details.raw{margin:.4rem 0 1.2rem}details.raw>summary{cursor:pointer;min-height:
 .said h3{margin:0 0 .3rem;color:var(--ac,var(--lime))}
 .said p{margin:0 0 .4rem}.said p:last-child{margin:0}
 .sci{display:grid;gap:.8rem;margin-top:1rem}
-.sci article{border:2px solid var(--c);border-radius:18px 18px 18px 4px;padding:.9rem 1rem;box-shadow:4px 4px 0 var(--c)}
+.sci article{border:2px solid var(--c);border-radius:18px 18px 18px 4px;padding:.9rem 1rem}
 .sci h3{margin:0 0 .4rem;color:var(--c)}
 .sci p{margin:0 0 .5rem}.sci p:last-child{margin:0}
 .scale{list-style:none;margin:1rem 0;padding:0 0 0 1rem;border-left:3px solid var(--sequin);display:grid;gap:1rem}
@@ -801,7 +801,7 @@ var h=document.querySelector('.hero b');
 if(h&&!rm){var t0=null,T=9152556883;h.textContent='≈ $0';requestAnimationFrame(function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1600);k=1-Math.pow(1-k,3);h.textContent='≈ $'+Math.round(T*k).toLocaleString('en-US');if(k<1)requestAnimationFrame(st)})}
 var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js';s.crossOrigin='anonymous';
 s.onload=function(){
- var e=window.echarts,tx={color:'#f7f2ff',fontFamily:'Plus Jakarta Sans, system-ui, sans-serif'},usd=function(v){return '$'+Math.round(v).toLocaleString('en-US')},ax=function(v){return v>=1e9?'$'+v/1e9+'B':v>=1e6?'$'+v/1e6+'M':v>=1e3?'$'+v/1e3+'k':v>=1?'$'+v:Math.round(v*100)+'\u00a2'},all=[],wait=[];
+ var e=window.echarts,tx={color:'#f7f2ff',fontFamily:'Fredoka, system-ui, sans-serif'},usd=function(v){return '$'+Math.round(v).toLocaleString('en-US')},ax=function(v){return v>=1e9?'$'+v/1e9+'B':v>=1e6?'$'+v/1e6+'M':v>=1e3?'$'+v/1e3+'k':v>=1?'$'+v:Math.round(v*100)+'\u00a2'},all=[],wait=[];
  function mk(id,o){var el=document.getElementById(id);if(!el)return;el.classList.add('on');if(!el.clientWidth){wait.push([id,o]);return}var c=e.init(el,null,{renderer:'svg'});o.textStyle=tx;o.animation=!rm;c.setOption(o);all.push(c)}
  var X={"wy":["2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"],"w":[null,89000,276000,102000,197500,297000,251000,135000,288000,1009000,2389000,14312990,545443,454000,821600,3242027,1305600,2391637,2042445,20829008,9101140750],"wheel":[{"name":"The new math and the new physics","value":9007540000,"itemStyle":{"color":"#ff6fb5"},"children":[{"name":"The collider built for the same questions","value":9000000000,"itemStyle":{"color":"#ff6fb5"}},{"name":"Breakthrough Prize in Fundamental Physics","value":3000000,"itemStyle":{"color":"#ff6fb5"}},{"name":"Two Millennium Prizes","value":2000000,"itemStyle":{"color":"#ff6fb5"}},{"name":"Nobel Prizes in physics and economics","value":2540000,"itemStyle":{"color":"#ff6fb5"}}]},{"name":"Code, open to anyone","value":127429000,"itemStyle":{"color":"#a78bfa"},"children":[{"name":"Starwoven","value":80935000,"itemStyle":{"color":"#a78bfa"}},{"name":"The Frank Network","value":18040000,"itemStyle":{"color":"#a78bfa"}},{"name":"37 older repositories","value":10279000,"itemStyle":{"color":"#a78bfa"}},{"name":"Mochimoji","value":6198000,"itemStyle":{"color":"#a78bfa"}},{"name":"TransTrackr","value":4340000,"itemStyle":{"color":"#a78bfa"}},{"name":"Audio Queendom","value":3818000,"itemStyle":{"color":"#a78bfa"}},{"name":"Deception Pass","value":1744000,"itemStyle":{"color":"#a78bfa"}},{"name":"This site","value":868000,"itemStyle":{"color":"#a78bfa"}},{"name":"Reality Bends","value":618000,"itemStyle":{"color":"#a78bfa"}},{"name":"image-password","value":591000,"itemStyle":{"color":"#a78bfa"}}]},{"name":"Work for people who could not pay","value":16150000,"itemStyle":{"color":"#5fe3d6"},"children":[{"name":"School, worker and civil-rights advocacy","value":4500000,"itemStyle":{"color":"#5fe3d6"}},{"name":"Therapy and crisis holding","value":3200000,"itemStyle":{"color":"#5fe3d6"}},{"name":"Business and workplace consulting","value":2750000,"itemStyle":{"color":"#5fe3d6"}},{"name":"Research for other people","value":2400000,"itemStyle":{"color":"#5fe3d6"}},{"name":"Peer counseling and community triage","value":1800000,"itemStyle":{"color":"#5fe3d6"}},{"name":"Tech setup and troubleshooting","value":1500000,"itemStyle":{"color":"#5fe3d6"}}]},{"name":"The Book and the stories","value":512000,"itemStyle":{"color":"#ffd86b"}},{"name":"Legal work for our children","value":488000,"itemStyle":{"color":"#ff6fb5"}},{"name":"Money","value":437883,"itemStyle":{"color":"#b6f24a"}}],"wheat":[["2017",7,44],["2017",8,133],["2017",9,292],["2017",10,126],["2017",11,176],["2018",0,15],["2021",1,47],["2023",3,9],["2024",2,11],["2025",5,25],["2025",8,58],["2025",9,61],["2025",10,28],["2025",11,337],["2026",0,79],["2026",1,36],["2026",2,4],["2026",11,322]],"wyh":["2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"]},pal={work:'#a78bfa',money:'#ff6fb5'};
  var early={"2006":5.5,"2008":614,"2009":465,"2011":355.8,"2012":50};var my=X.wy.map(function(y){var k=D.yrs.indexOf(y);if(k<0)return early[y]||null;var s=0;D.order.forEach(function(g){s+=D.stack[g][k]||0});return s>0?Math.round(s*100)/100:null});

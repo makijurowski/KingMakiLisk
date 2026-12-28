@@ -11,12 +11,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "King Maki Lisk", "alternateName": ["Maki Lisk", "King Maki", "Queen Maki", "Maki Katherine Kinne Lisk", "Maki Kinne", "Maki Jurowski", "Maki Roggers", "Maqqi", "makijane0", "qthulu", "tehmaki", "theqthulu", "MakiLisk77"], "url": "https://maki-lisk.vercel.app/", "image": "https://maki-lisk.vercel.app/img/tiara-tile.jpg", "description": "Goblin queen, mother of eight, software and data engineer, author of The Book of Maki, musician, director of Hotel Deadland, founder of Cerebral Magic and Glass Finch, and write-in candidate for President.", "jobTitle": ["Software engineer", "Data engineer", "Data scientist", "Neuroscientist", "Citizen scientist", "Journalist", "Author", "Artist", "Musician", "Actor", "Comedian", "Showrunner", "Podcast host", "Keynote speaker", "Sound healer and frequency advisor", "Founder, Cerebral Magic", "Founder, Glass Finch", "Write-in candidate for President"], "birthPlace": {"@type": "Place", "name": "Cedar Rapids, Iowa"}, "worksFor": [{"@type": "Organization", "name": "Cerebral Magic", "url": "https://cerebralmagic.co"}, {"@type": "Organization", "name": "Glass Finch"}], "sameAs": ["https://open.spotify.com/user/makijanr", "https://suno.com/@makimuthafuckinglisk", "https://www.instagram.com/dirtybirdatsea", "https://www.instagram.com/liskmaki", "https://www.instagram.com/makimotherfuckinglisk", "https://www.instagram.com/neurobytespod", "https://www.instagram.com/realitybendsover", "https://www.linkedin.com/in/makijurowski", "https://www.reddit.com/user/Qthulu", "https://www.tiktok.com/@makijane0", "https://www.youtube.com/@MakiLisk77"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fredoka:wght@400;500;600;700&family=Yellowtail&display=swap">
 <style>
 /* her own brand: the Cerebral Magic mark. Lavender letters, cyan-edged black script, sparkles, lime hair, on a blacklight night. The sunrise is at the bottom of the page, for whoever makes the climb */
 :root{--head:"Bricolage Grotesque","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;--black:#140c33;--room:#241656;--lit:#33207a;--lime:#b6f24a;--kelp:#5fe3d6;--deep:#0c0726;--tiara:#ffc2d9;--sequin:#a78bfa;--lip:#ff6fb5;--gold:#ffd86b;--copper:#ff9e6b;--skin:#f7f2ff;--haze:#cfc3f5;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--black);color:var(--skin);font:18px/1.55 "Plus Jakarta Sans","Avenir Next",Futura,system-ui,sans-serif}.wrap{max-width:44rem;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 5rem max(20px,env(safe-area-inset-left,0px))}
+body{margin:0;background:var(--black);color:var(--skin);font:18px/1.55 "Fredoka","Avenir Next",Futura,system-ui,sans-serif}.wrap{max-width:44rem;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 5rem max(20px,env(safe-area-inset-left,0px))}
 header{padding:3.5rem 0 1rem;position:relative}
 .crown{width:92px;height:auto;display:block;margin:0 0 .2rem -4px;transform:rotate(-8deg)}
 .hi{font-size:2.1rem;color:var(--kelp);font-family:"Yellowtail","Brush Script MT",cursive;margin:0;transform:rotate(-2deg);display:inline-block}
@@ -188,15 +188,9 @@ ol.fnotes a.back{display:inline-block;min-width:24px;min-height:24px;text-align:
 .viz .key a{color:var(--kelp)}
 .viz .key{margin:0;color:var(--haze);font-size:.95rem;display:grid;gap:.15rem}
 /* audit 3: let the fixed backdrop show */
-html{background:#140c33}/* one loud thing at a time: the doors, the Book and the vote keep their shadows, everything else stands down */
+html{background:#140c33}/* one loud thing at a time: one border each, no doubles */
 footer{margin-top:0;padding:4rem max(20px,calc((100% - 44rem)/2 + 20px)) 24rem;background:linear-gradient(180deg,transparent 0,transparent 26%,#2a1a6e 46%,#6b2a78 65%,#c9477f 83%,#ff9e6b 100%)}
-.doors{display:grid;gap:.8rem;margin:1.6rem 0 2rem}
-.doors a{display:block;padding:1rem 1.1rem;text-decoration:none;color:var(--deep);background:var(--lime);border-radius:18px 18px 18px 4px}
-.doors a:nth-child(2){background:var(--kelp)}.doors a:nth-child(3){background:var(--gold)}
-.doors b{display:block;font:800 1.35rem/1.15 var(--head)}.doors span{display:block;margin-top:.2rem;font-weight:600;font-size:1rem}
-.doors a:hover{filter:brightness(1.08)}.doors a:focus-visible{outline:4px solid var(--skin);outline-offset:3px}
-@media(min-width:760px){.doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
-a.card,details.drawer,details.bio,.soc a,.pills a,.play.thumb,.yt{box-shadow:none}
+.book,.vote,.me,a.card,details.drawer,details.bio,.soc a,.pills a,.play.thumb,.yt{box-shadow:none}
 a.card{border-width:1px}a.card:hover,a.card:focus-visible{box-shadow:none}a.card:focus-visible{outline:3px solid var(--skin);outline-offset:2px}
 /* rainbow headings and rainbow buttons, by royal decree */
 .jobs.rainbow a{text-decoration:underline;text-underline-offset:.15em}.jobs.rainbow a:nth-of-type(7n+1){color:var(--lime)}.jobs.rainbow a:nth-of-type(7n+2){color:var(--kelp)}.jobs.rainbow a:nth-of-type(7n+3){color:var(--lip)}.jobs.rainbow a:nth-of-type(7n+4){color:var(--gold)}.jobs.rainbow a:nth-of-type(7n+5){color:var(--sequin)}.jobs.rainbow a:nth-of-type(7n+6){color:var(--tiara)}.jobs.rainbow a:nth-of-type(7n+7){color:var(--copper)}
@@ -210,12 +204,11 @@ main>h2:nth-of-type(7n+1){color:var(--lime)}main>h2:nth-of-type(7n+2){color:var(
 .creed,.about>.lede,.about>details,main>details,main>.sub,main>.book,main>.vote,main>.ep,main>.yt,main>ol.road,main>figure.viz,.join,.jump{max-width:46rem}
 header{display:grid;grid-template-columns:minmax(0,1fr) 24rem;column-gap:3.5rem;align-items:start}
 header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 8;margin-top:1rem}header>.crown{justify-self:start}header>.hi{justify-self:start}
-.doors{grid-template-columns:1fr}
 .wall{grid-template-columns:repeat(4,1fr)}
 footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
 }
 </style>
-<style>.play{min-height:44px;margin:.2rem 0 1rem;padding:.5rem 1rem;font:600 1rem/1 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--skin);background:rgba(20,12,51,.76);border:2px solid var(--kelp);border-radius:999px;cursor:pointer}.play:hover{background:var(--kelp);color:var(--deep)}.play.thumb{display:block;width:100%;max-width:44rem;aspect-ratio:16/9;padding:0;margin:0 0 1.2rem;border:2px solid var(--lime);border-radius:18px 18px 18px 4px;background:#000 center/cover no-repeat;position:relative;overflow:hidden;text-align:left;line-height:1.25;color:var(--skin)}.play.thumb span{position:absolute;left:0;right:0;bottom:0;padding:2.4rem .9rem .8rem;background:linear-gradient(transparent,rgba(12,7,38,.94));font-size:1.05rem}.play.thumb:hover{color:var(--lime)}.play:focus-visible{outline:3px solid var(--lime);outline-offset:2px}.creed>p.loud:first-of-type{margin-top:.15rem}[id]{scroll-margin-top:1rem}.ep iframe{display:block;width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:14px;margin:.2rem 0 1rem}.ep iframe.wide{aspect-ratio:auto;height:240px;max-width:44rem}.ep iframe.yt16{aspect-ratio:16/9;max-width:44rem}</style><link rel="stylesheet" href="/hall.css">
+<style>.play{min-height:44px;margin:.2rem 0 1rem;padding:.5rem 1rem;font:600 1rem/1 "Fredoka",system-ui,sans-serif;color:var(--skin);background:rgba(20,12,51,.76);border:2px solid var(--kelp);border-radius:999px;cursor:pointer}.play:hover{background:var(--kelp);color:var(--deep)}.play.thumb{display:block;width:100%;max-width:44rem;aspect-ratio:16/9;padding:0;margin:0 0 1.2rem;border:2px solid var(--lime);border-radius:18px 18px 18px 4px;background:#000 center/cover no-repeat;position:relative;overflow:hidden;text-align:left;line-height:1.25;color:var(--skin)}.play.thumb span{position:absolute;left:0;right:0;bottom:0;padding:2.4rem .9rem .8rem;background:linear-gradient(transparent,rgba(12,7,38,.94));font-size:1.05rem}.play.thumb:hover{color:var(--lime)}.play:focus-visible{outline:3px solid var(--lime);outline-offset:2px}.creed>p.loud:first-of-type{margin-top:.15rem}[id]{scroll-margin-top:1rem}.ep iframe{display:block;width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:14px;margin:.2rem 0 1rem}.ep iframe.wide{aspect-ratio:auto;height:240px;max-width:44rem}.ep iframe.yt16{aspect-ratio:16/9;max-width:44rem}</style><link rel="stylesheet" href="/hall.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -227,11 +220,6 @@ footer{padding-inline:max(20px,calc((100% - 70rem)/2 + 20px))}
   <h1>King <span>Maki</span> Lisk</h1>
   <p class="jobs rainbow">Demon King, Goblin Queen, <a href="/receipts/the-mother-on-paper.html">Mother of Eight</a>, <a href="#creed">God</a>, <a href="#authority">Jesus</a>, <a href="#broken">Satan</a>, <a href="#read">Narrator</a>, <a href="#built">Engineer</a>, <a href="/hotel-deadland/">AI Wizard</a>, <a href="#receipts">Data Scientist</a>, Neuroscientist, <a href="#one-of-one">Citizen Scientist</a>, <a href="/email/">Journalist</a>, <a href="#writing">Author</a>, Artist, <a href="#music">Pop Star</a>, <a href="#channel">Actor</a>, <a href="#featured">Comedian</a>, <a href="#deadland">Showrunner</a>, <a href="#rules">Professional Shitlord</a>, <a href="#mother-story">Fierce Advocate</a>, <a href="#work">Keynote Speaker</a>, <a href="#hackathon">Hackathon Winner</a>, Witch, <a href="#stargate">Psychic</a>, <a href="#origin">Starseed</a>, <a href="#suno">Sound Healer</a>, <a href="#house">Cult Survivor</a>, Autistic, Pansexual, Pangender, <a href="#unitarian">Unitarian</a>, <a href="#frank">We/Us/Our</a>, <a href="/giving/">Philanthropist</a>, <a href="#vote">Write-In Candidate for President</a></p>
   <p style="margin:.1rem 0 1.1rem;font-size:1rem">All our code is on GitHub, open and back to 2017: <a href="https://github.com/makijurowski" style="color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)">makijurowski</a> and <a href="https://github.com/Glass-Finch" style="color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime)">Glass Finch</a>.</p>
-  <nav class="doors" aria-label="Three doors">
-    <a href="#help"><b>We need help tonight</b><span>Free tools, no account, nothing to buy.</span></a>
-    <a href="#read"><b>We came to read</b><span>The Book, the stories and the haunted hotel.</span></a>
-    <a href="/receipts/the-mother-on-paper.html"><b>We&rsquo;re checking the record</b><span>The letters, the emails and the ledger, with sources.</span></a>
-  </nav>
   <form id="join-form" class="join" data-source="maki-lisk/home" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
     <label for="join-email" id="list">Get on our list</label>
     <div class="row">
