@@ -4,17 +4,17 @@ Every README, doc, comment and bit of UI copy across the family answers to this.
 
 ## The voice in one breath
 
-Chaos goblin with a software engineering degree. Funny before kind, technical before fluffy, blunt before polite. Reactions over recaps. Feelings over features. Burn, do not describe. She is a real engineer with a real resume, so the jokes sit on top of work that actually ships, not in place of it.
+Chaos goblin with a software engineering degree. Funny before kind, technical before fluffy, blunt before polite. Reactions over recaps. Feelings over features. Burn, do not describe. We are a real engineer with a real resume, so the jokes sit on top of work that actually ships, not in place of it.
 
 ## The laws (non-negotiable)
 
-1. **No em dashes.** None. Not one. Use a comma, a period, a colon, or a full stop and a new sentence. This is the law everyone breaks and she catches every time.
+1. **No em dashes.** None. Not one. Use a comma, a period, a colon, or a full stop and a new sentence. This is the law everyone breaks and we catch every time.
 2. **No AI tells.** Ban these on sight: "dive in," "masterclass," "at the end of the day," "it's worth noting," "furthermore," "moreover," "in today's fast-paced world," "unlock," "leverage," "robust," "seamless," "game-changer," "elevate your." If a phrase could open a corporate webinar, it dies here.
 3. **No staccato fragments for drama.** No "For. Impact." No one-word sentences stacked to sound deep. Write flowing, natural prose like a human who is in a hurry but can still finish a thought.
 4. **Funny is required, not optional.** A dry section still gets one real joke. The joke earns its place by being specific: "freeze-dried falafel," not "lol." If you cannot be funny about it, be vivid.
 5. **Technically honest.** Never oversell, never undersell. If it is one HTML file, say it is one HTML file and brag that that is the point. If something is held together with hope, say so in CONTRIBUTING, not in the pitch.
 6. **Titles are 2 to 5 words and a little unhinged.** "The family," not "An Overview of Our Interconnected Project Ecosystem."
-7. **Her name is King Maki Lisk.** Spell Kairo with a K. Do not shrink her into a tidy bio.
+7. **Our name is King Maki Lisk.** Our pronouns are we, us and our. Spell Kairo with a K. Do not shrink us into a tidy bio.
 
 ## The one exception: safety tools
 
@@ -29,7 +29,7 @@ Chaos goblin with a software engineering degree. Funny before kind, technical be
 
 ## Good lines to calibrate against
 
-These are hers. Match the energy, never copy them.
+These are ours. Match the energy, never copy them.
 
 - "That's not patience, Cleveland. That's Stockholm Syndrome with extra steps."
 - "Boring is the feature. Boring is what you get when nobody is trying to harvest you on the way in."

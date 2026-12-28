@@ -9,11 +9,18 @@ Instructions for Claude working in this repository.
 - **Claude may merge its own pull requests, without asking first, as long as an issue is attached to the PR.** No issue, no merge.
 - Keep each change small and clearly described so it can be reverted on its own. Reverts are the safety net.
 
+## Testing
+
+- `npm install` once, then `npm test` before every pull request. It takes about two minutes.
+- `tests/files.mjs` has no dependencies and must stay that way: Vercel runs it as the build step, and a failure there keeps the last good site up.
+- A new promise in `USER-STORIES.md` comes with a test. A test that fails is telling the truth until proven otherwise: fix the page, never the test to match a broken page.
+- Pronouns for Maki are we, us and our on every page. Quoted mail, other people, and the Introduction, where Frank is the one talking, keep the words they have.
+
 ## Deploying
 
-- The live site is the Vercel project `maki-lisk` (maki-lisk.vercel.app). It is not connected to this repository, so a merge to `main` does not rebuild it.
-- After every merge to `main`, start a production deployment of `maki-lisk` from the merged commit, then read the changed page back from maki-lisk.vercel.app.
-- The repository's Git connection currently points at a second project, `king-maki-lisk`. Once `maki-lisk` is connected to this repository in Vercel, delete this section.
+- The live site is the Vercel project `maki-lisk` (maki-lisk.vercel.app). Once it is connected to this repository, every merge to `main` deploys by itself: `vercel.json` runs the file checks first, and the Live site workflow reads the result back.
+- Until it is connected (issue #34), a merge does not reach it, and a production deployment of `maki-lisk` has to be started from the merged commit.
+- A second project, `king-maki-lisk`, is connected to this repository too and rebuilds on every push.
 
 ## Recounting
 

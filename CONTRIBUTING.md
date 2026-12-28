@@ -6,7 +6,7 @@ You want to help. Good. Here is how to do it without making anyone's day worse.
 
 1. Fork it, branch off `main`, make your change small and focused.
 2. Match the house style: [CODE-STYLE.md](CODE-STYLE.md) for the code, [STYLE-GUIDE.md](STYLE-GUIDE.md) for any words, [BRAND-KIT.md](BRAND-KIT.md) for anything with a colour.
-3. Run whatever checks the repo ships (`npm run lint`, `npm test`, `npm run build`, and whatever its `CLAUDE.md` names).
+3. Run whatever checks the repo ships. Here that is `npm install` once, then `npm test`. Elsewhere it is whatever the `CLAUDE.md` names.
 4. Open a pull request that says what you changed and why. Link the issue if there is one.
 5. Wait for a human. Nothing merges to `main` on its own.
 
@@ -33,7 +33,7 @@ Disagreement is fine and often useful. Cruelty is not. Assume the other person i
 
 ## Licence
 
-Code is **MIT**, so your contribution ships under MIT too. The writing, the photos and King Maki Lisk's face are hers and are not up for reuse. By opening a pull request you are saying the code in it is yours to give.
+Code is **MIT**, so your contribution ships under MIT too. The writing, the photos and King Maki Lisk's face are ours and are not up for reuse. By opening a pull request you are saying the code in it is yours to give.
 
 ## Who to thank
 

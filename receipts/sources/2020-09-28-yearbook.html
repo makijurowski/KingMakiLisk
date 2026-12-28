@@ -39,6 +39,13 @@
 <p>Thank you,</p>
 <p>Maki</p>
 <p class="pn"><a href="/receipts/sources/2020-09-04-urgent-question.html">&larr; September 4, 2020: &quot;Urgent Question&quot;</a><a href="/receipts/sources/2022-02-10-evaluation.html">February 10, 2022: asking about an evaluation &rarr;</a></p>
+<form id="join-form" class="join" data-source="maki-lisk/receipts" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
+  <label for="join-email">Get on our list</label>
+  <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
+  <output id="join-out" role="status" aria-live="polite"></output>
+  <p class="fine">There is no unsubscribe.</p>
+</form>
+<script src="/join.js" defer></script>
 </div>
 </body>
 </html>

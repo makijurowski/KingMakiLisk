@@ -56,6 +56,13 @@
 <p>Thank you again, and I hope you're having a good week!</p>
 <p>Maki</p>
 <p class="pn"><a href="/receipts/sources/2023-08-30-safety-letter.html">&larr; August 30, 2023: the safety letter</a><a href="/receipts/sources/2024-05-zoo-field-trip.html">May 2024: the zoo field trip and the accommodation request &rarr;</a></p>
+<form id="join-form" class="join" data-source="maki-lisk/receipts" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
+  <label for="join-email">Get on our list</label>
+  <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
+  <output id="join-out" role="status" aria-live="polite"></output>
+  <p class="fine">There is no unsubscribe.</p>
+</form>
+<script src="/join.js" defer></script>
 </div>
 </body>
 </html>

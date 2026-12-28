@@ -52,6 +52,13 @@
 <li id="n2">Each line is one Gumroad receipt, the kind that starts "You bought." The title is the work we paid for.</li>
 </ol>
 <p class="pn"><a href="/giving/receipts/meals.html">&larr; ShareTheMeal: 500 meals a month</a><a href="/giving/receipts/franklin.html">Franklin: the big payments &rarr;</a></p>
+<form id="join-form" class="join" data-source="maki-lisk/giving" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
+  <label for="join-email">Get on our list</label>
+  <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
+  <output id="join-out" role="status" aria-live="polite"></output>
+  <p class="fine">There is no unsubscribe.</p>
+</form>
+<script src="/join.js" defer></script>
 </div>
 </body>
 </html>

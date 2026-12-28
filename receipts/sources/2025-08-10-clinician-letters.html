@@ -76,6 +76,13 @@
 <p>Best regards,</p>
 <p><em>[The email as sent ends here, with no name under it.]</em></p>
 <p class="pn"><a href="/receipts/sources/2025-02-03-heart-failure-notice.html">&larr; February 3, 2025: the heart-failure notice to DCYF</a><a href="/receipts/sources/2026-12-23-meeting-declined.html">December 23, 2026: we declined the meeting &rarr;</a></p>
+<form id="join-form" class="join" data-source="maki-lisk/receipts" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
+  <label for="join-email">Get on our list</label>
+  <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
+  <output id="join-out" role="status" aria-live="polite"></output>
+  <p class="fine">There is no unsubscribe.</p>
+</form>
+<script src="/join.js" defer></script>
 </div>
 </body>
 </html>
