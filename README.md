@@ -21,22 +21,6 @@
 
 Every other website on the internet wants your email, your location, and a small blood sample before it tells you who it belongs to. This one is a handful of plain HTML files. The front door loads, says who King Maki Lisk is and what we are running on, points you at the things we build, and then gets out of your way. If that sounds boring, good. Boring is the feature. Boring is what you get when nobody is trying to harvest you on the way in.
 
-It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. There is nothing to build.
-
-## Our work
-
-**Use it.** [Starwoven](https://starwoven.app), [Deception Pass](https://deception-pass.vercel.app), [TransTrackr](https://transtrackr.vercel.app), [TranscribeMe](https://transcribe-me-site.vercel.app), [Audio Queendom](https://fl-server-site.vercel.app), [Yu-Gi-Oh! Trials of the Fairies](https://yugioh.shubadub.com) and [Reality Bends](https://realitybends.vercel.app).
-
-**Read it.** [The Book of Maki](https://maki-lisk.vercel.app/#read), [our short stories](https://maki-lisk.vercel.app/stories/), [Maki's Inception](https://maki-lisk.vercel.app/stories/makis-inception.html), [The Mother on Paper](https://maki-lisk.vercel.app/receipts/the-mother-on-paper.html) and [Letters from a Ghost](https://lettersfromaghost.com).
-
-**Watch and listen.** [Hotel Deadland](https://maki-lisk.vercel.app/hotel-deadland/), [King Maki on YouTube](https://www.youtube.com/@MakiLisk77) and [@makijane0 on TikTok](https://www.tiktok.com/@makijane0).
-
-**Count it.** [The Giving Ledger](https://maki-lisk.vercel.app/giving/) and [the email dashboard](https://maki-lisk.vercel.app/email/).
-
-**Read the code.** [Glass Finch](https://github.com/Glass-Finch), [makijurowski](https://github.com/makijurowski), [HiveCrafted](https://github.com/HiveCrafted) and [Mochimoji](https://github.com/Mochimoji).
-
-**Hire us.** [Work history](https://maki-lisk.vercel.app/#work) and [LinkedIn](https://www.linkedin.com/in/makijurowski).
-
 ## Who this is for
 
 - **A stranger who just met us online** and wants the whole person in one minute, in our own words, not a bio someone sanded down for us.
@@ -51,7 +35,7 @@ It is live at **[maki-lisk.vercel.app](https://maki-lisk.vercel.app)**. There is
 
 | Thing | What it is |
 | --- | --- |
-| `index.html` | The front door. No framework, no bundler, no build step, no analytics. One form: the list sign-up at the top. In order: who we are, the creed, our authority (the Jesus introduction, the 1 of 1 math and all 75 superpowers, signed King Maki Lisk), what we can do with an email account, our rules and how we broke them, the whole story, then the work. Footnotes are the last thing on the page, numbered from the top. |
+| `index.html` | The front door. No framework, no bundler, no build step, no analytics. One form: the list sign-up at the top. In order: who we are, the active battles, the creed, our authority (the Jesus introduction, the 1 of 1 math and all 75 superpowers, signed King Maki Lisk), our rules and how we broke them, what we can do with an email account, the whole story, then the work. Footnotes are the last thing on the page, numbered from the top. |
 | `email/index.html` | The Goblin Menace Dashboard: 2,102 emails counted since 2019. The sign-up comes first, then who is in the room, the numbers, the charts, the wire, the record, and the weeks newest first. |
 | `giving/index.html` | **The Giving Ledger.** The first time we have ever added it up: every gift, tip, wage, sponsorship and unpaid hour across twenty years, counted from our own mailboxes, Drives and bank exports. One number at the top with the math under it, what the money did, who it went to by name, our share of income against the tithe, the comparison with Elon Musk with a source on every line, and how it was counted. |
 | `giving/ledger.csv` | Every counted payment, one row each: date, amount, who, what for. The page is built from this file. |
@@ -72,7 +56,7 @@ Fonts come from Google Fonts ([Bricolage Grotesque](https://fonts.google.com/spe
 
 ## The family
 
-This page is the front door. Here is what it opens onto, and why each one is in the same house.
+What this page opens onto, and why each one is in the same house. Our other READMEs point here instead of repeating it.
 
 | Project | What it does | Why it belongs here |
 | --- | --- | --- |
@@ -98,7 +82,7 @@ This page is the front door. Here is what it opens onto, and why each one is in 
 
 ## Where the decisions are written down
 
-Every change rides a pull request that closes an issue, and the issue quotes what Maki asked for as its acceptance criteria. The run that built the current front page and dashboard: [#78](https://github.com/makijurowski/KingMakiLisk/issues/78), [#80](https://github.com/makijurowski/KingMakiLisk/issues/80), [#82](https://github.com/makijurowski/KingMakiLisk/issues/82), [#84](https://github.com/makijurowski/KingMakiLisk/issues/84), [#86](https://github.com/makijurowski/KingMakiLisk/issues/86), [#88](https://github.com/makijurowski/KingMakiLisk/issues/88), [#90](https://github.com/makijurowski/KingMakiLisk/issues/90), [#92](https://github.com/makijurowski/KingMakiLisk/issues/92), [#94](https://github.com/makijurowski/KingMakiLisk/issues/94), [#96](https://github.com/makijurowski/KingMakiLisk/issues/96), [#98](https://github.com/makijurowski/KingMakiLisk/issues/98), [#100](https://github.com/makijurowski/KingMakiLisk/issues/100), [#102](https://github.com/makijurowski/KingMakiLisk/issues/102), [#104](https://github.com/makijurowski/KingMakiLisk/issues/104), [#106](https://github.com/makijurowski/KingMakiLisk/issues/106), [#108](https://github.com/makijurowski/KingMakiLisk/issues/108), [#110](https://github.com/makijurowski/KingMakiLisk/issues/110), [#112](https://github.com/makijurowski/KingMakiLisk/issues/112), [#114](https://github.com/makijurowski/KingMakiLisk/issues/114), [#116](https://github.com/makijurowski/KingMakiLisk/issues/116), [#118](https://github.com/makijurowski/KingMakiLisk/issues/118), [#120](https://github.com/makijurowski/KingMakiLisk/issues/120), [#122](https://github.com/makijurowski/KingMakiLisk/issues/122), [#124](https://github.com/makijurowski/KingMakiLisk/issues/124), [#126](https://github.com/makijurowski/KingMakiLisk/issues/126), [#128](https://github.com/makijurowski/KingMakiLisk/issues/128), [#130](https://github.com/makijurowski/KingMakiLisk/issues/130), [#131](https://github.com/makijurowski/KingMakiLisk/issues/131), [#132](https://github.com/makijurowski/KingMakiLisk/issues/132), [#133](https://github.com/makijurowski/KingMakiLisk/issues/133), [#134](https://github.com/makijurowski/KingMakiLisk/issues/134), [#135](https://github.com/makijurowski/KingMakiLisk/issues/135), [#136](https://github.com/makijurowski/KingMakiLisk/issues/136), [#138](https://github.com/makijurowski/KingMakiLisk/issues/138), [#140](https://github.com/makijurowski/KingMakiLisk/issues/140), [#142](https://github.com/makijurowski/KingMakiLisk/issues/142), [#144](https://github.com/makijurowski/KingMakiLisk/issues/144), [#146](https://github.com/makijurowski/KingMakiLisk/issues/146), [#147](https://github.com/makijurowski/KingMakiLisk/issues/147), [#148](https://github.com/makijurowski/KingMakiLisk/issues/148), [#149](https://github.com/makijurowski/KingMakiLisk/issues/149), [#150](https://github.com/makijurowski/KingMakiLisk/issues/150), [#151](https://github.com/makijurowski/KingMakiLisk/issues/151), [#153](https://github.com/makijurowski/KingMakiLisk/issues/153), [#155](https://github.com/makijurowski/KingMakiLisk/issues/155). After that run: Hotel Deadland's episode list in [#157](https://github.com/makijurowski/KingMakiLisk/issues/157), the audits in [#161](https://github.com/makijurowski/KingMakiLisk/issues/161), [#162](https://github.com/makijurowski/KingMakiLisk/issues/162), [#163](https://github.com/makijurowski/KingMakiLisk/issues/163), [#172](https://github.com/makijurowski/KingMakiLisk/issues/172), [#175](https://github.com/makijurowski/KingMakiLisk/issues/175) and [#180](https://github.com/makijurowski/KingMakiLisk/issues/180), the core values in [#167](https://github.com/makijurowski/KingMakiLisk/issues/167), the videos in [#169](https://github.com/makijurowski/KingMakiLisk/issues/169), and the Giving Ledger in [#186](https://github.com/makijurowski/KingMakiLisk/issues/186) and [#220](https://github.com/makijurowski/KingMakiLisk/issues/220), where every ruling we gave on what counts is written down in order. Who the page is for is in [USER-STORIES.md](USER-STORIES.md).
+Every change rides a pull request that closes an issue, and the issue quotes what Maki asked for as its acceptance criteria. Every one of them is in [the closed issues](https://github.com/makijurowski/KingMakiLisk/issues?q=is%3Aissue+is%3Aclosed), newest first. Who the page is for is in [USER-STORIES.md](USER-STORIES.md).
 
 ## Changing it
 
@@ -109,13 +93,9 @@ Edit the file, open a pull request, let the checks go green, merge to `main`. Th
 - `tests/live.mjs` reads the live site after a deployment and proves it is serving that exact commit.
  If you want the house rules before you touch anything, read **[CONTRIBUTING.md](CONTRIBUTING.md)**, **[STYLE-GUIDE.md](STYLE-GUIDE.md)** (how the words are allowed to sound), and **[CODE-STYLE.md](CODE-STYLE.md)** (how the code is allowed to look).
 
-## Why contribute
+## Why it is open
 
-It is plain HTML files and a folder of pictures on purpose. Anyone can read all of it, copy all of it, and make their own front door that answers to nobody. If you catch a broken link, a missing `alt`, or a line that reads badly on a phone held in one hand on a bus, send the fix. Small and correct beats clever and sprawling, every time.
-
-## The bigger picture
-
-A person's own page, at an address they control, with no tracker and no feed deciding who sees it, is the smallest possible version of everything else in the family. Your name is yours. Your data is yours. Nothing sits in the gap between you and the people looking for you. The Giving Ledger is the same idea pointed at money: one person's record, in the open, with the receipts, so anybody can check it and anybody can copy the method. A hub is a humble thing to put at the centre of a studio, but the humble version of a principle is still the principle.
+Anyone can read all of it, copy all of it, and make their own front door that answers to nobody. The Giving Ledger is the same idea pointed at money: one person's record, with the receipts, so anybody can check it and copy the method. If you catch a broken link, a missing `alt`, or a line that reads badly on a phone held in one hand on a bus, send the fix.
 
 ## Licence
 
@@ -131,13 +111,12 @@ Every line is open source and free, so anyone can read exactly what it does: [gi
 
 **Cerebral Magic** is the company we founded in 2026. It is the home of our healing, coaching and creative work: [CerebralMagic.co](https://cerebralmagic.co).
 
-<!-- The same footer closes every README we have. -->
 ---
 
-**Use it:** [Starwoven](https://starwoven.app) | [Deception Pass](https://deception-pass.vercel.app) | [TransTrackr](https://transtrackr.vercel.app) | [TranscribeMe](https://transcribe-me-site.vercel.app) | [Audio Queendom](https://fl-server-site.vercel.app) | [Trials of the Fairies](https://yugioh.shubadub.com)
+**Use it:** [Starwoven](https://starwoven.app) | [Deception Pass](https://deception-pass.vercel.app) | [TransTrackr](https://transtrackr.vercel.app) | [TranscribeMe](https://transcribe-me-site.vercel.app) | [Audio Queendom](https://fl-server-site.vercel.app) | [Trials of the Fairies](https://yugioh.shubadub.com) | [Reality Bends](https://realitybends.vercel.app)
 
-**Read it:** [King Maki Lisk](https://maki-lisk.vercel.app) | [The Book of Maki](https://maki-lisk.vercel.app/#read) | [Short stories](https://maki-lisk.vercel.app/stories/) | [The Mother on Paper](https://maki-lisk.vercel.app/receipts/the-mother-on-paper.html) | [The Giving Ledger](https://maki-lisk.vercel.app/giving/) | [Letters from a Ghost](https://lettersfromaghost.com)
+**Read it:** [King Maki Lisk](https://maki-lisk.vercel.app) | [The Book of Maki](https://maki-lisk.vercel.app/#read) | [Short stories](https://maki-lisk.vercel.app/stories/) | [Maki's Inception](https://maki-lisk.vercel.app/stories/makis-inception.html) | [The Mother on Paper](https://maki-lisk.vercel.app/receipts/the-mother-on-paper.html) | [The Giving Ledger](https://maki-lisk.vercel.app/giving/) | [The email dashboard](https://maki-lisk.vercel.app/email/) | [Letters from a Ghost](https://lettersfromaghost.com)
 
 **Watch it:** [Hotel Deadland](https://maki-lisk.vercel.app/hotel-deadland/) | [YouTube](https://www.youtube.com/@MakiLisk77) | [TikTok](https://www.tiktok.com/@makijane0)
 
-**Find us:** [LinkedIn](https://www.linkedin.com/in/makijurowski) | [Instagram](https://www.instagram.com/makimotherfuckinglisk) | [Reddit](https://www.reddit.com/user/Qthulu) | [makijurowski](https://github.com/makijurowski) | [Glass Finch](https://github.com/Glass-Finch)
+**Find us:** [LinkedIn](https://www.linkedin.com/in/makijurowski) | [Instagram](https://www.instagram.com/makimotherfuckinglisk) | [Reddit](https://www.reddit.com/user/Qthulu) | [makijurowski](https://github.com/makijurowski) | [Glass Finch](https://github.com/Glass-Finch) | [HiveCrafted](https://github.com/HiveCrafted) | [Mochimoji](https://github.com/Mochimoji)

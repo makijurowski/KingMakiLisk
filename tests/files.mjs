@@ -161,6 +161,10 @@ function checkNumbers() {
   const parts = giving.match(/unpaid work at about \$([\d,]+), plus the new math and the new physics at about \$([\d,]+)/);
   if (!parts || dollars(parts[1]) + dollars(parts[2]) !== work) fail("giving/index.html", `the parts under "The number at the top" do not add to ${work}`);
 
+  const code = giving.match(/Code, open to anyone<\/span><b>\$([\d,]+)<\/b><i>([^<]*)/);
+  const slices = code ? [...code[2].matchAll(/\$([\d,]+)/g)].reduce((sum, m) => sum + dollars(m[1]), 0) : 0;
+  if (!code || slices !== dollars(code[1])) fail("giving/index.html", `the code slices add to ${slices}, the list says ${code?.[1]}`);
+
   const [head, ...rows] = readCsv(readFileSync(join(ROOT, "giving/ledger.csv"), "utf8"));
   const amount = head.indexOf("amount"), date = head.indexOf("date");
   for (const r of rows) {

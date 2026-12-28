@@ -258,7 +258,9 @@ test("the menu and the ticker never cover each other in full chaos", async ({ pa
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(y);
     const menu = await page.locator("nav.hall").boundingBox(), ticker = await page.locator(".ticker").first().boundingBox();
     expect(menu.y).toBe(0);
-    expect(ticker.y).toBeGreaterThanOrEqual(menu.y + menu.height - 1);
+    // On a phone the ticker scrolls away with the page; anywhere else it stays under the menu.
+    const clear = ticker.y >= menu.y + menu.height - 1 || (page.viewportSize().width <= 640 && ticker.y + ticker.height <= 0);
+    expect(clear, `at ${y}px the ticker sits at ${ticker.y}`).toBe(true);
   }
 });
 
@@ -273,6 +275,14 @@ test("the crown fits inside the labyrinth, even at the top of the outer ring", a
   let worst = 0;
   for (let i = 0; i < stops; i++) { await next.click(); worst = Math.min(worst, await over()); }
   expect(worst).toBeGreaterThan(-1);
+});
+
+test("the labyrinth works from a keyboard", async ({ page }) => {
+  await page.goto("/");
+  const dot = page.locator("#timeline svg .dot").nth(5);
+  await dot.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#timeline .tl-panel b").first()).toHaveText(await dot.getAttribute("aria-label").then((label) => label.split(": ").slice(1).join(": ")));
 });
 
 test("on a computer, a dot's card opens beside the spiral, where it can be seen", async ({ page }) => {
@@ -351,7 +361,7 @@ test("the dashboard's totals are the sums of its own chart data, and the home pa
   await expect(page.locator("#k-sent")).toHaveText(say(sum.n));
   await expect(page.locator("#k-void")).toHaveText(say(sum.back));
   await page.goto("/");
-  await expect(page.locator("#fn21")).toContainText(`Those ${say(sum.n)} were delivered ${say(sum.to)} times`);
+  await expect(page.locator("#fn22")).toContainText(`Those ${say(sum.n)} were delivered ${say(sum.to)} times`);
 });
 
 test("the math mail plate opens from its link, and its table adds up to the number on it", async ({ page }) => {
