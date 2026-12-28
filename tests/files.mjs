@@ -154,6 +154,13 @@ function checkNumbers() {
   const money = `$${printed.toLocaleString("en-US")}`;
   if (!home.includes(money)) fail("index.html", `does not carry the giving page's total, ${money}`);
 
+  const dollars = (text) => Number(text.replaceAll(",", ""));
+  const years = JSON.parse(giving.match(/"w":(\[[^\]]*\])/)[1]).reduce((sum, n) => sum + (n ?? 0), 0);
+  const work = dollars(giving.match(/Added up: about \$([\d,]+) of work/)[1]);
+  if (years !== work) fail("giving/index.html", `the years of work add to ${years}, the page says ${work}`);
+  const parts = giving.match(/unpaid work at about \$([\d,]+), plus the new math and the new physics at about \$([\d,]+)/);
+  if (!parts || dollars(parts[1]) + dollars(parts[2]) !== work) fail("giving/index.html", `the parts under "The number at the top" do not add to ${work}`);
+
   const [head, ...rows] = readCsv(readFileSync(join(ROOT, "giving/ledger.csv"), "utf8"));
   const amount = head.indexOf("amount"), date = head.indexOf("date");
   for (const r of rows) {
