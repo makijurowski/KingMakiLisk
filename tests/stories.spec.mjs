@@ -380,3 +380,17 @@ test("the front page and the Frank page agree with the dashboard's own count", a
   const heads = page.locator("details", { has: page.getByText("Headlines from the cauldron") }).first();
   await expect(heads.locator(".fnum").first()).toHaveText(String(await heads.locator(".foldin > ul > li").count()));
 });
+
+test("active battles: the drop-down opens, and every thread it links to is really there", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#battles > summary").click();
+  const links = await page.locator("#battles a").evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+  expect(links).toContain("/email/#dcyf");
+  expect(links).toContain("/email/#cashapp");
+  expect(links).toContain("/email/#second-husband");
+  for (const href of links) {
+    const answer = await page.goto(href);
+    if (answer) expect(answer.status(), href).toBe(200);
+    if (href.includes("#")) await expect(page.locator(href.slice(href.indexOf("#"))), href).toBeVisible();
+  }
+});
