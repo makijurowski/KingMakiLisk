@@ -41,7 +41,7 @@ The hub runs a dark, jewel-box palette. These are the real tokens from `index.ht
 
 Rule of thumb: dark room, one loud thing at a time. Lime OR lip, not both screaming. The crown-pink and kelp are the signature; reach for those before you reach for gold.
 
-The background is one flat dark room. The sunrise lives in the footer of the home page and nowhere behind text.
+The home page keeps its old sky: night purple warming to sunrise at the bottom of the screen. Maki's ruling, Monday, December 28th, 2026.
 
 One border on a thing, never two. No offset shadow behind a border.
 

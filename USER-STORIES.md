@@ -2,11 +2,11 @@
 
 Who shows up at maki-lisk.vercel.app, what they came for, and where the page hands it to them. The home page is built to these. If a change breaks one, the change is wrong.
 
-The rule for all of them: nobody should have to scroll past something they did not come for to reach the thing they did. The jump row under the portrait is the front desk. Every story below has a button there. The same small menu runs along the top of every page, so nobody gets stuck in a room.
+The rule for all of them: nobody should have to scroll past something they did not come for to reach the thing they did. The jump row under the portrait is the front desk. Every story below has a button there. The same small menu runs along the top of every inside page. The front page opens with the crown.
 
 ## The order of the page, and why
 
-1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed. Long lists fold shut under a title that says what is inside; a link into one opens it. The creed is not signed. The signature comes after the proof.
+1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed. Only the sources are folded; a link into them opens them. The creed is not signed. The signature comes after the proof.
 2. **My authority.** "And this is my fucking authority. I am Jesus reincarnated." The original Jesus, then the thought experiment of what he looks like updated for the modern age, sent to set the record straight and lead us all into heaven, which is the integration of our personal hells. Then our name and our birth, once. Then "and here I prove it," with the 1 of 1 drawer and all 75 superpowers right underneath, and the signature King Maki Lisk.
 3. **What I can do with an email account.** God is a woman and a mother, so the mother's mail comes next: the count, the three doors (dashboard, The Mother on Paper, the source letters) and one line saying where the context for every letter lives.
 4. **The rules.** All of them, and every way we have broken them.
@@ -135,7 +135,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 | --- | --- | --- |
 | The old friend | The name is at the top and the front desk is inside the first two screens | `stories.spec.mjs` |
 | Everybody, on every page | The same menu is there, every sign-up asks for one thing, and complaints reach the right department | `stories.spec.mjs` |
-| The official | The dashboard says what it is and opens calm; chaos is one tap away and is remembered | `stories.spec.mjs` |
+| The official | The dashboard says what it is; the calm version is one tap away and is remembered | `stories.spec.mjs` |
 | Everybody at the front desk | Every button lands on its section | `stories.spec.mjs` |
 | The one who just fell for us | Signing up works, fails out loud, and never tells a stranger who is on the list | `stories.spec.mjs` |
 | The person who is not safe at home | The help tools are the first three cards | `stories.spec.mjs` |
@@ -164,7 +164,7 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - Every mention of Frank links to the Franklin Lisk universe. Frank did not run. He got consumed and they merged.
 - The proof reads "and here I prove it," never "I will."
 - No em dashes. Our voice: funny first, specific, human. The word fuck is seasoning, not the meal.
-- On /email, the first screen says in one sentence what the page is, then the sign-up. It opens in the calm almanac. The kittens are one tap away, or a link ending in `?mode=chaos`.
+- On /email, the first screen says in one sentence what the page is, then the sign-up. It opens in full goblin chaos. The calm almanac is one tap away, or a link ending in `?mode=almanac`.
 - Pronouns are we/us/our. No page calls Maki "she" or "her," and no page talks about Maki in the third person where "we" will do. Dictated first-person lines stay as dictated. Other people keep their own pronouns, and quoted mail stays as it was written.
 - The list under the name is 50 words at most, commas only, no periods, no duplicates, in the full rainbow, built from our own identifiers.
 - Bold text and drawer headings cycle through the same rainbow. Body text is one size from top to bottom, and every heading is bigger than the text under it.
