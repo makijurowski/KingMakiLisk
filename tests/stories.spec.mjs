@@ -1,18 +1,17 @@
 // One test for each promise in USER-STORIES.md that a browser can check.
-import { test, expect, storyPages } from "./helpers.mjs";
+import { test, expect, allPages, storyPages } from "./helpers.mjs";
 
 const signUp = async (page, address) => {
   await page.locator("#join-email").fill(address);
-  if (await page.locator("#join-oath").count()) await page.locator("#join-oath").check();
   await page.locator("#join-go").click();
 };
 
 test("the old friend: name, face and front desk are at the top", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/King\s*Maki\s*Lisk/);
-  const jump = page.locator("nav.jump");
+  const jump = page.locator("nav.doors");
   const top = await jump.evaluate((e) => e.getBoundingClientRect().top + scrollY);
-  expect(top, "the jump row starts more than two screens down").toBeLessThan(2 * page.viewportSize().height);
+  expect(top, "the three doors start more than two screens down").toBeLessThan(2 * page.viewportSize().height);
 });
 
 test("every button at the front desk lands where it says", async ({ page }) => {
@@ -62,17 +61,38 @@ for (const path of ["/", "/email/", "/stories/the-trickster.html"]) {
   });
 }
 
-test("the dashboard will not take a sign-up without the ticked box, and keeps the name", async ({ page, signups }) => {
-  await page.goto("/email/");
-  await page.locator("#join-email").fill("friend@example.com");
-  await page.locator("#join-name").fill("Friend");
-  await page.locator("#join-go").click();
-  await expect(page.locator("#join-out")).toContainText("Tick the box");
-  expect(signups.sent).toEqual([]);
-  await page.locator("#join-oath").check();
-  await page.locator("#join-go").click();
-  await expect(page.locator("#join-out")).toContainText("You are on it");
-  expect(signups.sent).toEqual([{ email: "friend@example.com", name: "Friend", agreed_never_leaving: true, source: "maki-lisk/email" }]);
+test("every sign-up asks for one thing, and complaints go to the right department", async ({ page }) => {
+  for (const path of ["/", "/email/", "/giving/", "/stories/filbert.html"]) {
+    await page.goto(path);
+    await expect(page.locator("#join-form input"), path).toHaveCount(1);
+    await expect(page.locator("#join-form .fine a"), path).toHaveAttribute("href", "/dick-ai/");
+  }
+});
+
+test("nobody gets stuck: the same small menu is on every page", async ({ page }) => {
+  for (const path of allPages) {
+    await page.goto(path);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Get help"]);
+  }
+});
+
+test("the three doors are on the first two screens and open", async ({ page }) => {
+  await page.goto("/");
+  const box = await page.locator(".doors").boundingBox();
+  expect(box.y).toBeLessThan(page.viewportSize().height * 2);
+  await page.locator(".doors a").first().click();
+  await expect(page.locator("#help")).toBeInViewport();
+});
+
+test("a footnote opens the folded sources", async ({ page }) => {
+  await page.goto("/#fn1");
+  await expect(page.locator("#fn1")).toBeVisible();
+});
+
+test("the front page stays under 50 phone screens", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  expect(await page.evaluate(() => document.documentElement.scrollHeight / 844)).toBeLessThan(50);
 });
 
 test("the dashboard's dock never covers the sign-up, and comes back after it", async ({ page }) => {
@@ -83,6 +103,30 @@ test("the dashboard's dock never covers the sign-up, and comes back after it", a
   await expect(dock).toBeHidden();
   await page.locator("#wire").evaluate((e) => e.scrollIntoView());
   await expect(dock).toBeVisible();
+});
+
+test("the official: the dashboard opens calm, says what it is, and remembers who wanted chaos", async ({ page }) => {
+  await page.goto("/email/");
+  await expect(page.locator(".what")).toBeInViewport();
+  await expect(page.locator("body")).toHaveClass("almanac-mode");
+  await expect(page.locator(".ticker").first()).toBeHidden();
+  await page.getByRole("button", { name: "Full goblin chaos" }).click();
+  await expect(page.locator(".ticker").first()).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Full goblin chaos" })).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/email/?mode=almanac");
+  await expect(page.locator(".ticker").first()).toBeHidden();
+});
+
+test("the front page keeps its text off the sunrise until the last screen", async ({ page }) => {
+  await page.goto("/");
+  const fixed = await page.evaluate(() => getComputedStyle(document.body, "::before").position);
+  expect(fixed, "a fixed backdrop puts the sunrise behind every line").not.toBe("fixed");
+  const gap = await page.evaluate(() => {
+    const foot = document.querySelector("footer"), box = foot.getBoundingClientRect();
+    return (Math.max(...[...foot.querySelectorAll("p")].map((p) => p.getBoundingClientRect().bottom)) - box.top) / box.height;
+  });
+  expect(gap, "footer words sit in the bright half").toBeLessThan(0.5);
 });
 
 test("the reporter: the giving total is whole at every width", async ({ page }) => {
@@ -150,7 +194,7 @@ test("the writing fan: every story is on the list, with a way back and a way on"
   for (const file of storyPages) await expect(page.locator(`main a[href$="${file}"], #main a[href$="${file}"]`).first()).toBeVisible();
   for (const file of storyPages) {
     await page.goto(`/stories/${file}`);
-    await expect(page.locator('nav a[href="/stories/"]')).toBeVisible();
+    await expect(page.locator('nav:not(.hall) a[href="/stories/"]')).toBeVisible();
     expect(await page.locator(`.more a[href^="/stories/"]:not([href$="${file}"])`).count(), `${file} has no next story`).toBeGreaterThan(0);
   }
 });
