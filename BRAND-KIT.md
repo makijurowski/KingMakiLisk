@@ -41,11 +41,15 @@ The hub runs a dark, jewel-box palette. These are the real tokens from `index.ht
 
 Rule of thumb: dark room, one loud thing at a time. Lime OR lip, not both screaming. The crown-pink and kelp are the signature; reach for those before you reach for gold.
 
+The background is one flat dark room. The sunrise lives in the footer of the home page and nowhere behind text.
+
+Hard offset shadows belong to the loud things: the Book, the vote, the portrait. Cards, drawers and pills get a border and no shadow.
+
 ## Type
 
-- **[Fredoka](https://fonts.google.com/specimen/Fredoka)** (400/500/600/700): everything you read. Rounded, friendly, legible at a glance, holds up at phone size.
-- **[Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque)** (700/800): headings only, since December 23, 2026, when Fredoka got fired from the headlines. Fredoka still does everything else on the home page.
-- **Georgia**, or whatever serif the phone has: the story pages at /stories/, because stories are for reading and a serif reads long.
+- **[Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans)** (400/600/700/800): everything you read, since December 28th, 2026. Clean edges, so a court date looks like a court date. Fredoka was too soft for the hard pages.
+- **[JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono)** (500/700): times, addresses and counts on the email dashboard. Never a paragraph.
+- **[Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque)** (700/800): headings only, since December 23, 2026.
 - **[Yellowtail](https://fonts.google.com/specimen/Yellowtail)**: the signature and the big flourish moments only. Never a paragraph. It is a garnish, not a meal.
 
 Load them from Google Fonts. On apps that forbid a runtime font fetch (looking at you, Deception Pass), fall back to a system stack and do not cry about it.
