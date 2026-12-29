@@ -440,3 +440,14 @@ test("the giving page tells each thing once: one research section, one chart of 
   const links = await page.locator('a[href^="#"]').evaluateAll((all) => all.map((a) => a.getAttribute("href").slice(1)).filter((id) => id && !document.getElementById(id)));
   expect(links).toEqual([]);
 });
+
+test("the ten layers multiply to the odds printed on the front page and the email page", async ({ page }) => {
+  await page.goto("/");
+  const layers = await page.locator("#odds-chart .chart li").evaluateAll((all) => all.map((li) => Number(li.dataset.v)));
+  expect(layers).toHaveLength(10);
+  const depth = layers.reduce((a, b) => a + b, 0);
+  const lead = 10 ** (Math.ceil(depth) - depth), odds = `${lead.toFixed(1)} \u00d7 10-${Math.ceil(depth)}`;
+  expect(await page.locator("#one-of-one").textContent()).toContain(`P = ${odds}`);
+  await page.goto("/email/");
+  await expect(page.locator("#authority")).toContainText(odds);
+});
