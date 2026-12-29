@@ -1,0 +1,23 @@
+/* Hotel Deadland: red velvet, brass and a row of bulbs. The front page's box and the show's own page wear this one sheet. */
+.hotel,body.deadland{--brass:#e7c176;--rail:#d9a441;background-color:#1d0a1a}
+.hotel,body.deadland .rooms{background-image:radial-gradient(75% 30rem at 50% 0,rgba(196,34,52,.5),transparent 72%),repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 1px,rgba(150,20,40,.16) 14px,rgba(0,0,0,.2) 28px)}
+.hotel{position:relative;margin:2.8rem -.75rem;padding:3.2rem 1rem 3rem}
+.hotel::before,.hotel::after,.rooms::before{content:"";position:absolute;left:0;right:0;height:16px;background:radial-gradient(circle,#fff3cf 0 3px,#e7a83a 4px,rgba(231,168,58,.25) 6px,transparent 8px) center/24px 16px repeat-x}
+.hotel::before,.rooms::before{top:10px}.hotel::after{bottom:10px}
+.hotel h2{margin-top:0;line-height:1.05;color:var(--brass);text-shadow:0 2px 0 #5a2d0c}.hotel h2::after{background:var(--rail);border-radius:0}
+.hotel .sub{color:var(--skin);text-shadow:none}.hotel .sub a{color:var(--brass)}
+.room{min-width:0;text-shadow:none}
+.tv{width:100%;max-width:20rem;margin:0 auto;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#12050f;box-shadow:0 0 0 1px rgba(231,193,118,.35),0 18px 50px rgba(214,48,60,.4)}
+.tv iframe{display:block;width:100%;height:100%;border:0}
+.door{display:grid;place-content:center;justify-items:center;gap:.9rem;height:100%;color:var(--brass);text-decoration:none;font-weight:700;background:radial-gradient(circle at 82% 52%,var(--rail) 0 9px,transparent 10px),linear-gradient(90deg,#4a0f1c,#74172a 50%,#4a0f1c)}
+.door span{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--rail);color:#1d0a1a;font-size:1.7rem;padding-left:5px}
+.door:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.say{max-width:26rem;margin:1.1rem auto 0;text-align:center}.say p{margin:0 0 .5rem;color:var(--skin)}
+.say .no{margin:0;color:var(--rail);font-weight:600}.say h3,body.deadland .say h3{margin:.1rem 0 .4rem;font-size:1.45rem;line-height:1.12;color:var(--brass);text-wrap:balance}
+.tt{display:inline-flex;align-items:center;min-height:44px;color:var(--brass)}
+.ring{text-align:center;margin:1.6rem 0}.bell{display:inline-flex;align-items:center;min-height:56px;padding:0 1.6rem;border-radius:999px;background:var(--rail);color:#1d0a1a;font-weight:700;font-size:1.1rem;text-decoration:none}.bell:hover{background:#fff3cf}.bell:focus-visible,.tt:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:44rem){.hotel{margin-inline:0;padding:3.6rem 2rem 3.2rem}.hotel .room{display:grid;grid-template-columns:20rem minmax(0,1fr);gap:2.4rem;align-items:center}.hotel .say{margin:0;text-align:left}}
+/* the show's own page: the players run edge to edge, floor by floor */
+.rooms{position:relative;width:100vw;margin:2rem calc(50% - 50vw) 3rem;padding:3.4rem max(20px,env(safe-area-inset-right,0px)) 3.4rem max(20px,env(safe-area-inset-left,0px))}
+.rooms>h2,.rooms>p{max-width:34rem;margin-inline:auto;text-align:center;text-wrap:balance}.rooms>h2{margin-top:0;color:var(--brass);font-size:clamp(1.7rem,7vw,2.6rem)}.rooms .floor+h2{margin-top:4rem}
+.floor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),20rem));justify-content:center;gap:3.6rem 2.6rem;max-width:72rem;margin:2.2rem auto 0}

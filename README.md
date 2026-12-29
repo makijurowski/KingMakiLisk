@@ -40,7 +40,7 @@ Every other website on the internet wants your email, your location, and a small
 | `giving/index.html` | **The Giving Ledger.** Every gift, tip, wage, sponsorship and unpaid hour across twenty years, counted from our own mailboxes, Drives and bank exports. The grand total and its statistics come first. The middle is the work, then the money, by category and by year, with every name in a drawer. The end is the impact: what it did, the research, and the comparison with the richest man alive. Every slice of every chart opens the section behind it. The math is in the footnotes. |
 | `giving/ledger.csv` | Every counted payment, one row each: date, amount, who, what for. The page is built from this file. |
 | `giving/receipts/` | The receipts behind the payments of $1,000 or more, one page per group: Franklin, Tavian, Sandon, family, friends, workers, creators, Gaza, meals, and what was given away. |
-| `hotel-deadland/index.html` | Hotel Deadland, our serial: every finished episode, paired with its video and playable on the page. |
+| `hotel-deadland/index.html` | Hotel Deadland, our serial: the episodes in story order, each in its own player, then the house rules. |
 | `frank/index.html` | Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him. |
 | `dick-ai/index.html` | Dick AI 2052: a comic campaign page. A typewriter runs for President on thirteen planks and seven rules, inspired by our son Kai, and loses to Maki. |
 | `receipts/the-mother-on-paper.html` | Seven years of our letters for our children, counted and quoted, with source notes. |
@@ -51,6 +51,7 @@ Every other website on the internet wants your email, your location, and a small
 | `tests/` and `.github/workflows/` | The checks, and the two robots that run them. |
 | `img/` | Our own photos, plus `img/sites/`, pictures of the finished sites we built. The photos are re-encoded with the location metadata stripped out, because a queen does not leave their coordinates in a JPEG. |
 | `scroll.css` | The paper scroll. One sheet for the stories section on the front page, the stories page and every story. |
+| `hotel.css` | Red velvet, brass and a row of bulbs. One sheet for the Hotel Deadland section on the front page and the show's own page. |
 | `vendor/` | The chart library, Apache ECharts 5.5.0, whole and unchanged. It is not our code and is not in our line count. |
 | `fonts/` | Every face on the site. `fonts.css` has the three used everywhere; also Cinzel Decorative, only for the Reality Bends X Maki section so it matches Kairo's own site; IM Fell English and La Belle Aurore for the scroll. |
 | `robots.txt` / `sitemap.xml` | The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is us. |
