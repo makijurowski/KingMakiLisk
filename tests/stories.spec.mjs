@@ -155,7 +155,7 @@ test("the skeptic: every drawer opens and closes from the keyboard", async ({ pa
 
 test("nothing below the Book is trapped inside a closed drawer", async ({ page }) => {
   await page.goto("/");
-  for (const name of ["Lines from the Book", "Watch Hotel Deadland", "Listen", "Work with us", "Find us", "Check our sources"]) {
+  for (const name of ["Lines from the Book", "Watch Hotel Deadland", "King Maki, the music", "About Maki", "Work with us", "Find us", "Check our sources"]) {
     await expect(page.getByRole("heading", { name, exact: true }).first()).toBeVisible();
   }
 });
@@ -431,7 +431,8 @@ test("active battles: the drop-down opens, and every thread it links to is reall
 test("the giving page tells each thing once: one research section, one chart of everything, one money breakdown", async ({ page }) => {
   await page.goto("/giving/");
   await expect(page.locator('main a[href*="PMC2851803"], body a[href*="PMC2851803"]')).toHaveCount(1);
-  await expect(page.locator("#ripples #research")).toHaveCount(1);
+  await expect(page.locator("section#research")).toHaveCount(1);
+  expect(await page.locator('main a[href*="doi.org"]').evaluateAll((all) => all.filter((a) => !a.closest("#research")).length), "a study is cited outside the research section").toBe(0);
   await expect(page.locator("#c-all")).toHaveCount(0);
   await expect(page.locator("#money #moneyspread")).toHaveCount(1);
   const text = await page.locator("#moneyspread + ul .bv").allTextContents();
@@ -439,6 +440,90 @@ test("the giving page tells each thing once: one research section, one chart of 
   expect(Math.abs(total - 397561)).toBeLessThanOrEqual(4);
   const links = await page.locator('a[href^="#"]').evaluateAll((all) => all.map((a) => a.getAttribute("href").slice(1)).filter((id) => id && !document.getElementById(id)));
   expect(links).toEqual([]);
+});
+
+test("the giving page runs total, categories, impact, proof", async ({ page }) => {
+  await page.goto("/giving/");
+  const order = ["trophies", "spread", "opensource", "unpaid", "parents", "legal", "worth", "years", "cost", "money", "moneyyears", "creators", "palestine", "did", "ripples", "research", "share", "jesus", "how", "math-notes"];
+  const tops = await page.evaluate((ids) => ids.map((id) => [...document.querySelectorAll("*")].indexOf(document.getElementById(id))), order);
+  expect(tops).toEqual([...tops].sort((a, b) => a - b));
+  expect(tops[0]).toBeGreaterThan(0);
+});
+
+test("every box in the miracle log opens the part of the page behind it", async ({ page }) => {
+  await page.goto("/giving/");
+  const boxes = page.locator("#trophies ~ .trophies").first().locator("li");
+  expect(await boxes.count()).toBe(11);
+  for (let i = 0; i < 11; i++) {
+    const href = await boxes.nth(i).locator("a").getAttribute("href");
+    if (!href.startsWith("#")) { expect(href).toBe("/#math"); continue; }
+    await boxes.nth(i).locator("a").click();
+    await expect(page.locator(href), href).toBeVisible();
+  }
+});
+
+test("the wheel is to scale, the code is the biggest slice, and every slice has somewhere to go", async ({ page }) => {
+  await page.goto("/giving/");
+  await page.locator("figure:has(#c-wheel)").scrollIntoViewIfNeeded();
+  await expect(page.locator("#c-wheel svg")).toBeVisible();
+  await page.locator("figure:has(#c-sun)").scrollIntoViewIfNeeded();
+  await expect(page.locator("#c-sun svg")).toBeVisible();
+  const read = (id) => page.evaluate((id) => echarts.getInstanceByDom(document.getElementById(id)).getOption().series[0].data.flatMap((d) => [d, ...(d.children ?? [])]).map((d) => ({ name: d.name, value: d.value, go: d.go, lands: !!document.getElementById(d.go) })), id);
+  const wheel = await read("c-wheel"), sun = await read("c-sun");
+  for (const slice of [...wheel, ...sun]) expect(slice.lands, `${slice.name} goes to ${slice.go}`).toBe(true);
+  const code = wheel.find((s) => s.name === "Code, open to anyone");
+  expect(Math.max(...wheel.map((s) => s.value))).toBe(code.value);
+  expect(code.value).toBeGreaterThan(100_000_000);
+  expect(sun.filter((s) => s.name === "Creators")).toHaveLength(1);
+  expect(sun.find((s) => s.name === "Makers on Gumroad").go).toBe("creators");
+  await page.evaluate(() => { const chart = echarts.getInstanceByDom(document.getElementById("c-sun")); chart.trigger("click", { data: { go: "partners" } }); });
+  await expect(page.locator("#partners details.fold")).toHaveAttribute("open", "");
+});
+
+test("Hotel Deadland's episodes drop open with a short description and a link", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const episodes = page.locator("details.epi");
+  expect(await episodes.count()).toBe(13);
+  for (let i = 0; i < 13; i++) {
+    await episodes.nth(i).locator("summary").click();
+    await expect(episodes.nth(i).locator('a[href*="tiktok.com"]')).toBeVisible();
+    const lines = await episodes.nth(i).locator("> p").first().evaluate((p) => Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)));
+    expect(lines).toBeLessThanOrEqual(3);
+  }
+});
+
+test("Kairo's links appear once, under King Maki's own music", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('main a[href="https://realitybends.vercel.app/"]')).toHaveCount(1);
+  const order = await page.evaluate(() => ["music", "suno", "reality-bends", "built"].map((id) => [...document.querySelectorAll("*")].indexOf(document.getElementById(id))));
+  expect(order).toEqual([...order].sort((a, b) => a - b));
+});
+
+test("nothing on the site admits to an unfinished count", async ({ page }) => {
+  for (const path of ["/", "/giving/", "/email/"]) {
+    await page.goto(path);
+    expect(await page.locator("body").evaluate((b) => b.textContent)).not.toMatch(/not counted yet|nobody has counted|counted so far|still being counted|still to be (read|counted)/i);
+  }
+});
+
+test("the playlist has its own section, and its script reads narrator, Maki and Frank in order", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#lovefuck-script > summary").click();
+  const parts = await page.locator(".script h4 b").allTextContents();
+  expect(new Set(parts)).toEqual(new Set(["Narrator", "Maki", "Frank", "Maki and Frank"]));
+  expect(await page.locator(".script .mean").count()).toBe(parts.length);
+});
+
+test("each repository is listed once, and a lapsed address never gets a live link", async ({ page }) => {
+  await page.goto("/");
+  const repos = await page.locator("#built ~ * a[href^='https://github.com/']").evaluateAll((all) => all.filter((a) => a.closest(".repo")).map((a) => a.href));
+  expect(repos.length).toBeGreaterThan(18);
+  expect(new Set(repos).size).toBe(repos.length);
+  for (const path of ["/", "/frank/"]) {
+    await page.goto(path);
+    expect(await page.locator('a[href*="//moret1.online"], a[href*="//fatha.site"], a[href="https://www.notfranklisk.com/?device=frank"]').count()).toBe(0);
+  }
 });
 
 test("the ten layers multiply to the odds printed on the front page and the email page", async ({ page }) => {
