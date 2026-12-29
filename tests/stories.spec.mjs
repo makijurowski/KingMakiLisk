@@ -678,3 +678,51 @@ test("opening the same part of the giving page a second time never clears the ad
   expect(seen.hash).toBe("#opensource");
   expect(seen.y).toBeGreaterThan(200);
 });
+
+test("the giving page has one footnote list, numbered in the order you meet the markers", async ({ page }) => {
+  await page.goto("/giving/");
+  const { first, notes, stray } = await page.evaluate(() => {
+    const first = [];
+    document.querySelectorAll("sup a").forEach((a) => { const id = a.getAttribute("href").slice(1); if (!first.some(([i]) => i === id)) first.push([id, a.textContent]); });
+    return { first, notes: [...document.querySelectorAll("#footnotes > li")].map((li) => li.id),
+      stray: [...document.querySelectorAll("#main .fine")].filter((p) => !p.closest("form, .rip") && p.textContent.length > 130).length };
+  });
+  expect(first.map(([id]) => id)).toEqual(notes);
+  expect(first.map(([, n]) => n)).toEqual(notes.map((_, i) => `[${i + 1}]`));
+  expect(stray).toBe(0);
+});
+
+test("the income years run straight through, and every bar is as wide as its number", async ({ page }) => {
+  await page.goto("/giving/#share");
+  await page.locator("#share details").evaluate((d) => { d.open = true; });
+  await expect(page.locator("ol.shares > li > h3")).toHaveText(["2020", "2021", "2022", "2023", "2025", "2026"]);
+  const off = await page.locator("ol.shares").evaluate((ol) => [...ol.querySelectorAll(".pays li")].filter((li) => {
+    const said = parseFloat((li.querySelector("b").textContent.match(/^([\d.]+)%$/) || [0, 100])[1]);
+    const bar = li.querySelector("i").getBoundingClientRect();
+    return Math.abs(bar.width / li.getBoundingClientRect().width * 100 - said) > 1 || bar.height < 30;
+  }).length);
+  expect(off).toBe(0);
+  for (const year of ["2020", "2021", "2022", "2023"]) {
+    const li = page.locator(`#y-${year}`);
+    const times = parseFloat(await li.locator("p > strong").first().innerText());
+    await expect(li.locator(".sq i")).toHaveCount(Math.ceil(times));
+  }
+});
+
+test("each side page wears the same clothes as its section on the front page", async ({ page }) => {
+  const look = (sel) => page.locator(sel).first().evaluate((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.backgroundImage]; });
+  const face = (sel) => page.locator(sel).first().evaluate((e) => { const s = getComputedStyle(e); return [s.fontFamily, s.color]; });
+  await page.goto("/");
+  const paper = await look(".scroll .paper"), title = await face("#writing"), body = await face(".paper .sub");
+  const hotel = (await look(".hotel"))[0], brass = (await face("#deadland"))[1];
+  expect(title[0]).toContain("La Belle Aurore");
+  for (const path of allPages.filter((p) => p.startsWith("/stories/"))) {
+    await page.goto(path);
+    expect(await look(".scroll .paper"), path).toEqual(paper);
+    expect(await face(".paper h1"), path).toEqual(title);
+    expect((await face(".paper"))[0], path).toBe(body[0]);
+  }
+  await page.goto("/hotel-deadland/");
+  expect((await look("body"))[0]).toBe(hotel);
+  expect((await face("h1"))[1]).toBe(brass);
+});
