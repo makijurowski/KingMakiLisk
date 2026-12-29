@@ -68,6 +68,8 @@ function checkPage(file, source) {
 
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) fail(file, `has ${h1} main headings, needs exactly 1`);
+  const mains = (html.match(/<main[\s>]/g) || []).length;
+  if (mains !== 1) fail(file, `has ${mains} main landmarks, needs exactly 1`);
   if (!/<html[^>]*\slang="/.test(html)) fail(file, "does not say what language it is in");
   if (!/<title>[^<]+<\/title>/.test(html)) fail(file, "has no title");
   if (!/<meta name="description" content="[^"]+/.test(html)) fail(file, "has no description for search and link previews");
