@@ -76,16 +76,17 @@ test("the front page keeps its crown on top and its menu at the bottom", async (
   await expect(menu).toHaveCSS("position", "static");
 });
 
-test("the healers and the cost section add up", async ({ page }) => {
+test("the healers, the tickets and the cost section add up", async ({ page }) => {
   await page.goto("/giving/");
   const sums = await page.evaluate(() => {
     const money = (el) => Math.round(Number(el.textContent.replace(/[$,]/g, "")) * 100);
     const add = (root) => [...root.querySelectorAll("ul.who li > b")].reduce((n, b) => n + money(b), 0);
-    const healers = document.getElementById("healers"), cost = document.getElementById("cost");
-    return [money(healers.nextElementSibling.querySelector("b")), add(healers.parentElement.querySelector("#healers ~ details")), money(cost.querySelector(".big b")), add(cost)];
+    const healers = document.getElementById("healers"), cost = document.getElementById("cost"), tickets = document.getElementById("tickets");
+    return [money(healers.nextElementSibling.querySelector("b")), add(healers.parentElement.querySelector("#healers ~ details")), money(cost.querySelector(".big b")), add(cost), money(tickets.nextElementSibling.querySelector("b")), [...tickets.parentElement.querySelectorAll("#tickets ~ ul.who > li > b")].reduce((n, b) => n + money(b), 0)];
   });
   expect(sums[1]).toBe(sums[0]);
   expect(sums[3]).toBe(sums[2]);
+  expect(sums[5]).toBe(sums[4]);
 });
 
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
