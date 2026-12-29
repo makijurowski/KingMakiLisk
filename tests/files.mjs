@@ -155,6 +155,11 @@ function checkNumbers() {
     const sum = slice.children.reduce((n, c) => n + c.value, 0);
     if (sum !== slice.value) fail("giving/index.html", `the wheel's parts of "${slice.name}" add to ${sum}, the slice says ${slice.value}`);
   }
+  const sunAt = giving.indexOf('"sun":') + 6;
+  const sun = giving.slice(sunAt, giving.indexOf("</script>", sunAt)).match(/"n": ?\d+/g).length;
+  const listAt = giving.indexOf('id="c-sun"');
+  const listed = giving.slice(listAt, giving.indexOf("</details>", listAt)).split("<li>").length - 1;
+  if (sun !== listed) fail("giving/index.html", `the support wheel has ${sun} slices, the list under it has ${listed}`);
   const money = `$${printed.toLocaleString("en-US")}`;
   if (!home.includes(money)) fail("index.html", `does not carry the giving page's total, ${money}`);
 
