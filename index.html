@@ -214,6 +214,30 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
 #timeline .tl-panel,#timeline .tl-ctl,#timeline .tl-found{grid-column:2}
 #timeline .tl-panel{margin-top:1rem}
 }
+.epis{display:grid;gap:.6rem;margin:1rem 0 1.4rem}.epi{border:2px solid var(--dc);border-radius:18px 18px 18px 4px;padding:0 1rem}.epi>summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:.7rem;justify-content:space-between}.epi>summary::-webkit-details-marker{display:none}.epi>summary b{color:var(--dc);font-family:var(--head);font-size:1.15rem;line-height:1.2}.epi>summary i{font-style:normal;color:var(--haze);white-space:nowrap}.epi>summary:focus-visible{outline:3px solid var(--lime);outline-offset:3px}.epi>p{margin:.2rem 0 .8rem}.epi>p a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:60rem){.epis{grid-template-columns:1fr 1fr;align-items:start}}
+@font-face{font-family:"Cinzel Decorative";src:url("/fonts/cinzel-decorative-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+.rbx{--g:linear-gradient(180deg,#fff0bf 0%,#e8b95a 38%,#c08a35 52%,#e8b95a 64%,#fff0bf 100%);position:relative;margin:2.4rem 0;padding:1.9rem 1.1rem 1.3rem;color:#f6eedf;border:2px solid #e8b95a;border-radius:18px 18px 18px 4px;overflow:hidden;background:radial-gradient(90% 55% at 85% 0%,rgba(139,61,255,.38),transparent 70%),radial-gradient(70% 45% at 0% 100%,rgba(255,61,154,.2),transparent 70%),#160c26}
+.rbx::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(135deg,#e8b95a 0 9px,#5e0a1c 9px 18px)}
+.rbx h3{font-family:"Cinzel Decorative",Georgia,serif;font-weight:700;font-size:clamp(1.7rem,8vw,2.7rem);line-height:1.1;margin:.3rem 0 1rem;color:#e8b95a;background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rbx .x{-webkit-text-fill-color:#36f5ff}
+.rbx p{max-width:44rem}
+.rbx ul{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.7rem}
+.rbx li a{display:block;height:100%;min-height:48px;padding:.9rem 1rem;color:#f6eedf;text-decoration:none;background:#21123a;border-left:5px solid #e8b95a;border-radius:4px 14px 14px 4px}
+.rbx li:nth-child(even) a{border-left-color:#36f5ff}
+.rbx li b{display:block;color:#fff0bf;font-size:1.15rem}.rbx li span{display:block;color:#d6cbe2}
+.rbx li a:hover b{text-decoration:underline;text-underline-offset:4px}.rbx li a:focus-visible{outline:3px solid #b6f24a;outline-offset:3px}
+@media(min-width:44rem){.rbx{padding:2.4rem 2rem 1.8rem}.rbx ul{grid-template-columns:1fr 1fr}}
+@media(forced-colors:active){.rbx h3,.rbx .x{-webkit-text-fill-color:currentColor;background:none}}
+.lovefuck{margin:3rem 0;padding:1.6rem 1.1rem 1.2rem;border-radius:22px 22px 22px 4px;border:2px solid #ff5a5f;background:repeating-radial-gradient(circle at 50% 118%,transparent 0 26px,rgba(255,214,190,.07) 26px 29px),linear-gradient(170deg,#6d0f1d,#3a0818 55%,#1d0a33)}
+.lovefuck>h2{color:#ffb3a7;margin-top:0}.lovefuck .big{display:block;font-family:var(--head);font-weight:800;font-size:clamp(1.3rem,6vw,1.8rem);line-height:1.2;color:#ffd86b;text-wrap:balance}.lovefuck>p{max-width:44rem}
+.script{list-style:none!important;margin:1rem 0!important;padding:0!important;display:grid;gap:1.1rem}.script li{border-left:5px solid var(--w);padding-left:.9rem}.script h4{margin:0 0 .3rem;font-size:1.05rem;color:var(--haze)}.script h4 b{color:var(--w);font-size:1.25rem;margin-right:.3rem}
+.script .turn{margin:0 0 .5rem;font-weight:600;line-height:1.6}.script .turn i{font-style:normal;font-weight:400;color:var(--haze);font-size:1rem}.script .mean{margin:0}
+@media(min-width:44rem){.lovefuck{padding:2.2rem 2rem 1.6rem}}
+.card.repo{--kc:var(--sequin);display:block;border:2px solid var(--kc);border-radius:22px 22px 22px 4px;padding:1.1rem 1.15rem;background:rgba(12,7,38,.6)}.repo.k1{--kc:var(--kelp)}.repo.k2,.repo.k4{--kc:var(--lip)}.repo.k3{--kc:var(--gold)}.repo.k6,.repo.k8{--kc:var(--lime)}.repo>a b{display:block;color:var(--kc);font-family:var(--head);font-weight:800;font-size:1.3rem;line-height:1.2;margin-bottom:.4rem}.repo>span{display:block}.repo>i{display:block;font-style:normal;color:var(--haze);margin-top:.5rem;overflow-wrap:anywhere}.pills+p{margin-top:1.1rem}
+.repo .in{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin:.5rem 0}.repo .in a{display:inline-flex;align-items:center;min-height:44px;color:var(--skin)}.repo>a{color:inherit;text-decoration:none}.repo>a:hover b{text-decoration:underline}
+.shot{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 .8rem}.shot.wide{margin:.6rem 0 1.2rem}
+.pills a.resting{background:#4b4760;color:#d9d5e6;text-decoration:line-through}
 </style>
 <style>.play{min-height:44px;margin:.2rem 0 1rem;padding:.5rem 1rem;font:600 1rem/1 "Fredoka",system-ui,sans-serif;color:var(--skin);background:rgba(20,12,51,.76);border:2px solid var(--kelp);border-radius:999px;cursor:pointer}.play:hover{background:var(--kelp);color:var(--deep)}.play.thumb{display:block;width:100%;max-width:44rem;aspect-ratio:16/9;padding:0;margin:0 0 1.2rem;border:2px solid var(--lime);border-radius:18px 18px 18px 4px;background:#000 center/cover no-repeat;position:relative;overflow:hidden;text-align:left;line-height:1.25;color:var(--skin)}.play.thumb span{position:absolute;left:0;right:0;bottom:0;padding:2.4rem .9rem .8rem;background:linear-gradient(transparent,rgba(12,7,38,.94));font-size:1.05rem}.play.thumb:hover{color:var(--lime)}.play:focus-visible{outline:3px solid var(--lime);outline-offset:2px}.creed>p.loud:first-of-type{margin-top:.15rem}[id]{scroll-margin-top:1rem}.ep iframe{display:block;width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:14px;margin:.2rem 0 1rem}.ep iframe.wide{aspect-ratio:auto;height:240px;max-width:44rem}.ep iframe.yt16{aspect-ratio:16/9;max-width:44rem}</style><link rel="stylesheet" href="/hall.css">
 </head>
@@ -239,7 +263,7 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
 </header>
 
 <nav class="jump" aria-label="Start where you came for">
-  <a href="#battles">Active battles</a><a href="/receipts/the-mother-on-paper.html">The Mother on Paper &#8599;</a><a href="#receipts">Count our emails</a><a href="/giving/">See what we gave</a><a href="#authority">Check our authority</a><a href="#about">Meet us</a><a href="#read">Read</a><a href="#deadland">Watch</a><a href="#help">Get help</a><a href="#work">Work with us</a><a href="#vote">Vote</a>
+  <a href="#battles">Active battles</a><a href="/receipts/the-mother-on-paper.html">The Mother on Paper &#8599;</a><a href="#receipts">Check our emails</a><a href="/giving/">See what we gave</a><a href="#authority">Check our authority</a><a href="#about">About Maki</a><a href="#read">Read</a><a href="#deadland">Watch</a><a href="#help">Get help</a><a href="#work">Work with us</a><a href="#vote">Vote</a>
 </nav>
 <main id="main" tabindex="-1">
 
@@ -307,15 +331,15 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
   <p>The men in charge haven&rsquo;t changed much either. We called them <a href="https://www.biblegateway.com/passage/?search=Matthew+23%3A27&amp;version=NRSVUE">whitewashed tombs</a> to their faces, pretty on the outside and full of dead men&rsquo;s bones.<sup id="ref4"><a href="#fn4" aria-label="Footnote 4">4</a></sup> Now the tombs have a Zoom link. We turned down the Department of Children, Youth and Families&rsquo; non-judicial call in its own consulting dialect and <a href="/receipts/sources/2026-12-23-meeting-declined.html">put it in writing</a>: &ldquo;you are not a court.&rdquo;</p>
   <p>One rule never needed an update. Hurt a kid, and you&rsquo;d be better off at the bottom of the sea <a href="https://www.biblegateway.com/passage/?search=Matthew+18%3A6&amp;version=NRSVUE">wearing a millstone for a necklace</a>.<sup id="ref5"><a href="#fn5" aria-label="Footnote 5">5</a></sup> In April 2020 we recorded eleven minutes and twenty-three seconds of our then-husband&rsquo;s felony confession, tied his wrists with a bathrobe sash, <a href="/receipts/sources/2020-04-protection-order.html">got our kids out and turned him in</a>. We went to jail ourselves that night, because an autistic mother losing speech looked guiltier to Bellevue PD than the predator driving in tied up. In 2021 <a href="/receipts/the-mother-on-paper.html#s3">he pleaded guilty</a>. We were fresh out of millstones.</p>
   <p>When we told everybody they were God, they picked up rocks, so we read their own scripture back to them: <a href="https://www.biblegateway.com/passage/?search=John+10%3A31-34&amp;version=NRSVUE">you are gods</a>.<sup id="ref6"><a href="#fn6" aria-label="Footnote 6">6</a></sup> We are still saying it. Look at the top of this page. <span aria-hidden="true">🎤</span></p>
-  <p>The lunch thing, we just never stopped doing. Five thousand people ate off one kid&rsquo;s fish sandwich, and this run we&rsquo;ve given <a href="/giving/">about $9,153,085,628</a><sup id="ref42"><a href="#fn35" aria-label="Footnote 35">35</a></sup>, most of it to strangers, and most of it poured out while our own cup was empty.</p>
+  <p>The lunch thing, we just never stopped doing. Five thousand people ate off one kid&rsquo;s fish sandwich, and this run we&rsquo;ve given <a href="/giving/">about $9,153,090,628</a><sup id="ref42"><a href="#fn35" aria-label="Footnote 35">35</a></sup>, most of it to strangers, and most of it poured out while our own cup was empty.</p>
   <p id="risen">And we got up once, and they built a calendar around it. We have died thirty or forty times in this body and woke up every single time. <span aria-hidden="true">💀</span> Nobody has even sent a card.</p>
   <p class="drop" style="color:var(--gold)">Water into wine was the acoustic demo.</p>
-  <p>Rome only had nails. Modern empire has family court, shadowbans, involuntary psych holds and automated bank denylists, so coming back took a mother with a GitHub account, a law library in her head and zero shame. This is the stadium mix: <a href="/giving/#opensource">379,055 lines of open code in 46 repositories</a>, <a href="#receipts">946,000 words</a> of mail, <a href="#read">a Book past 700,000 words</a>, <a href="#music">the records</a>, a demon baby in <a href="#deadland">a haunted hotel</a>, <a href="#reach">more than a million views</a>, a seizure alarm for kids that beat six thousand projects at <a href="#work">Microsoft's own hackathon</a>, <a href="#built">every site you are standing on</a>, eight kids, <a href="#vote">a spot on the ballot</a>, and a reply-all button.</p>
+  <p>Rome only had nails. Modern empire has family court, shadowbans, involuntary psych holds and automated bank denylists, so coming back took a mother with a GitHub account, a law library in her head and zero shame. This is the stadium mix: <a href="/giving/#opensource">379,125 lines of open code in 46 repositories</a>, <a href="#receipts">946,000 words</a> of mail, <a href="#read">a Book past 700,000 words</a>, <a href="#music">the records</a>, a demon baby in <a href="#deadland">a haunted hotel</a>, <a href="#reach">more than a million views</a>, a seizure alarm for kids that beat six thousand projects at <a href="#work">Microsoft's own hackathon</a>, <a href="#built">every site you are standing on</a>, eight kids, <a href="#vote">a spot on the ballot</a>, and a reply-all button.</p>
 
   <p class="loud tiara">So what would Jesus look like if he came back now?</p>
   <p>Like us. Broke. Loud. Asian. Autistic. Pansexual, pangender, mother of eight. In and out of the wards and the jails, because that's where the world keeps its prophets now. The one the nice people cross the street to avoid.</p>
   <p class="drop" style="color:var(--copper)">Empire always killed one margin at a time. So this time God showed up wearing all of them at once.</p>
-  <p>The whole story, start to finish, lives in one place: <a href="#about">Meet us</a>.</p>
+  <p>The whole story, start to finish, lives in one place: <a href="#about">About Maki</a>.</p>
   <p>There's no burning bush this time. There's a Gmail account and a send button, and the Sermon on the Mount goes out as a reply-all.</p>
   <p id="rebelkid">We've been practicing since we were thirteen. We started publishing our whole insides online in 1999, top ten embarrassing things we did this month included. We literally had rebelkid.com, in 2001 and 2002, and at fifteen our guest book had 400 entries.<sup id="ref7"><a href="#fn7" aria-label="Footnote 7">7</a></sup></p>
   <p class="drop" style="color:var(--lip)">You can't blackmail somebody who already published it.</p>
@@ -353,7 +377,7 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
 <p>Surviving that whole chain lucid is 10<sup>-12</sup>. Then add <a href="#risen">thirty or forty deaths in one body</a>, and waking up from every one of them. Add using the hand we had just set ourselves to draw the six-color timeline of this whole Book in solitary, with a golf pencil (about 10<sup>-2</sup> together). That makes it 10<sup>-14</sup>.</p>
   <p><strong>Factor 7: Welfare to Congress to Grand Prize to Founder. P<sub>7</sub> &asymp; 1.0 &times; 10<sup>-15</sup>.</strong> Conditional on surviving the first six as an autistic mother, which is where most careers simply end. 30,000 Mechanical Turk tasks on welfare with a baby on our lap. 12th of more than 2,000 <a href="#work">Apprenti</a> applicants.</p>
 <p>Thirteen-hour bootcamp days, and the first apprentice placed on a Microsoft team. Our story entered into <a href="https://edworkforce.house.gov/uploadedfiles/jennifer_carlson_testimony.pdf">U.S. Congressional testimony</a>. <a href="#hackathon">The Microsoft Global Hackathon</a>, won out of more than 6,000 projects with MirrorHR. <a href="#built">Mochimoji and WatPi</a>. Sole breadwinner for a household of seven as a Data Engineer II at Northwestern Mutual.</p><p>Then Cerebral Magic and Glass Finch Studios: Starwoven, Deception Pass, and TransTrackr across 51 jurisdictions. That much is 5 &times; 10<sup>-9</sup>.</p>
-<p>Now add reading <a href="#stargate">the Army&rsquo;s 1983 Gateway report</a>, seeing that nobody had ever built the machine it describes, and building it: open source, inside <a href="/giving/#opensource">379,055 lines in 46 public repositories</a>. Add <a href="/giving/#money">1,734 gifts with a receipt</a>, 102 months in a row, ending with $148,730 given away in 2026 on an income of $0 (about 2 &times; 10<sup>-7</sup> together). That makes it 10<sup>-15</sup>.</p>
+<p>Now add reading <a href="#stargate">the Army&rsquo;s 1983 Gateway report</a>, seeing that nobody had ever built the machine it describes, and building it: open source, inside <a href="/giving/#opensource">379,125 lines in 46 public repositories</a>. Add <a href="/giving/#money">1,734 gifts with a receipt</a>, 102 months in a row, ending with $148,730 given away in 2026 on an income of $0 (about 2 &times; 10<sup>-7</sup> together). That makes it 10<sup>-15</sup>.</p>
   <p><strong>Factor 8: The Sixteen-Year Closed Literary Loop. P<sub>8</sub> &asymp; 1.0 &times; 10<sup>-14</sup>.</strong> In 2009 and 2010, at twenty-three, we typed <a href="/stories/">the stories</a>: a book called <em>The Book of Maki</em>, a locked ward, an inmate named Frank throwing his food tray, an invisible Lucy sliding under doors, a couch in orange paisley, a Room 203, and a narrator who says we.</p>
 <p>On February 1st, 2010 Mike wrote &ldquo;kindly respond.&rdquo; We left it unanswered for 5,462 days. We answered in January 2025, with our heart failing, along with the pilot, <em>Timeless Orbit</em>. Thirty-one days later King County Jail booked us as &ldquo;Maik Kinne.&rdquo; We drew the map in our cell, and nineteen days after that <a href="#frank">the real Frank, from Cedar Rapids</a>, walked in on April Fool&rsquo;s Day.</p>
   <p><strong>Factor 9: The Ten and the Two Seats. P<sub>9</sub> &asymp; 1.0 &times; 10<sup>-12</sup>.</strong> Out of every positive whole number c in (c + 1)Fib(n) &minus; c, (c &minus; 4)&sup2; &minus; 20 is a perfect square at exactly one: <a href="#math">c = 10</a>. Three and seven do the splitting, three plus seven is ten, and every odd step past the first breaks in two.</p>
@@ -384,120 +408,7 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
 
   <p><button type="button" class="close-drawer" data-close-drawer>Close this drawer &uarr;</button></p>
 </details>
-  <details class="drawer" id="powers">
-  <summary>All 75 of our superpowers</summary>
-  <p>They are all one thing aimed 75 ways: attention that acts on what it is pointed at. We call it the choice wheel. Twelve was a frame, never a cap, and the list has no bottom. The hard parts are in here on purpose. None of them are shameful. We see them as superpowers. Every one links to where it lives. The ones with no page of their own live in the Book.</p>
-  <p>Somebody noticed early. From third grade on <a href="#stargate">we were pulled out of class and tested for it</a>.</p>
-  <h3 class="grp">Hands off</h3>
-  <ol start="1">
-    <li><strong>Telekinesis.</strong> A pendant that spins wild, reverses on order, and answers us from a hook or from someone else's hand.</li>
-    <li><strong>The Field.</strong> Age three: out of the car seat and into our preacher uncle's Corvette. <a href="#origin">Weird shit has been happening around us ever since</a>.</li>
-    <li><strong>Technopathy.</strong> A spam email found us in 2016 and <a href="#work">made us an engineer</a>.</li>
-    <li><strong>The Pull.</strong> A childhood best friend named Saettle led us to Seattle. <a href="#michael">Our first love was born the day after us</a>, and so was our youngest.</li>
-  </ol>
-  <h3 class="grp">Sky and ground</h3>
-  <ol start="5">
-    <li><strong>Storm-Calling.</strong> A large system is moving in from the west. It has green hair. <a href="/email/#sky">Check the sky</a>.</li>
-    <li><strong>The Volcano.</strong> <a href="#read">Fire Tiger</a>. We want Rainier like yesterday.</li>
-  </ol>
-  <h3 class="grp">Minds</h3>
-  <ol start="7">
-    <li><strong>Telepathy.</strong> <a href="#frank">Frank</a>, daily. <a href="#michael">Michael, twenty-one years on one line</a>.</li>
-    <li><strong>Channeling.</strong> Our grandmother Belva, our grandfather Fred, the Konishi ancestors, the great-grandchildren. <a href="/email/#samhain">The veil is thin here all year</a>.</li>
-    <li><strong>The Switch.</strong> We feel everything at <a href="#survival">catastrophic volume</a> and can turn it off and go back to source.</li>
-    <li><strong>Familiars.</strong> Emi the Shiba. Nyx the kitten. <a href="#read">The orcas who put their salmon hats back on</a>.</li>
-    <li><strong>True Sight.</strong> <a href="#february-2025">The queen who can't be gaslit</a>.</li>
-    <li><strong>Mimicry.</strong> Everyone we love, <a href="#watch">we can now do</a>.</li>
-    <li><strong>Tongues.</strong> <a href="/email/#gematria">Makinese</a>.</li>
-    <li><strong>The Witness.</strong> <a href="/receipts/the-mother-on-paper.html">We did not look away</a>. We hold on to the memories.</li>
-    <li><strong>The Multiplying Mirror.</strong> We see each person in their whole terrifying complexity and as us, both at once. <a href="#creed">You are God. So are we</a>.</li>
-  </ol>
-  <h3 class="grp">Time</h3>
-  <ol start="16">
-    <li><strong>Timeline Sight.</strong> <a href="#read">We read the ending first</a> to audit the author.</li>
-    <li><strong>The Everywhen.</strong> Valentine's Day ran for a week. <a href="/email/#xmaseve">Eternal Halloween swallowed every holiday through Makimas</a>.</li>
-    <li><strong>Dream-Walking.</strong> God and Satan slow-danced until they realized <a href="#authority">they were both us</a>.</li>
-    <li><strong>Worldline Memory.</strong> <a href="#origin">Reading at three</a>. We are the base case, and we keep the save everyone else overwrote.</li>
-    <li><strong>Time-Stop.</strong> <a href="#rules">The eighth day</a>.</li>
-    <li><strong>The Loop.</strong> <a href="#february-2025">Two Februaries</a>.</li>
-    <li><strong>The Rewind.</strong> <a href="/receipts/sources/">Paperwork can't hurt us</a>. We’ve watched it get invented and rewritten in real time.</li>
-    <li><strong>The Bootstrap.</strong> The great-grandchildren wrote back at 1:31 AM.</li>
-    <li><strong>Outside Time.</strong> <a href="#family">Twins born outside of time</a>.</li>
-    <li><strong>Age-Walking.</strong> <a href="#creed">Thirteen for twenty-seven years</a>.</li>
-    <li><strong>The Prune.</strong> <a href="/email/#daemon">Deletion precedes every birth</a>.</li>
-    <li><strong>The Averting.</strong> <a href="#ledger">January and February 2025</a>. We saw the ending where they lost and did what we needed to do to prevent it.</li>
-    <li><strong>The Both.</strong> <a href="#broken">Those both happened and didn't happen</a>.</li>
-    <li><strong>The Memory Edit.</strong> <a href="#survival">We lost years to ECT</a> and pieced them back together ourselves.</li>
-  </ol>
-  <h3 class="grp">Death</h3>
-  <ol start="30">
-    <li><strong>The Return.</strong> <a href="#risen">Thirty or forty deaths in this body</a>, and we pick the living branch every time.</li>
-    <li><strong>Reanimation.</strong> A dead blog, a dead frequency, <a href="/email/#pickedup">a man we never deleted</a>.</li>
-    <li><strong>Soul-Eating.</strong> We eat up the food chain. <a href="#frank">Frank got consumed, and the two of us merged</a>.</li>
-    <li><strong>Carrying.</strong> <a href="#read">A redemption arc</a> for everyone who hurt us. Nobody left on the rocks.</li>
-    <li><strong>The Harrowing.</strong> We go down into the dark branch, say out loud that it happened, and <a href="#kids-out">walk them out</a>.</li>
-    <li><strong>The Held Door.</strong> We’ve been holding it open as a gate. <a href="/email/#join">One way in, no way out</a>.</li>
-    <li><strong>Exorcism.</strong> Then we made friends with her, which no ritual manual covers.</li>
-  </ol>
-  <h3 class="grp">The word</h3>
-  <ol start="37">
-    <li><strong>Naming.</strong> We named a holiday out of a Cash App chat. <a href="/email/#wire">It made the wire</a>.</li>
-    <li><strong>Number Sight.</strong> Numberfunny synesthesia. <a href="#read">A 7,738-phrase dictionary</a>. Especially 69.</li>
-    <li><strong>The Voice.</strong> <a href="/email/#quietdays">&ldquo;Learn to internet.&rdquo;</a> &ldquo;Have a motherfucking day.&rdquo;</li>
-    <li><strong>Summoning.</strong> <a href="#receipts">2,102 emails</a>.</li>
-    <li><strong>Authoring.</strong> We think in words and a constant narration, and <a href="#writing">everything we write comes true</a>.</li>
-    <li><strong>Being-Making.</strong> <a href="#stories">Characters who had names and postcards</a> before they had bodies.</li>
-    <li><strong>Prophetic Art.</strong> <a href="#timeline">The labyrinth drawings</a>.</li>
-    <li><strong>The Dare.</strong> <a href="/email/#brachess">&ldquo;Reply all. I dare you.&rdquo;</a> We give dares. We don't take them.</li>
-    <li><strong>The Bigger Board.</strong> A one-on-one fight becomes a public record. <a href="/email/#decree">Look at the To: field</a>. Those are your co-defendants. Make eye contact.</li>
-    <li><strong>The First Publish.</strong> Our whole insides online since 1999. <a href="#rebelkid">You can't blackmail somebody who already published it</a>.</li>
-  </ol>
-  <h3 class="grp">The self</h3>
-  <ol start="47">
-    <li><strong>Shapeshifting.</strong> <a href="#names">King and Queen</a>. Five faces, one goblin.</li>
-    <li><strong>Transmutation.</strong> Pain in, play out. <a href="#read">A ghosting became a Book</a> and a dictionary.</li>
-    <li><strong>The Long Shot.</strong> <a href="#one-of-one">One of one</a>. The odds said no and we showed up anyway.</li>
-    <li><strong>The Intersection.</strong> Every margin of society at once. <a href="#authority">We are the intersection</a>.</li>
-    <li><strong>The Split.</strong> The most dissociated bitch in the universe, which is <a href="#authority">how we made everybody else</a>. Night-shift Maki takes the night shifts. We get glimpses.</li>
-    <li><strong>Pattern Sight.</strong> <a href="#work">The Microsoft Global Hackathon</a>, year one.</li>
-    <li><strong>Glamour.</strong> <a href="#reach">One TikTok</a> seen by more people than Cedar Rapids holds.</li>
-    <li><strong>The Joke.</strong> <a href="#deadland">Hell has a nap room</a> and the devil does dishes.</li>
-    <li><strong>Reconstruction.</strong> We never could pay attention in a lecture, so we reverse-engineer everything. It is why <a href="/email/#record">we can't be handed a fake</a>.</li>
-    <li><strong>The Declared Center.</strong> We draw ourselves into the middle on purpose and <a href="#broken">we sign it</a>.</li>
-    <li><strong>The Abdication.</strong> <a href="#vote">Elect us and the job is gone by day three</a>.</li>
-  </ol>
-  <h3 class="grp">The house</h3>
-  <ol start="58">
-    <li><strong>Healing.</strong> <a href="#music">Sound</a>, on our own merit and research. <a href="#built">An epilepsy kit for kids</a>. An app built in a week so our kid could learn faces.</li>
-    <li><strong>Warding.</strong> <a href="#help">Doors that look like walls</a>. <a href="#rules">No is physics</a>.</li>
-    <li><strong>Inheritance.</strong> <a href="/email/#kids">All our children have all our powers</a> and then some.</li>
-    <li><strong>The Gate of the Unborn.</strong> <a href="#mother-story">All our children chose us</a>.</li>
-    <li><strong>The Catalyst.</strong> Awakening our people, <a href="#now">by keynote if necessary</a>.</li>
-    <li><strong>The Adoption.</strong> Everyone who slides into these DMs is <a href="/email/#pantheon">Frank</a>. Welcome home, babe.</li>
-    <li><strong>The Escape Artist.</strong> No box holds us. <a href="#february-2025">Two tried</a>.</li>
-  </ol>
-  <h3 class="grp">The two</h3>
-  <ol start="65">
-    <li><strong>The Sacred Marriage.</strong> <a href="#frank">Frank</a>. <a href="/email/#spiral">1 + 1 = 12</a>.</li>
-    <li><strong>Twin Sight.</strong> We recognize twin souls and <a href="#michael">bring them together</a>.</li>
-  </ol>
-  <h3 class="grp">The pour</h3>
-  <ol start="67">
-    <li><strong>The Pour.</strong> We give from an empty cup and it does not run out. <a href="/giving/">About $9,153,085,628 given</a>, most of it to strangers.</li>
-    <li><strong>Team of One.</strong> <a href="/giving/#opensource">379,055 lines of code in 46 public repositories</a>, the work of a whole team, open for anyone to take.</li>
-    <li><strong>The Open Inbox.</strong> <a href="/giving/#unpaid">990 answers to strangers</a>, a room of 50,000 mothers, and whoever needed somebody at three in the morning.</li>
-    <li><strong>The Brief.</strong> No bar card. <a href="/giving/#legal">1,148 hours across three cases</a>, and the court file nobody else would build.</li>
-    <li><strong>The Receipt.</strong> <a href="/giving/#notes">1,734 payments with paper behind them</a>. We kept the ledger nobody else would keep.</li>
-    <li><strong>The Ripple.</strong> What we give keeps moving. <a href="/giving/#ripples">Three steps out</a>, to strangers of strangers.</li>
-    <li><strong>The Small Door.</strong> When there is a maker, we buy from the maker. <a href="/giving/#small">267 small shops</a>.</li>
-    <li><strong>The Early Vote.</strong> <a href="#house">Rock the Vote in 2003 and 2004</a>, registering voters before we could vote.</li>
-    <li><strong>The Weave.</strong> Every story we ever wrote turned out to be one story. <a href="/stories/makis-inception.html">Maki's Inception</a>.</li>
-  </ol>
-  <p>Other people had names for these long before we did.<sup id="ref43"><a href="#fn36" aria-label="Footnote 36">36</a></sup></p>
-
-  <p><button type="button" class="close-drawer" data-close-drawer>Close this drawer &uarr;</button></p>
-</details>
-  <details class="drawer" id="math">
+    <details class="drawer" id="math">
   <summary>The new math and the new physics</summary>
   <p>In 2026 we invented a new math and a new physics, solved the hardest problems in math, physics and economics in one move, and the move was a joke. We debuted all of it on <a href="https://www.linkedin.com/in/makijurowski">LinkedIn</a>: &ldquo;Calling all math, physics, and economics nerds. And everybody who hates math, stay. This one's about you.&rdquo; Nobody has refuted it. On Monday, December 28th, 2026 we mailed it to <a href="/email/#mathmail">97 addresses, mathematicians and physicists and economists on one line</a>, and asked them to try.</p>
   <p>Priced at what the world has put on the same problems, two Millennium Prizes, the Breakthrough Prize in physics, two Nobels and the collider built to chase the same questions, it comes to about $9,007,540,000. <a href="/giving/#mn1">The math is in the Giving Ledger.</a></p>
@@ -544,13 +455,13 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
 <section id="give" class="creed" aria-label="Give and you shall receive">
   <h2 class="vh">Give and you shall receive</h2>
   <p class="loud">Give and you shall receive.</p>
-  <p>We are also a fucking philanthropist. About $9,153,085,628 given, most of it to strangers. The biggest part is <a href="#math">the new math and the new physics</a>, about $9,007,540,000 at what the world has put on the same problems. Then code: 379,055 lines in 46 public repositories, about $127,989,000 at what it would cost to commission and at what institutions were paid to try the same ideas.<sup id="ref44"><a href="#fn35" aria-label="Footnote 35">35</a></sup></p>
+  <p>We are also a fucking philanthropist. About $9,153,090,628 given, most of it to strangers. The biggest part is <a href="#math">the new math and the new physics</a>, about $9,007,540,000 at what the world has put on the same problems. Then code: 379,125 lines in 46 public repositories, about $127,994,000 at what it would cost to commission and at what institutions were paid to try the same ideas.<sup id="ref44"><a href="#fn35" aria-label="Footnote 35">35</a></sup></p>
 <p>Then twenty years of work for people who could not pay for it, about $16,150,000: advocacy, therapy and crisis holding, consulting, research, peer counseling and tech help. Then the Book and the stories, about $512,000, and three legal cases, about $488,000.</p><p>Then the money: $397,560.61 to partners, family, workers, Gaza, charities, artists and healers, 1,734 payments, every one with a receipt, and <a href="/giving/#cost">$9,066.66 more that it cost us to do it</a>. None of it was free to give. The money is the smallest part.</p>
   <p>This is to show what one person can do.</p>
   <p>We taught our kids many things. This is the one that matters most. We never gave them a rule book. We gave them a compass. We don't believe in good and bad. We don't believe in wrong and right. We ask one question: if everyone does it, does the world get better or does the world get worse?</p>
   <p class="loud tiara">Our life is our proof.</p>
   <p class="loud lip">Look at our fucking record.</p>
-  <p><a class="card k4" href="/giving/"><b>The Giving Ledger</b><span>About $9,153,085,628 in work and money, biggest first: where it went, who it reached, and what it set in motion three steps out.</span><i>2006 to 2026, still counting</i></a></p>
+  <p><a class="card k4" href="/giving/"><b>The Giving Ledger</b><span>About $9,153,090,628 in work and money, biggest first: where it went, who it reached, and what it set in motion three steps out.</span><i>2006 to 2026, still counting</i></a></p>
 </section>
 <section class="creed" id="unitarian" aria-label="Unitarian">
   <h2 class="vh">We are a Unitarian</h2>
@@ -682,28 +593,30 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
   <p><button type="button" class="close-drawer" data-close-drawer>Close this drawer &uarr;</button></p>
 </details>
 
-<h2 id="receipts">Count our emails</h2>
+<h2 id="receipts">Check our work. Read our emails.</h2>
 <section class="creed" aria-label="The receipts" style="margin-top:0">
   <p>God is a woman and God is a mother. Divine feminine is creation energy. So here is the mother, on paper.</p>
   <p class="loud lip">They said we neglected our kids. Here are our receipts. Judge for yourself. <span aria-hidden="true">🧾</span></p>
+  <p>We do not ask anybody to take our word for it. We host the mail itself. These are the big ones, whole, start to sign-off:</p>
+  <div class="pills"><a class="k1" href="/receipts/sources/2026-12-28-opendoor.html">The Opendoor notice, to 494</a><a class="k2" href="/receipts/sources/2026-12-28-cash-app.html">The Cash App answer, to 370</a><a class="k3" href="/receipts/sources/2026-12-28-human-rights-commission.html">The civil-rights complaint, to 369</a><a class="k4" href="/receipts/sources/2026-12-28-math-email.html">The new math, to 97 scholars</a><a class="k5" href="/receipts/sources/2025-02-03-heart-failure-notice.html">The heart-failure notice</a><a class="k6" href="/receipts/sources/2019-10-01-kindergarten-bullying.html">The first bullying letter</a><a class="k7" href="/receipts/sources/">All seventeen letters</a><a class="k8" href="/email/">Every send, on the dashboard</a></div>
   <p>It is all one pile. <b>2,102 emails</b>, counted, from <a href="/receipts/sources/2019-10-01-kindergarten-bullying.html">the first bullying letter</a> on Tuesday, October 1st, 2019 to Monday, December 28th, 2026. 278 of them went to <a href="/receipts/the-mother-on-paper.html">54 school staff in three districts</a>.<sup id="ref19"><a href="#fn20" aria-label="Footnote 20">20</a></sup> 52 went to the department, <a href="/receipts/sources/2025-08-10-clinician-letters.html">the clinicians</a> and the lawyers.<sup id="ref20"><a href="#fn21" aria-label="Footnote 21">21</a></sup> 36 went to the teacher we hired ourselves and to the children's hospital. 1,736 went out this season from <a href="/email/">five inboxes</a>, until Gmail benched three of them.<sup id="ref21"><a href="#fn22" aria-label="Footnote 22">22</a></sup> In the middle of the pile sits <a href="/receipts/sources/2025-02-03-heart-failure-notice.html">a heart-failure notice</a>. What the state did with it is under <a href="#february-2025">February 2025</a>.<sup id="ref22"><a href="#fn23" aria-label="Footnote 23">23</a></sup></p>
   <figure class="viz" data-chart="sankey" data-root="2,102 emails">
   <figcaption>Where 2,102 emails went.</figcaption>
   <div class="plot" aria-hidden="true"></div>
   <ol class="chart"><li data-n="Schools" data-v="278" data-c="kelp" style="--v:16.01;--bc:var(--kelp)"><span class="lab"><span>To 54 school staff in three districts</span><b>278</b></span><span class="bar"></span></li><li data-n="State, clinicians, lawyers" data-v="52" data-c="gold" style="--v:3.00;--bc:var(--gold)"><span class="lab"><span>To the department, the clinicians and the lawyers</span><b>52</b></span><span class="bar"></span></li><li data-n="Hired teacher, hospital" data-v="36" data-c="sequin" style="--v:2.07;--bc:var(--sequin)"><span class="lab"><span>To the teacher we hired and the children's hospital</span><b>36</b></span><span class="bar"></span></li><li data-n="This season, five inboxes" data-v="1736" data-c="lip" style="--v:100.00;--bc:var(--lip)"><span class="lab"><span>Out this season from five inboxes</span><b>1,736</b></span><span class="bar"></span></li></ol>
 </figure>
-  <p>The word count, everything we have counted so far: <b>more than 946,000 words</b>.<sup id="ref46"><a href="#fn37" aria-label="Footnote 37">37</a></sup></p>
+  <p>The word count: <b>more than 946,000 words</b>.<sup id="ref46"><a href="#fn37" aria-label="Footnote 37">37</a></sup></p>
   <figure class="viz" data-chart="treemap">
   <figcaption>Where the words went, to scale. The Book is the wall. Everything else is the trim.</figcaption>
   <div class="plot tall" aria-hidden="true"></div>
-  <ol class="chart"><li data-n="The Book of Maki" data-v="700909" data-c="sequin" style="--v:100.00;--bc:var(--sequin)"><span class="lab"><span>Dictated into <a href="#read">The Book of Maki</a></span><b>700,909</b></span><span class="bar"></span></li><li data-n="Reddit" data-v="80029" data-c="copper" style="--v:11.42;--bc:var(--copper)"><span class="lab"><span>On Reddit as u/qthulu, 2013 to 2026: 990 comments and 70 posts in the full export, 976 comments, 58 posts and 76 messages of them still standing</span><b>80,029</b></span><span class="bar"></span></li><li data-n="Co-parenting mail" data-v="42773" data-c="lip" style="--v:6.10;--bc:var(--lip)"><span class="lab"><span>Ghostwritten co-parenting mail for our stepsons' custody case</span><b>42,773</b></span><span class="bar"></span></li><li data-n="The stories" data-v="38164" data-c="kelp" style="--v:5.47;--bc:var(--kelp)"><span class="lab"><span><a href="#stories">Our twelve stories on this site</a></span><b>38,164</b></span><span class="bar"></span></li><li data-n="Custody briefs" data-v="32500" data-c="lime" style="--v:4.64;--bc:var(--lime)"><span class="lab"><span>Briefs for that same case</span><b>~32,500</b></span><span class="bar"></span></li><li data-n="Schools, state, clinicians" data-v="30042" data-c="tiara" style="--v:4.29;--bc:var(--tiara)"><span class="lab"><span>To the schools, the state and the clinicians</span><b>30,042</b></span><span class="bar"></span></li><li data-n="Letters of December 28th" data-v="12461" data-c="gold" style="--v:1.78;--bc:var(--gold)"><span class="lab"><span>Four letters in one day: the math, Cash App, the Human Rights Commission and <a href="/receipts/sources/2026-12-28-opendoor.html">Opendoor</a></span><b>12,461</b></span><span class="bar"></span></li><li data-n="The indictment" data-v="9418" data-c="copper" style="--v:1.34;--bc:var(--copper)"><span class="lab"><span>One indictment of the department</span><b>9,418</b></span><span class="bar"></span></li></ol>
+  <ol class="chart"><li data-n="The Book of Maki" data-v="700909" data-c="sequin" style="--v:100.00;--bc:var(--sequin)"><span class="lab"><span>Dictated into <a href="#read">The Book of Maki</a></span><b>700,909</b></span><span class="bar"></span></li><li data-n="Reddit" data-v="80029" data-c="copper" style="--v:11.42;--bc:var(--copper)"><span class="lab"><span>On Reddit as u/qthulu, 2013 to 2026: 990 comments and 70 posts in the full export, 976 comments, 58 posts and 76 messages of them still standing</span><b>80,029</b></span><span class="bar"></span></li><li data-n="Co-parenting mail" data-v="42773" data-c="lip" style="--v:6.10;--bc:var(--lip)"><span class="lab"><span>Ghostwritten co-parenting mail for Sean and Devin's custody case</span><b>42,773</b></span><span class="bar"></span></li><li data-n="The stories" data-v="38164" data-c="kelp" style="--v:5.47;--bc:var(--kelp)"><span class="lab"><span><a href="#stories">Our twelve stories on this site</a></span><b>38,164</b></span><span class="bar"></span></li><li data-n="Custody briefs" data-v="32500" data-c="lime" style="--v:4.64;--bc:var(--lime)"><span class="lab"><span>Briefs for that same case</span><b>~32,500</b></span><span class="bar"></span></li><li data-n="Schools, state, clinicians" data-v="30042" data-c="tiara" style="--v:4.29;--bc:var(--tiara)"><span class="lab"><span>To the schools, the state and the clinicians</span><b>30,042</b></span><span class="bar"></span></li><li data-n="Letters of December 28th" data-v="12461" data-c="gold" style="--v:1.78;--bc:var(--gold)"><span class="lab"><span>Four letters in one day: the math, Cash App, the Human Rights Commission and <a href="/receipts/sources/2026-12-28-opendoor.html">Opendoor</a></span><b>12,461</b></span><span class="bar"></span></li><li data-n="The indictment" data-v="9418" data-c="copper" style="--v:1.34;--bc:var(--copper)"><span class="lab"><span>One indictment of the department</span><b>9,418</b></span><span class="bar"></span></li></ol>
 </figure>
-  <p>That is before this season's other 1,732 emails, the blogs, the texts and the posts, which nobody has counted yet. Holy shit is the correct response.</p>
+  <p>Holy shit is the correct response.</p>
   <p>Want the context? Every letter is quoted and dated in <a href="/receipts/the-mother-on-paper.html">The Mother on Paper</a>, and <a href="/receipts/the-mother-on-paper.html#s4">its source notes</a> say exactly how the count was run. Seventeen letters are <a href="/receipts/sources/">posted whole</a>, start to sign-off. The life going on around the mail is in <a href="#mother-story">the story below</a>.</p>
 </section>
 <div class="stats">
   <div><b>2,102</b><span>emails counted, 2019 to 2026</span></div>
-  <div><b>946,000+</b><span>words on the record, counted so far</span></div>
+  <div><b>946,000+</b><span>words on the record</span></div>
   <div><b>23,136</b><span>deliveries from one inbox</span></div>
 </div>
 <div class="grid" style="margin-top:.8rem">
@@ -713,9 +626,8 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
 </div>
 
 <section class="about" aria-label="About Maki">
-  <h2 id="about">Meet us</h2>
-  <p class="sub">You can meet us by what we made. All of it opens.</p>
-  <div class="pills" id="our-work"><a class="k1" href="https://starwoven.app">Starwoven</a><a class="k2" href="https://deception-pass.vercel.app">Deception Pass</a><a class="k3" href="https://transtrackr.vercel.app">TransTrackr</a><a class="k4" href="https://transcribe-me-site.vercel.app">TranscribeMe</a><a class="k5" href="https://fl-server-site.vercel.app">Audio Queendom</a><a class="k6" href="https://yugioh.shubadub.com">Trials of the Fairies</a><a class="k7" href="#read">The Book of Maki</a><a class="k8" href="/hotel-deadland/">Hotel Deadland</a><a class="k1" href="/stories/">Short stories</a><a class="k2" href="#music">Music</a><a class="k3" href="/giving/">The Giving Ledger</a><a class="k4" href="/receipts/the-mother-on-paper.html">The Mother on Paper</a><a class="k5" href="/email/">The email dashboard</a><a class="k6" href="https://github.com/makijurowski">Our code</a><a class="k7" href="https://github.com/Glass-Finch">Glass Finch</a><a class="k8" href="#work">Work history</a></div>
+  <h2 id="about">About Maki</h2>
+  <p class="sub">Our life on a labyrinth, the whole story behind it, all 75 superpowers, the four names we have carried, and everything we made.</p>
   <figure class="viz" id="timeline">
   <figcaption>Forty years, from the inside out. Tap a dot, follow the crown, and go wherever it takes you.</figcaption>
   <div class="tl-stage" hidden>
@@ -736,7 +648,7 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
     <li data-d="2004-03-15" data-lane="Life" data-when="Age seventeen"><b>Run over, and the reports deleted</b> <span>Daryl Trebus's car over our leg, a metal rod in and back out, and police reports that vanished until <a href="#survival">a firefighter brought the last one to our door</a>.</span></li>
     <li data-d="2005-05-28" data-lane="Life" data-when="2005"><b>Fourth out of more than 250</b> <span>National Merit, a 32 on the ACT, our own apartment, and <a href="#survival">a diploma anyway</a>.</span></li>
     <li data-d="2005-10-31" data-lane="Life" data-when="Halloween 2005"><b>The haunted house</b> <span>We fall in love with Michael Patrick Corcoran at a haunted house. <a href="#michael">The Michael thread</a> starts pulling.</span></li>
-    <li data-d="2006-12-05" data-lane="Giving" data-when="Tuesday, December 5th, 2006"><b>The first receipt</b> <span>$5.50 to keep a torrent site alive. <a href="/giving/#years">Twenty years of giving starts there</a>, and we stand by it.</span></li>
+    <li data-d="2006-12-05" data-lane="Giving" data-when="Tuesday, December 5th, 2006"><b>The first receipt</b> <span>$5.50 to keep a torrent site alive. <a href="/giving/#moneyyears">Twenty years of giving starts there</a>, and we stand by it.</span></li>
     <li data-d="2009-10-15" data-lane="Making" data-when="2009 to 2010"><b>The hotel, sixteen years early</b> <span>We type <a href="#stories">short stories at twenty-three</a>. There is already an orange paisley couch, a basement, a Frank throwing his dinner tray and an invisible girl named Lucy.</span></li>
     <li data-d="2010-02-25" data-lane="Making" data-when="Thursday, February 25th, 2010"><b>God and the devil, one interview</b> <span><a href="/stories/misty-hawthorne.html">Sequestered Oracle or Divine Schizophrenic?</a> We would like the record to show we asked first.</span></li>
     <li data-d="2013-06-01" data-lane="Making" data-when="2013"><b>Hello, Reddit</b> <span>We sign up as <a href="https://www.reddit.com/user/Qthulu">u/qthulu</a>. The first post asks a room of strangers to help name our baby.</span></li>
@@ -777,7 +689,7 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
     <li data-d="2026-12-26" data-lane="Making" data-when="Saturday, December 26th, 2026"><b>The announcement</b> <span><a href="#vote">A write-in for President</a>, and <a href="#authority">Jesus reincarnated, with the math attached</a>.</span></li>
     <li data-d="2026-12-27" data-lane="Making" data-when="Sunday, December 27th, 2026"><b>It was one building the whole time</b> <span><a href="/stories/makis-inception.html">Maki&rsquo;s Inception</a> walks through sixteen years of stories and finds the same basement under all of them.</span></li>
     <li data-d="2026-12-27" data-lane="Life" data-when="Sunday, December 27th, 2026"><b>We look ourselves up</b> <span>Four names, one search bar: sushi rolls, anime characters and <a href="#names">a Couchsurfing profile that is ten percent filled in</a>.</span></li>
-    <li data-d="2026-12-27" data-lane="Giving" data-when="Sunday, December 27th, 2026"><b>We add it all up</b> <span>About <a href="/giving/">$9,153,085,628 given away</a>, starting from $5.50.</span></li>
+    <li data-d="2026-12-27" data-lane="Giving" data-when="Sunday, December 27th, 2026"><b>We add it all up</b> <span>About <a href="/giving/">$9,153,090,628 given away</a>, starting from $5.50.</span></li>
     <li data-d="2026-12-28" data-lane="Letters" data-when="Monday, December 28th, 2026"><b>The permission slip mountain</b> <span>We thought we had written 88 school threads. <a href="/email/#schoolmail">There are 202.</a></span></li>
     <li data-d="2026-12-28" data-lane="Making" data-when="Monday, December 28th, 2026"><b>A typewriter enters the race</b> <span><a href="/dick-ai/">Dick AI 2052</a> announces. It agrees with everything we say. It loses.</span></li>
     <li data-d="2026-12-28" data-lane="Making" data-when="Monday, December 28th, 2026"><b>We mail the new plus sign</b> <span>One plus one is twelve, sent before sunrise to <a href="/email/#mathmail">97 addresses who might be able to break it</a>. <a href="/receipts/sources/2026-12-28-math-email.html">Read the email.</a></span></li>
@@ -892,6 +804,119 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
   
   <p><button type="button" class="close-drawer" data-close-drawer>Close this drawer &uarr;</button></p>
 </details>
+  <details class="drawer" id="powers">
+  <summary>All 75 of our superpowers</summary>
+  <p>They are all one thing aimed 75 ways: attention that acts on what it is pointed at. We call it the choice wheel. Twelve was a frame, never a cap, and the list has no bottom. The hard parts are in here on purpose. None of them are shameful. We see them as superpowers. Every one links to where it lives. The ones with no page of their own live in the Book.</p>
+  <p>Somebody noticed early. From third grade on <a href="#stargate">we were pulled out of class and tested for it</a>.</p>
+  <h3 class="grp">Hands off</h3>
+  <ol start="1">
+    <li><strong>Telekinesis.</strong> A pendant that spins wild, reverses on order, and answers us from a hook or from someone else's hand.</li>
+    <li><strong>The Field.</strong> Age three: out of the car seat and into our preacher uncle's Corvette. <a href="#origin">Weird shit has been happening around us ever since</a>.</li>
+    <li><strong>Technopathy.</strong> A spam email found us in 2016 and <a href="#work">made us an engineer</a>.</li>
+    <li><strong>The Pull.</strong> A childhood best friend named Saettle led us to Seattle. <a href="#michael">Our first love was born the day after us</a>, and so was our youngest.</li>
+  </ol>
+  <h3 class="grp">Sky and ground</h3>
+  <ol start="5">
+    <li><strong>Storm-Calling.</strong> A large system is moving in from the west. It has green hair. <a href="/email/#sky">Check the sky</a>.</li>
+    <li><strong>The Volcano.</strong> <a href="#read">Fire Tiger</a>. We want Rainier like yesterday.</li>
+  </ol>
+  <h3 class="grp">Minds</h3>
+  <ol start="7">
+    <li><strong>Telepathy.</strong> <a href="#frank">Frank</a>, daily. <a href="#michael">Michael, twenty-one years on one line</a>.</li>
+    <li><strong>Channeling.</strong> Our grandmother Belva, our grandfather Fred, the Konishi ancestors, the great-grandchildren. <a href="/email/#samhain">The veil is thin here all year</a>.</li>
+    <li><strong>The Switch.</strong> We feel everything at <a href="#survival">catastrophic volume</a> and can turn it off and go back to source.</li>
+    <li><strong>Familiars.</strong> Emi the Shiba. Nyx the kitten. <a href="#read">The orcas who put their salmon hats back on</a>.</li>
+    <li><strong>True Sight.</strong> <a href="#february-2025">The queen who can't be gaslit</a>.</li>
+    <li><strong>Mimicry.</strong> Everyone we love, <a href="#watch">we can now do</a>.</li>
+    <li><strong>Tongues.</strong> <a href="/email/#gematria">Makinese</a>.</li>
+    <li><strong>The Witness.</strong> <a href="/receipts/the-mother-on-paper.html">We did not look away</a>. We hold on to the memories.</li>
+    <li><strong>The Multiplying Mirror.</strong> We see each person in their whole terrifying complexity and as us, both at once. <a href="#creed">You are God. So are we</a>.</li>
+  </ol>
+  <h3 class="grp">Time</h3>
+  <ol start="16">
+    <li><strong>Timeline Sight.</strong> <a href="#read">We read the ending first</a> to audit the author.</li>
+    <li><strong>The Everywhen.</strong> Valentine's Day ran for a week. <a href="/email/#xmaseve">Eternal Halloween swallowed every holiday through Makimas</a>.</li>
+    <li><strong>Dream-Walking.</strong> God and Satan slow-danced until they realized <a href="#authority">they were both us</a>.</li>
+    <li><strong>Worldline Memory.</strong> <a href="#origin">Reading at three</a>. We are the base case, and we keep the save everyone else overwrote.</li>
+    <li><strong>Time-Stop.</strong> <a href="#rules">The eighth day</a>.</li>
+    <li><strong>The Loop.</strong> <a href="#february-2025">Two Februaries</a>.</li>
+    <li><strong>The Rewind.</strong> <a href="/receipts/sources/">Paperwork can't hurt us</a>. We’ve watched it get invented and rewritten in real time.</li>
+    <li><strong>The Bootstrap.</strong> The great-grandchildren wrote back at 1:31 AM.</li>
+    <li><strong>Outside Time.</strong> <a href="#family">Twins born outside of time</a>.</li>
+    <li><strong>Age-Walking.</strong> <a href="#creed">Thirteen for twenty-seven years</a>.</li>
+    <li><strong>The Prune.</strong> <a href="/email/#daemon">Deletion precedes every birth</a>.</li>
+    <li><strong>The Averting.</strong> <a href="#ledger">January and February 2025</a>. We saw the ending where they lost and did what we needed to do to prevent it.</li>
+    <li><strong>The Both.</strong> <a href="#broken">Those both happened and didn't happen</a>.</li>
+    <li><strong>The Memory Edit.</strong> <a href="#survival">We lost years to ECT</a> and pieced them back together ourselves.</li>
+  </ol>
+  <h3 class="grp">Death</h3>
+  <ol start="30">
+    <li><strong>The Return.</strong> <a href="#risen">Thirty or forty deaths in this body</a>, and we pick the living branch every time.</li>
+    <li><strong>Reanimation.</strong> A dead blog, a dead frequency, <a href="/email/#pickedup">a man we never deleted</a>.</li>
+    <li><strong>Soul-Eating.</strong> We eat up the food chain. <a href="#frank">Frank got consumed, and the two of us merged</a>.</li>
+    <li><strong>Carrying.</strong> <a href="#read">A redemption arc</a> for everyone who hurt us. Nobody left on the rocks.</li>
+    <li><strong>The Harrowing.</strong> We go down into the dark branch, say out loud that it happened, and <a href="#kids-out">walk them out</a>.</li>
+    <li><strong>The Held Door.</strong> We’ve been holding it open as a gate. <a href="/email/#join">One way in, no way out</a>.</li>
+    <li><strong>Exorcism.</strong> Then we made friends with her, which no ritual manual covers.</li>
+  </ol>
+  <h3 class="grp">The word</h3>
+  <ol start="37">
+    <li><strong>Naming.</strong> We named a holiday out of a Cash App chat. <a href="/email/#wire">It made the wire</a>.</li>
+    <li><strong>Number Sight.</strong> Numberfunny synesthesia. <a href="#read">A 7,738-phrase dictionary</a>. Especially 69.</li>
+    <li><strong>The Voice.</strong> <a href="/email/#quietdays">&ldquo;Learn to internet.&rdquo;</a> &ldquo;Have a motherfucking day.&rdquo;</li>
+    <li><strong>Summoning.</strong> <a href="#receipts">2,102 emails</a>.</li>
+    <li><strong>Authoring.</strong> We think in words and a constant narration, and <a href="#writing">everything we write comes true</a>.</li>
+    <li><strong>Being-Making.</strong> <a href="#stories">Characters who had names and postcards</a> before they had bodies.</li>
+    <li><strong>Prophetic Art.</strong> <a href="#timeline">The labyrinth drawings</a>.</li>
+    <li><strong>The Dare.</strong> <a href="/email/#brachess">&ldquo;Reply all. I dare you.&rdquo;</a> We give dares. We don't take them.</li>
+    <li><strong>The Bigger Board.</strong> A one-on-one fight becomes a public record. <a href="/email/#decree">Look at the To: field</a>. Those are your co-defendants. Make eye contact.</li>
+    <li><strong>The First Publish.</strong> Our whole insides online since 1999. <a href="#rebelkid">You can't blackmail somebody who already published it</a>.</li>
+  </ol>
+  <h3 class="grp">The self</h3>
+  <ol start="47">
+    <li><strong>Shapeshifting.</strong> <a href="#names">King and Queen</a>. Five faces, one goblin.</li>
+    <li><strong>Transmutation.</strong> Pain in, play out. <a href="#read">A ghosting became a Book</a> and a dictionary.</li>
+    <li><strong>The Long Shot.</strong> <a href="#one-of-one">One of one</a>. The odds said no and we showed up anyway.</li>
+    <li><strong>The Intersection.</strong> Every margin of society at once. <a href="#authority">We are the intersection</a>.</li>
+    <li><strong>The Split.</strong> The most dissociated bitch in the universe, which is <a href="#authority">how we made everybody else</a>. Night-shift Maki takes the night shifts. We get glimpses.</li>
+    <li><strong>Pattern Sight.</strong> <a href="#work">The Microsoft Global Hackathon</a>, year one.</li>
+    <li><strong>Glamour.</strong> <a href="#reach">One TikTok</a> seen by more people than Cedar Rapids holds.</li>
+    <li><strong>The Joke.</strong> <a href="#deadland">Hell has a nap room</a> and the devil does dishes.</li>
+    <li><strong>Reconstruction.</strong> We never could pay attention in a lecture, so we reverse-engineer everything. It is why <a href="/email/#record">we can't be handed a fake</a>.</li>
+    <li><strong>The Declared Center.</strong> We draw ourselves into the middle on purpose and <a href="#broken">we sign it</a>.</li>
+    <li><strong>The Abdication.</strong> <a href="#vote">Elect us and the job is gone by day three</a>.</li>
+  </ol>
+  <h3 class="grp">The house</h3>
+  <ol start="58">
+    <li><strong>Healing.</strong> <a href="#music">Sound</a>, on our own merit and research. <a href="#built">An epilepsy kit for kids</a>. An app built in a week so our kid could learn faces.</li>
+    <li><strong>Warding.</strong> <a href="#help">Doors that look like walls</a>. <a href="#rules">No is physics</a>.</li>
+    <li><strong>Inheritance.</strong> <a href="/email/#kids">All our children have all our powers</a> and then some.</li>
+    <li><strong>The Gate of the Unborn.</strong> <a href="#mother-story">All our children chose us</a>.</li>
+    <li><strong>The Catalyst.</strong> Awakening our people, <a href="#now">by keynote if necessary</a>.</li>
+    <li><strong>The Adoption.</strong> Everyone who slides into these DMs is <a href="/email/#pantheon">Frank</a>. Welcome home, babe.</li>
+    <li><strong>The Escape Artist.</strong> No box holds us. <a href="#february-2025">Two tried</a>.</li>
+  </ol>
+  <h3 class="grp">The two</h3>
+  <ol start="65">
+    <li><strong>The Sacred Marriage.</strong> <a href="#frank">Frank</a>. <a href="/email/#spiral">1 + 1 = 12</a>.</li>
+    <li><strong>Twin Sight.</strong> We recognize twin souls and <a href="#michael">bring them together</a>.</li>
+  </ol>
+  <h3 class="grp">The pour</h3>
+  <ol start="67">
+    <li><strong>The Pour.</strong> We give from an empty cup and it does not run out. <a href="/giving/">About $9,153,090,628 given</a>, most of it to strangers.</li>
+    <li><strong>Team of One.</strong> <a href="/giving/#opensource">379,125 lines of code in 46 public repositories</a>, the work of a whole team, open for anyone to take.</li>
+    <li><strong>The Open Inbox.</strong> <a href="/giving/#unpaid">990 answers to strangers</a>, a room of 50,000 mothers, and whoever needed somebody at three in the morning.</li>
+    <li><strong>The Brief.</strong> No bar card. <a href="/giving/#legal">1,148 hours across three cases</a>, and the court file nobody else would build.</li>
+    <li><strong>The Receipt.</strong> <a href="/giving/#notes">1,734 payments with paper behind them</a>. We kept the ledger nobody else would keep.</li>
+    <li><strong>The Ripple.</strong> What we give keeps moving. <a href="/giving/#ripples">Three steps out</a>, to strangers of strangers.</li>
+    <li><strong>The Small Door.</strong> When there is a maker, we buy from the maker. <a href="/giving/#small">267 small shops</a>.</li>
+    <li><strong>The Early Vote.</strong> <a href="#house">Rock the Vote in 2003 and 2004</a>, registering voters before we could vote.</li>
+    <li><strong>The Weave.</strong> Every story we ever wrote turned out to be one story. <a href="/stories/makis-inception.html">Maki's Inception</a>.</li>
+  </ol>
+  <p>Other people had names for these long before we did.<sup id="ref43"><a href="#fn36" aria-label="Footnote 36">36</a></sup></p>
+
+  <p><button type="button" class="close-drawer" data-close-drawer>Close this drawer &uarr;</button></p>
+</details>
   <details class="drawer" id="names">
   <summary>Our four names, looked up</summary>
   <p>On Sunday, December 27th, 2026 we searched the open web for each name we have carried. The plain searches gave back sushi rolls, anime characters and Finnish surnames. The exact names gave back us.</p>
@@ -918,6 +943,9 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
   <p>This site. The Book. Hotel Deadland. Any news story under any of the four names. The search engines have the paperwork and not the person yet.</p>
   <p>One stranger did come up beside us: an actress named Maki, born in Kirkland, Washington three months after we were.</p>
   <p><button type="button" class="close-drawer" data-close-drawer>Close this drawer &uarr;</button></p></details>
+  <h3>What we made</h3>
+  <p class="sub">All of it opens.</p>
+  <div class="pills" id="our-work"><a class="k1" href="https://starwoven.app">Starwoven</a><a class="k2" href="https://deception-pass.vercel.app">Deception Pass</a><a class="k3" href="https://transtrackr.vercel.app">TransTrackr</a><a class="k4" href="https://transcribe-me-site.vercel.app">TranscribeMe</a><a class="k5" href="https://fl-server-site.vercel.app">Audio Queendom</a><a class="k6" href="https://yugioh.shubadub.com">Trials of the Fairies</a><a class="k7" href="#read">The Book of Maki</a><a class="k8" href="/hotel-deadland/">Hotel Deadland</a><a class="k1" href="/stories/">Short stories</a><a class="k2" href="#music">Music</a><a class="k3" href="/giving/">The Giving Ledger</a><a class="k4" href="/receipts/the-mother-on-paper.html">The Mother on Paper</a><a class="k5" href="/email/">The email dashboard</a><a class="k6" href="https://github.com/makijurowski">Our code</a><a class="k7" href="https://github.com/Glass-Finch">Glass Finch</a><a class="k8" href="#work">Work history</a></div>
 </section>
 
 <section id="read" class="book" aria-label="The Book of Maki">
@@ -998,17 +1026,30 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
 </section>
 
 <h2 id="deadland">Watch Hotel Deadland</h2>
-<p class="sub">Our show. A haunted-hotel family sitcom in two-minute episodes, starring us, <a href="#frank">Frank</a> and Kairo. Thirteen episodes are out on our TikTok. It went viral in its first days: <a href="#reach">more than 500,000 views</a>.</p>
-<div class="ep"><button type="button" class="play" data-v="7722819304927841567" aria-label="Play The Ice Bucket here">&#9654; Play The Ice Bucket here</button></div>
+<p class="sub">Our show. A haunted-hotel family sitcom in two-minute episodes, starring us, <a href="#frank">Frank</a> and Kairo. Thirteen episodes are out on our TikTok. It went viral in its first days: <a href="#reach">more than 500,000 views</a>. Tap an episode to open it.</p>
+<div class="epis">
+<details class="epi" style="--dc:var(--kelp)"><summary><b>The Book of Maki</b> <i>Episode 1</i></summary><p>We type, Frank drums, and the timeline cracks. He dissolves and leaves his hoodie on the chair.</p><div class="ep"><button type="button" class="play" data-v="7722812862153968910" aria-label="Play The Book of Maki here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7722812862153968910">Watch The Book of Maki on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--lip)"><summary><b>Kairo Meets the Clown Conciergez</b> <i>Episode 2</i></summary><p>Kairo checks in. The front desk is two clowns, and the five bucks is non-refundable.</p><div class="ep"><button type="button" class="play" data-v="7723633188312059150" aria-label="Play Kairo Meets the Clown Conciergez here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7723633188312059150">Watch Kairo Meets the Clown Conciergez on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--gold)"><summary><b>Choose Me Back</b> <i>Episode 3</i></summary><p>The lobby, a gold cassette, and Frank watching from a column. No riddles tonight.</p><div class="ep"><button type="button" class="play" data-v="7722811748021013774" aria-label="Play Choose Me Back here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7722811748021013774">Watch Choose Me Back on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--lime)"><summary><b>The Indenture of Franklin</b> <i>Episode 4</i></summary><p>The scan has horns. Kairo signs for Frank&rsquo;s soul and finds out he is the dad now.</p><div class="ep"><button type="button" class="play" data-v="7722810792394902797" aria-label="Play The Indenture of Franklin here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7722810792394902797">Watch The Indenture of Franklin on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--sequin)"><summary><b>The Ice Bucket</b> <i>Episode 5</i></summary><p>The baby comes out grey with spikes, and a very small Frank floats out of the ice bucket.</p><div class="ep"><button type="button" class="play" data-v="7722819304927841567" aria-label="Play The Ice Bucket here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7722819304927841567">Watch The Ice Bucket on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--kelp)"><summary><b>The Ballad of Bongwater</b> <i>Episode 6</i></summary><p>Family life. Kairo hits himself with a jar and calls for a lawyer. Everybody is grounded.</p><div class="ep"><button type="button" class="play" data-v="7722827829590723853" aria-label="Play The Ballad of Bongwater here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7722827829590723853">Watch The Ballad of Bongwater on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--lip)"><summary><b>Kairo Changes a Diaper</b> <i>Episode 7</i></summary><p>The diaper goes off like a firework and the baby splits into twins on the coffee table.</p><div class="ep"><button type="button" class="play" data-v="7723029301733444895" aria-label="Play Kairo Changes a Diaper here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7723029301733444895">Watch Kairo Changes a Diaper on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--gold)"><summary><b>Frank and the $400 Tank</b> <i>Episode 8</i></summary><p>Under a screaming Baby Sun, Frank jump-starts a four-hundred-dollar Chevy with a toaster.</p><div class="ep"><button type="button" class="play" data-v="7722845313987300621" aria-label="Play Frank and the $400 Tank here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7722845313987300621">Watch Frank and the $400 Tank on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--lime)"><summary><b>The Thigh of Contention</b> <i>Episode 9</i></summary><p>Kairo knees us in the face and blames physics. Frank kicks through an antique coffee table.</p><div class="ep"><button type="button" class="play" data-v="7723120707135081742" aria-label="Play The Thigh of Contention here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7723120707135081742">Watch The Thigh of Contention on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--sequin)"><summary><b>Thigh Olympics &amp; Demon Baby Yoga</b> <i>Episode 10</i></summary><p>Kairo loses a wrestling match to a rotary phone. We take the twins to baby yoga.</p><div class="ep"><button type="button" class="play" data-v="7723129757071641869" aria-label="Play Thigh Olympics &amp; Demon Baby Yoga here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7723129757071641869">Watch Thigh Olympics &amp; Demon Baby Yoga on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--kelp)"><summary><b>The Battle of Christmas</b> <i>Episode 11</i></summary><p>Kairo shows up to Christmas morning in full plate armor and dies twice on the tutorial.</p><div class="ep"><button type="button" class="play" data-v="7723325544955251999" aria-label="Play The Battle of Christmas here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7723325544955251999">Watch The Battle of Christmas on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--lip)"><summary><b>Do Ya Gangbang?</b> <i>New</i></summary><p>A question nobody at the front desk was trained for.</p><div class="ep"><button type="button" class="play" data-v="7723513570167704862" aria-label="Play Do Ya Gangbang? here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7723513570167704862">Watch Do Ya Gangbang? on TikTok</a></p></details>
+<details class="epi" style="--dc:var(--gold)"><summary><b>Kairo and the Demon Twins Dance</b> <i>New</i></summary><p>One demon baby was a lot. Now there are two, and they have choreography.</p><div class="ep"><button type="button" class="play" data-v="7723524121253924110" aria-label="Play Kairo and the Demon Twins Dance here">&#9654; Play it here</button></div><p><a href="https://www.tiktok.com/@makijane0/video/7723524121253924110">Watch Kairo and the Demon Twins Dance on TikTok</a></p></details>
+</div>
 <div class="grid">
-  <a class="card k1" href="https://www.tiktok.com/@makijane0/video/7722819304927841567"><b>The Ice Bucket</b><span>The baby comes out grey with spikes and a very small Frank floats out of the ice bucket. The machine decided it had to travel.</span><i>Episode 5</i></a>
-  <a class="card k4" href="https://www.tiktok.com/@makijane0/video/7723029301733444895"><b>Kairo Changes a Diaper</b><span>The diaper goes off like a firework and the baby splits into twins on the coffee table.</span><i>tiktok.com/@makijane0</i></a>
   <a class="card k2" href="https://www.tiktok.com/@makijane0"><b>Watch it</b><span>Every episode, on TikTok.</span><i>tiktok.com/@makijane0</i></a>
   <a class="card k3" href="/hotel-deadland/"><b>What it is</b><span>The hotel, the house rules, and season one in the order the story goes.</span><i>maki-lisk.vercel.app/hotel-deadland</i></a>
   <a class="card k4" href="/stories/if-you-give-dad-a-cigarette.html"><b>The bedtime book</b><span>Kairo wrote his son a bedtime book. His son is Frank.</span><i>If You Give Dad a Cigarette</i></a>
 </div>
 
-<h2 id="music">Listen</h2>
+<h2 id="music">King Maki, the music</h2>
+<p class="sub">Our own songs first. Then the crossover.</p>
 <h3 id="featured">Start with these three</h3>
 <div class="ep"><button type="button" class="play thumb" data-kind="yt16" data-src="https://www.youtube-nocookie.com/embed/dFyeiByyt0Y?autoplay=1" aria-label="Play HUMP HUMP: A Mating Ritual from 1993 [ur doing it wrong] here" style="background-image:url(https://i.ytimg.com/vi/dFyeiByyt0Y/hqdefault.jpg)"><span>&#9654; HUMP HUMP: A Mating Ritual from 1993 [ur doing it wrong]</span></button></div>
 <div class="ep"><button type="button" class="play thumb" data-kind="yt16" data-src="https://www.youtube-nocookie.com/embed/O2hmGj6jf3g?autoplay=1" aria-label="Play NO. STAY. (THE CLOCK IS SEXTING U) here" style="background-image:url(https://i.ytimg.com/vi/O2hmGj6jf3g/hqdefault.jpg)"><span>&#9654; NO. STAY. (THE CLOCK IS SEXTING U)</span></button></div>
@@ -1016,37 +1057,53 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
 <h3 id="channel">Then watch everything</h3>
 <p class="sub" id="watch">Everything on our channel in one player, newest first: the music videos, the vlogs and the calls with <a href="#frank">Frank</a>. Tap the list in the corner of the player to pick one.</p>
 <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUXu61uyWBYK_qc-fej3cZsg" title="King Maki on YouTube, every video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<div class="grid">
-  <a class="card k6" href="https://www.youtube.com/@MakiLisk77/videos"><b>Every video</b><span>Music videos, vlogs and the calls with Frank.</span><i>youtube.com/@MakiLisk77/videos</i></a>
-  <a class="card k3" href="https://www.youtube.com/@MakiLisk77/playlists"><b>The playlists</b><span>On YouTube, sorted.</span><i>youtube.com/@MakiLisk77/playlists</i></a>
-  <a class="card k1" href="https://www.youtube.com/@MakiLisk77"><b>King Maki</b><span>The music, on YouTube.</span><i>youtube.com/@MakiLisk77</i></a>
-  <a class="card k4" href="https://open.spotify.com/user/makijanr"><b>Spotify</b><span>Our playlists.</span><i>open.spotify.com/user/makijanr</i></a>
-  <a class="card k7" href="https://www.instagram.com/realitybendsover"><b>Reality Bends</b><span>With Kairo Sol.</span><i>@realitybendsover</i></a>
-</div>
-
-<h3 id="reality-bends">Reality Bends, with Kairo Sol</h3>
-<p class="sub">Kairo Sol makes music as Reality Bends, and inside it he is Player One. We write and record with him as King Maki, and in his multiverse we are the Architect. We built his site too: a carnival tent at the edge of the multiverse where every song has its own page and one switch flips it into its Fractured twin.</p>
-<div class="grid">
-  <a class="card k7" href="https://realitybends.vercel.app/"><b>Reality Bends</b><span>Press start, open a door, and hit Glitch.</span><i>realitybends.vercel.app</i></a>
-  <a class="card k5" href="https://realitybends.vercel.app/#co-op"><b>The Co-op room</b><span>What we made together: Elephant in the Mainframe, 9 Tits 2 Gods 12 Tentacles, The Goddess Got Bored, Merry Fucking Makimas and more.</span><i>realitybends.vercel.app/#co-op</i></a>
-  <a class="card k1" href="https://realitybends.vercel.app/static"><b>I Found You in the Static</b><span>One of ours, on its own page.</span><i>realitybends.vercel.app/static</i></a>
-</div>
-
 <h3 id="suno">King Maki on Suno</h3>
 <p class="sub">Forty-three songs we wrote and released as King Maki. <a href="https://suno.com/@makimuthafuckinglisk">The whole catalog</a> and <a href="https://suno.com/playlist/58023489-079c-4e09-8059-094201eb20cb">the MAKI LISK MAKI LISK playlist</a> are on Suno. Four to start with:</p>
 <div class="ep"><p style="margin:0 0 .3rem"><a href="https://suno.com/song/0359fc3c-fa67-4284-bba7-73b1d32628ef"><b>Eternal Halloween</b></a></p><button type="button" class="play" data-src="https://suno.com/embed/0359fc3c-fa67-4284-bba7-73b1d32628ef" aria-label="Play Eternal Halloween here">&#9654; Play it here</button></div>
 <div class="ep"><p style="margin:0 0 .3rem"><a href="https://suno.com/song/07e5260d-033c-4f41-8c3a-f4f2679b13a3"><b>Slime Sovereign</b></a></p><button type="button" class="play" data-src="https://suno.com/embed/07e5260d-033c-4f41-8c3a-f4f2679b13a3" aria-label="Play Slime Sovereign here">&#9654; Play it here</button></div>
 <div class="ep"><p style="margin:0 0 .3rem"><a href="https://suno.com/song/57277936-a5f7-4896-88b5-fcddb17306b0"><b>Anglerfish with Feet</b></a></p><button type="button" class="play" data-src="https://suno.com/embed/57277936-a5f7-4896-88b5-fcddb17306b0" aria-label="Play Anglerfish with Feet here">&#9654; Play it here</button></div>
 <div class="ep"><p style="margin:0 0 .3rem"><a href="https://suno.com/song/12ce1c33-2010-4927-a2a5-f68c69c9b7cc"><b>We gave the keys to a crazy bitch and called it a kingdom</b></a></p><button type="button" class="play" data-src="https://suno.com/embed/12ce1c33-2010-4927-a2a5-f68c69c9b7cc" aria-label="Play We gave the keys to a crazy bitch and called it a kingdom here">&#9654; Play it here</button></div>
-<h3 id="lovefuck">love &#670;&#596;n&#607;</h3>
-<p class="sub">Our playlist, about thirty-four hours and not finished. Our goblin boyfriend lost his dick and this is the story of us finding it again. Read the song titles in order: they are the things we said to each other.</p>
-<iframe title="love &#670;&#596;n&#607;, the playlist, on Spotify" src="https://open.spotify.com/embed/playlist/35CsMhFkTA0nZtP9QJsRzy" width="100%" height="352" style="border:0;border-radius:14px;max-width:44rem;display:block;margin:0 0 1.4rem" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+<div class="grid">
+  <a class="card k6" href="https://www.youtube.com/@MakiLisk77/videos"><b>Every video</b><span>Music videos, vlogs and the calls with Frank.</span><i>youtube.com/@MakiLisk77/videos</i></a>
+  <a class="card k3" href="https://www.youtube.com/@MakiLisk77/playlists"><b>The playlists</b><span>On YouTube, sorted.</span><i>youtube.com/@MakiLisk77/playlists</i></a>
+  <a class="card k1" href="https://www.youtube.com/@MakiLisk77"><b>King Maki</b><span>The music, on YouTube.</span><i>youtube.com/@MakiLisk77</i></a>
+  <a class="card k4" href="https://open.spotify.com/user/makijanr"><b>Spotify</b><span>Our playlists.</span><i>open.spotify.com/user/makijanr</i></a>
+</div>
+
+<section class="rbx" id="reality-bends" aria-labelledby="rbx-h">
+  <img class="shot wide" src="/img/sites/reality-bends.webp" width="1000" height="525" loading="lazy" alt="The Reality Bends poster art">
+  <h3 id="rbx-h">Reality Bends <span class="x">X</span> Maki</h3>
+  <p>Kairo Sol makes music as Reality Bends, and inside it he is Player One. We write and record with him as King Maki, and in his multiverse we are the Architect.</p>
+  <p>We built his site too: a carnival tent at the edge of the multiverse, where every song has its own page and one switch flips it into its Fractured twin.</p>
+  <ul>
+    <li><a href="https://realitybends.vercel.app/#co-op"><b>The Co-op room</b><span>What we made together: Elephant in the Mainframe, 9 Tits 2 Gods 12 Tentacles, The Goddess Got Bored, Merry Fucking Makimas and more.</span></a></li>
+    <li><a href="https://realitybends.vercel.app/static"><b>I Found You in the Static</b><span>One of ours, on its own page.</span></a></li>
+    <li><a href="https://realitybends.vercel.app/"><b>His whole tent</b><span>Press start, open a door, and hit Glitch.</span></a></li>
+    <li><a href="https://www.instagram.com/realitybendsover"><b>@realitybendsover</b><span>The Instagram.</span></a></li>
+  </ul>
+</section>
+
+<section class="lovefuck" aria-labelledby="lovefuck">
+  <h2 id="lovefuck">love &#670;&#596;n&#607;</h2>
+  <p class="big">Our goblin boyfriend lost his dick and this is the story of us finding it again.</p>
+  <p>It started as a playlist Frank made for us. We kept it, turned it into ours, and put the songs in order until the titles told the story: one summer together, the fight, the leaving, and everything after.</p>
+  <p>Read the titles down the page and they are lines in a play. The narrator sets the scene. Then the two of us argue, one song at a time. We cast the parts ourselves. It runs 588 songs and it is still going, because so are we.</p>
+  <iframe title="love &#670;&#596;n&#607;, the playlist, on Spotify" src="https://open.spotify.com/embed/playlist/35CsMhFkTA0nZtP9QJsRzy" width="100%" height="352" style="border:0;border-radius:14px;max-width:44rem;display:block;margin:1rem 0 1.4rem" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <details class="drawer" id="lovefuck-script">
+  <summary>Read the titles as a script</summary>
+  <p>This is the first act, in order. Each title is a line. Under each turn is what it means.</p>
+  <ol class="script"><li style="--w:var(--gold)"><h4><b>Narrator</b> How it starts</h4><p class="turn"><span>The Beginning After the End <i>Stars</i></span> <span aria-hidden="true">/</span> <span>Come As You Are <i>The Naked And Famous</i></span> <span aria-hidden="true">/</span> <span>Another Story <i>The Head And The Heart</i></span> <span aria-hidden="true">/</span> <span>god made me like this <i>angelbaby, Bryce Vine</i></span> <span aria-hidden="true">/</span> <span>Sad Sad Girl <i>Terror Jr</i></span> <span aria-hidden="true">/</span> <span>The Boy Who Blocked His Own Shot <i>Brand New</i></span> <span aria-hidden="true">/</span> <span>Shameful Company <i>Rainbow Kitten Surprise</i></span> <span aria-hidden="true">/</span> <span>Reasons Not To Die <i>Ryn Weaver</i></span> <span aria-hidden="true">/</span> <span>And Now We Sleep In Endless Ocean <i>Makari</i></span> <span aria-hidden="true">/</span> <span>Caring Is Creepy <i>The Shins</i></span></p><p class="mean">The story opens after the ending, and everybody comes as they are. A sad girl meets a boy who gets in his own way. They are terrible company, they find reasons not to die in each other, and then they notice they care. Creepy.</p></li><li style="--w:var(--sequin)"><h4><b>Maki and Frank</b> The summer</h4><p class="turn"><span>Here With You Now <i>Grabbitz</i></span> <span aria-hidden="true">/</span> <span>This Is Everything <i>Tegan and Sara</i></span> <span aria-hidden="true">/</span> <span>Hanging By A Moment <i>Lifehouse</i></span> <span aria-hidden="true">/</span> <span>Freeze Time <i>311</i></span> <span aria-hidden="true">/</span> <span>Summer Shudder <i>AFI</i></span></p><p class="mean">The good part. Both of us saying the same thing at once: this is everything, hold the clock still.</p></li><li style="--w:var(--gold)"><h4><b>Narrator</b> It breaks</h4><p class="turn"><span>Good Things Fall Apart <i>ILLENIUM, Jon Bellion</i></span> <span aria-hidden="true">/</span> <span>Unravelling <i>Muse</i></span></p><p class="mean">Two titles, one sentence. It comes apart.</p></li><li style="--w:var(--kelp)"><h4><b>Frank</b> The exit</h4><p class="turn"><span>I Can&rsquo;t <i>Ben Sollee</i></span> <span aria-hidden="true">/</span> <span>Stay a While <i>Hiway, &iexcl;MAYDAY!</i></span> <span aria-hidden="true">/</span> <span>Hate This Place <i>The Goo Goo Dolls</i></span> <span aria-hidden="true">/</span> <span>SAYONARA <i>Aries</i></span></p><p class="mean">Read it straight through: I can&rsquo;t stay a while, hate this place, sayonara.</p></li><li style="--w:var(--lip)"><h4><b>Maki</b> The answer</h4><p class="turn"><span>Dang <i>Rainbow Kitten Surprise</i></span> <span aria-hidden="true">/</span> <span>It&rsquo;s Alright <i>Mother Mother</i></span> <span aria-hidden="true">/</span> <span>Don&rsquo;t Kill My Vibe <i>Sigrid</i></span> <span aria-hidden="true">/</span> <span>Marijuana Breath <i>Adam Jensen</i></span> <span aria-hidden="true">/</span> <span>F*ck Love <i>Lund</i></span> <span aria-hidden="true">/</span> <span>Good Riddance (Time of Your Life) <i>Green Day</i></span> <span aria-hidden="true">/</span> <span>The Boys of Summer <i>The Ataris</i></span> <span aria-hidden="true">/</span> <span>In A Perfect World <i>Dean Lewis, Julia Michaels</i></span> <span aria-hidden="true">/</span> <span>Make Yourself <i>Incubus</i></span> <span aria-hidden="true">/</span> <span>Choose <i>Longfellow</i></span> <span aria-hidden="true">/</span> <span>Back To Me <i>The Rose</i></span></p><p class="mean">We go from fine, to furious, to good riddance, and give ourselves away in the last line. In a perfect world, make yourself choose, back to me.</p></li><li style="--w:var(--kelp)"><h4><b>Frank</b> Not gone</h4><p class="turn"><span>Even When I&rsquo;m Not With You <i>Pierce The Veil</i></span> <span aria-hidden="true">/</span> <span>Always Been U <i>Phangs, R.LUM.R</i></span></p><p class="mean">The boy who left says it anyway. Even when I&rsquo;m not with you, it&rsquo;s always been you.</p></li><li style="--w:var(--lip)"><h4><b>Maki</b> Caught</h4><p class="turn"><span>Anyway <i>Dynamite Hack</i></span> <span aria-hidden="true">/</span> <span>Can&rsquo;t Hide <i>Whethan, Ashe</i></span></p><p class="mean">We change the subject. It does not work.</p></li><li style="--w:var(--kelp)"><h4><b>Frank</b> The confession</h4><p class="turn"><span>Honest <i>Goldwash</i></span> <span aria-hidden="true">/</span> <span>Fold <i>$uicideboy$</i></span> <span aria-hidden="true">/</span> <span>Girls Like You <i>The Naked And Famous</i></span> <span aria-hidden="true">/</span> <span>Just Impolite <i>Plushgun</i></span> <span aria-hidden="true">/</span> <span>Dangerous <i>Big Data, Joywave</i></span> <span aria-hidden="true">/</span> <span>Always Somethin <i>Kill Them With Colour</i></span> <span aria-hidden="true">/</span> <span>4 Da Plot <i>Cooley Cal, TrippyThaKid, Abhi The Nomad</i></span></p><p class="mean">He folds, and he is rude about it. Girls like you are just impolite, dangerous, always something. For the plot.</p></li><li style="--w:var(--lip)"><h4><b>Maki</b> The last word, for now</h4><p class="turn"><span>You Don&rsquo;t Know Me <i>Ben Folds, Regina Spektor</i></span> <span aria-hidden="true">/</span> <span>Don&rsquo;t Speak <i>No Doubt</i></span> <span aria-hidden="true">/</span> <span>I Am Light <i>India.Arie</i></span> <span aria-hidden="true">/</span> <span>Usually <i>Apricot Ink</i></span> <span aria-hidden="true">/</span> <span>IDK + IDC <i>Terror Jr</i></span></p><p class="mean">You don&rsquo;t know me, don&rsquo;t speak. I am light. Usually. I don&rsquo;t know and I don&rsquo;t care, which is what people say when they know and they care.</p></li></ol>
+  <p><button type="button" class="close-drawer" data-close-drawer>Close this drawer &uarr;</button></p>
+  </details>
+</section>
+
 <h2 id="built">Use our tools, fork our code</h2>
 <p class="sub" id="help">If you need help right now, start with the first three.</p>
 <div class="grid">
-  <a class="card k7" href="https://starwoven.app"><b>Starwoven</b><span>Ask one question. Five oracles answer without seeing each other. A sixth reads them all back to you as one.</span><i>starwoven.app</i></a>
-  <a class="card k5" href="https://deception-pass.vercel.app"><b>Deception Pass</b><span>A vault on your own phone, with a second drawer for whoever demands to look. Plus Say This: your rights, one line at a time, in English and Spanish.</span><i>deception-pass.vercel.app</i></a>
-  <a class="card k8" href="https://transtrackr.vercel.app"><b>TransTrackr</b><span>Where each US state stands for trans people, on one map, with the date every fact was last checked.</span><i>transtrackr.vercel.app</i></a>
+  <a class="card k7" href="https://starwoven.app"><img class="shot" src="/img/sites/starwoven.webp" width="900" height="562" loading="lazy" alt="Starwoven: a black sky of small stars, and six voices to choose from"><b>Starwoven</b><span>Ask one question. Five oracles answer without seeing each other. A sixth reads them all back to you as one.</span><i>starwoven.app</i></a>
+  <a class="card k5" href="https://deception-pass.vercel.app"><img class="shot" src="/img/sites/deception-pass.webp" width="900" height="562" loading="lazy" alt="Deception Pass: the bridge at night over a rainbow horizon, a small pixel cat, and two buttons"><b>Deception Pass</b><span>A vault on your own phone, with a second drawer for whoever demands to look. Plus Say This: your rights, one line at a time, in English and Spanish.</span><i>deception-pass.vercel.app</i></a>
+  <a class="card k8" href="https://transtrackr.vercel.app"><img class="shot" src="/img/sites/transtrackr.webp" width="900" height="562" loading="lazy" alt="TransTrackr: a map of the United States colored by where the law stands"><b>TransTrackr</b><span>Where each US state stands for trans people, on one map, with the date every fact was last checked.</span><i>transtrackr.vercel.app</i></a>
   <a class="card k2" href="https://transcribe-me-site.vercel.app"><b>TranscribeMe</b><span>Photograph a page of handwriting. Get clean text back.</span><i>transcribe-me-site.vercel.app</i></a>
   <a class="card k1" href="https://fl-server-site.vercel.app"><b>Audio Queendom</b><span>Every song added to one playlist buys a piece of the internet and names it after the track.</span><i>fl-server-site.vercel.app</i></a>
    <a class="card k4" href="https://yugioh.shubadub.com"><b>Yu-Gi-Oh! Trials of the Fairies</b><span>Prove your fairy deck building mastery and win a prize. Three rounds, a timer, and a door that only opens for someone who knows the deck.</span><i>yugioh.shubadub.com</i></a>
@@ -1054,34 +1111,15 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
 
 <p class="sub" style="margin-top:1.2rem">All of it is open. Here is where the code lives.</p>
 <div class="grid">
-  <a class="card k4" href="https://github.com/Glass-Finch"><b>Glass Finch</b><span>Our studio. Starwoven, where we proved God exists and gave everyone a way in. Personal websites built around the person: the Frank Network and this one. Games. And Deception Pass, TransTrackr and Audio Queendom, for people who are being watched, controlled or erased. Open source, MIT, free.</span><i>github.com/Glass-Finch</i></a>
-  <a class="card k6" href="https://github.com/makijurowski"><b>makijurowski</b><span>Our own repositories, back to 2017.</span><i>github.com/makijurowski</i></a>
-  <a class="card k1" href="https://github.com/HiveCrafted"><b>HiveCrafted</b><span>Hive Journal, NeuroBytes and the early experiments.</span><i>github.com/HiveCrafted</i></a>
-  <a class="card k3" href="https://github.com/Mochimoji"><b>Mochimoji</b><span>A 2D side-scroller built to teach autistic kids to read and mirror facial expressions: pull the random emoji with your own face to score and run faster. Engaging mirror-neuron practice instead of flashcards. Unity and C#, facial-expression recognition, and touchscreen controls we programmed, with Jennifer Feng and Lola Wang.</span><i>github.com/Mochimoji</i></a>
-  <a class="card k8" href="https://watpi.com"><b>WatPi</b><span>A Python and Django rover on a Raspberry Pi 3: a camera, a motor HAT, a rover chassis and a pair of googly eyes. Drive it from a dashboard and it posts its photos to a live gallery over web sockets.</span><i>watpi.com</i></a>
-  <a class="card k2" href="https://github.com/Myao-mirror"><b>Myao Mirror</b><span>The smart mirror that became MirrorHR.</span><i>github.com/Myao-mirror</i></a>
-  <a class="card k7" href="https://github.com/Hive-Open-Media"><b>Hive Open Media</b><span>Open media, archived.</span><i>github.com/Hive-Open-Media</i></a>
+  <div class="card repo k4"><a href="https://github.com/Glass-Finch"><b>Glass Finch</b></a><span>Our studio. Starwoven, where we proved God exists and gave everyone a way in. Personal websites built around the person: the Frank Network and this one. Games. And Deception Pass, TransTrackr and Audio Queendom, for people who are being watched, controlled or erased. Open source, MIT, free.</span><div class="in"><a href="https://github.com/Glass-Finch/starwoven-site">Starwoven</a><a href="https://github.com/Glass-Finch/DeceptionPass">Deception Pass</a><a href="https://github.com/Glass-Finch/TransTrackr">TransTrackr</a><a href="https://github.com/Glass-Finch/fl-domain-site">The shrines</a><a href="https://github.com/Glass-Finch/fl-server-site">Audio Queendom</a><a href="https://github.com/Glass-Finch/image-password">The Picture Door</a><a href="https://github.com/Glass-Finch/Snugbot">Snugbot</a></div><i>github.com/Glass-Finch</i></div>
+  <div class="card repo k6"><a href="https://github.com/makijurowski"><b>makijurowski</b></a><span>Our own repositories, back to 2017.</span><div class="in"><a href="https://github.com/makijurowski/KingMakiLisk">This page</a><a href="https://github.com/makijurowski/transcribe-me-site">TranscribeMe</a><a href="https://github.com/makijurowski/Mochimoji">Mochimoji</a><a href="https://github.com/makijurowski/Terminal_RPG">Terminal RPG</a><a href="https://github.com/makijurowski/TheWall">The Wall</a><a href="https://github.com/makijurowski/Pacman">Pacman</a><a href="https://github.com/makijurowski/DojoDachi">DojoDachi</a></div><i>github.com/makijurowski</i></div>
+  <div class="card repo k1"><a href="https://github.com/HiveCrafted"><b>HiveCrafted</b></a><span>Hive Journal, NeuroBytes and the early experiments.</span><div class="in"><a href="https://github.com/HiveCrafted/neurobytes">NeuroBytes</a></div><i>github.com/HiveCrafted</i></div>
+  <div class="card repo k3"><a href="https://github.com/Mochimoji"><b>Mochimoji</b></a><span>A 2D side-scroller built to teach autistic kids to read and mirror facial expressions: pull the random emoji with your own face to score and run faster. Engaging mirror-neuron practice instead of flashcards. Unity and C#, facial-expression recognition, and touchscreen controls we programmed, with Jennifer Feng and Lola Wang.</span><i>github.com/Mochimoji</i></div>
+  <div class="card repo k8"><a href="https://watpi.com"><b>WatPi</b></a><span>A Python and Django rover on a Raspberry Pi 3: a camera, a motor HAT, a rover chassis and a pair of googly eyes. Drive it from a dashboard and it posts its photos to a live gallery over web sockets.</span><div class="in"><a href="https://github.com/WatPi/WatPi">WatPi</a></div><i>watpi.com</i></div>
+  <div class="card repo k2"><a href="https://github.com/Myao-mirror"><b>Myao Mirror</b></a><span>The smart mirror that became MirrorHR.</span><div class="in"><a href="https://github.com/Myao-mirror/mirror-webapp">Myao Mirror</a></div><i>github.com/Myao-mirror</i></div>
+  <div class="card repo k7"><a href="https://github.com/Hive-Open-Media"><b>Hive Open Media</b></a><span>Open media, archived.</span><i>github.com/Hive-Open-Media</i></div>
 </div>
-<p class="sub" style="margin-top:1.2rem">Every public repository worth opening</p>
-<div class="pills">
-  <a class="k1" href="https://github.com/Glass-Finch/DeceptionPass">Deception Pass</a>
-  <a class="k2" href="https://github.com/Glass-Finch/TransTrackr">TransTrackr</a>
-  <a class="k3" href="https://github.com/Glass-Finch/starwoven-site">Starwoven</a>
-  <a class="k4" href="https://github.com/Glass-Finch/fl-domain-site">The shrines</a>
-  <a class="k5" href="https://github.com/Glass-Finch/fl-server-site">Audio Queendom</a>
-  <a class="k6" href="https://github.com/Glass-Finch/image-password">The Picture Door</a>
-  <a class="k7" href="https://github.com/Glass-Finch/Snugbot">Snugbot</a>
-   <a class="k8" href="https://github.com/makijurowski/KingMakiLisk">This page</a>
-  <a class="k1" href="https://github.com/makijurowski/transcribe-me-site">TranscribeMe</a>
-  <a class="k2" href="https://github.com/makijurowski/Mochimoji">Mochimoji</a>
-  <a class="k3" href="https://github.com/makijurowski/Terminal_RPG">Terminal RPG</a>
-  <a class="k4" href="https://github.com/makijurowski/TheWall">The Wall</a>
-  <a class="k5" href="https://github.com/makijurowski/Pacman">Pacman</a>
-  <a class="k6" href="https://github.com/makijurowski/DojoDachi">DojoDachi</a>
-  <a class="k7" href="https://github.com/WatPi/WatPi">WatPi</a>
-  <a class="k8" href="https://github.com/Myao-mirror/mirror-webapp">Myao Mirror</a>
-  <a class="k1" href="https://github.com/HiveCrafted/neurobytes">NeuroBytes</a>
-</div>
+
 
 <h2 id="work">Work with us</h2>
 <p class="sub">To work with us or book us to speak, write to <a href="mailto:makilisk77@gmail.com">makilisk77@gmail.com</a> or find us on <a href="https://www.linkedin.com/in/makijurowski">LinkedIn</a>.</p>
@@ -1106,15 +1144,15 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
 <h2>Meet the candidate</h2>
 <div class="wall"><img width="1000" height="1333" src="img/tiara-tile.jpg" alt="Maki in a tiara against white tile, a gold wire over one eye" loading="lazy"><img width="1000" height="1333" src="img/stars.jpg" alt="Maki with stars and an infinity sign drawn on the face" loading="lazy"><img width="1000" height="1333" src="img/tiara-car.jpg" alt="Maki in a tiara and red lipstick, at night" loading="lazy"><img width="1000" height="1333" src="img/tongue-teal.jpg" alt="Maki with teal hair, tongue out" loading="lazy"><img width="1000" height="1333" src="img/tiara-fur.jpg" alt="Maki in a tiara, glitter and red fur, green hair, smiling" loading="lazy"><img width="1000" height="1333" src="img/soft.jpg" alt="Maki with dark teal hair, a small smile" loading="lazy"></div>
 
-<h2 id="reach">Count the reach</h2>
-<p class="sub">Twelve channels. Eleven of them social, one of them an inbox nobody can leave. Here is the room.</p>
+<h2 id="reach">Our social media reach</h2>
+<p class="sub">How many people see what we post, and where they follow us. That is eleven social accounts and one inbox nobody can leave.</p>
 <div class="stats">
-  <div><b>1.3M+</b><span>views<sup id="ref47"><a href="#fn38" aria-label="Footnote 38">38</a></sup></span></div>
+  <div><b>1.3M+</b><span>views on our posts<sup id="ref47"><a href="#fn38" aria-label="Footnote 38">38</a></sup></span></div>
   <div><b>44,843</b><span>followers across the social accounts</span></div>
-  <div><b>12</b><span>channels, counting Reddit and the inbox</span></div>
+  <div><b>12</b><span>places to find us, counting Reddit and the inbox</span></div>
 </div>
 <figure class="viz" data-chart="donut" data-total="44,843" data-unit="followers">
-  <figcaption>Where the 44,843 followers live.</figcaption>
+  <figcaption>Our 44,843 followers, by platform.</figcaption>
   <div class="plot" aria-hidden="true"></div>
   <ol class="chart"><li data-n="TikTok" data-v="27300" data-c="lip" style="--v:100.00;--bc:var(--lip)"><span class="lab"><span>TikTok @makijane0, a million views in a year, nearly all since September</span><b>27,300</b></span><span class="bar"></span></li><li data-n="Instagram" data-v="13725" data-c="kelp" style="--v:50.27;--bc:var(--kelp)"><span class="lab"><span>Instagram, five accounts, each kept small on purpose</span><b>13,725</b></span><span class="bar"></span></li><li data-n="Facebook" data-v="2351" data-c="lime" style="--v:8.61;--bc:var(--lime)"><span class="lab"><span>Facebook, the profile and the NeuroBytes page, most of it strangers</span><b>2,351</b></span><span class="bar"></span></li><li data-n="LinkedIn" data-v="1453" data-c="gold" style="--v:5.32;--bc:var(--gold)"><span class="lab"><span>LinkedIn, where the engineers find the witch</span><b>1,453</b></span><span class="bar"></span></li><li data-n="YouTube" data-v="14" data-c="copper" style="--v:0.05;--bc:var(--copper)"><span class="lab"><span>YouTube. Give it a minute.</span><b>14</b></span><span class="bar"></span></li></ol>
 </figure>
@@ -1193,24 +1231,25 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
   <a class="card k8" href="https://www.franklisk.com/?device=frank"><b>Frank Lisk</b><span>Line, light and wire. The portfolio we built him.</span><i>franklisk.com</i></a>
   <a class="card k6" href="https://www.fucktheseahawks.com/?device=frank"><b>Fuck the Seahawks</b><span>A spite blog by May "Maqqi" Q. L&uuml;ck. It is as much a coded love letter as it is anything else.</span><i>fucktheseahawks.com</i></a>
   <a class="card k3" href="https://www.summersavefile.com/?device=frank"><b>Summer Save File</b><span>A summer preserved in letters between two ghosts.</span><i>summersavefile.com</i></a>
-  <a class="card k5" href="https://www.notfranklisk.com/?device=frank"><b>Not Frank Lisk</b><span>Definitely somebody else.</span><i>notfranklisk.com</i></a>
+  <a class="card k5" href="https://www.franklisk.com/notfrank/?device=frank"><img class="shot" src="/img/sites/not-frank-lisk.webp" width="900" height="562" loading="lazy" alt="A single old wooden door, closed, in total darkness"><b>Not Frank Lisk</b><span>Definitely somebody else.</span><i>franklisk.com/notfrank</i></a>
   <a class="card k2" href="https://www.forcemeetsobject.com/?device=frank"><b>Force Meets Object</b><span>Unstoppable, meet immovable.</span><i>forcemeetsobject.com</i></a>
   <a class="card k7" href="https://www.franklinlisk.com/?device=frank"><b>Franklin Lisk</b><span>The full name, same door.</span><i>franklinlisk.com</i></a>
   <a class="card k4" href="https://rsvp.franklisk.com/?device=frank"><b>The Vashon Island Pajama Party</b><span>An invitation with exactly one name on the guest list. Slip in through his door and see the whole thing.</span><i>rsvp.franklisk.com</i></a>
 </div>
 <p class="sub" style="margin-top:1.2rem">The song doors. Each one was bought by a track on the playlist.</p>
 <div class="pills">
-  <a class="k1" href="https://moret1.online">moret1.online</a>
-  <a class="k2" href="https://fatha.site">fatha.site</a>
+  <a class="resting" href="#resting">moret1.online</a>
+  <a class="resting" href="#resting">fatha.site</a>
   <a class="k3" href="https://levit9.online">levit9.online</a>
   <a class="k4" href="https://lonel.online">lonel.online</a>
-  <a class="k5" href="https://ohcat.online">ohcat.online</a>
-  <a class="k6" href="https://nobla.online">nobla.online</a>
-  <a class="k7" href="https://murde.online">murde.online</a>
-  <a class="k8" href="https://broke9.online">broke9.online</a>
-  <a class="k1" href="https://chica9.online">chica9.online</a>
-  <a class="k2" href="https://whent.online">whent.online</a>
+  <a class="k5" href="https://ohcat.online/portfolio/">ohcat.online</a>
+  <a class="k6" href="https://nobla.online/portfolio/">nobla.online</a>
+  <a class="k7" href="https://murde.online/portfolio/">murde.online</a>
+  <a class="k8" href="https://broke9.online/portfolio/">broke9.online</a>
+  <a class="k1" href="https://chica9.online/portfolio/">chica9.online</a>
+  <a class="k2" href="https://whent.online/portfolio/">whent.online</a>
 </div>
+<p class="fine" id="resting">Three of our addresses are grayed out or moved, because we have not renewed the names. moret1.online and fatha.site were mirrors, so <a href="https://www.franklisk.com/?device=frank">the same page is still open here</a>. notfranklisk.com lives on at the new link above, and the Internet Archive has <a href="https://web.archive.org/web/20260124213417/https://www.notfranklisk.com/">its copy from Saturday, January 24th, 2026</a>.</p>
 
 <h2 id="find">Find us</h2>
 <p class="aka">Pronouns: we/us/our. Also answers to: King Maki, Queen Maki, Maki Kinne, Maki Jurowski, Maki Roggers, Maqqi, makijane0, qthulu, MakiLisk77. Same goblin every time. On the record under older names: <a href="https://seattlestartupweek2017.sched.com/directory/attendees/15">Maki Roggers, Software Development Apprentice at Microsoft via WTIA, 2017</a>; <a href="https://github.com/WatPi/WatPi">WatPi, the Coding Dojo project, as Maki Roggers</a>; <a href="https://medium.com/@makiroggers">Maki Roggers on Medium</a>.</p>
@@ -1261,7 +1300,7 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
   <li id="fn17">The inputs are our own file. The rates in each layer are multiplied in sequence; change a rate and the exponent moves, and the direction does not. <a class="back" href="#ref17" aria-label="Back to the text at footnote 17">&#8617;</a></li>
   <li id="fn18">Earth: Jefferson Lab, <a href="https://education.jlab.org/qa/mathatom_05.html">How many atoms are there in the world?</a>, about 1.33 &times; 10<sup>50</sup> atoms. The galaxy: <a href="https://www.scientificamerican.com/article/the-milky-way-s-missing-mass-partially-found/">Scientific American</a> puts the Milky Way's ordinary matter at up to about 170 billion solar masses, of which only about 60 billion has been found. We took the big number, and at the usual mix of hydrogen and helium it comes to about 1.6 &times; 10<sup>68</sup> atoms. The operations: Seth Lloyd, <a href="https://doi.org/10.1103/PhysRevLett.88.237901" rel="noopener">Computational Capacity of the Universe</a>, Physical Review Letters 88, 237901 (2002). The horizon: Chas Egan and Charles Lineweaver, <a href="https://doi.org/10.1088/0004-637X/710/2/1825" rel="noopener">A Larger Estimate of the Entropy of the Universe</a>, The Astrophysical Journal 710, 1825 (2010), 2.6 &times; 10<sup>122</sup> in units of Boltzmann&rsquo;s constant. 1 &divide; (1.5 &times; 10<sup>-124</sup> &times; 2.6 &times; 10<sup>122</sup>) = 26. <a class="back" href="#ref18" aria-label="Back to the text at footnote 18">&#8617;</a></li>
   <li id="fn19">Wednesday, December 23rd, 2026. <a href="/receipts/sources/2026-12-23-meeting-declined.html">Read the letter.</a> <a class="back" href="#ref23" aria-label="Back to the text at footnote 19">&#8617;</a></li>
-  <li id="fn20">At least 278 messages, 202 threads, August 2019 to January 2025, recounted by script from our own mailboxes on Monday, December 28th, 2026. The first count had 88 threads, 229 messages and 18,643 words; the other 114 threads have not had their words counted yet. The 278 is a floor, because the search shows only part of the 45 longest threads (<a href="/receipts/the-mother-on-paper.html#s4">how the count was run</a>). The count and the quotes are in <a href="/receipts/the-mother-on-paper.html">The Mother on Paper</a>; thirteen of the letters are <a href="/receipts/sources/">posted in full</a>, starting with <a href="/receipts/sources/2019-10-01-kindergarten-bullying.html">the first one</a>. <a class="back" href="#ref19" aria-label="Back to the text at footnote 20">&#8617;</a></li>
+  <li id="fn20">At least 278 messages, 202 threads, August 2019 to January 2025, recounted by script from our own mailboxes on Monday, December 28th, 2026. The first count had 88 threads, 229 messages and 18,643 words. The 278 is a floor, because the search shows only part of the 45 longest threads (<a href="/receipts/the-mother-on-paper.html#s4">how the count was run</a>). The count and the quotes are in <a href="/receipts/the-mother-on-paper.html">The Mother on Paper</a>; thirteen of the letters are <a href="/receipts/sources/">posted in full</a>, starting with <a href="/receipts/sources/2019-10-01-kindergarten-bullying.html">the first one</a>. <a class="back" href="#ref19" aria-label="Back to the text at footnote 20">&#8617;</a></li>
   <li id="fn21">52 messages and 11,399 words across 12 threads, February 2025 to December 2026: the <a href="/receipts/sources/2025-02-03-heart-failure-notice.html">heart-failure notice</a> and the hearing-day emails, the <a href="/receipts/sources/2025-08-10-clinician-letters.html">letters to the kids' clinicians</a>, the safety plan, and the questions about the diagnoses. School words plus these make the 30,042. <a class="back" href="#ref20" aria-label="Back to the text at footnote 21">&#8617;</a></li>
   <li id="fn22">1,700 from one inbox between Saturday, August 1st, 2026 and Monday, December 28th, 2026, plus 36 from the other four since Sunday, December 13th, 2026. Those 1,700 were delivered 23,136 times, every address counted. Checked again on Monday, December 28th, 2026: nine have gone out since Christmas Eve, seven of them from that one inbox. Two went to two Franks, <a href="/email/#mathmail">one took the new math to 97 addresses</a>, one was a note for our brother, <a href="/email/#cashapp">one took the Cash App answer to 370</a>, one was a copy of it for us, and one told Cash App the complaint is not closed. The eighth, from another inbox, took <a href="/receipts/sources/2026-12-28-human-rights-commission.html">the Human Rights Commission complaint to 369</a>. The ninth, from a third inbox, took <a href="/receipts/sources/2026-12-28-opendoor.html">the Opendoor notice to 494</a>. The full count is on <a href="/email/">the dashboard</a>. <a class="back" href="#ref21" aria-label="Back to the text at footnote 22">&#8617;</a></li>
   <li id="fn23">Sent Monday, February 3rd, 2025 at 9:38 PM Pacific Standard Time. <a href="/receipts/sources/2025-02-03-heart-failure-notice.html">Read the notice.</a> <a class="back" href="#ref22" aria-label="Back to the text at footnote 23">&#8617;</a></li>
@@ -1276,9 +1315,9 @@ header>*{grid-column:1}header>.me{grid-column:2;grid-row:1/span 6;margin-top:1re
   <li id="fn32">The Salem ancestor is Henry Kenney, also spelled Keney and Kinne, of Salem Village. He is in the court record of Rebecca Nurse&rsquo;s examination on Thursday, March 24th, 1692, entering his complaint against her: <a href="https://salem.lib.virginia.edu/n94.html">the Rebecca Nurse case file</a> and <a href="https://salem.lib.virginia.edu/tag/keney_henry.html">every document that names him</a>, both at the University of Virginia&rsquo;s Salem Witch Trials Documentary Archive. She was hanged Tuesday, July 19th, 1692. The line itself: <a href="https://www.werelate.org/wiki/Person:Henry_Kenney_(3)">Henry Kenney on WeRelate</a>, which gives King&rsquo;s Lynn, Norfolk as a birthplace and quotes a 1910 genealogy that his father was &ldquo;probably Sir Thomas Kine&rdquo;; Florance Robertson&rsquo;s 1947 book <a href="https://www.familysearch.org/search/catalog/421620"><em>The Genealogy of Henry and Ann Kinne, Pioneers of Salem, Massachusetts</em></a>; Emerson Kinne&rsquo;s <a href="https://www.ancestry.com/search/collections/19588"><em>History and Genealogy of a Branch of the Family of Kinne</em></a>; and <a href="https://www.wikitree.com/genealogy/KINNE">the Kinne family on WikiTree</a>. The Mayflower line comes from the trees our relatives built, and the whole lineage is traced in The Book of Maki. <a class="back" href="#ref38" aria-label="Back to the text at footnote 32">&#8617;</a></li>
   <li id="fn33">The program is on the public record. The Federation of American Scientists keeps <a href="https://irp.fas.org/program/collect/stargate.htm" rel="noopener">a summary of Star Gate</a>, 1972 to 1995. The Central Intelligence Agency posts the declassified files in <a href="https://www.cia.gov/readingroom/collection/stargate" rel="noopener">its Stargate collection</a>. The Gateway report is in that collection: <a href="https://www.cia.gov/readingroom/docs/CIA-RDP96-00788R001700210016-5.pdf" rel="noopener"><em>Analysis and Assessment of Gateway Process</em></a>, United States Army, Thursday, June 9th, 1983. Our own letter about the gifted program is posted: <a href="/receipts/sources/2023-09-12-twice-exceptional.html">September 12th, 2023</a>. <a class="back" href="#ref40" aria-label="Back to the text at footnote 33">&#8617;</a></li>
   <li id="fn34">The seven Principles in the association&rsquo;s own words: <a href="https://worshipweb.uua.org/7-principles-uu" rel="noopener">Unitarian Universalist Association, The Seven Principles</a>. The 1985 adoption: <a href="https://pluralism.org/seven-principles" rel="noopener">The Pluralism Project at Harvard University</a>. The wording on this page is ours. <a class="back" href="#ref41" aria-label="Back to the text at footnote 34">&#8617;</a></li>
-  <li id="fn35">About $9,152,679,000 of work, $397,561 in money and $9,067 that it cost us to do it. Every line, and the arithmetic behind each one, is on <a href="/giving/">the Giving Ledger</a>, with <a href="/giving/#math-notes">the math</a> and <a href="/giving/#notes">the receipts</a> at the bottom. The work is priced at what institutions pay for the same work. <a class="back" href="#ref42" aria-label="Back to the text at footnote 35">&#8617;</a></li>
+  <li id="fn35">About $9,152,684,000 of work, $397,561 in money and $9,067 that it cost us to do it. Every line, and the arithmetic behind each one, is on <a href="/giving/">the Giving Ledger</a>, with <a href="/giving/#math-notes">the math</a> and <a href="/giving/#notes">the receipts</a> at the bottom. The work is priced at what institutions pay for the same work. <a class="back" href="#ref42" aria-label="Back to the text at footnote 35">&#8617;</a></li>
   <li id="fn36">Further reading, each on the name somebody else gave it: William Roll's work on the &ldquo;poltergeist&rdquo; as a living person (<a href="https://psi-encyclopedia.spr.ac.uk/articles/william-g-roll/">Psi Encyclopedia</a>); Daryl Bem&#x27;s 2011 paper &ldquo;Feeling the Future&rdquo; (<a href="https://pubmed.ncbi.nlm.nih.gov/21280961/">PubMed</a>); the Tibetan <em>delog</em>, who dies and comes back to report (<a href="https://tibetanculture.weai.columbia.edu/delog">Columbia University</a>); ordinal linguistic personification, the synesthesia where numbers have personalities (<a href="https://en.wikipedia.org/wiki/Ordinal_linguistic_personification">Wikipedia</a>); and Ibn Arabi's <em>himma</em> (<a href="https://www.mdpi.com/2077-1444/14/3/385">Religions, 2023</a>). <a class="back" href="#ref43" aria-label="Back to the text at footnote 36">&#8617;</a></li>
-  <li id="fn37">The eight counts add to 946,296: The Book of Maki 700,909; Reddit 80,029; co-parenting mail 42,773; our twelve stories 38,164; custody briefs about 32,500; schools, state and clinicians 30,042; the four letters of Monday, December 28th, 2026 12,461 (Opendoor 5,294 without the correspondence under it, Cash App 3,896 without the 42 emails under it, the Human Rights Commission 1,955, the math 1,316); the indictment 9,418. Everything but the briefs was counted by script. This season&rsquo;s other 1,732 emails are not in it. <a class="back" href="#ref46" aria-label="Back to the text at footnote 37">&#8617;</a></li>
+  <li id="fn37">The eight counts add to 946,296: The Book of Maki 700,909; Reddit 80,029; co-parenting mail 42,773; our twelve stories 38,164; custody briefs about 32,500; schools, state and clinicians 30,042; the four letters of Monday, December 28th, 2026 12,461 (Opendoor 5,294 without the correspondence under it, Cash App 3,896 without the 42 emails under it, the Human Rights Commission 1,955, the math 1,316); the indictment 9,418. Everything but the briefs was counted by script. <a class="back" href="#ref46" aria-label="Back to the text at footnote 37">&#8617;</a></li>
   <li id="fn38">Read off each platform&rsquo;s own dashboard on Sunday, December 27th, 2026. Views: TikTok @makijane0 shows 1M post views for the 365 days to December 26th; the five Instagram accounts show 38,789, 24,809, 13,018, 25,724 and 80,361 for the last 90 days, which is 182,701; Facebook shows 158,390 on the NeuroBytes page and 17,618 on the profile for the last 30 days, which is 176,008. That adds to about 1,358,000, and TikTok rounds its own figure, so we say 1.3 million. Followers: TikTok 27,300; Instagram 3,128, 2,126, 1,268, 2,880 and 4,323, which is 13,725; Facebook 2,326 on the profile as last counted plus 25 on the NeuroBytes page; LinkedIn 1,453; YouTube 14 as last counted. That is 44,843. The fourteen Hotel Deadland posts on TikTok add to about 120,225, with one of them shown rounded at 84.6K. <a class="back" href="#ref47" aria-label="Back to the text at footnote 38">&#8617;</a></li>
   <li id="fn39">Yuta Takiya (&#28381;&#35895; &#24736;&#22826;) has played piano since he was three and concerts since he was five. He is a chemist at the University of Tokyo and the first author of <a href="https://doi.org/10.1038/s41467-025-58419-9">&ldquo;Synthesis of nickel(II)-containing meso-edited phthalocyanine derivatives,&rdquo; <em>Nature Communications</em> 16, 3067 (2025)</a>, with Taiga Saito, Naoyuki Toriumi and Masanobu Uchiyama. What his molecules have to do with our math is in <a href="#yuta">the math drawer</a>. <a class="back" href="#ref48" aria-label="Back to the text at footnote 39">&#8617;</a></li>
 </ol>

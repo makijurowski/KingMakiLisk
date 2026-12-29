@@ -35,9 +35,9 @@ Every other website on the internet wants your email, your location, and a small
 
 | Thing | What it is |
 | --- | --- |
-| `index.html` | The front door. No framework, no bundler, no build step, no analytics. One form: the list sign-up at the top. In order: who we are, the active battles, the creed, our authority (the Jesus introduction, the 1 of 1 math and all 75 superpowers, signed King Maki Lisk), our rules and how we broke them, what we can do with an email account, the whole story, then the work. Footnotes are the last thing on the page, numbered from the top. |
+| `index.html` | The front door. No framework, no bundler, no build step, no analytics. One form: the list sign-up at the top. In order: who we are, the active battles, the creed, our authority, our rules, what we can do, check our work and read our emails (the big letters first), then About Maki (the labyrinth timeline, the life story, all 75 superpowers and our names), Hotel Deadland with a drawer for every episode, King Maki's own music with the Reality Bends X Maki section under it, the playlist and its script, the sites we built with each repository listed once, and Frank's doors. Every footnote is at the bottom. |
 | `email/index.html` | The Goblin Menace Dashboard: 2,102 emails counted since 2019. The sign-up comes first, then who is in the room, the numbers, the charts, the wire, the record, and the weeks newest first. |
-| `giving/index.html` | **The Giving Ledger.** The first time we have ever added it up: every gift, tip, wage, sponsorship and unpaid hour across twenty years, counted from our own mailboxes, Drives and bank exports. One number at the top with the math under it, what the money did, who it went to by name (healers, readers and psychics included), what it cost us to do all this, our share of income against the tithe, the comparison with Elon Musk with a source on every line, and how it was counted. |
+| `giving/index.html` | **The Giving Ledger.** Every gift, tip, wage, sponsorship and unpaid hour across twenty years, counted from our own mailboxes, Drives and bank exports. The grand total and its statistics come first. The middle is the work, then the money, by category and by year, with every name in a drawer. The end is the impact: what it did, the research, and the comparison with the richest man alive. Every slice of every chart opens the section behind it. The math is in the footnotes. |
 | `giving/ledger.csv` | Every counted payment, one row each: date, amount, who, what for. The page is built from this file. |
 | `giving/receipts/` | The receipts behind the payments of $1,000 or more, one page per group: Franklin, Tavian, Sandon, family, friends, workers, creators, Gaza, meals, and what was given away. |
 | `hotel-deadland/index.html` | Hotel Deadland, our serial: every finished episode, paired with its video and playable on the page. |
@@ -49,7 +49,8 @@ Every other website on the internet wants your email, your location, and a small
 | `join.js` | The list sign-up, written once and used by every page. It writes one row to a table the page can add to but cannot read. |
 | `USER-STORIES.md` | Who shows up, what they came for, where the page hands it to them, and which test holds us to it. |
 | `tests/` and `.github/workflows/` | The checks, and the two robots that run them. |
-| `img/` | Our own photos, re-encoded with the location metadata stripped out, because a queen does not leave their coordinates in a JPEG. |
+| `img/` | Our own photos, plus `img/sites/`, pictures of the finished sites we built. The photos are re-encoded with the location metadata stripped out, because a queen does not leave their coordinates in a JPEG. |
+| `fonts/` | One headline face, Cinzel Decorative, used only for the Reality Bends X Maki section so it matches Kairo's own site. |
 | `robots.txt` / `sitemap.xml` | The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is us. |
 
 Fonts come from Google Fonts ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.

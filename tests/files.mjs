@@ -184,6 +184,16 @@ function checkNumbers() {
     }
   }
 
+  // The two month grids: commits add to the printed number, and the gifts match the ledger month by month.
+  const grid = (name) => { const at = giving.indexOf(`"${name}":[[`) + name.length + 3; return JSON.parse(giving.slice(at, giving.indexOf("]]", at) + 2)); };
+  const commits = grid("wheat").reduce((n, c) => n + c[2], 0), saidCommits = dollars(giving.match(/<b>([\d,]+)<\/b><span>commits across all/)[1]);
+  if (commits !== saidCommits) fail("giving/index.html", `the commit grid adds to ${commits}, the page says ${saidCommits}`);
+  const [ledgerHead, ...ledger] = readCsv(readFileSync(join(ROOT, "giving/ledger.csv"), "utf8")), day = ledgerHead.indexOf("date");
+  for (const [year, month, gifts] of grid("heat")) {
+    const found = ledger.filter((r) => r[day].startsWith(`${year}-${String(month + 1).padStart(2, "0")}`)).length;
+    if (found !== gifts) fail("giving/index.html", `the gift grid says ${gifts} for ${year}-${month + 1}, the ledger has ${found}`);
+  }
+
   const code = giving.match(/Code, open to anyone<\/span><b>\$([\d,]+)<\/b><i>([^<]*)/);
   const slices = code ? [...code[2].matchAll(/\$([\d,]+)/g)].reduce((sum, m) => sum + dollars(m[1]), 0) : 0;
   if (!code || slices !== dollars(code[1])) fail("giving/index.html", `the code slices add to ${slices}, the list says ${code?.[1]}`);
