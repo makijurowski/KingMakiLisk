@@ -166,6 +166,14 @@ function checkNumbers() {
   if (!home.includes(money)) fail("index.html", `does not carry the giving page's total, ${money}`);
 
   const dollars = (text) => Number(text.replaceAll(",", ""));
+  // The thank-you count is one number: every page says the same one, and the yearly math is built on it.
+  const thanks = new Map(["index.html", "email/index.html", "receipts/the-mother-on-paper.html", "giving/index.html"].map((file) =>
+    [file, readFileSync(file, "utf8").replace(/<[^>]+>/g, " ").match(/([\d,]+)\s+(?:sent threads (?:carry|with) a thank-you|threads we count across seven mailboxes)/)?.[1]]));
+  if (new Set(thanks.values()).size !== 1 || !thanks.get("index.html")) fail("index.html", `the thank-you count differs between pages: ${[...thanks].join("; ")}`);
+  const [, records, list] = giving.match(/years hold ([\d,]+) dated records: (.*?)\. The 78/);
+  const added = [...list.matchAll(/\d{4}: (\d+)/g)].reduce((sum, [, n]) => sum + Number(n), 0);
+  if (added !== Number(records.replaceAll(",", ""))) fail("giving/index.html", `the dated records add to ${added}, the note says ${records}`);
+
   const years = JSON.parse(giving.match(/"w":(\[[^\]]*\])/)[1]).reduce((sum, n) => sum + (n ?? 0), 0);
   const work = dollars(giving.match(/Added up: about \$([\d,]+) of work/)[1]);
   if (years !== work) fail("giving/index.html", `the years of work add to ${years}, the page says ${work}`);
