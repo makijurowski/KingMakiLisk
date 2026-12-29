@@ -52,12 +52,13 @@ Headings and buttons are in color, going round the rainbow. Never plain white. M
 ## Three rooms, three surfaces
 
 - **The record** (`body.record`: The Mother on Paper, the source letters, the receipts): a file folder. Thin rules and square corners. The headings stay rainbow.
-- **The stories** (`body.story`): a book.
-- **Hotel Deadland** (`body.deadland`): brass and bad carpet. Oxblood dark, brass frames.
+- **Hotel Deadland** (`body.deadland`): brass and bad carpet. Oxblood dark, brass frames. The Watch Hotel Deadland section on the front page wears the same colors.
+- **The stories** (`body.story`, `scroll.css`): one paper scroll on wooden rods, for the front page section, the stories page and every story. Titles are in handwriting, La Belle Aurore; the reading is in old type, IM Fell English; the ink colors are oxblood, navy, forest and plum.
+- **The rule**: a side page and its section on the front page always match.
 
 ## Type
 
-- **[Fredoka](https://fonts.google.com/specimen/Fredoka)** (400/500/600/700): everything you read, on every page. Maki's ruling, Monday, December 28th, 2026: she prefers it, and it stays.
+- **[Fredoka](https://fonts.google.com/specimen/Fredoka)** (400/500/600/700): everything you read, on every page except the scroll. Maki's ruling, Monday, December 28th, 2026: she prefers it, and it stays.
 - **[Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque)** (700/800): headings only, since December 23, 2026.
 - **[Yellowtail](https://fonts.google.com/specimen/Yellowtail)**: the signature and the big flourish moments only. Never a paragraph. It is a garnish, not a meal.
 
