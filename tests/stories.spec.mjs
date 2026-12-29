@@ -541,12 +541,12 @@ test("Hotel Deadland: one player on the front page, every episode on its own pag
   await expect(page.locator(".hotel .room iframe")).toHaveCount(1);
   await page.locator(".hotel a.bell").click();
   await expect(page).toHaveURL(/\/hotel-deadland\/$/);
-  await expect(page.locator(".room")).toHaveCount(14);
+  await expect(page.locator(".room")).toHaveCount(15);
   const videos = await page.locator(".room iframe").evaluateAll((all) => all.map((f) => f.src));
   expect(new Set(videos).size).toBe(videos.length);
   expect(videos.length).toBeGreaterThanOrEqual(13);
   for (const src of videos) expect(src).toMatch(/^https:\/\/www\.tiktok\.com\/player\/v1\/\d{19}/);
-  expect(await page.locator(".room .tt").count()).toBe(14);
+  expect(await page.locator(".room .tt").count()).toBe(15);
 });
 
 test("the music section opens with everything: our YouTube button, then the video, then the three", async ({ page }) => {

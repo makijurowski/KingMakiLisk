@@ -35,9 +35,9 @@ const addressOf = (file) => `${SITE}/${file.replace(/(^|\/)index\.html$/, "$1")}
 for (const [file, html] of pages) if (/two-minute episodes/i.test(html)) fail(file, "says two-minute episodes; Hotel Deadland runs 10 seconds to 1 minute");
 for (const [file, html] of pages) {
   const rooms = (html.match(/<article class="room">/g) || []).length;
-  const want = { "index.html": 1, "hotel-deadland/index.html": 14 }[file.replace(/^\.\//, "")];
+  const want = { "index.html": 1, "hotel-deadland/index.html": 15 }[file.replace(/^\.\//, "")];
   if (want && rooms !== want) fail(file, `shows ${rooms} Hotel Deadland episodes and should show ${want}`);
-  if (want && !/fourteen episodes/i.test(html)) fail(file, "does not count fourteen episodes");
+  if (want && !/fifteen episodes/i.test(html)) fail(file, "does not count fifteen episodes");
 }
 for (const [file, html] of pages) {
   const strangers = [...html.matchAll(/<(?:script|link)\b[^>]*?(?:src|href)="(https?:)?\/\/[^"]+"[^>]*>/g)].map((m) => m[0]).filter((tag) => !/rel="canonical"/.test(tag));
