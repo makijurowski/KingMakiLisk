@@ -21,3 +21,5 @@
 .rooms{position:relative;width:100vw;margin:2rem calc(50% - 50vw) 3rem;padding:3.4rem max(20px,env(safe-area-inset-right,0px)) 3.4rem max(20px,env(safe-area-inset-left,0px))}
 .rooms>h2,.rooms>p{max-width:34rem;margin-inline:auto;text-align:center;text-wrap:balance}.rooms>h2{margin-top:0;color:var(--brass);font-size:clamp(1.7rem,7vw,2.6rem)}.rooms .floor+h2{margin-top:4rem}
 .floor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),20rem));justify-content:center;gap:3.6rem 2.6rem;max-width:72rem;margin:2.2rem auto 0}
+
+.room summary{min-height:48px;padding:.7rem 0;cursor:pointer;color:#e7c176}
