@@ -108,7 +108,13 @@ function checkPage(file, source) {
     if (!/loading="lazy"/.test(tag)) fail(file, "embedded player loads before anyone scrolls to it");
   }
 
-  if (!VERBATIM.some((r) => r.test(file)) && /\u2014|&mdash;|&#8212;/.test(html)) fail(file, "has an em dash");
+  const ours = html.replace(/<div class="typed">[\s\S]*?<\/div>/g, "");
+  if (!VERBATIM.some((r) => r.test(file)) && /\u2014|&mdash;|&#8212;/.test(ours)) fail(file, "has an em dash");
+  if (file === "stories/makis-inception.html") {
+    const story = html.match(/<section id="the-whole-story"[\s\S]*?<\/section>/)?.[0] || "";
+    if ((story.match(/<hr>/g) || []).length < 40) fail(file, "the whole story is missing, or lost its dividers");
+    if ((story.match(/<h[1-6]/g) || []).length !== 1) fail(file, "a scene in the whole story has a subtitle");
+  }
   // Maki is we, us and our. Frank narrates the Introduction, so his "she" is his.
   const narrated = html.replace(/<details class="drawer" id="introduction">[\s\S]*?<\/details>/, "").replace(/<(q|blockquote)\b[\s\S]*?<\/\1>/g, "");
   if (!/^stories\//.test(file) && /\bMaki\b[^.<]*\.\s+(She|Her)\b/.test(narrated)) fail(file, 'calls Maki "she"');
