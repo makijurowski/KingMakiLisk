@@ -726,3 +726,34 @@ test("each side page wears the same clothes as its section on the front page", a
   expect((await look("body"))[0]).toBe(hotel);
   expect((await face("h1"))[1]).toBe(brass);
 });
+
+test("the 2022 payroll says the same number on the timeline and in the ledger, and links to the people we paid", async ({ page }) => {
+  await page.goto("/giving/");
+  const said = (await page.locator("#m2022 summary").textContent()).match(/in (\d+) payments/)[1];
+  await page.goto("/");
+  const line = page.locator('#timeline li[data-d="2022-07-01"]');
+  await expect(line).toContainText(`${said} payments`);
+  await expect(line.locator("a")).toHaveAttribute("href", "/giving/#help");
+});
+
+test("the people picture is redrawn when the page gets wider or narrower, not when the address bar slides away", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto("/giving/");
+  await page.locator("#ripcv").evaluate((cv) => { for (let d = cv.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; cv.scrollIntoView(); });
+  await page.waitForTimeout(3300);
+  await page.evaluate(() => { window.draws = 0; const clear = CanvasRenderingContext2D.prototype.clearRect; CanvasRenderingContext2D.prototype.clearRect = function (...a) { window.draws++; return clear.apply(this, a); }; });
+  await page.setViewportSize({ width: 390, height: 790 });
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => window.draws)).toBe(0);
+  await page.setViewportSize({ width: 430, height: 790 });
+  await expect.poll(() => page.evaluate(() => window.draws)).toBeGreaterThan(0);
+});
+
+test("our own fonts arrive, and a chart that cannot load says so", async ({ page }) => {
+  await page.goto("/giving/");
+  expect(await page.evaluate(async () => { await document.fonts.ready; return ["Fredoka", "Bricolage Grotesque"].map((f) => [...document.fonts].some((x) => x.family.replaceAll('"', "") === f && x.status === "loaded")); })).toEqual([true, true]);
+  await page.route("**/vendor/**", (route) => route.abort());
+  await page.reload();
+  await page.locator("figure:has(#c-wheel)").scrollIntoViewIfNeeded();
+  await expect(page.locator("figure.chart .nochart").first()).toBeVisible();
+});

@@ -62,7 +62,7 @@ Headings and buttons are in color, going round the rainbow. Never plain white. M
 - **[Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque)** (700/800): headings only, since December 23, 2026.
 - **[Yellowtail](https://fonts.google.com/specimen/Yellowtail)**: the signature and the big flourish moments only. Never a paragraph. It is a garnish, not a meal.
 
-Load them from Google Fonts. On apps that forbid a runtime font fetch (looking at you, Deception Pass), fall back to a system stack and do not cry about it.
+Load them from `/fonts/fonts.css`. On apps that forbid a runtime font fetch (looking at you, Deception Pass), fall back to a system stack and do not cry about it.
 
 ## Photography
 

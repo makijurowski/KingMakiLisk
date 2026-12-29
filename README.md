@@ -51,10 +51,11 @@ Every other website on the internet wants your email, your location, and a small
 | `tests/` and `.github/workflows/` | The checks, and the two robots that run them. |
 | `img/` | Our own photos, plus `img/sites/`, pictures of the finished sites we built. The photos are re-encoded with the location metadata stripped out, because a queen does not leave their coordinates in a JPEG. |
 | `scroll.css` | The paper scroll. One sheet for the stories section on the front page, the stories page and every story. |
-| `fonts/` | The faces we host ourselves: Cinzel Decorative, only for the Reality Bends X Maki section so it matches Kairo's own site; IM Fell English and La Belle Aurore for the scroll. |
+| `vendor/` | The chart library, Apache ECharts 5.5.0, whole and unchanged. It is not our code and is not in our line count. |
+| `fonts/` | Every face on the site. `fonts.css` has the three used everywhere; also Cinzel Decorative, only for the Reality Bends X Maki section so it matches Kairo's own site; IM Fell English and La Belle Aurore for the scroll. |
 | `robots.txt` / `sitemap.xml` | The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is us. |
 
-Fonts come from Google Fonts ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
+Every font is hosted here, in `fonts/`, so no page tells anybody else who is reading ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
 
 ## The family
 
