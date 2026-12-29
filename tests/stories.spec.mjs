@@ -325,6 +325,61 @@ test("the miracle log's numbers stay inside their borders at every width", async
   }
 });
 
+test("the grand total is the biggest number at the top of the giving page, at every width", async ({ page }) => {
+  await page.goto("/giving/");
+  for (const width of [320, 390, 430, 800, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const [top, others, fits] = await page.evaluate(() => {
+      const box = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+      const hero = document.querySelector(".hero b"), rest = [...document.querySelectorAll(".tally b")];
+      return [[box(hero).width, parseFloat(getComputedStyle(hero).fontSize)], rest.map((b) => [box(b).width, parseFloat(getComputedStyle(b).fontSize)]), box(hero).right <= hero.parentElement.getBoundingClientRect().right];
+    });
+    expect(fits, `the total fits its box at ${width}px`).toBe(true);
+    for (const [wide, size] of others) {
+      expect(top[0], `width at ${width}px`).toBeGreaterThan(wide);
+      expect(top[1], `type size at ${width}px`).toBeGreaterThan(size);
+    }
+  }
+});
+
+test("with every drawer open, no number leaves its box and no button splits its label", async ({ page }) => {
+  await page.goto("/giving/");
+  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
+  await page.waitForTimeout(300);
+  for (const width of [320, 390, 430, 800, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const bad = await page.evaluate(() => {
+      const found = [];
+      for (const el of document.querySelectorAll("main b, main strong, .wrap b, .wrap strong, summary")) {
+        const r = document.createRange(); r.selectNodeContents(el);
+        const words = r.getBoundingClientRect(), box = el.parentElement.getBoundingClientRect();
+        if (words.width && getComputedStyle(el.parentElement).display !== "inline" && words.right > box.right + 1) found.push(`${el.textContent.slice(0, 40)} leaves its box`);
+      }
+      for (const s of document.querySelectorAll("summary")) {
+        const loose = [...s.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+        if (loose && s.children.length && getComputedStyle(s).display.includes("flex")) found.push(`${s.textContent.slice(0, 40)} splits its label`);
+      }
+      return [...new Set(found)];
+    });
+    expect(bad, `at ${width}px`).toEqual([]);
+  }
+});
+
+test("how we counted is a footnote, and its marker goes there and back", async ({ page }) => {
+  await page.goto("/giving/");
+  await expect(page.locator("#math-notes #how")).toHaveCount(1);
+  await page.locator("#r9").click();
+  await expect(page).toHaveURL(/#mn9$/);
+  await page.locator('#mn9 a[href="#r9"]').click();
+  await expect(page).toHaveURL(/#r9$/);
+});
+
+test("the comparison names both corners and opens with its case outside the drawer", async ({ page }) => {
+  await page.goto("/giving/");
+  await expect(page.locator("#jesus h2")).toHaveText("Elon Musk vs. Maki Lisk");
+  await expect(page.locator("#jesus > .burn")).toBeVisible();
+});
+
 test("the numbers in the math drawer are the ones the rule makes", async ({ page }) => {
   await page.goto("/");
   const text = (await page.locator("#math").textContent()).replace(/\u2212/g, "-");
@@ -444,7 +499,7 @@ test("the giving page tells each thing once: one research section, one chart of 
 
 test("the giving page runs total, categories, impact, proof", async ({ page }) => {
   await page.goto("/giving/");
-  const order = ["trophies", "spread", "opensource", "unpaid", "parents", "legal", "worth", "years", "cost", "money", "moneyyears", "creators", "palestine", "did", "ripples", "research", "share", "jesus", "how", "math-notes"];
+  const order = ["trophies", "spread", "opensource", "unpaid", "parents", "legal", "worth", "years", "cost", "money", "moneyyears", "creators", "palestine", "did", "ripples", "research", "share", "jesus", "math-notes", "how"];
   const tops = await page.evaluate((ids) => ids.map((id) => [...document.querySelectorAll("*")].indexOf(document.getElementById(id))), order);
   expect(tops).toEqual([...tops].sort((a, b) => a - b));
   expect(tops[0]).toBeGreaterThan(0);
