@@ -44,7 +44,7 @@ Every other website on the internet wants your email, your location, and a small
 | `frank/index.html` | Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him. |
 | `dick-ai/index.html` | Dick AI 2052: a comic campaign page. A typewriter runs for President on thirteen planks and seven rules, inspired by our son Kai, and loses to Maki. |
 | `receipts/the-mother-on-paper.html` | Seven years of our letters for our children, counted and quoted, with source notes. |
-| `receipts/sources/` | Seventeen letters, posted whole: thirteen of those, the math email, the Cash App answer with its 42 emails, the Human Rights Commission complaint, and the Opendoor notice with its invoices and correspondence. |
+| `receipts/sources/` | Eighteen letters, posted whole: thirteen of those, the math email, the Cash App answer with its 42 emails, the Human Rights Commission complaint, the Opendoor notice with its invoices and correspondence, and the letter to the AI industry. |
 | `stories/` | Our short stories, one page each, as we typed them. `story.css` and the shared `scroll.css` dress them. `makis-inception.html` is the master primer for the weave of the stories, with the whole woven story under it (text kept exactly as it was typed sits in `div.typed`); it is published, in the sitemap, and first on both the home page story shelf and the stories list. |
 | `join.js` | The list sign-up, written once and used by every page. It writes one row to a table the page can add to but cannot read. |
 | `USER-STORIES.md` | Who shows up, what they came for, where the page hands it to them, and which test holds us to it. |

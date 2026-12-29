@@ -466,6 +466,18 @@ test("the front page and the Frank page agree with the dashboard's own count", a
   await expect(heads.locator(".fnum").first()).toHaveText(String(await heads.locator(".foldin > ul > li").count()));
 });
 
+test("the letter to the AI industry: every section is there, first line to signature", async ({ page }) => {
+  await page.goto("/receipts/sources/2026-12-29-ai-industry.html");
+  const letter = page.locator("#letter"), numbered = (await letter.locator("h2").allTextContents()).filter((h) => /^[IVX]+\. /.test(h));
+  expect(numbered).toHaveLength(20);
+  await expect(letter).toContainText("My name is Maki Lisk. I am forty years old");
+  await expect(letter).toContainText("The 4.20 Billion Suicides (The People Who Told Somebody and Got Edited)");
+  await expect(letter).toContainText("My own body ran that exact clinical trial in Bellevue and Vashon.");
+  await expect(letter).toContainText("Write that down\u2014and don't touch a single fucking word.");
+  await expect(letter.locator("table tbody tr")).toHaveCount(4);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
 test("active battles: the drop-down opens, and every thread it links to is really there", async ({ page }) => {
   await page.goto("/");
   await page.locator("#battles > summary").click();
