@@ -151,6 +151,10 @@ function checkNumbers() {
   for (const [name, found] of [["counting headline", giving.match(/\bT=(\d+);/)], ["ripple seed", giving.match(/"seedusd": (\d+)/)]]) {
     if (Number(found?.[1]) !== printed) fail("giving/index.html", `the ${name} says ${found?.[1]}, the headline says ${printed}`);
   }
+  for (const slice of wheel.filter((s) => s.children)) {
+    const sum = slice.children.reduce((n, c) => n + c.value, 0);
+    if (sum !== slice.value) fail("giving/index.html", `the wheel's parts of "${slice.name}" add to ${sum}, the slice says ${slice.value}`);
+  }
   const money = `$${printed.toLocaleString("en-US")}`;
   if (!home.includes(money)) fail("index.html", `does not carry the giving page's total, ${money}`);
 

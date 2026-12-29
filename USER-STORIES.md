@@ -181,8 +181,8 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - Every footnote has a way back to the sentence it came from, and every footnote number is big enough for a thumb.
 - Every drawer has the same arrow, the same shadow and a close button at its bottom. A Top button rides along.
 - No biography paragraph runs past about 130 words.
-- The 1 of 1 math is the eight-cluster version: 7.5 x 10^-72, 8.81 x 10^-61, measured against the atoms of the Milky Way, every product checked by script.
-- Numbers that have a shape get drawn: the eight layers, where the followers live, where the words went.
+- The 1 of 1 math is the ten-layer version: 1.5 x 10^-124, 1.76 x 10^-113, measured against the entropy of the cosmic horizon, every product checked by script.
+- Numbers that have a shape get drawn: the ten layers, where the followers live, where the words went.
 - The charts are real charts and no two are the same kind: a waterfall for the odds, a flow for the mail, a treemap for the words, a ring for the followers. With scripts off, the same numbers show as plain bars.
 - The jump bar holds nine doors, not eighteen.
 - About opens with the work, linked, and then a timeline a thumb can walk: forty years, six kinds of stop, wound into a labyrinth with an empty middle. Every stop has a button that goes where it happened, and the same stops are there as a plain list.
