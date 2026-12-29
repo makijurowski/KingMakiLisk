@@ -140,7 +140,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 | The one who just fell for us | Signing up works, fails out loud, and never tells a stranger who is on the list | `stories.spec.mjs` |
 | The person who is not safe at home | The help tools are the first three cards | `stories.spec.mjs` |
 | The writing fan | Every story is on the list, with a way back and a way on | `stories.spec.mjs` |
-| The reporter | The giving total is whole at every width, and the numbers agree from page to page | `stories.spec.mjs`, `files.mjs` |
+| The reporter | The giving total is whole at every width, and the numbers agree from page to page, and the healers and the cost section add up | `stories.spec.mjs`, `files.mjs` |
 | The skeptic | Every drawer opens from the keyboard, the charts draw, the timeline goes where it says | `stories.spec.mjs` |
 | The source checker | Every link and footnote inside the site lands on something real | `files.mjs` |
 | Anybody on a phone or a screen reader | No sideways scroll, readable contrast, a name on every control | `pages.spec.mjs` |

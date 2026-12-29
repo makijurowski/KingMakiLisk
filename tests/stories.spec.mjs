@@ -69,6 +69,25 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
   }
 });
 
+test("the front page keeps its crown on top and its menu at the bottom", async ({ page }) => {
+  await page.goto("/");
+  const menu = page.locator("footer nav.hall");
+  await expect(menu.locator("a")).toHaveCount(9);
+  await expect(menu).toHaveCSS("position", "static");
+});
+
+test("the healers and the cost section add up", async ({ page }) => {
+  await page.goto("/giving/");
+  const sums = await page.evaluate(() => {
+    const money = (el) => Math.round(Number(el.textContent.replace(/[$,]/g, "")) * 100);
+    const add = (root) => [...root.querySelectorAll("ul.who li > b")].reduce((n, b) => n + money(b), 0);
+    const healers = document.getElementById("healers"), cost = document.getElementById("cost");
+    return [money(healers.nextElementSibling.querySelector("b")), add(healers.parentElement.querySelector("#healers ~ details")), money(cost.querySelector(".big b")), add(cost)];
+  });
+  expect(sums[1]).toBe(sums[0]);
+  expect(sums[3]).toBe(sums[2]);
+});
+
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
   for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
