@@ -32,6 +32,7 @@ const ids = new Map([...pages].map(([f, html]) => [f, new Set(idsOf(withoutCode(
 const addressOf = (file) => `${SITE}/${file.replace(/(^|\/)index\.html$/, "$1")}`;
 
 // Fonts, scripts and stylesheets are all ours. A picture or a player may come from its own home; code never does.
+for (const [file, html] of pages) if (/two-minute episodes/i.test(html)) fail(file, "says two-minute episodes; Hotel Deadland runs 10 seconds to 1 minute");
 for (const [file, html] of pages) {
   const strangers = [...html.matchAll(/<(?:script|link)\b[^>]*?(?:src|href)="(https?:)?\/\/[^"]+"[^>]*>/g)].map((m) => m[0]).filter((tag) => !/rel="canonical"/.test(tag));
   const loaded = [...html.matchAll(/\.src\s*=\s*['"]https?:\/\/[^'"]+\.js['"]/g)].map((m) => m[0]);
