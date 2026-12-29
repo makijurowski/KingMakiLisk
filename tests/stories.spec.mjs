@@ -535,17 +535,64 @@ test("the wheel is to scale, the code is the biggest slice, and every slice has 
   await expect(page.locator("#partners details.fold")).toHaveAttribute("open", "");
 });
 
-test("Hotel Deadland's episodes drop open with a short description and a link", async ({ page }) => {
+test("Hotel Deadland: one player on the front page, every episode on its own page", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const episodes = page.locator("details.epi");
-  expect(await episodes.count()).toBe(13);
-  for (let i = 0; i < 13; i++) {
-    await episodes.nth(i).locator("summary").click();
-    await expect(episodes.nth(i).locator('a[href*="tiktok.com"]')).toBeVisible();
-    const lines = await episodes.nth(i).locator("> p").first().evaluate((p) => Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)));
-    expect(lines).toBeLessThanOrEqual(3);
+  await expect(page.locator(".hotel .room iframe")).toHaveCount(1);
+  await page.locator(".hotel a.bell").click();
+  await expect(page).toHaveURL(/\/hotel-deadland\/$/);
+  await expect(page.locator(".room")).toHaveCount(14);
+  const videos = await page.locator(".room iframe").evaluateAll((all) => all.map((f) => f.src));
+  expect(new Set(videos).size).toBe(videos.length);
+  expect(videos.length).toBeGreaterThanOrEqual(13);
+  for (const src of videos) expect(src).toMatch(/^https:\/\/www\.tiktok\.com\/player\/v1\/\d{19}/);
+  expect(await page.locator(".room .tt").count()).toBe(14);
+});
+
+test("the music section opens with everything: our YouTube button, then the video, then the three", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".kingbox a.tube")).toHaveAttribute("href", "https://www.youtube.com/@MakiLisk77");
+  await expect(page.locator(".kingbox .yt iframe")).toHaveAttribute("src", /oMr5n3aCo9Y/);
+  const tops = await page.evaluate(() => ["#channel", "a.tube", ".kingbox .yt", "#featured", "#suno"].map((s) => document.querySelector(s).getBoundingClientRect().top));
+  expect(tops).toEqual([...tops].sort((a, b) => a - b));
+});
+
+test("the code icon sits in the bottom right corner of its own box", async ({ page }) => {
+  await page.goto("/");
+  const icons = await page.locator(".site:has(.code)").evaluateAll((all) => all.map((s) => {
+    const box = s.querySelector(".card").getBoundingClientRect(), i = s.querySelector(".code").getBoundingClientRect();
+    return { name: s.querySelector(".code").getAttribute("aria-label"), size: Math.min(i.width, i.height), right: box.right - i.right, bottom: box.bottom - i.bottom };
+  }));
+  expect(icons).toHaveLength(8);
+  for (const i of icons) {
+    expect(i.name).toMatch(/^The code for ./);
+    expect(i.size).toBeGreaterThanOrEqual(44);
+    for (const gap of [i.right, i.bottom]) { expect(gap, i.name).toBeGreaterThan(0); expect(gap, i.name).toBeLessThan(20); }
   }
+});
+
+test("in the followers chart only the icons are links", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#followers .chart a svg")).toHaveCount(5);
+  expect(await page.locator("#followers .chart a").evaluateAll((all) => all.map((a) => a.textContent.trim()).join(""))).toBe("");
+  await expect(page.locator("#followers .cap")).toHaveCount(5);
+});
+
+test("each blog has a writing sample, its own title color and its own paper", async ({ page }) => {
+  await page.goto("/");
+  const blogs = await page.locator(".blog").evaluateAll((all) => all.map((b) => ({ words: b.querySelector("blockquote p").textContent.split(" ").length, color: getComputedStyle(b.querySelector("h3")).color, paper: getComputedStyle(b.querySelector("blockquote")).background })));
+  expect(blogs).toHaveLength(5);
+  for (const key of ["color", "paper"]) expect(new Set(blogs.map((b) => b[key])).size, key).toBe(5);
+  for (const b of blogs) expect(b.words).toBeGreaterThan(8);
+});
+
+test("the playlist script has no lines down its sides, and small titles", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#lovefuck-script > summary").click();
+  const lines = await page.locator(".lovefuck, #lovefuck-script, .script > li").evaluateAll((all) => all.map((e) => parseFloat(getComputedStyle(e).borderLeftWidth)).reduce((a, b) => a + b));
+  expect(lines).toBe(0);
+  expect(await page.locator(".script .turn li").first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeLessThan(20);
 });
 
 test("Kairo's links appear once, under King Maki's own music", async ({ page }) => {

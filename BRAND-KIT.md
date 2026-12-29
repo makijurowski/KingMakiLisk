@@ -52,7 +52,7 @@ Headings and buttons are in color, going round the rainbow. Never plain white. M
 ## Three rooms, three surfaces
 
 - **The record** (`body.record`: The Mother on Paper, the source letters, the receipts): a file folder. Thin rules and square corners. The headings stay rainbow.
-- **Hotel Deadland** (`body.deadland`): brass and bad carpet. Oxblood dark, brass frames. The Watch Hotel Deadland section on the front page wears the same colors.
+- **Hotel Deadland** (`body.deadland`): brass and red velvet, from `hotel.css`. Curtain folds, a row of marquee bulbs, no boxes around the episodes. The front page shows one episode; the show's own page has them all.
 - **The stories** (`body.story`, `scroll.css`): one paper scroll on wooden rods, for the front page section, the stories page and every story. Titles are in handwriting, La Belle Aurore; the reading is in old type, IM Fell English; the ink colors are oxblood, navy, forest and plum.
 - **The rule**: a side page and its section on the front page always match.
 
