@@ -663,3 +663,18 @@ test("the letter table and the grinder under it give the same root, and 11, 22 a
   expect(wrong).toEqual([]);
   await expect(page.locator("#gem tr").filter({ hasText: "Lucifer" }).locator(".r").first()).toHaveText("11");
 });
+
+test("opening the same part of the giving page a second time never clears the address or jumps to the top", async ({ page }) => {
+  await page.goto("/giving/");
+  const src = await page.evaluate(() => [...document.scripts].map((s) => s.textContent).join("\n").match(/function go\(id\)\{.*\}/)[0]);
+  const seen = await page.evaluate(async (code) => {
+    const go = new Function(code + ";return go")(), wait = (n) => new Promise((r) => setTimeout(r, n)), hashes = [];
+    go("opensource"); await wait(300);
+    window.addEventListener("hashchange", () => hashes.push(location.hash));
+    go("opensource"); await wait(300);
+    return { hashes, y: window.scrollY, hash: location.hash };
+  }, src);
+  expect(seen.hashes).toEqual(["#opensource"]);
+  expect(seen.hash).toBe("#opensource");
+  expect(seen.y).toBeGreaterThan(200);
+});
