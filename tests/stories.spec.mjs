@@ -648,3 +648,18 @@ test("the email chart adds up to its own title, on the front page and the dashbo
   await page.goto("/email/");
   await expect(page.getByRole("listitem").filter({ hasText: "emails counted, Tuesday" })).toContainText(total.toLocaleString("en-US"));
 });
+
+test("the letter table and the grinder under it give the same root, and 11, 22 and 33 stay whole", async ({ page }) => {
+  await page.goto("/email/#gematria");
+  await page.waitForSelector("#g-in", { state: "attached" });
+  const wrong = await page.evaluate(() => {
+    const box = document.getElementById("g-in"), out = document.getElementById("g-out");
+    return [...document.querySelectorAll("#gem tr")].filter((r) => r.querySelector(".w")).map((r) => {
+      box.value = r.querySelector(".w").textContent; box.dispatchEvent(new Event("input"));
+      const m = out.textContent.match(/Grind (\d+) \(root (\d+)\)/);
+      return [r.querySelector(".w").textContent, r.querySelector(".v").textContent, r.querySelector(".r").textContent, m && m[1], m && m[2]];
+    }).filter(([, v, r, gv, gr]) => v !== gv || r !== gr);
+  });
+  expect(wrong).toEqual([]);
+  await expect(page.locator("#gem tr").filter({ hasText: "Lucifer" }).locator(".r").first()).toHaveText("11");
+});
