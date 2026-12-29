@@ -166,6 +166,13 @@ function checkNumbers() {
   }
   const sunAt = giving.indexOf('"sun":') + 6;
   const sun = giving.slice(sunAt, giving.indexOf("</script>", sunAt)).match(/"n": ?\d+/g).length;
+  // Everybody is in the wheel once, and its parts add to the number of names the page gives.
+  const pieces = giving.slice(sunAt, giving.indexOf("</script>", sunAt));
+  const inWheel = [...pieces.slice(0, pieces.lastIndexOf('"n":')).matchAll(/"name":"([^"]+)","value"/g)].map((m) => m[1]).filter((name) => !/^\d+ more$/.test(name));
+  for (const name of new Set(inWheel.filter((name, i) => inWheel.indexOf(name) !== i))) fail("giving/index.html", `${name} is in the wheel twice`);
+  const heads = [...pieces.matchAll(/"n": ?(\d+)/g)].reduce((n, m) => n + Number(m[1]), 0);
+  const names = Number(giving.match(/<b>(\d+)<\/b><span>people and causes on the list/)[1]);
+  if (heads !== names) fail("giving/index.html", `the wheel holds ${heads} names, the page says ${names}`);
   const listAt = giving.indexOf('id="c-sun"');
   const listed = giving.slice(listAt, giving.indexOf("</details>", listAt)).split("<li>").length - 1;
   if (sun !== listed) fail("giving/index.html", `the support wheel has ${sun} slices, the list under it has ${listed}`);
