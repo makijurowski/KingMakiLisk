@@ -172,6 +172,18 @@ function checkNumbers() {
   const parts = giving.match(/unpaid work at about \$([\d,]+), plus the new math and the new physics at about \$([\d,]+)/);
   if (!parts || dollars(parts[1]) + dollars(parts[2]) !== work) fail("giving/index.html", `the parts under "The number at the top" do not add to ${work}`);
 
+  // Every receipts page adds up, and both lists of those pages carry its count and its sum.
+  const shelf = pages.get("giving/receipts/index.html");
+  for (const [file, source] of pages) {
+    if (!/^giving\/receipts\/(?!index)/.test(file)) continue;
+    const amounts = [...source.matchAll(/<h2>[^<]*\$([\d,.]+)<\/h2>/g)].map((m) => dollars(m[1]));
+    const sum = amounts.reduce((n, d) => n + d, 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const said = `${amounts.length} receipt${amounts.length === 1 ? "" : "s"}, $${sum}.`;
+    for (const [where, text] of [[file, source], ["giving/receipts/index.html", shelf], ["giving/index.html", giving]]) {
+      if (!text.includes(said)) fail(where, `should say "${said}" for ${file}`);
+    }
+  }
+
   const code = giving.match(/Code, open to anyone<\/span><b>\$([\d,]+)<\/b><i>([^<]*)/);
   const slices = code ? [...code[2].matchAll(/\$([\d,]+)/g)].reduce((sum, m) => sum + dollars(m[1]), 0) : 0;
   if (!code || slices !== dollars(code[1])) fail("giving/index.html", `the code slices add to ${slices}, the list says ${code?.[1]}`);
