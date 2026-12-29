@@ -170,7 +170,7 @@ test("the person who is not safe at home: the help tools come first", async ({ p
   expect(firstThree.join(", ")).toMatch(/TransTrackr/);
 });
 
-for (const [path, ids] of [["/giving/", ["c-all", "c-wheel"]], ["/email/", ["drawn"]]]) {
+for (const [path, ids] of [["/giving/", ["c-wheel", "c-sun"]], ["/email/", ["drawn"]]]) {
   test(`the charts on ${path} draw`, async ({ page }) => {
     await page.goto(path);
     for (const id of ids) {
@@ -426,4 +426,17 @@ test("active battles: the drop-down opens, and every thread it links to is reall
     if (answer) expect(answer.status(), href).toBe(200);
     if (href.includes("#")) await expect(page.locator(href.slice(href.indexOf("#"))), href).toBeVisible();
   }
+});
+
+test("the giving page tells each thing once: one research section, one chart of everything, one money breakdown", async ({ page }) => {
+  await page.goto("/giving/");
+  await expect(page.locator('main a[href*="PMC2851803"], body a[href*="PMC2851803"]')).toHaveCount(1);
+  await expect(page.locator("#ripples #research")).toHaveCount(1);
+  await expect(page.locator("#c-all")).toHaveCount(0);
+  await expect(page.locator("#money #moneyspread")).toHaveCount(1);
+  const text = await page.locator("#moneyspread + ul .bv").allTextContents();
+  const total = text.reduce((sum, t) => sum + Number(t.replace(/[$,]/g, "")), 0);
+  expect(Math.abs(total - 397561)).toBeLessThanOrEqual(4);
+  const links = await page.locator('a[href^="#"]').evaluateAll((all) => all.map((a) => a.getAttribute("href").slice(1)).filter((id) => id && !document.getElementById(id)));
+  expect(links).toEqual([]);
 });
