@@ -499,7 +499,7 @@ test("the giving page tells each thing once: one research section, one chart of 
 
 test("the giving page runs total, categories, impact, proof", async ({ page }) => {
   await page.goto("/giving/");
-  const order = ["trophies", "spread", "opensource", "unpaid", "parents", "legal", "worth", "years", "cost", "money", "moneyyears", "creators", "palestine", "did", "ripples", "research", "share", "jesus", "how", "math-notes"];
+  const order = ["trophies", "spread", "opensource", "unpaid", "parents", "legal", "worth", "years", "cost", "money", "moneyyears", "creators", "palestine", "did", "ripples", "research", "share", "jesus", "math-notes", "how"];
   const tops = await page.evaluate((ids) => ids.map((id) => [...document.querySelectorAll("*")].indexOf(document.getElementById(id))), order);
   expect(tops).toEqual([...tops].sort((a, b) => a - b));
   expect(tops[0]).toBeGreaterThan(0);
