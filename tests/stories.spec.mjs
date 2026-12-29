@@ -568,11 +568,14 @@ test("the playlist has its own section, and its script reads narrator, Maki and 
   const parts = await page.locator(".script h4 b").allTextContents();
   expect(new Set(parts)).toEqual(new Set(["Narrator", "Maki", "Frank", "Maki and Frank"]));
   expect(await page.locator(".script .mean").count()).toBe(parts.length);
+  const tops = await page.locator(".script ul.turn > li").evaluateAll((all) => all.map((li) => Math.round(li.getBoundingClientRect().top)));
+  expect(tops.length).toBe(48);
+  expect(new Set(tops).size, "one title to a line").toBe(tops.length);
 });
 
 test("each repository is listed once, and a lapsed address never gets a live link", async ({ page }) => {
   await page.goto("/");
-  const repos = await page.locator("#built ~ * a[href^='https://github.com/']").evaluateAll((all) => all.filter((a) => a.closest(".repo")).map((a) => a.href));
+  const repos = await page.locator("a[href^='https://github.com/']").evaluateAll((all) => all.map((a) => a.href.toLowerCase().replace(/\/$/, "")));
   expect(repos.length).toBeGreaterThan(18);
   expect(new Set(repos).size).toBe(repos.length);
   for (const path of ["/", "/frank/"]) {
@@ -590,4 +593,58 @@ test("the ten layers multiply to the odds printed on the front page and the emai
   expect(await page.locator("#one-of-one").textContent()).toContain(`P = ${odds}`);
   await page.goto("/email/");
   await expect(page.locator("#authority")).toContainText(odds);
+});
+
+test("every website card has its picture, and the sleeping addresses come last", async ({ page }) => {
+  for (const [path, card] of [["/", ".site"], ["/frank/", '.doors a[href*="?device=frank"]']]) {
+    await page.goto(path);
+    const cards = page.locator(card);
+    expect(await cards.count(), path).toBeGreaterThan(4);
+    for (const one of await cards.all()) {
+      const img = one.locator("img");
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth), path).toBeGreaterThan(600);
+    }
+    const pills = await page.locator(".pills:has(.resting) a").evaluateAll((all) => all.map((a) => a.classList.contains("resting")));
+    expect(pills.slice(-2)).toEqual([true, true]);
+    expect(pills.indexOf(true)).toBe(pills.length - 2);
+  }
+  await page.goto("/");
+  await expect(page.locator('#frank ~ .grid .site a[href="https://fl-server-site.vercel.app"]')).toHaveCount(1);
+  await page.locator(".pills a.resting").first().click();
+  await expect(page.locator("#fn41")).toBeInViewport();
+});
+
+test("every number box and every followers row goes somewhere", async ({ page }) => {
+  await page.goto("/");
+  const boxes = await page.locator(".stats > div").evaluateAll((all) => all.map((d) => d.querySelector("a.go")?.getAttribute("href") || ""));
+  const rows = await page.locator("#followers .chart li").evaluateAll((all) => all.map((li) => li.querySelector("a.row")?.getAttribute("href") || ""));
+  expect(boxes).not.toContain("");
+  expect(boxes).toContain("https://www.reddit.com/user/Qthulu");
+  expect(rows).toEqual(["https://www.tiktok.com/@makijane0", "#instagram", "https://www.facebook.com/makijurowski", "https://www.linkedin.com/in/makijurowski", "https://www.youtube.com/@MakiLisk77"]);
+  for (const href of [...boxes, ...rows].filter((h) => h.startsWith("#"))) await expect(page.locator(href), href).toHaveCount(1);
+  const box = page.locator(".stats > div").filter({ hasText: "followers across" });
+  await box.click({ position: { x: 20, y: 20 } });
+  await expect(page).toHaveURL(/#followers$/);
+});
+
+test("the reach text is short, the music and the stories each have a box, and the menu is the last thing on the page", async ({ page }) => {
+  await page.goto("/");
+  const words = await page.locator("#reach-text").evaluate((p) => { const c = p.cloneNode(true); c.querySelectorAll("sup").forEach((s) => s.remove()); return c.textContent.trim(); });
+  expect(words.split(/[.!?](?:\s|$)/).filter(Boolean).length).toBeLessThanOrEqual(3);
+  for (const [box, title] of [[".kingbox", "#music"], [".scroll .paper", "#writing"], [".rbx", "h2, h3"]]) {
+    await expect(page.locator(box).locator(title).first()).toBeVisible();
+    expect(await page.locator(box).evaluate((e) => getComputedStyle(e).backgroundImage), box).not.toBe("none");
+  }
+  await expect(page.locator("footer > *:last-child")).toHaveClass("hall end");
+});
+
+test("the email chart adds up to its own title, on the front page and the dashboard", async ({ page }) => {
+  await page.goto("/");
+  const fig = page.locator('figure[data-chart="sankey"]');
+  const total = Number((await fig.getAttribute("data-root")).replace(/\D/g, ""));
+  const parts = await fig.locator(".chart li").evaluateAll((all) => all.reduce((n, li) => n + Number(li.dataset.v), 0));
+  expect(parts).toBe(total);
+  await page.goto("/email/");
+  await expect(page.getByRole("listitem").filter({ hasText: "emails counted, Tuesday" })).toContainText(total.toLocaleString("en-US"));
 });

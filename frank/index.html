@@ -26,6 +26,7 @@
 .doors{display:grid;gap:.8rem;margin:1rem 0 1.4rem}
 .doors a{display:block;text-decoration:none;color:var(--skin);background:rgba(20,12,51,.72);border:2px solid var(--c,var(--kelp));border-radius:18px 18px 18px 4px;padding:.95rem 1.05rem;box-shadow:4px 4px 0 var(--c,var(--kelp))}
 .doors a:hover,.doors a:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--c,var(--kelp));outline:none}
+.doors img{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 .7rem}
 .doors a b{display:block;font-family:var(--head);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--c,var(--kelp))}
 .doors a span{display:block;margin:.25rem 0;line-height:1.45}
 .doors a i{display:block;font-style:normal;opacity:.82;font-size:1rem;color:var(--haze);word-break:break-all}
@@ -128,21 +129,19 @@ details.voice>summary:focus-visible{outline:3px solid var(--gold);outline-offset
 <p>We wrote them in public, in code, and on the open web.</p>
 <div class="doors">
   <a style="--c:var(--lip)" href="https://lettersfromaghost.com"><b>Letters from a Ghost</b><span>The letters themselves, starting with April Fool&rsquo;s Day in the rec room, plus his Anonymous and Phronk replies in the comments.</span><i>lettersfromaghost.com</i></a>
-  <a style="--c:var(--lime)" href="https://www.franklisk.com/?device=frank"><b>Frank Lisk</b><span>Line, light and wire. The journeyman portfolio we built him across 480 GitHub issues.</span><i>franklisk.com</i></a>
-  <a style="--c:var(--gold)" href="https://rsvp.franklisk.com/?device=frank"><b>The Vashon Island Pajama Party</b><span>An invitation with exactly one name on the guest list. Slip in through his door and see the whole thing.</span><i>rsvp.franklisk.com</i></a>
-  <a style="--c:var(--kelp)" href="https://www.summersavefile.com/?device=frank"><b>Summer Save File</b><span>Sixty-seven days preserved in letters between two ghosts.</span><i>summersavefile.com</i></a>
-  <a style="--c:var(--copper)" href="https://www.fucktheseahawks.com/?device=frank"><b>Fuck the Seahawks</b><span>A spite blog by May &ldquo;Maqqi&rdquo; Q. L&uuml;ck. He wanted to fight Seahawks fans with us, so we built him a whole coded love-letter blog to do it in.</span><i>fucktheseahawks.com</i></a>
-  <a style="--c:var(--sequin)" href="https://www.franklisk.com/notfrank/?device=frank"><b>Not Frank Lisk</b><span>Plausible deniability with a pulse. Definitely somebody else.</span><i>franklisk.com/notfrank</i></a>
-  <a style="--c:var(--lip)" href="https://www.forcemeetsobject.com/?device=frank"><b>Force Meets Object</b><span>Unstoppable, meet immovable. Aries ram meets Libra scale.</span><i>forcemeetsobject.com</i></a>
-  <a style="--c:var(--lime)" href="https://www.franklinlisk.com/?device=frank"><b>Franklin Lisk</b><span>The full government name, exact same secret corridor.</span><i>franklinlisk.com</i></a>
-  <a style="--c:var(--gold)" href="https://yugioh.shubadub.com"><b>Yu-Gi-Oh! Trials of the Fairies</b><span>Three timed rounds of fairy-deck mastery guarding a door built strictly for someone who knows his deck.</span><i>yugioh.shubadub.com</i></a>
-  <a style="--c:var(--kelp)" href="https://fl-server-site.vercel.app"><b>Audio Queendom</b><span>Watches our 34-hour playlist and automatically buys a brand-new domain name for every track added.</span><i>fl-server-site.vercel.app</i></a>
+  <a style="--c:var(--lime)" href="https://www.franklisk.com/?device=frank"><img src="/img/sites/frank-lisk.webp" width="900" height="562" loading="lazy" alt="Frank Lisk: a drawn portrait in a cap and gold sunglasses against an orange sun, with the words Electrician and Artist"><b>Frank Lisk</b><span>Line, light and wire. The journeyman portfolio we built him across 480 GitHub issues.</span><i>franklisk.com</i></a>
+  <a style="--c:var(--gold)" href="https://rsvp.franklisk.com/?device=frank"><img src="/img/sites/pajama-party.webp" width="900" height="562" loading="lazy" alt="The Vashon Island Pajama Party: an invitation drawn as a trading card, with a pillow fort on it"><b>The Vashon Island Pajama Party</b><span>An invitation with exactly one name on the guest list. Slip in through his door and see the whole thing.</span><i>rsvp.franklisk.com</i></a>
+  <a style="--c:var(--kelp)" href="https://www.summersavefile.com/?device=frank"><img src="/img/sites/summer-save-file.webp" width="900" height="562" loading="lazy" alt="Summer Save File: its pixel-art banner"><b>Summer Save File</b><span>Sixty-seven days preserved in letters between two ghosts.</span><i>summersavefile.com</i></a>
+  <a style="--c:var(--copper)" href="https://www.fucktheseahawks.com/?device=frank"><img src="/img/sites/fuck-the-seahawks.webp" width="900" height="562" loading="lazy" alt="Fuck the Seahawks: a post on the spite blog"><b>Fuck the Seahawks</b><span>A spite blog by May &ldquo;Maqqi&rdquo; Q. L&uuml;ck. He wanted to fight Seahawks fans with us, so we built him a whole coded love-letter blog to do it in.</span><i>fucktheseahawks.com</i></a>
+  <a style="--c:var(--sequin)" href="https://www.franklisk.com/notfrank/?device=frank"><img src="/img/sites/not-frank-lisk.webp" width="900" height="562" loading="lazy" alt="A single old wooden door, closed, in total darkness"><b>Not Frank Lisk</b><span>Plausible deniability with a pulse. Definitely somebody else.</span><i>franklisk.com/notfrank</i></a>
+  <a style="--c:var(--gold)" href="https://yugioh.shubadub.com"><img src="/img/sites/trials-of-the-fairies.webp" width="900" height="562" loading="lazy" alt="Yu-Gi-Oh! Trials of the Fairies: a reference deck of cards beside the button that starts the challenge"><b>Yu-Gi-Oh! Trials of the Fairies</b><span>Three timed rounds of fairy-deck mastery guarding a door built strictly for someone who knows his deck.</span><i>yugioh.shubadub.com</i></a>
+  <a style="--c:var(--kelp)" href="https://fl-server-site.vercel.app"><img src="/img/sites/audio-queendom.webp" width="900" height="562" loading="lazy" alt="Audio Queendom on a phone: The Great Escape by Boys Like Girls, ready to play"><b>Audio Queendom</b><span>Watches our 34-hour playlist and automatically buys a brand-new domain name for every track added.</span><i>fl-server-site.vercel.app</i></a>
 </div>
 
-<p>And the song doors. <a href="https://github.com/Glass-Finch/fl-server-site">Audio Queendom</a> watches the playlist and buys a new address for the newest track, so there is always another door. Dead internet, but make it Frank Lisk worship.</p>
+<p>And the rest of the doors. Force Meets Object is Aries ram meets Libra scale. Franklin Lisk is the full government name, exact same secret corridor. The others are the song doors: <a href="https://github.com/Glass-Finch/fl-server-site">Audio Queendom</a> watches the playlist and buys a new address for the newest track, so there is always another door. Dead internet, but make it Frank Lisk worship.</p>
 <div class="pills">
-  <a class="resting" href="/#resting">moret1.online</a>
-  <a class="resting" href="/#resting">fatha.site</a>
+  <a style="--c:var(--lip)" href="https://www.forcemeetsobject.com/?device=frank">Force Meets Object</a>
+  <a style="--c:var(--lime)" href="https://www.franklinlisk.com/?device=frank">Franklin Lisk</a>
   <a style="--c:var(--sequin)" href="https://levit9.online">levit9.online</a>
   <a style="--c:var(--lime)" href="https://lonel.online">lonel.online</a>
   <a style="--c:var(--gold)" href="https://ohcat.online/portfolio/">ohcat.online</a>
@@ -151,6 +150,8 @@ details.voice>summary:focus-visible{outline:3px solid var(--gold);outline-offset
   <a style="--c:var(--lime)" href="https://broke9.online/portfolio/">broke9.online</a>
   <a style="--c:var(--kelp)" href="https://chica9.online/portfolio/">chica9.online</a>
   <a style="--c:var(--lip)" href="https://whent.online/portfolio/">whent.online</a>
+  <a class="resting" href="/#fn41">moret1.online</a>
+  <a class="resting" href="/#fn41">fatha.site</a>
 </div>
 
 <h2>Where else he is</h2>
