@@ -21,6 +21,31 @@
 
 Every other website on the internet wants your email, your location, and a small blood sample before it tells you who it belongs to. This one is a handful of plain HTML files. The front door loads, says who King Maki Lisk is and what we are running on, points you at the things we build, and then gets out of your way. If that sounds boring, good. Boring is the feature. Boring is what you get when nobody is trying to harvest you on the way in.
 
+## The sites it opens onto
+
+<table>
+  <tr>
+    <td align="center"><a href="https://starwoven.app"><img src="img/sites/starwoven.webp" alt="Starwoven" width="260"><br>Starwoven</a></td>
+    <td align="center"><a href="https://deception-pass.vercel.app"><img src="img/sites/deception-pass.webp" alt="Deception Pass" width="260"><br>Deception Pass</a></td>
+    <td align="center"><a href="https://transtrackr.vercel.app"><img src="img/sites/transtrackr.webp" alt="TransTrackr" width="260"><br>TransTrackr</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://transcribe-me-site.vercel.app"><img src="img/sites/transcribe-me.webp" alt="TranscribeMe" width="260"><br>TranscribeMe</a></td>
+    <td align="center"><a href="https://watpi.com"><img src="img/sites/watpi.webp" alt="WatPi" width="260"><br>WatPi</a></td>
+    <td align="center"><a href="https://yugioh.shubadub.com"><img src="img/sites/trials-of-the-fairies.webp" alt="Trials of the Fairies" width="260"><br>Trials of the Fairies</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://realitybends.vercel.app"><img src="img/sites/reality-bends.webp" alt="Reality Bends" width="260"><br>Reality Bends</a></td>
+    <td align="center"><a href="https://fl-server-site.vercel.app"><img src="img/sites/audio-queendom.webp" alt="Audio Queendom" width="260"><br>Audio Queendom</a></td>
+    <td align="center"><a href="https://www.franklisk.com/?device=frank"><img src="img/sites/frank-lisk.webp" alt="Frank Lisk" width="260"><br>Frank Lisk</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://www.fucktheseahawks.com/?device=frank"><img src="img/sites/fuck-the-seahawks.webp" alt="Fuck the Seahawks" width="260"><br>Fuck the Seahawks</a></td>
+    <td align="center"><a href="https://www.summersavefile.com/?device=frank"><img src="img/sites/summer-save-file.webp" alt="Summer Save File" width="260"><br>Summer Save File</a></td>
+    <td align="center"><a href="https://rsvp.franklisk.com/?device=frank"><img src="img/sites/pajama-party.webp" alt="The Vashon Island Pajama Party" width="260"><br>The Vashon Island Pajama Party</a></td>
+  </tr>
+</table>
+
 ## Who this is for
 
 - **A stranger who just met us online** and wants the whole person in one minute, in our own words, not a bio someone sanded down for us.
