@@ -559,7 +559,7 @@ test("Hotel Deadland: one player on the front page, every episode on its own pag
   expect(new Set(videos).size).toBe(videos.length);
   expect(videos.length).toBeGreaterThanOrEqual(15);
   for (const src of videos) expect(src).toMatch(/^https:\/\/www\.tiktok\.com\/player\/v1\/\d{19}/);
-  expect(await page.locator(".room .tt").count()).toBe(15);
+  expect(await page.locator(".room .tt").count()).toBe(16);
 });
 
 test("the music section opens with everything: our YouTube button, then the video, then the three", async ({ page }) => {
