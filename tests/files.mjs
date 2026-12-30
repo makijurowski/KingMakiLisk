@@ -246,7 +246,7 @@ function checkNumbers() {
     if (found !== gifts) fail("giving/index.html", `the gift grid says ${gifts} for ${year}-${month + 1}, the ledger has ${found}`);
   }
 
-  const code = giving.match(/Code, open to anyone<\/span><b>\$([\d,]+)<\/b><i>([^<]*)/);
+  const code = giving.replace(/<a class="co"[^>]*>([^<]*)<\/a>/g, "$1").match(/Code, open to anyone<\/span><b>\$([\d,]+)<\/b><i>([^<]*)/);
   const slices = code ? [...code[2].matchAll(/\$([\d,]+)/g)].reduce((sum, m) => sum + dollars(m[1]), 0) : 0;
   if (!code || slices !== dollars(code[1])) fail("giving/index.html", `the code slices add to ${slices}, the list says ${code?.[1]}`);
 

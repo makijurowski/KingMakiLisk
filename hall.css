@@ -12,3 +12,6 @@ nav.hall a:nth-child(8){--hc:#b6f24a}nav.hall a:nth-child(9){--hc:#5fe3d6}
 /* The front page keeps its crown on top, so the same bar sits at the very bottom, edge to edge. */
 html:has(nav.hall.end){scroll-padding-top:0}
 nav.hall.end{position:static;width:100vw;margin:1.4rem calc(50% - 50vw) 0;border:0;border-top:1px solid rgba(207,195,245,.22);text-shadow:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* a company named in a sentence links to the company, in the color of the sentence */
+a.co{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
