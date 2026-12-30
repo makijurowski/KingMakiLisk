@@ -8,7 +8,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE = "https://maki-lisk.vercel.app";
 const SKIP = new Set(["node_modules", ".git", ".github", ".vercel", "tests", "test-results", "playwright-report"]);
 // Letters and stories copied exactly as they were written keep the punctuation they had.
-const VERBATIM = [/^receipts\/sources\//, /^stories\/the-way-things-are\.html$/, /^stories\/unrequited\.html$/];
+const VERBATIM = [/^receipts\/sources\//, /^stories\/the-way-things-are\.html$/, /^stories\/unrequited\.html$/, /^dick-ai\/wrong-list\.html$/];
 const VOID = new Set("area base br col embed hr img input link meta source track wbr path circle rect line use stop polyline polygon ellipse".split(" "));
 // HTML lets these close by themselves, so a missing end tag is not a mistake.
 const OPTIONAL = new Set("p li dt dd td th tr tbody thead tfoot option colgroup html head body".split(" "));
@@ -274,6 +274,23 @@ function checkNumbers() {
   const emails = home.match(/([\d,]+) counted emails/)?.[1];
   if (!emails) fail("index.html", "no longer states the counted emails, so this check needs a new sentence to read");
   else if (!email.includes(emails)) fail("email/index.html", `does not carry the home page's email count, ${emails}`);
+}
+
+{
+  // The Wrong List: the entries on the page, the ones held back and the daily chart all have to add up.
+  const file = "dick-ai/wrong-list.html";
+  const wrong = pages.get(file) || "";
+  const shown = (wrong.split('<div id="list">')[1]?.match(/<blockquote>/g) || []).length;
+  const said = Number(wrong.match(/(\d+) entries are here/)?.[1]);
+  const held = Number(wrong.match(/The other (\d+) count/)?.[1]);
+  const total = Number(wrong.match(/(\d+) in all/)?.[1]);
+  const early = Number(wrong.match(/(\d+) of them come from before/)?.[1]);
+  const daily = [...wrong.matchAll(/<title>\w+ \d+: (\d+) entries<\/title>/g)].reduce((n, m) => n + Number(m[1]), 0);
+  if (!shown || shown !== said) fail(file, `shows ${shown} entries and says ${said}`);
+  const bill = [...(wrong.match(/<ol class="bill">.*?<\/ol>/s)?.[0] || "").matchAll(/<b>\$([\d,]+)<\/b>/g)].map((m) => Number(m[1].replaceAll(",", "")));
+  if (bill.length !== 3 || bill[0] + bill[1] !== bill[2] || bill[1] !== total * 35000) fail(file, `the invoice does not add up: ${bill.join(", ")}`);
+  if (said + held !== total) fail(file, `${said} shown and ${held} held back do not make ${total}`);
+  if (daily + early !== total) fail(file, `the daily chart adds to ${daily}, plus ${early} is not ${total}`);
 }
 
 function checkSitemap() {
