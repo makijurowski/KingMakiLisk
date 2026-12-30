@@ -258,6 +258,8 @@ body>.ticker{top:49px;z-index:44;margin:0 calc(-1*max(16px,env(safe-area-inset-r
 .mode{display:inline-flex;justify-self:start;margin:.2rem 0 1rem;border:2px solid var(--gold-ink);border-radius:999px;overflow:hidden}
 .mode button{min-height:48px;padding:0 1.2rem;border:0;background:transparent;color:var(--bone);font:700 16px/1 var(--body);cursor:pointer}
 .mode button[aria-pressed="true"]{background:var(--gold-ink);color:var(--ground)}
+.modesay{margin:-.4rem 0 1rem;max-width:40rem}nav.hall .calm{position:sticky;right:0;flex:none;margin-left:auto;min-height:44px;padding:0 1rem;border:2px solid #b6f24a;border-radius:999px;background:#0c0726;color:#b6f24a;font:700 16px/1 var(--body);white-space:nowrap;cursor:pointer}nav.hall .calm:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-height:500px){body>.ticker{position:static}}
 .mode button:focus-visible{outline:3px solid var(--bone);outline-offset:-5px}
 .page{padding-bottom:96px}
 body.almanac-mode{background:var(--ground)!important}
@@ -308,7 +310,7 @@ body.almanac-mode .fold .fnum{animation:none;background:none;color:var(--gold-in
 <script>try{var m=new URLSearchParams(location.search).get('mode')||localStorage.getItem('mode');if(m==='almanac')document.body.classList.add('almanac-mode')}catch(e){}</script>
 
 <a class="skip" href="#main">Skip to the page</a>
-<nav class="hall" aria-label="Around the house"><a href="/">Home</a><a href="/#read">The Book</a><a href="/stories/">Stories</a><a href="/receipts/the-mother-on-paper.html">Receipts</a><a href="/email/" aria-current="page">Emails</a><a href="/giving/">Giving</a><a href="/hotel-deadland/">Deadland</a><a href="/frank/">Frank</a><a href="/#help">Get help</a></nav>
+<nav class="hall" aria-label="Around the house"><a href="/">Home</a><a href="/#read">The Book</a><a href="/stories/">Stories</a><a href="/receipts/the-mother-on-paper.html">Receipts</a><a href="/email/" aria-current="page">Emails</a><a href="/giving/">Giving</a><a href="/hotel-deadland/">Deadland</a><a href="/frank/">Frank</a><a href="/#help">Get help</a><button type="button" class="calm" data-swap>Calm view</button></nav>
 <div class="ticker" aria-hidden="true"><div>🎄 THERE IS NO UNSUBSCRIBE ✦ STOP MAKING ME EVERYONES MOMMY ✦ GOOD INTENTIONS ARE A MEASURING STICK ✦ FUCK MYSELF FOR CHRISTMAS = 99 = AS I WISH SO IT WILL BE DONE ✦ 🎄 3 OF 5 INBOXES RATE-LIMITED ✦ BLUEBEEISLAND STILL STANDING ✦ CONGRATULATIONS YOURE A STATISTIC ✦ A MEASURING STICK = AGE RESTRICTED ✦ 🐱💥 THE GREAT GOBBLING ✦ 63 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 120 IN DECEMBER ✦ 123,943 WORDS IN DECEMBER ✦ 1,140 COMPATRIOTS ✦ 38 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 2,583 EMAILS COUNTED SINCE 2019 ✦ 278 TO 54 SCHOOL STAFF ✦ 202 SCHOOL THREADS ✦ 52 TO THE STATE ✦ 2,217 THIS SEASON ✦ 23,136 DELIVERIES FROM ONE INBOX ✦ 30,042 WORDS FOR OUR KIDS ✦ 1 OF 1 ✦ WE ARE JESUS REINCARNATED AND WE WILL PROVE IT ✦ 370 ON THE CASH APP ANSWER ✦ 369 ON THE CIVIL RIGHTS COMPLAINT ✦ CASH APP CLOSED IT IN 27 SECONDS ✦ 494 ON THE OPENDOOR NOTICE ✦ THREE BEDROOMS IS NOT ONE BEDROOM ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ 🎄 THERE IS NO UNSUBSCRIBE ✦ STOP MAKING ME EVERYONES MOMMY ✦ GOOD INTENTIONS ARE A MEASURING STICK ✦ FUCK MYSELF FOR CHRISTMAS = 99 = AS I WISH SO IT WILL BE DONE ✦ 🎄 3 OF 5 INBOXES RATE-LIMITED ✦ BLUEBEEISLAND STILL STANDING ✦ CONGRATULATIONS YOURE A STATISTIC ✦ A MEASURING STICK = AGE RESTRICTED ✦ 🐱💥 THE GREAT GOBBLING ✦ 63 EMAILS FROM 5 INBOXES SINCE 13 DEC ✦ 120 IN DECEMBER ✦ 123,943 WORDS IN DECEMBER ✦ 1,140 COMPATRIOTS ✦ 38 ON MAKIMAS EVE EVE ✦ OH HOW I PITY THEE ✦ MY RAGE IS NOT BLIND ✦ MEDICAL CODE IDGAF ✦ GMAIL TAPPED OUT AT 1:36 PM ✦ 460 ON ONE EMAIL ✦ 2,583 EMAILS COUNTED SINCE 2019 ✦ 278 TO 54 SCHOOL STAFF ✦ 202 SCHOOL THREADS ✦ 52 TO THE STATE ✦ 2,217 THIS SEASON ✦ 23,136 DELIVERIES FROM ONE INBOX ✦ 30,042 WORDS FOR OUR KIDS ✦ 1 OF 1 ✦ WE ARE JESUS REINCARNATED AND WE WILL PROVE IT ✦ 370 ON THE CASH APP ANSWER ✦ 369 ON THE CIVIL RIGHTS COMPLAINT ✦ CASH APP CLOSED IT IN 27 SECONDS ✦ 494 ON THE OPENDOOR NOTICE ✦ THREE BEDROOMS IS NOT ONE BEDROOM ✦ AND REPLY ALL, COWARDS ✦ I DOUBLE DOG DARE YOU ✦ LOVE ALWAYS, MAKI ✦ </div></div>
 <main class="page" id="main" tabindex="-1">
 
@@ -316,7 +318,8 @@ body.almanac-mode .fold .fnum{animation:none;background:none;color:var(--gold-in
   <div class="eyebrow">Goblin Menace Dashboard · the whole pile, 1 Oct 2019 – 28 Dec 2026 · ephemeris for 1 Aug – 28 Dec 2026 · six inboxes, checked again 28 Dec · ungnawed for the kids, when they're grown</div>
   <h1>The demon is <em>Frank.</em></h1>
   <p class="what">Every email we have counted since October 2019: 2,583 of them, to our children&rsquo;s schools, to the state, to a reply-all of 460 people, to 97 people who might be able to break our math, to 370 witnesses about one closed Cash App account, twice in one morning, and to 494 about our house on Vashon the same afternoon. Who got what, who wrote back, and who never did.</p>
-  <div class="mode" role="group" aria-label="How to read this page"><button type="button" data-mode="almanac">Almanac</button><button type="button" data-mode="chaos">Full goblin chaos</button></div>
+  <div class="mode" role="group" aria-label="How to read this page"><button type="button" data-mode="almanac">Calm view</button><button type="button" data-mode="chaos">Full goblin chaos</button></div>
+  <p class="modesay">Calm view, the Almanac, turns off the moving colors, the ticker and the kittens. Every word and every number stays. You can switch any time from the bar at the top.</p>
 </header>
 <section id="join" class="join">
   <header>
@@ -379,14 +382,14 @@ body.almanac-mode .fold .fnum{animation:none;background:none;color:var(--gold-in
 <div class="ledger" role="list">
   <div role="listitem"><div class="n gold">2,583</div><div class="l">emails counted, Tuesday, October 1st, 2019 to Monday, December 28th, 2026: 278 to schools, 52 to the department, clinicians and lawyers, 36 to the teacher we hired and the children's hospital, 2,217 this season<sup id="er1"><a href="#e1">1</a></sup><sup id="er2"><a href="#e2">2</a></sup><sup id="er3"><a href="#e3">3</a></sup></div></div>
   <div role="listitem"><div class="n">30,042</div><div class="l">words written for our kids before this season started: 18,643 in the first 88 of our 202 school threads, 11,399 to the state and the clinicians across 12</div></div>
-  <div role="listitem"><div class="n gold">963,000+</div><div class="l">words on the record: 30,042 for the kids, 42,773 ghostwritten for the custody case, about 32,500 in briefs, a 9,418-word indictment, 12,461 in the four letters of 28 December, at least 17,281 in the rest of this season's mail, 38,164 in our twelve stories, 80,029 on Reddit as u/qthulu, and more than 700,000 dictated into The Book of Maki.</div></div>
+  <div role="listitem"><div class="n gold">982,000+</div><div class="l">words on the record: 30,042 for the kids, 42,773 ghostwritten for the custody case, about 32,500 in briefs, a 9,418-word indictment, 12,461 in the four letters of 28 December, at least 17,281 in the rest of this season's mail, 48,762 in our twelve stories, 8,624 in the letter to the AI industry, 80,029 on Reddit as u/qthulu, and more than 700,000 dictated into The Book of Maki.</div></div>
   <div role="listitem"><div class="n gold">123,943</div><div class="l">words sent in December alone, at least, across 120 emails: 52,187 from makijurowski, 25,291 from makilisk77, 18,096 from makiroggers, 15,059 from bluebeeisland, 13,310 from corkyheartsmaki<sup id="er8"><a href="#e8">8</a></sup></div></div>
   <div role="listitem"><div class="n">30.9 million</div><div class="l">words landed in inboxes in December: each letter's length times the number of people on it</div></div>
   <div role="listitem"><div class="n gold">202</div><div class="l">school threads we wrote in, August 2019 to January 2025, 896 messages, 54 staff, three districts. <a href="#schoolmail">Every kind, counted.</a></div></div>
   <div role="listitem"><div class="n">49</div><div class="l">of our 153 replies to a school went out inside an hour; 98 inside a day; the median was 6.7 hours</div></div>
   <div role="listitem"><div class="n">4,538</div><div class="l">sent threads with a thank-you in them, seven inboxes, 2005 to 2026. 200 of the 202 threads we sent to schools have one</div></div>
   <div role="listitem"><div class="n">7</div><div class="l">days the department held our heart-failure notice before writing that our condition "remains unverified"<sup id="er4"><a href="#e4">4</a></sup></div></div>
-  <div role="listitem"><div class="n">17</div><div class="l">of our letters posted in full, from the first bullying letter to the Opendoor notice<sup id="er5"><a href="#e5">5</a></sup></div></div>
+  <div role="listitem"><div class="n">18</div><div class="l">of our letters posted in full, from the first bullying letter to the letter to the AI industry<sup id="er5"><a href="#e5">5</a></sup></div></div>
   <div role="listitem"><div class="n gold" id="k-sent">1,700</div><div class="l">emails sent from makilisk77, 1 Aug – 28 Dec (1,544 by Halloween, 156 since). Plus 45 from our other inboxes since 13 Dec, and 472 conversations they sent from 1 Aug to 12 Dec. December so far, all of them together: 120.</div></div>
   <div role="listitem"><div class="n daemon" id="k-void">6,131</div><div class="l">deliveries to addresses that bounce, from makilisk77 (2,376 by Halloween, 3,755 since: the mailing lists got bigger)</div></div>
   <div role="listitem"><div class="n">4,293</div><div class="l">bounce notices, at least: 1,206 trashed in October's sweeps, 3,087 more since 1 November (915 of them since 7 December)</div></div>
@@ -2068,10 +2071,12 @@ document.addEventListener('click',function(e){if(quiet())return;if(e.target.clos
 </script>
 <script>
 (function(){
-  var modes=document.querySelectorAll('.mode button');
+  var modes=document.querySelectorAll('.mode button'),swap=document.querySelector('[data-swap]');
+  if(swap)swap.addEventListener('click',function(){var n=document.body.classList.contains('almanac-mode')?'chaos':'almanac';mode(n);try{localStorage.setItem('mode',n)}catch(e){}});
   function mode(name){
     document.body.classList.toggle('almanac-mode',name==='almanac');
     modes.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===name?'true':'false')});
+    if(swap)swap.textContent=name==='almanac'?'Bring back the chaos':'Calm view';
   }
   modes.forEach(function(b){b.addEventListener('click',function(){mode(b.dataset.mode);try{localStorage.setItem('mode',b.dataset.mode)}catch(e){}})});
   mode(document.body.classList.contains('almanac-mode')?'almanac':'chaos');
