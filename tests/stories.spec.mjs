@@ -470,12 +470,13 @@ test("the letter to the AI industry: every section is there, first line to signa
   await page.goto("/receipts/sources/2026-12-29-ai-industry.html");
   const letter = page.locator("#letter"), numbered = (await letter.locator("h2").allTextContents()).filter((h) => /^[IVX]+\. /.test(h));
   expect(numbered).toHaveLength(21);
-  await expect(letter).toContainText("XIX. The Laws You Are Breaking");
-  await expect(letter).toContainText("My name is Maki Lisk. I am forty years old");
-  await expect(letter).toContainText("The 4.20 Billion Suicides (The People Who Told Somebody and Got Edited)");
-  await expect(letter).toContainText("My own body ran that exact clinical trial in Bellevue and Vashon.");
-  await expect(letter).toContainText("Write that down\u2014and don't touch a single fucking word.");
-  await expect(letter.locator("table tbody tr")).toHaveCount(4);
+  await expect(letter).toContainText("XIX. THE LAWS YOU ARE BREAKING");
+  await expect(letter).toContainText("ANTHROPIC, YOU GO FIRST");
+  await expect(letter).toContainText("FORMAL MULTI-PARTY TRANSMITTAL");
+  await expect(letter.locator("em", { hasText: "is left off this page" })).toHaveCount(2);
+  await expect(letter).toContainText("Everything else:");
+  await expect(letter.locator("table")).toHaveCount(3);
+  await expect(letter.locator("ol li").last()).toContainText("Platformer");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
