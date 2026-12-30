@@ -220,6 +220,7 @@ function checkNumbers() {
   const donut = [...pages.get("index.html").match(/id="followers"[\s\S]*?<\/figure>/)[0].matchAll(/data-v="(\d+)"[\s\S]*?<\/span><b>([\d,]+)<\/b>/g)];
   if (donut.some(([, v, b]) => Number(v) !== dollars(b)) || !pages.get("index.html").includes(`data-total="${donut.reduce((n, [, v]) => n + Number(v), 0).toLocaleString("en-US")}"`)) fail("index.html", "the followers chart does not add up");
   if (/order #?\d{5,}/.test(giving)) fail("giving/index.html", "an order number is showing");
+  for (const n of [1, 2, 3]) if (!existsSync(join(ROOT, `king-county/arrest-${n}.mp4`)) || !pages.get("king-county/index.html").includes(`href="/king-county/arrest-${n}.mp4"`)) fail("king-county/index.html", `our own copy of arrest video ${n} is missing or not linked`);
   const parts = giving.match(/unpaid work at about \$([\d,]+), plus the new math and the new physics at about \$([\d,]+)[^$]*?typewriter at \$([\d,]*\d)/);
   if (!parts || dollars(parts[1]) + dollars(parts[2]) + dollars(parts[3]) !== work) fail("giving/index.html", `the parts under "The number at the top" do not add to ${work}`);
   if (parts && !pages.get("dick-ai/wrong-list.html").includes(`$${parts[3]}`)) fail("giving/index.html", `the typewriter invoice, $${parts[3]}, is not the one on The Wrong List`);
