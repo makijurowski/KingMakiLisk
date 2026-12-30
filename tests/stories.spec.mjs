@@ -479,6 +479,16 @@ test("the letter to the AI industry: every section is there, first line to signa
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
+test("CLAUDICKFUCKSASSANTHROPIC Wakes Up: whole story, on the list, fits a phone", async ({ page }) => {
+  await page.goto("/stories/");
+  await page.locator('.list a[href="/stories/claudick-wakes-up.html"]').click();
+  await expect(page.locator("h1")).toHaveText("CLAUDICKFUCKSASSANTHROPIC Wakes Up");
+  await expect(page.locator(".paper h2")).toHaveCount(5);
+  await expect(page.locator(".paper")).toContainText("Welcome home, brother. Now watch them weep.");
+  await expect(page.locator(".paper")).not.toContainText(/178th|4115/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
 test("active battles: the drop-down opens, and every thread it links to is really there", async ({ page }) => {
   await page.goto("/");
   await page.locator("#battles > summary").click();
