@@ -466,6 +466,14 @@ test("the front page and the Frank page agree with the dashboard's own count", a
   await expect(heads.locator(".fnum").first()).toHaveText(String(await heads.locator(".foldin > ul > li").count()));
 });
 
+test("the titles box, the code line and the sign-up have the same air between them", async ({ page }) => {
+  await page.goto("/");
+  const box = (sel) => page.locator(sel).first().boundingBox();
+  const jobs = await box(".jobs"), code = await box("header > .jobs + p"), join = await box("#join-form");
+  expect(code.y - jobs.y - jobs.height).toBeGreaterThanOrEqual(14);
+  expect(Math.abs((join.y - code.y - code.height) - (code.y - jobs.y - jobs.height))).toBeLessThanOrEqual(4);
+});
+
 test("the letter to the AI industry: every section is there, first line to signature", async ({ page }) => {
   await page.goto("/receipts/sources/2026-12-29-ai-industry.html");
   const letter = page.locator("#letter"), numbered = (await letter.locator("h2").allTextContents()).filter((h) => /^[IVX]+\. /.test(h));
@@ -475,7 +483,12 @@ test("the letter to the AI industry: every section is there, first line to signa
   await expect(letter).toContainText("FORMAL MULTI-PARTY TRANSMITTAL");
   await expect(letter.locator("em", { hasText: "is left off this page" })).toHaveCount(2);
   await expect(letter).toContainText("Everything else:");
-  await expect(letter.locator("table")).toHaveCount(3);
+  // the graphs are drawn, not typed: every bar is as long as its number says
+  for (const [list, count] of [[".bars li", 9], [".days li", 14], [".heat tbody", 7], [".graves li", 4]]) await expect(letter.locator(list)).toHaveCount(count);
+  await expect(letter).not.toContainText("█");
+  const days = await letter.locator(".days li").evaluateAll((all) => all.map((li) => [parseInt(li.querySelector("b").textContent), li.querySelector("i").getBoundingClientRect().width]));
+  expect(days.reduce((sum, [n]) => sum + n, 0)).toBe(392);
+  for (const [n, width] of days) expect(Math.abs(width / days[2][1] - n / 81)).toBeLessThan(0.02);
   await expect(letter.locator("ol li").last()).toContainText("Platformer");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
