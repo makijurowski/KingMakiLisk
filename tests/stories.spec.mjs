@@ -531,7 +531,7 @@ test("the giving page tells each thing once: one research section, one chart of 
   await expect(page.locator("#money #moneyspread")).toHaveCount(1);
   const text = await page.locator("#moneyspread + ul .bv").allTextContents();
   const total = text.reduce((sum, t) => sum + Number(t.replace(/[$,]/g, "")), 0);
-  expect(Math.abs(total - 397561)).toBeLessThanOrEqual(4);
+  expect(Math.abs(total - 396527)).toBeLessThanOrEqual(4);
   const links = await page.locator('a[href^="#"]').evaluateAll((all) => all.map((a) => a.getAttribute("href").slice(1)).filter((id) => id && !document.getElementById(id)));
   expect(links).toEqual([]);
 });

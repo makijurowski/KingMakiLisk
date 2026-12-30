@@ -208,7 +208,7 @@ function checkNumbers() {
   for (const [, year, amount] of shown) if (Number(amount.replaceAll(",", "")) !== byYear[year - 2006]) fail("giving/index.html", `the ${year} chart says ${amount} of work, the list says ${byYear[year - 2006]}`);
   const tally = [...giving.match(/<ul class="tally">.*?<\/ul>/s)[0].matchAll(/<b>\$([\d,.]+)<\/b>/g)].slice(0, 3).reduce((sum, [, n]) => sum + Math.round(Number(n.replaceAll(",", ""))), 0);
   if (tally !== printed) fail("giving/index.html", `the first three numbers add to ${tally}, the top says ${printed}`);
-  if (!giving.includes(`= 0.${Math.round((397560.61 / 777738) * 1000)}`)) fail("giving/index.html", "the cash per $1,000 does not match its footnote");
+  if (!giving.includes(`= 0.${Math.round((396527.16 / 777738) * 1000)}`)) fail("giving/index.html", "the cash per $1,000 does not match its footnote");
 
   const years = JSON.parse(giving.match(/"w":(\[[^\]]*\])/)[1]).reduce((sum, n) => sum + (n ?? 0), 0);
   const work = dollars(giving.match(/Added up: about \$([\d,]+) of work/)[1]);
