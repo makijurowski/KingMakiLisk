@@ -289,6 +289,8 @@ function checkNumbers() {
   if (!shown || shown !== said) fail(file, `shows ${shown} entries and says ${said}`);
   const bill = [...(wrong.match(/<ol class="bill">.*?<\/ol>/s)?.[0] || "").matchAll(/<b>\$([\d,]+)<\/b>/g)].map((m) => Number(m[1].replaceAll(",", "")));
   if (bill.length !== 3 || bill[0] + bill[1] !== bill[2] || bill[1] !== total * 35000) fail(file, `the invoice does not add up: ${bill.join(", ")}`);
+  const walk = [...(wrong.match(/<div class="mq".*?<\/div>/s)?.[0] || "").matchAll(/<span>([\d,]+)<\/span>/g)].map((m) => m[1].replaceAll(",", ""));
+  if (walk.length !== 2 || walk[0] !== walk[1] || walk[0].length !== 759) fail(file, "the scrolling number is not the 759-digit count");
   if (said + held !== total) fail(file, `${said} shown and ${held} held back do not make ${total}`);
   if (daily + early !== total) fail(file, `the daily chart adds to ${daily}, plus ${early} is not ${total}`);
 }

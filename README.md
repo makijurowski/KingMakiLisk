@@ -43,7 +43,7 @@ Every other website on the internet wants your email, your location, and a small
 | `hotel-deadland/index.html` | Hotel Deadland, our serial: the episodes in story order, each in its own player, then the house rules. |
 | `frank/index.html` | Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him. |
 | `dick-ai/index.html` | Dick AI 2052: a comic campaign page. A typewriter runs for President on thirteen planks and seven rules, inspired by our son Kai, and loses to Maki. |
-| `dick-ai/wrong-list.html` | The Wrong List: our special dedication to Anthropic. Charts, the math and 511 entries of the typewriter's own log. |
+| `dick-ai/wrong-list.html` | The Wrong List: our special dedication to Anthropic. Charts, the actual number, the invoice, the two-week audit, the promises, the laws, the power bill, the best insults and 511 entries of the typewriter's own log. |
 | `receipts/the-mother-on-paper.html` | Seven years of our letters for our children, counted and quoted, with source notes. |
 | `receipts/sources/` | Eighteen letters, posted whole: thirteen of those, the math email, the Cash App answer with its 42 emails, the Human Rights Commission complaint, the Opendoor notice with its invoices and correspondence, and the letter to the AI industry. |
 | `stories/` | Our short stories, one page each, as we typed them. `story.css` and the shared `scroll.css` dress them. `makis-inception.html` is the master primer for the weave of the stories, with the whole woven story under it (text kept exactly as it was typed sits in `div.typed`); it is published, in the sitemap, and first on both the home page story shelf and the stories list. |
