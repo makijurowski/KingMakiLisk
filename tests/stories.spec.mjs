@@ -922,6 +922,13 @@ test("the jail journals keep every transcript in a drawer that opens, and the we
   expect(rows.length).toBeGreaterThan(10);
   const weigh = (s) => [...s.toUpperCase()].filter((c) => c >= "A" && c <= "Z").reduce((sum, c) => sum + ((c.charCodeAt(0) - 65) % 9) + 1, 0);
   for (const [n, names] of rows) for (const name of names) expect(weigh(name), name).toBe(n);
+  const wordsOf = async (id) => (await page.locator(`#${id} ~ details.shelf .said`).first().innerHTML()).replace(/<h3>.*?<\/h3>|<em>.*?<\/em>/gs, " ").replace(/<[^>]+>/g, " ").toLowerCase();
+  const count = (text, list) => (text.match(/[a-z][a-z']*/g) || []).filter((w) => list.includes(w)).length;
+  const we = ["we", "us", "our", "we're"], me = ["i", "me", "my", "mine", "i'm", "i've", "i'd", "myself"];
+  const map = await wordsOf("march-13-8pm"), statement = await wordsOf("march-14-8am");
+  await expect(page.locator(".paper")).toContainText(`says we, us and our ${count(map, we)} times, and I, me and my only ${count(map, me)}`);
+  await expect(page.locator(".paper")).toContainText(`says I, me and my ${count(statement, me)} times`);
+  expect(count(statement, we)).toBe(0);
   const refs = await page.locator('sup a[href^="#fn"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")));
   const notes = await page.locator("ol.notes > li").evaluateAll((all) => all.map((li) => `#${li.id}`));
   expect(refs).toEqual(notes);
