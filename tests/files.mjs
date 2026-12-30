@@ -35,9 +35,9 @@ const addressOf = (file) => `${SITE}/${file.replace(/(^|\/)index\.html$/, "$1")}
 for (const [file, html] of pages) if (/two-minute episodes/i.test(html)) fail(file, "says two-minute episodes; Hotel Deadland runs 10 seconds to 1 minute");
 for (const [file, html] of pages) {
   const rooms = (html.match(/<article class="room">/g) || []).length;
-  const want = { "index.html": 1, "hotel-deadland/index.html": 15 }[file.replace(/^\.\//, "")];
+  const want = { "index.html": 1, "hotel-deadland/index.html": 16 }[file.replace(/^\.\//, "")];
   if (want && rooms !== want) fail(file, `shows ${rooms} Hotel Deadland episodes and should show ${want}`);
-  if (want && !/fifteen episodes/i.test(html)) fail(file, "does not count fifteen episodes");
+  if (want && !/sixteen episodes/i.test(html)) fail(file, "does not count sixteen episodes");
 }
 for (const [file, html] of pages) {
   const strangers = [...html.matchAll(/<(?:script|link)\b[^>]*?(?:src|href)="(https?:)?\/\/[^"]+"[^>]*>/g)].map((m) => m[0]).filter((tag) => !/rel="canonical"/.test(tag));
@@ -213,6 +213,13 @@ function checkNumbers() {
   const years = JSON.parse(giving.match(/"w":(\[[^\]]*\])/)[1]).reduce((sum, n) => sum + (n ?? 0), 0);
   const work = dollars(giving.match(/Added up: about \$([\d,]+) of work/)[1]);
   if (years !== work) fail("giving/index.html", `the years of work add to ${years}, the page says ${work}`);
+  const year = giving.match(/plus the \$([\d,]+) in money that went out in 2026\. That is \$([\d,]+)\./);
+  const unpaid = giving.match(/"w":\[[^\]]*,(\d+)\]/);
+  if (!year || !unpaid) fail("giving/index.html", "the 2026 work plus money sum is missing");
+  else if (Number(unpaid[1]) + dollars(year[1]) !== dollars(year[2])) fail("giving/index.html", "2026 work plus money does not add up");
+  const donut = [...pages.get("index.html").match(/id="followers"[\s\S]*?<\/figure>/)[0].matchAll(/data-v="(\d+)"[\s\S]*?<\/span><b>([\d,]+)<\/b>/g)];
+  if (donut.some(([, v, b]) => Number(v) !== dollars(b)) || !pages.get("index.html").includes(`data-total="${donut.reduce((n, [, v]) => n + Number(v), 0).toLocaleString("en-US")}"`)) fail("index.html", "the followers chart does not add up");
+  if (/order #?\d{5,}/.test(giving)) fail("giving/index.html", "an order number is showing");
   const parts = giving.match(/unpaid work at about \$([\d,]+), plus the new math and the new physics at about \$([\d,]+)/);
   if (!parts || dollars(parts[1]) + dollars(parts[2]) !== work) fail("giving/index.html", `the parts under "The number at the top" do not add to ${work}`);
 

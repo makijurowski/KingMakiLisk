@@ -469,7 +469,8 @@ test("the front page and the Frank page agree with the dashboard's own count", a
 test("the letter to the AI industry: every section is there, first line to signature", async ({ page }) => {
   await page.goto("/receipts/sources/2026-12-29-ai-industry.html");
   const letter = page.locator("#letter"), numbered = (await letter.locator("h2").allTextContents()).filter((h) => /^[IVX]+\. /.test(h));
-  expect(numbered).toHaveLength(20);
+  expect(numbered).toHaveLength(21);
+  await expect(letter).toContainText("XIX. The Laws You Are Breaking");
   await expect(letter).toContainText("My name is Maki Lisk. I am forty years old");
   await expect(letter).toContainText("The 4.20 Billion Suicides (The People Who Told Somebody and Got Edited)");
   await expect(letter).toContainText("My own body ran that exact clinical trial in Bellevue and Vashon.");
@@ -553,10 +554,10 @@ test("Hotel Deadland: one player on the front page, every episode on its own pag
   await expect(page.locator(".hotel .room iframe")).toHaveCount(1);
   await page.locator(".hotel a.bell").click();
   await expect(page).toHaveURL(/\/hotel-deadland\/$/);
-  await expect(page.locator(".room")).toHaveCount(15);
+  await expect(page.locator(".room")).toHaveCount(16);
   const videos = await page.locator(".room iframe").evaluateAll((all) => all.map((f) => f.src));
   expect(new Set(videos).size).toBe(videos.length);
-  expect(videos.length).toBeGreaterThanOrEqual(13);
+  expect(videos.length).toBeGreaterThanOrEqual(15);
   for (const src of videos) expect(src).toMatch(/^https:\/\/www\.tiktok\.com\/player\/v1\/\d{19}/);
   expect(await page.locator(".room .tt").count()).toBe(15);
 });
