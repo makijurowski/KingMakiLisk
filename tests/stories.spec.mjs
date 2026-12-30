@@ -908,3 +908,21 @@ test("every page of the jail journals has its picture and its words", async ({ p
   await expect(page.locator(".cov")).toHaveCount(1);
   await expect(page.locator("#the-one-bar")).toBeVisible();
 });
+
+test("the jail journals keep every transcript in a drawer that opens, and the weights and footnotes are right", async ({ page }) => {
+  await page.goto("/journals/");
+  const shelves = page.locator("details.shelf");
+  await expect(shelves).toHaveCount(10);
+  await expect(page.locator(".said")).toHaveCount(10);
+  await expect(page.locator("details.shelf .said")).toHaveCount(10);
+  await expect(shelves.first().locator(".said")).toBeHidden();
+  await shelves.first().locator("summary").click();
+  await expect(shelves.first().locator(".said")).toBeVisible();
+  const rows = await page.locator(".weights tbody tr").evaluateAll((all) => all.map((r) => [Number(r.querySelector("th").textContent), [...r.querySelectorAll("b")].map((b) => b.textContent)]));
+  expect(rows.length).toBeGreaterThan(10);
+  const weigh = (s) => [...s.toUpperCase()].filter((c) => c >= "A" && c <= "Z").reduce((sum, c) => sum + ((c.charCodeAt(0) - 65) % 9) + 1, 0);
+  for (const [n, names] of rows) for (const name of names) expect(weigh(name), name).toBe(n);
+  const refs = await page.locator('sup a[href^="#fn"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+  const notes = await page.locator("ol.notes > li").evaluateAll((all) => all.map((li) => `#${li.id}`));
+  expect(refs).toEqual(notes);
+});
