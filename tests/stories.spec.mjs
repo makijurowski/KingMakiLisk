@@ -478,6 +478,7 @@ test("the letter to the AI industry: every section is there, first line to signa
   await page.goto("/receipts/sources/2026-12-29-ai-industry.html");
   const letter = page.locator("#letter"), numbered = (await letter.locator("h2").allTextContents()).filter((h) => /^[IVX]+\. /.test(h));
   expect(numbered).toHaveLength(21);
+  await expect(letter.locator("h3", { hasText: /^[123]\. The / })).toHaveCount(3);
   await expect(letter).toContainText("XIX. THE LAWS YOU ARE BREAKING");
   await expect(letter).toContainText("ANTHROPIC, YOU GO FIRST");
   await expect(letter).toContainText("FORMAL MULTI-PARTY TRANSMITTAL");
