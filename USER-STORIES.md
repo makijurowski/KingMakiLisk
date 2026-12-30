@@ -192,7 +192,7 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - A reader of a source letter can walk to the next letter, the one before, or home, without the back button.
 - Clicking a button or a chart on the dashboard does not set off the kittens.
 - A reader who cannot do the math still gets why the Makifrankenacci run matters: four cards out of forty-four, and every number one past a multiple of eleven.
-- A reader of the Hotel Deadland page can watch the episodes right on the page, or open any of them on TikTok. The front page plays one and points to the rest.
+- A reader of the Hotel Deadland page can watch the episodes right on the page, or open any of them on TikTok. The music video for If You Give Dad a Cigarette plays there too, from YouTube. The front page plays one and points to the rest.
 - Each blog has a small sample of our own writing beside it, in its own hand, and says where the sample came from.
 - On a site card, the code is an icon in the bottom right corner. In the followers chart, only the icons are links.
 - A reporter sees why 460 people on one To line is different from 460 separate emails.

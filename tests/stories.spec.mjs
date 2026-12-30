@@ -580,12 +580,14 @@ test("Hotel Deadland: one player on the front page, every episode on its own pag
   await expect(page.locator(".hotel .room iframe")).toHaveCount(1);
   await page.locator(".hotel a.bell").click();
   await expect(page).toHaveURL(/\/hotel-deadland\/$/);
-  await expect(page.locator(".room")).toHaveCount(16);
-  const videos = await page.locator(".room iframe").evaluateAll((all) => all.map((f) => f.src));
+  await expect(page.locator(".room:not(.video)")).toHaveCount(16);
+  await expect(page.locator(".room.video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/b_6zRBpmoXo/);
+  await expect(page.locator(".room.video .tt")).toHaveAttribute("href", "https://www.youtube.com/shorts/b_6zRBpmoXo");
+  const videos = await page.locator(".room:not(.video) iframe").evaluateAll((all) => all.map((f) => f.src));
   expect(new Set(videos).size).toBe(videos.length);
   expect(videos.length).toBeGreaterThanOrEqual(15);
   for (const src of videos) expect(src).toMatch(/^https:\/\/www\.tiktok\.com\/player\/v1\/\d{19}/);
-  expect(await page.locator(".room .tt").count()).toBe(16);
+  expect(await page.locator(".room:not(.video) .tt").count()).toBe(16);
 });
 
 test("the music section opens with everything: our YouTube button, then the video, then the three", async ({ page }) => {
