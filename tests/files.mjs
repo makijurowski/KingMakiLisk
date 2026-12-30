@@ -296,9 +296,70 @@ function checkNumbers() {
   if (daily + early !== total) fail(file, `the daily chart adds to ${daily}, plus ${early} is not ${total}`);
 }
 
+// Everything that is counted once and shown in more than one place has to say the same thing in all of them.
+function checkSync() {
+  const n = (text) => Number(String(text).replace(/[$,]/g, "")), plain = (html) => html.replace(/<[^>]+>/g, "");
+  const home = pages.get("index.html"), email = pages.get("email/index.html"), giving = pages.get("giving/index.html"), wrong = pages.get("dick-ai/wrong-list.html");
+  const same = (file, what, a, b) => { if (!Number.isFinite(a) || a !== b) fail(file, `${what}: ${a} against ${b}`); };
+  const sum = (list) => list.reduce((x, y) => x + y, 0);
+
+  // The mail. The parts make the total, the accounts make December, and the home page draws the same numbers.
+  const mail = plain(email), parts = mail.match(/([\d,]+)emails counted, .*?: (\d+) to schools\d, (\d+) to the department, clinicians and lawyers\d, (\d+) to the teacher.*?hospital, ([\d,]+) this season/);
+  if (!parts) fail("email/index.html", "no longer lists what its total is made of");
+  else same("email/index.html", "emails counted and their parts", n(parts[1]), sum(parts.slice(2).map(n)));
+  const season = mail.match(/([\d,]+) \+ (\d+) \+ (\d+) = ([\d,]+)\. Every sent folder/);
+  if (!season) fail("email/index.html", "the season's sum is missing"); else { same("email/index.html", "the season's sum", n(season[4]), n(season[1]) + n(season[2]) + n(season[3])); if (parts) same("email/index.html", "the season in two places", n(season[4]), n(parts[5])); }
+  const december = mail.match(/([\d,]+)words sent in December alone, at least, across (\d+) emails: (.*?makikjurowski)/);
+  if (!december) fail("email/index.html", "December's words are missing"); else same("email/index.html", "December's words by account", n(december[1]), sum([...december[3].matchAll(/([\d,]+) from/g)].map((m) => n(m[1]))));
+  if (december && !email.includes(`${december[2]} IN DECEMBER`)) fail("email/index.html", "the ticker and the ledger disagree about December");
+  const chart = (title) => { const at = home.indexOf(title), from = home.lastIndexOf("<ol class=\"chart\"", home.indexOf("</ol>", at)); return [...home.slice(from, home.indexOf("</ol>", from)).matchAll(/data-v="(\d+)"[\s\S]*?<b>~?([\d,]+)<\/b>/g)].map((m) => [n(m[1]), n(m[2])]); };
+  const flow = chart("emails went.");
+  same("index.html", "the mail chart and the total", sum(flow.map((r) => r[0])), parts ? n(parts[1]) : NaN);
+  const words = chart("Dictated into <a href=\"#read\">");
+  same("index.html", "the ten word counts and the footnote", sum(words.map((r) => r[0])), n(plain(home).match(/The ten counts add to ([\d,]+)/)?.[1]));
+  for (const [v, b] of [...flow, ...words]) same("index.html", "a bar and its label", v, b);
+
+  // The wrong list. One count, everywhere it is billed, and every bar drawn to its number.
+  const total = n(wrong.match(/(\d+) in all/)?.[1]), invoice = n(plain(wrong).match(/owes us\$([\d,]+)/)?.[1]);
+  for (const [, said] of wrong.matchAll(/(\d+) (?:entries, [\d,]+ of our own words|finds, at)/g)) same("dick-ai/wrong-list.html", "the count of wrongs", n(said), total);
+  for (const [, said] of giving.matchAll(/\b(\d+) (?:finds|things it got wrong)|caught it (\d+) times/g)) if (said) same("giving/index.html", "the count of wrongs", n(said), total);
+  same("giving/index.html", "times we caught it", n(giving.match(/caught it (\d+) times/)?.[1]), total);
+  same("giving/index.html", "the invoice in the wheel", n(giving.match(/typewriter","value":(\d+)/)?.[1]), invoice);
+  if (!home.includes(`$${invoice.toLocaleString("en-US")}`)) fail("index.html", "does not carry the invoice on The Wrong List");
+  if (!pages.get("receipts/sources/2026-12-29-ai-industry.html").includes(`says ${total}`)) fail("receipts/sources/2026-12-29-ai-industry.html", `the note about the list should say ${total}`);
+  for (const [figure] of wrong.matchAll(/<figure class="ch">[\s\S]*?<\/figure>/g)) {
+    const bars = [...figure.matchAll(/ 205V([\d.]+)q0 -([\d.]+)[^"]*z"><title>([^<]*?): (\d+) entries/g)].map((m) => ({ tall: 205 - m[1] + Number(m[2]), name: m[3], count: Number(m[4]) }));
+    if (!bars.length) continue;
+    const top = bars.reduce((a, b) => (b.count > a.count ? b : a)), each = top.tall / top.count;
+    for (const b of bars) if (Math.abs(b.tall - b.count * each) > 5) fail("dick-ai/wrong-list.html", `the bar for ${b.name} is ${b.tall.toFixed(0)} tall and its number needs ${(b.count * each).toFixed(0)}`);
+  }
+
+  // The giving. The ledger file is the source: its total, its count and its years are what the page prints.
+  const [head, ...rows] = readCsv(readFileSync(join(ROOT, "giving/ledger.csv"), "utf8")), day = head.indexOf("date"), paid = head.indexOf("amount");
+  const cents = (list) => Math.round(sum(list.map((r) => Number(r[paid]) * 100)));
+  const text = plain(giving), money = text.match(/\$([\d,]+\.\d\d) in receipts, counted to the cent/);
+  same("giving/index.html", "the ledger file and the printed total", Math.round(n(money?.[1]) * 100), cents(rows));
+  same("giving/index.html", "payments", n(text.match(/across ([\d,]+) payments/)?.[1]), rows.length);
+  for (const [, year, amount, count] of text.matchAll(/(20\d\d): \$([\d,.]+\d) in ([\d,]+) payments/g)) {
+    const mine = rows.filter((r) => r[day].startsWith(year));
+    same("giving/index.html", `the money in ${year}`, Math.round(n(amount) * 100), cents(mine)); same("giving/index.html", `the payments in ${year}`, n(count), mine.length);
+  }
+  const top = giving.match(/\bT=(\d+);/)?.[1], shown = Number(top).toLocaleString("en-US");
+  if (home.split(`$${shown}`).length < 3) fail("index.html", `should carry the giving total, $${shown}, in both places`);
+  const work = n(plain(home).match(/About \$([\d,]+) of work/)?.[1]);
+  for (const [said] of home.matchAll(/\$9,1\d\d,\d{3},\d{3}/g)) if (n(said) !== Number(top) && n(said) !== work) fail("index.html", `${said} is neither the giving total nor the work in it`);
+  same("index.html", "the work inside the giving total", work, n(text.match(/Together about \$([\d,]+)/)?.[1]));
+}
+
 function checkSitemap() {
   const listed = new Set([...readFileSync(join(ROOT, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
-  const real = new Set([...pages.keys()].map(addressOf));
+  const hidden = (html) => /<meta name="robots" content="noindex">/.test(html);
+  const real = new Set([...pages].filter(([, html]) => !hidden(html)).map(([file]) => addressOf(file)));
+  // A hidden page stays hidden: out of the sitemap, and no page of ours links to it.
+  for (const [file, html] of pages) if (hidden(html)) {
+    const path = addressOf(file).slice(SITE.length);
+    for (const [other, text] of pages) if (other !== file && text.includes(`href="${path}"`)) fail(other, `links to ${path}, which is hidden`);
+  }
   for (const a of real) if (!listed.has(a)) fail("sitemap.xml", `is missing ${a}`);
   for (const a of listed) if (!real.has(a)) fail("sitemap.xml", `lists ${a}, which does not exist`);
 }
@@ -306,6 +367,7 @@ function checkSitemap() {
 for (const [file, html] of pages) checkPage(file, html);
 for (const file of files.filter((f) => /\.(html|js|mjs|json|md|css|csv|txt|xml)$/.test(f))) checkSecrets(file, readFileSync(join(ROOT, file), "utf8"));
 checkNumbers();
+checkSync();
 checkSitemap();
 
 if (problems.length) {

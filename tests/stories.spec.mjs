@@ -885,3 +885,13 @@ test("companies are links wherever a paragraph names them", async ({ page }) => 
     expect(await page.locator("a a, button a.co, summary a.co").count()).toBe(0);
   }
 });
+
+test("the book spec is hidden from search, and its door math is right", async ({ page }) => {
+  await page.goto("/book/");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  const rows = await page.locator("table tbody tr").evaluateAll((all) => all.map((tr) => [...tr.cells].map((c) => c.textContent)));
+  expect(rows.length).toBeGreaterThan(30);
+  const weigh = (name) => [...name.toUpperCase()].filter((c) => c >= "A" && c <= "Z").reduce((n, c) => n + ((c.charCodeAt(0) - 65) % 9) + 1, 0);
+  for (const [name, weight] of rows) expect(weigh(name), name).toBe(Number(weight));
+  for (const id of ["rooms", "doors", "changing", "cards", "stories", "links", "print", "room-131"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+});
