@@ -581,8 +581,8 @@ test("Hotel Deadland: one player on the front page, every episode on its own pag
   await page.locator(".hotel a.bell").click();
   await expect(page).toHaveURL(/\/hotel-deadland\/$/);
   await expect(page.locator(".room:not(.video)")).toHaveCount(16);
-  await expect(page.locator(".room.video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/b_6zRBpmoXo/);
-  await expect(page.locator(".room.video .tt")).toHaveAttribute("href", "https://www.youtube.com/shorts/b_6zRBpmoXo");
+  await expect(page.locator(".room.video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/TuhZizX8yKY/);
+  await expect(page.locator(".room.video .tt")).toHaveAttribute("href", "https://youtu.be/TuhZizX8yKY");
   const videos = await page.locator(".room:not(.video) iframe").evaluateAll((all) => all.map((f) => f.src));
   expect(new Set(videos).size).toBe(videos.length);
   expect(videos.length).toBeGreaterThanOrEqual(15);
