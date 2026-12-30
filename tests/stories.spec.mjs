@@ -858,7 +858,7 @@ test('the battles banner is at the very top, leaves when you scroll, and opens a
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await banner.click();
   await expect(page.locator('#battles')).toHaveAttribute('open', '');
-  await expect(page.locator('#battles h3.grp')).toHaveCount(8);
+  await expect(page.locator('#battles h3.grp')).toHaveCount(9);
 });
 
 test('the math and Frankenphysics each have their own drawer', async ({ page }) => {
@@ -898,7 +898,7 @@ test("the book spec is hidden from search, and its door math is right", async ({
 
 test("every page of the jail journals has its picture and its words", async ({ page }) => {
   await page.goto("/journals/");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   const scans = page.locator(".scan img");
   await expect(scans).toHaveCount(13);
   const seen = await scans.evaluateAll((all) => all.map((img) => img.getAttribute("src")));
@@ -932,4 +932,24 @@ test("the jail journals keep every transcript in a drawer that opens, and the we
   const refs = await page.locator('sup a[href^="#fn"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")));
   const notes = await page.locator("ol.notes > li").evaluateAll((all) => all.map((li) => `#${li.id}`));
   expect(refs).toEqual(notes);
+});
+
+test("the King County page opens every drawer, keeps its footnotes in order, and leaks nothing it says it left out", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('#battles a[href="/king-county/"]')).toHaveCount(1);
+  await page.goto("/king-county/");
+  const shelves = page.locator("details.shelf");
+  await expect(shelves).toHaveCount(7);
+  for (const shelf of await shelves.all()) {
+    await expect(shelf.locator(".said")).toBeHidden();
+    await shelf.locator("summary").click();
+    await expect(shelf.locator(".said")).toBeVisible();
+  }
+  const refs = await page.locator('sup a[href^="#fn"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+  const notes = await page.locator("ol.notes > li").evaluateAll((all) => all.map((li) => `#${li.id}`));
+  expect(refs).toEqual(notes);
+  const text = await page.locator("main").innerText();
+  for (const said of ["did not have actual notice", "25-1-00945-5", "25-2-06621-5", "The taxi driver called Sandon", "spiritual warfare"]) expect(text.toLowerCase()).toContain(said.toLowerCase().replace("the taxi driver called sandon", "the taxi driver called sandon"));
+  for (const phone of text.match(/\d{3}-\d{3}-\d{4}/g) || []) expect(["206-492-6461", "206-477-6653"]).toContain(phone);
+  expect(text).not.toMatch(/passcode|garage: the code|Seaspray|sandonjurowski@/i);
 });

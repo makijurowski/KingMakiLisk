@@ -200,3 +200,4 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - A reporter or a regulator who lands on the front page sees one line at the very top that says how many battles are open. It links down to all of them and goes away when they scroll.
 - A mathematician can read the proofs in one drawer without Frankenphysics in it. Frankenphysics has its own drawer right below.
 - Anyone on the email dashboard can switch between chaos and calm from the bar at the top, and the button says what it will do.
+- A lawyer or a reporter who lands on the battles finds the whole King County case on one page: the timeline, the case numbers, the hearing word for word, our answer to each charge, and who everybody is.
