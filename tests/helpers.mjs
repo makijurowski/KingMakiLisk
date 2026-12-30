@@ -4,7 +4,7 @@ import { test as base, expect } from "@playwright/test";
 export { expect };
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
-export const allPages = [...read("../sitemap.xml").matchAll(/<loc>https:\/\/maki-lisk\.vercel\.app([^<]+)<\/loc>/g)].map((m) => m[1]).concat("/book/");
+export const allPages = [...read("../sitemap.xml").matchAll(/<loc>https:\/\/maki-lisk\.vercel\.app([^<]+)<\/loc>/g)].map((m) => m[1]).concat("/book/", "/journals/");
 export const storyPages = readdirSync(new URL("../stories", import.meta.url)).filter((f) => f.endsWith(".html") && f !== "index.html");
 
 // Nothing leaves the machine. The real

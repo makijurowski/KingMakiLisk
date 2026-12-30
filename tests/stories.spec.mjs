@@ -895,3 +895,16 @@ test("the book spec is hidden from search, and its door math is right", async ({
   for (const [name, weight] of rows) expect(weigh(name), name).toBe(Number(weight));
   for (const id of ["rooms", "doors", "changing", "cards", "stories", "links", "print", "room-131"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
 });
+
+test("every page of the jail journals has its picture and its words", async ({ page }) => {
+  await page.goto("/journals/");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  const scans = page.locator(".scan img");
+  await expect(scans).toHaveCount(13);
+  const seen = await scans.evaluateAll((all) => all.map((img) => img.getAttribute("src")));
+  expect(new Set(seen).size).toBe(13);
+  for (const src of seen) expect((await page.request.get(src)).status(), src).toBe(200);
+  for (const words of await page.locator(".said").allTextContents()) expect(words.trim().split(/\s+/).length).toBeGreaterThan(80);
+  await expect(page.locator(".cov")).toHaveCount(1);
+  await expect(page.locator("#the-one-bar")).toBeVisible();
+});
