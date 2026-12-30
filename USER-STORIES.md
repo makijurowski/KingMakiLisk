@@ -197,3 +197,6 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - On a site card, the code is an icon in the bottom right corner. In the followers chart, only the icons are links.
 - A reporter sees why 460 people on one To line is different from 460 separate emails.
 - A mathematician who got the math email can find it on the dashboard at `/email/#mathmail`: who else got it by field, when it went, and what came back. No names and no addresses.
+- A reporter or a regulator who lands on the front page sees one line at the very top that says how many battles are open. It links down to all of them and goes away when they scroll.
+- A mathematician can read the proofs in one drawer without Frankenphysics in it. Frankenphysics has its own drawer right below.
+- Anyone on the email dashboard can switch between chaos and calm from the bar at the top, and the button says what it will do.

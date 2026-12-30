@@ -118,10 +118,10 @@ test("the dashboard opens in full chaos, says what it is, and remembers who want
   await page.goto("/email/");
   await expect(page.locator(".what")).toBeInViewport();
   await expect(page.locator(".ticker").first()).toBeVisible();
-  await page.getByRole("button", { name: "Almanac" }).click();
+  await page.locator('.mode [data-mode="almanac"]').click();
   await expect(page.locator(".ticker").first()).toBeHidden();
   await page.reload();
-  await expect(page.getByRole("button", { name: "Almanac" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('.mode [data-mode="almanac"]')).toHaveAttribute("aria-pressed", "true");
   await page.goto("/email/?mode=chaos");
   await expect(page.locator(".ticker").first()).toBeVisible();
 });
@@ -815,4 +815,34 @@ test("our own fonts arrive, and a chart that cannot load says so", async ({ page
   await page.reload();
   await page.locator("figure:has(#c-wheel)").scrollIntoViewIfNeeded();
   await expect(page.locator("figure.chart .nochart").first()).toBeVisible();
+});
+
+test('the battles banner is at the very top, leaves when you scroll, and opens all of the battles', async ({ page }) => {
+  await page.goto('/');
+  const banner = page.locator('.fights');
+  await expect(banner).toBeInViewport();
+  expect((await banner.boundingBox()).height).toBeLessThan(50);
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+  await expect(banner).not.toBeInViewport();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await banner.click();
+  await expect(page.locator('#battles')).toHaveAttribute('open', '');
+  await expect(page.locator('#battles h3.grp')).toHaveCount(8);
+});
+
+test('the math and Frankenphysics each have their own drawer', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#math')).not.toContainText('Riemann');
+  await expect(page.locator('#frankenphysics')).toContainText('Riemann');
+  await expect(page.locator('#frankenphysics')).toContainText('E = mc');
+});
+
+test('the email dashboard opens in chaos, and the switch in the top bar says what it will do', async ({ page }) => {
+  await page.goto('/email/');
+  const swap = page.locator('nav.hall [data-swap]');
+  await expect(page.locator('body')).not.toHaveClass(/almanac-mode/);
+  await expect(swap).toHaveText('Calm view');
+  await swap.click();
+  await expect(page.locator('body')).toHaveClass(/almanac-mode/);
+  await expect(swap).toHaveText('Bring back the chaos');
 });
