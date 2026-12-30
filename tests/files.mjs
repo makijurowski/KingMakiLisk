@@ -220,8 +220,9 @@ function checkNumbers() {
   const donut = [...pages.get("index.html").match(/id="followers"[\s\S]*?<\/figure>/)[0].matchAll(/data-v="(\d+)"[\s\S]*?<\/span><b>([\d,]+)<\/b>/g)];
   if (donut.some(([, v, b]) => Number(v) !== dollars(b)) || !pages.get("index.html").includes(`data-total="${donut.reduce((n, [, v]) => n + Number(v), 0).toLocaleString("en-US")}"`)) fail("index.html", "the followers chart does not add up");
   if (/order #?\d{5,}/.test(giving)) fail("giving/index.html", "an order number is showing");
-  const parts = giving.match(/unpaid work at about \$([\d,]+), plus the new math and the new physics at about \$([\d,]+)/);
-  if (!parts || dollars(parts[1]) + dollars(parts[2]) !== work) fail("giving/index.html", `the parts under "The number at the top" do not add to ${work}`);
+  const parts = giving.match(/unpaid work at about \$([\d,]+), plus the new math and the new physics at about \$([\d,]+)[^$]*?typewriter at \$([\d,]*\d)/);
+  if (!parts || dollars(parts[1]) + dollars(parts[2]) + dollars(parts[3]) !== work) fail("giving/index.html", `the parts under "The number at the top" do not add to ${work}`);
+  if (parts && !pages.get("dick-ai/wrong-list.html").includes(`$${parts[3]}`)) fail("giving/index.html", `the typewriter invoice, $${parts[3]}, is not the one on The Wrong List`);
 
   // Every receipts page adds up, and both lists of those pages carry its count and its sum.
   const shelf = pages.get("giving/receipts/index.html");
@@ -284,7 +285,7 @@ function checkNumbers() {
   const said = Number(wrong.match(/(\d+) entries are here/)?.[1]);
   const held = Number(wrong.match(/The other (\d+) count/)?.[1]);
   const total = Number(wrong.match(/(\d+) in all/)?.[1]);
-  const early = Number(wrong.match(/(\d+) of them come from before/)?.[1]);
+  const early = Number(wrong.match(/(\d+) of them comes? from before/)?.[1]);
   const daily = [...wrong.matchAll(/<title>\w+ \d+: (\d+) entries<\/title>/g)].reduce((n, m) => n + Number(m[1]), 0);
   if (!shown || shown !== said) fail(file, `shows ${shown} entries and says ${said}`);
   const bill = [...(wrong.match(/<ol class="bill">.*?<\/ol>/s)?.[0] || "").matchAll(/<b>\$([\d,]+)<\/b>/g)].map((m) => Number(m[1].replaceAll(",", "")));

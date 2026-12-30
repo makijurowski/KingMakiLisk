@@ -25,7 +25,7 @@
 /* the stories' own pages */
 body.story .scroll{margin:1.6rem -.4rem 3rem;font-size:1.22rem;line-height:1.55}body.story .paper>p:last-child{margin-bottom:0}
 body.story .scroll .paper h2{margin:2rem 0 .6rem;font-size:2.3rem;color:#23406e}body.story .paper h3{margin:1.6rem 0 .6rem}
-body.story .paper .by+p::first-letter{float:left;font-size:3.7rem;line-height:.82;padding:.08em .1em 0 0;color:#8c1c13}
+body.story .paper .by+p:not(.plain)::first-letter,body.story .paper p.cap::first-letter{float:left;font-size:3.7rem;line-height:.82;padding:.08em .1em 0 0;color:#8c1c13}
 body.story .paper blockquote{background:rgba(120,80,30,.12)}body.story .paper sup a{background:rgba(44,85,48,.16)}
 body.story .wrap .paper th,body.story .wrap .paper td{border-bottom-color:rgba(90,52,18,.4)}
 .paper .list a{border:0;border-top:1px solid rgba(90,52,18,.45);border-radius:0;margin:0;padding:1.1rem .1rem 1.2rem;color:var(--skin)}

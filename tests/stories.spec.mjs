@@ -521,8 +521,8 @@ test("the giving page runs total, categories, impact, proof", async ({ page }) =
 test("every box in the miracle log opens the part of the page behind it", async ({ page }) => {
   await page.goto("/giving/");
   const boxes = page.locator("#trophies ~ .trophies").first().locator("li");
-  expect(await boxes.count()).toBe(11);
-  for (let i = 0; i < 11; i++) {
+  expect(await boxes.count()).toBe(12);
+  for (let i = 0; i < 12; i++) {
     const href = await boxes.nth(i).locator("a").getAttribute("href");
     if (!href.startsWith("#")) { expect(href).toBe("/#math"); continue; }
     await boxes.nth(i).locator("a").click();
