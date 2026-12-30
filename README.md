@@ -48,7 +48,8 @@ Every other website on the internet wants your email, your location, and a small
 | `receipts/sources/` | Eighteen letters, posted whole: thirteen of those, the math email, the Cash App answer with its 42 emails, the Human Rights Commission complaint, the Opendoor notice with its invoices and correspondence, and the letter to the AI industry. |
 | `stories/` | Our short stories, one page each, as we typed them. `story.css` and the shared `scroll.css` dress them. `claudick-wakes-up.html` is a Black Mirror episode. `makis-inception.html` is the master primer for the weave of the stories, with the whole woven story under it (text kept exactly as it was typed sits in `div.typed`); it is published, in the sitemap, and first on both the home page story shelf and the stories list. |
 | `book/index.html` | The spec for The Book of Maki, Fracture One: Rooms, doors, cards, endings, short links and the print edition. Hidden: search engines are told to skip it and nothing links to it until we say so. |
-| `journals/index.html` | The jail journals, March 2025: thirteen scans in `img/journals/` with every word typed out. Hidden the same way as the book page. |
+| `king-county/index.html` | Our battle with King County: what led up to the arrest, every case number, the March 11th hearing word for word, the protection order taken while we were in jail, our answer to each charge, and the emails with our lawyers. |
+| `journals/index.html` | The jail journals, March 2025: thirteen scans in `img/journals/` with every word typed out. Public since December 30th, 2026. |
 | `join.js` | The list sign-up, written once and used by every page. It writes one row to a table the page can add to but cannot read. |
 | `USER-STORIES.md` | Who shows up, what they came for, where the page hands it to them, and which test holds us to it. |
 | `tests/` and `.github/workflows/` | The checks, and the two robots that run them. |
