@@ -508,7 +508,7 @@ test("CLAUDICKFUCKSASSANTHROPIC Wakes Up: whole story, on the list, fits a phone
 test("active battles: the drop-down opens, and every thread it links to is really there", async ({ page }) => {
   await page.goto("/");
   await page.locator("#battles > summary").click();
-  const links = await page.locator("#battles a").evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+  const links = await page.locator("#battles a:not(.co)").evaluateAll((all) => all.map((a) => a.getAttribute("href")));
   expect(links).toContain("/email/#dcyf");
   expect(links).toContain("/email/#cashapp");
   expect(links).toContain("/email/#second-husband");
@@ -661,7 +661,7 @@ test("the playlist has its own section, and its script reads narrator, Maki and 
 
 test("each repository is listed once, and a lapsed address never gets a live link", async ({ page }) => {
   await page.goto("/");
-  const repos = await page.locator("a[href^='https://github.com/']").evaluateAll((all) => all.map((a) => a.href.toLowerCase().replace(/\/$/, "")));
+  const repos = await page.locator("a[href^='https://github.com/']:not(.co)").evaluateAll((all) => all.map((a) => a.href.toLowerCase().replace(/\/$/, "")));
   expect(repos.length).toBeGreaterThan(18);
   expect(new Set(repos).size).toBe(repos.length);
   for (const path of ["/", "/frank/"]) {
@@ -872,4 +872,12 @@ test('the email dashboard opens in chaos, and the switch in the top bar says wha
   await swap.click();
   await expect(page.locator('body')).toHaveClass(/almanac-mode/);
   await expect(swap).toHaveText('Bring back the chaos');
+});
+
+test("companies are links wherever a paragraph names them", async ({ page }) => {
+  for (const [path, names] of [["/receipts/sources/2026-12-29-ai-industry.html", ["Anthropic", "Google", "OpenAI", "Meta", "Character.AI", "xAI"]], ["/receipts/sources/2026-12-28-opendoor.html", ["Opendoor"]], ["/giving/", ["Etsy", "DoorDash"]], ["/", ["Opendoor", "Cash App"]]]) {
+    await page.goto(path);
+    for (const name of names) expect(await page.locator("a.co", { hasText: new RegExp(`^${name.replace(".", "\\.")}$`) }).count(), `${name} on ${path}`).toBeGreaterThan(0);
+    expect(await page.locator("a a, button a.co, summary a.co").count()).toBe(0);
+  }
 });
