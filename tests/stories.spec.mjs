@@ -199,7 +199,7 @@ test("the writing fan: every story is on the list, with a way back and a way on"
 test("the timeline: every stop is reachable, and its button goes where it happened", async ({ page }) => {
   await page.goto("/");
   const line = page.locator("#timeline"), next = line.getByRole("button", { name: "Next" }), go = line.locator(".tl-go");
-  const stops = await line.locator(".tl li").evaluateAll((all) => all.map((li) => ({ title: li.querySelector("b").textContent, go: li.dataset.go || li.querySelector("a").getAttribute("href") })));
+  const stops = await line.locator(".tl li").evaluateAll((all) => all.map((li) => ({ title: li.querySelector("b").textContent, go: li.dataset.go || (li.querySelector("a:not(.co)") || li.querySelector("a")).getAttribute("href") })));
   expect(stops.length).toBeGreaterThan(50);
   for (const stop of stops) {
     await expect(line.locator(".tl-panel b")).toHaveText(stop.title);
@@ -531,7 +531,9 @@ test("the giving page tells each thing once: one research section, one chart of 
   await expect(page.locator("#money #moneyspread")).toHaveCount(1);
   const text = await page.locator("#moneyspread + ul .bv").allTextContents();
   const total = text.reduce((sum, t) => sum + Number(t.replace(/[$,]/g, "")), 0);
-  expect(Math.abs(total - 396527)).toBeLessThanOrEqual(4);
+  const said = Number((await page.locator('.trophies a[href="#money"] b, ul a[href="#money"] b').first().textContent()).replace(/[$,]/g, ""));
+  expect(said).toBeGreaterThan(396000);
+  expect(Math.abs(total - said)).toBeLessThanOrEqual(4);
   const links = await page.locator('a[href^="#"]').evaluateAll((all) => all.map((a) => a.getAttribute("href").slice(1)).filter((id) => id && !document.getElementById(id)));
   expect(links).toEqual([]);
 });
