@@ -40,7 +40,7 @@ Every other website on the internet wants your email, your location, and a small
 | `giving/index.html` | **The Giving Ledger.** Every gift, tip, wage, sponsorship and unpaid hour across twenty years, counted from our own mailboxes, Drives and bank exports. The grand total and its statistics come first. The middle is the work, then the money, by category and by year, with every name in a drawer. The end is the impact: what it did, the research, and the comparison with the richest man alive. Every slice of every chart opens the section behind it. The math is in the footnotes. |
 | `giving/ledger.csv` | Every counted payment, one row each: date, amount, who, what for. The page is built from this file. |
 | `giving/receipts/` | The receipts behind the payments of $1,000 or more, one page per group: Franklin, Tavian, Sandon, family, friends, workers, creators, Gaza, meals, and what was given away. |
-| `hotel-deadland/index.html` | Hotel Deadland, our serial: the episodes in story order, each in its own player, then the house rules. |
+| `hotel-deadland/index.html` | Hotel Deadland, our serial: the episodes in story order, each in its own player, then the music video, then the house rules. |
 | `frank/index.html` | Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him. |
 | `dick-ai/index.html` | Dick AI 2052: a comic campaign page. A typewriter runs for President on thirteen planks and seven rules, inspired by our son Kai, and loses to Maki. |
 | `dick-ai/wrong-list.html` | The Wrong List: our special dedication to Anthropic. Charts, the actual number, the invoice, the two-week audit, the promises, the laws, the power bill, the best insults and 513 entries of the typewriter's own log. |
