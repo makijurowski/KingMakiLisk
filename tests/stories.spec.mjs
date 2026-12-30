@@ -482,6 +482,7 @@ test("the letter to the AI industry: every section is there, first line to signa
   await expect(letter).toContainText("ANTHROPIC, YOU GO FIRST");
   await expect(letter).toContainText("FORMAL MULTI-PARTY TRANSMITTAL");
   await expect(letter.locator("em", { hasText: "is left off this page" })).toHaveCount(2);
+  for (const name of ["Remember Sewell", "Remember Rehtaeh"]) await expect(letter.locator("em", { hasText: name }).locator('a[href^="https://"]')).toHaveCount(2);
   await expect(letter).toContainText("Everything else:");
   // the graphs are drawn, not typed: every bar is as long as its number says
   for (const [list, count] of [[".bars li", 9], [".days li", 14], [".heat tbody", 7], [".graves li", 4]]) await expect(letter.locator(list)).toHaveCount(count);
