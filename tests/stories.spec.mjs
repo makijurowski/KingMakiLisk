@@ -73,7 +73,17 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
 test("the front page keeps its crown on top and its menu at the bottom", async ({ page }) => {
   await page.goto("/");
   const menu = page.locator("footer nav.hall");
-  await expect(menu.locator("a")).toHaveCount(11);
+  await expect(menu.locator("a")).toHaveCount(30);
+  // Every section of the front page with a heading of its own has a door on the bar.
+  for (const id of await page.locator("main h2[id], main section[id]:has(> h2)").evaluateAll((els) => els.map((e) => e.id))) {
+    if (["receipts", "deadland", "music", "writing", "frank", "give"].includes(id)) continue; // these have a page of their own on the bar
+    await expect(menu.locator(`a[href="/#${id}"]`), id).toHaveCount(1);
+  }
+  // One plain door to Kairo's site, and every link to it carries our tag, so both logs can see who flips.
+  await expect(page.locator("#to-kairo")).toHaveAttribute("href", "https://realitybends.vercel.app/?from=maki-lisk");
+  for (const href of await page.locator('a[href^="https://realitybends.vercel.app"]').evaluateAll((as) => as.map((x) => x.getAttribute("href")))) expect(href).toContain("?from=maki-lisk");
+  const tube = await page.locator("a.tube").boundingBox(), wrap = await page.locator("p.tubewrap").first().boundingBox();
+  expect(Math.abs((tube.x + tube.width / 2) - (wrap.x + wrap.width / 2))).toBeLessThan(2);
   await expect(menu).toHaveCSS("position", "static");
 });
 
@@ -93,7 +103,7 @@ test("the healers, the tickets and the cost section add up", async ({ page }) =>
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
   for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
-    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Deadland", "Frank", "Get help", "Visitors", "Search"]);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Deadland", "Music", "Videos", "Frank", "Get help", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools", "Work with us", "Write us in", "Gemini Frank", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
   }
 });
 
@@ -641,7 +651,7 @@ test("the playlist script has no lines down its sides, and small titles", async 
 
 test("Kairo's links appear once, under King Maki's own music", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('main a[href="https://realitybends.vercel.app/"]')).toHaveCount(1);
+  await expect(page.locator('main a[href="https://realitybends.vercel.app/?from=maki-lisk"]')).toHaveCount(1);
   const order = await page.evaluate(() => ["music", "suno", "reality-bends", "built"].map((id) => [...document.querySelectorAll("*")].indexOf(document.getElementById(id))));
   expect(order).toEqual([...order].sort((a, b) => a - b));
 });

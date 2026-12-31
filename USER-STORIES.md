@@ -89,7 +89,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Done when: the page reads the live count back by itself, sorts visits by road, tag, site, exact address, page, city and country, shows who came back, and never prints an IP address.
 
 **The one looking for a name.** As somebody who may be in here, or who is looking for an agency, a date or a topic, I want to type it and land on the exact place.
-- Served by: Search the Whole House (`/search/`), the tenth door in the hall on every page.
+- Served by: Search the Whole House (`/search/`), the last door in the hall on every page.
 - Done when: a name finds every place that holds it, in any word order, each result opens at its place on the page, and the list is rebuilt on every deployment.
 
 **The one who wants to do this too.** As somebody who is being shamed or boxed in, I want to take what we built and use it.

@@ -31,7 +31,7 @@ Instructions for Claude working in this repository.
 - `stats.js` is on every page and `api/hit.js` writes each visit to the table `maki_site_hits` in Supabase. `/stats/` reads counts back through `maki_site_stats()`. IP addresses are stored privately and are never printed on a page or returned by that function.
 - Only rows whose host is `maki-lisk.vercel.app` are counted, so previews and tests stay out. Never send a test visit to the live address.
 - Links we hand out carry a tag: `?from=email-seattle`, `?from=linkedin-ai-letter`. The first word is the road.
-- A new page gets the hall with all eleven doors, the sign-up form, `stats.js`, a line in `sitemap.xml`, a row in the README and a story with a test.
+- A new page gets the hall with every door (one for each page and each section of the front page), the sign-up form, `stats.js`, a line in `sitemap.xml`, a row in the README and a story with a test.
 
 ## Recounting
 
