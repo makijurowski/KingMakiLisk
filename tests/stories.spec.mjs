@@ -1240,6 +1240,24 @@ test("the tally is at the bottom of every page, the top of the visitors page, an
   await expect(page.locator("h1")).toHaveCSS("color", "rgb(255, 216, 107)");
 });
 
+test("Washington lights up on the map", async ({ page }) => {
+  await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
+  await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
+  await page.goto("/stats/");
+  const dot = page.locator("#map-door circle.door");
+  await expect(dot).toHaveCount(1);
+  expect(await dot.evaluate((e) => getComputedStyle(e).fill)).not.toBe(await page.locator("#map-host circle").first().evaluate((e) => getComputedStyle(e).fill));
+  await dot.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#map-say")).toContainText("Washington, D.C.: 25,709 requests");
+  await expect(page.locator("#doors-top li")).toHaveCount(5);
+  await expect(page.locator("#doors-top li").nth(1)).toContainText("Washington, D.C.");
+  await expect(page.locator("#doors-rest li").first()).toBeHidden();
+  await page.locator("#doors-more summary").click();
+  await expect(page.locator("#doors-rest li")).toHaveCount(14);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
 test("the visitors page has a map to tap, pies, icons on the roads, and its notes as footnotes", async ({ page }) => {
   await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
