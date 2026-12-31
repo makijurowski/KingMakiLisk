@@ -428,6 +428,12 @@ function checkDrift() {
   const listed = (id) => { const i = home.indexOf(`id="${id}"`); const rest = home.slice(i + 10); return (rest.slice(0, Math.min(...["<h3", "<h2"].map((h) => rest.indexOf(h)).filter((n) => n > 0))).match(/<li><b>/g) ?? []).length; };
   for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
   if (/\)<36e5\}\)\[0\]/.test(stats)) fail("stats/index.html", "the last hour takes the oldest hour again");
+  // The scaredy cats: one list by organization, biggest first, adding up to the total it states, and the number on the drawer is the number of rows.
+  const cats = [...(email.match(/<ul class="tl" id="scaredy-list">[\s\S]*?<\/ul>/)?.[0] || "").matchAll(/<div class="dt" data-nofuzz>(\d+) doors?<\/div>/g)].map((m) => Number(m[1]));
+  const catFold = email.match(/id="scaredy-cats"><summary><span class="fnum">(\d+)</)?.[1], catSaid = email.match(/id="scaredy-total">(\d+)</)?.[1];
+  if (!cats.length || Number(catFold) !== cats.length) fail("email/index.html", `the scaredy cats drawer says ${catFold} and lists ${cats.length}`);
+  if (cats.reduce((n, v) => n + v, 0) !== Number(catSaid)) fail("email/index.html", `the scaredy cats add to ${cats.reduce((n, v) => n + v, 0)} and the page says ${catSaid}`);
+  if (cats.some((v, i) => i && v > cats[i - 1])) fail("email/index.html", "the scaredy cats are out of order");
   // The host's log: one reading, and every place that prints it agrees. The two day lists in the script, the tiles, the chart, the tally, the footer and the home page.
   const num = (t) => Number(String(t ?? "").replace(/\D/g, ""));
   const logs = [...stats.matchAll(/var (?:HLOG|HOSTD)=(\{[^}]*\})/g)].map((m) => m[1]);
