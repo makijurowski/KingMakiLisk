@@ -1187,7 +1187,7 @@ test("the buttons at the top lead to the visitors, the reach, the hall of fame, 
 test("our reach, the hall of fame and what the numbers say are on the page and drill down", async ({ page }) => {
   await page.route("**/rpc/maki_site_*", (route) => route.abort());
   await page.goto("/stats/");
-  await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("b")).toHaveText("1.97M");
+  await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("b")).toHaveText("1.98M");
   await expect(page.locator("#reach-pies .pie")).toHaveCount(3);
   await expect(page.locator("#reach ~ ul.tiles", { hasText: "views on our posts" })).toHaveCount(0);
   await expect(page.locator("#reach-views + ul.bars li")).toHaveCount(4);
@@ -1200,7 +1200,7 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   expect(await page.locator("#heroes + ul > li").count()).toBe(15);
   await expect(page.locator("#teachers ~ ul").first()).toContainText("Retraction Watch");
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
-  await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,585");
+  await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,587");
   await expect(page.locator("#fn38")).toContainText("224,327");
   await expect(page.locator("#fn40")).toContainText("more than 860,000 views");
 });
@@ -1209,13 +1209,13 @@ test("the tally is at the bottom of every page, the top of the visitors page, an
   for (const path of ["/", "/email/", "/journals/"]) {
     await page.goto(path);
     await expect(page.locator("p.grandtally a"), path).toHaveAttribute("href", "/stats/#tally");
-    await expect(page.locator("#tally-n"), path).toHaveText("2,356,265");
+    await expect(page.locator("#tally-n"), path).toHaveText("2,361,565");
   }
   await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.goto("/stats/");
-  await expect(page.locator("#t-tally")).toHaveText((2356265 + room.totals.all.views).toLocaleString("en-US"));
-  await expect(page.locator("#tally-sum")).toHaveText((2356265 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#t-tally")).toHaveText((2361565 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#tally-sum")).toHaveText((2361565 + room.totals.all.views).toLocaleString("en-US"));
   await expect(page.locator("#f-today")).toHaveText((100802 + room.totals.today.views).toLocaleString("en-US"));
   await expect(page.locator("#f-week")).toHaveText((383651 + room.totals.d7.views).toLocaleString("en-US"));
   await expect(page.locator("#f-all")).toHaveText((384165 + room.totals.all.views).toLocaleString("en-US"));
@@ -1272,14 +1272,15 @@ test("the Suno songs play in place, the Instagram trio has its handles, and ever
 
 test("the game is a list of drawers, the Suno players carry their own titles, and the Instagram icon sits beside the handle", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("ul.game:not(.reachread) > li > details")).toHaveCount(15);
+  await expect(page.locator("ul.game:not(.reachread) > li > details")).toHaveCount(18);
   const first = page.locator("ul.game:not(.reachread) details").first();
   await expect(first.locator("p")).toBeHidden();
   await first.locator("summary").click();
   await expect(first.locator("p")).toContainText("Dictionary of Numbers");
   await expect(page.locator(".ep > p > a > b")).toHaveCount(0);
   await expect(page.locator("p.sunolink a")).toHaveCount(4);
-  await expect(page.locator("details.sunocat a")).toHaveCount(4);
+  await expect(page.locator("details.sunocat a")).toHaveCount(5);
+  await expect(page.locator("details.sunocat a[href=\"/music/\"]")).toHaveCount(1);
   const [icon, name] = await page.locator('a[href="https://www.instagram.com/realitybends1221"]').evaluate((a) => [a.querySelector("svg").getBoundingClientRect(), a.querySelector("b").getBoundingClientRect()].map((r) => [r.top, r.bottom]));
   expect(icon[0]).toBeLessThan(name[1]);
   expect(name[0]).toBeLessThan(icon[1]);
@@ -1342,4 +1343,33 @@ test("there is one time section on the visitors page, and the shout-outs have ro
   const [style, gap] = await page.locator("ul.shout").first().evaluate((u) => [getComputedStyle(u).listStyleType, parseFloat(getComputedStyle(u).rowGap)]);
   expect(style).toBe("none");
   expect(gap).toBeGreaterThan(24);
+});
+
+test("the music page has every song behind a player and folds after five", async ({ page }) => {
+  await page.goto("/music/");
+  await expect(page.locator("details.song iframe.sunoplay")).toHaveCount(39);
+  await expect(page.locator("#videos + ul details.song iframe.tube")).toHaveCount(3);
+  for (const ul of await page.locator("h3 + ul.songs").all()) expect(await ul.locator("> li").count()).toBeLessThanOrEqual(5);
+  await page.locator("details.song summary").first().click();
+  await expect(page.locator("details.song").first().locator("a")).toBeVisible();
+});
+
+test("long lists show five and fold the rest", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#read .lines").first().locator("blockquote")).toHaveCount(5);
+  const more = page.locator("#more-lines");
+  await expect(more.locator("blockquote")).toHaveCount(13);
+  await expect(more.locator("blockquote").first()).toBeHidden();
+  await more.locator("summary").click();
+  await expect(more.locator("blockquote").first()).toBeVisible();
+});
+
+test("the Joyce thread has its own page", async ({ page }) => {
+  await page.goto("/");
+  const link = page.locator("a[href=\"/email/joyce-mcmillan.html\"]").first();
+  await expect(link).toBeAttached();
+  await page.goto("/email/joyce-mcmillan.html");
+  await expect(page.locator("main")).toContainText("made a total boob of herself and tanked her career in front of a live studio audience");
+  await expect(page.locator("blockquote.them")).toHaveCount(2);
+  await expect(page.locator("blockquote.us").first()).toBeVisible();
 });

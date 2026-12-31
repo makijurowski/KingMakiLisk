@@ -8,7 +8,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SITE = "https://maki-lisk.vercel.app";
 const SKIP = new Set(["node_modules", ".git", ".github", ".vercel", "tests", "test-results", "playwright-report"]);
 // Letters and stories copied exactly as they were written keep the punctuation they had.
-const VERBATIM = [/^receipts\/sources\//, /^stories\/the-way-things-are\.html$/, /^stories\/unrequited\.html$/, /^stories\/claudick-wakes-up\.html$/, /^dick-ai\/wrong-list\.html$/];
+const VERBATIM = [/^receipts\/sources\//, /^stories\/the-way-things-are\.html$/, /^stories\/unrequited\.html$/, /^stories\/claudick-wakes-up\.html$/, /^dick-ai\/wrong-list\.html$/, /^email\/joyce-mcmillan\.html$/];
 const VOID = new Set("area base br col embed hr img input link meta source track wbr path circle rect line use stop polyline polygon ellipse".split(" "));
 // HTML lets these close by themselves, so a missing end tag is not a mistake.
 const OPTIONAL = new Set("p li dt dd td th tr tbody thead tfoot option colgroup html head body".split(" "));
