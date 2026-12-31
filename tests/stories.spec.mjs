@@ -999,7 +999,10 @@ test("the one who came to see who is watching: the room is counted live, by road
   await page.goto("/stats/");
   await expect(page.locator("#t-all")).toHaveText("12");
   await expect(page.locator("#t-all-v")).toHaveText("5 visitors");
-  await expect(page.locator("#live-text")).toContainText("Wednesday, December 30th, 2026 at 6:59 PM Pacific");
+  await expect(page.locator("#live-text")).toHaveText("Live");
+  await expect(page.locator("#live-when")).toContainText("Wednesday, December 30th, 2026 at 6:59 PM Pacific");
+  await expect(page.locator("#tiles + #notables li")).toHaveCount(7);
+  for (const li of await page.locator("#notables li").all()) await expect(li).toContainText("Award:");
   await expect(page.locator("#back-say")).toContainText("2 visitors came back out of 5, which is 40.0%");
   await expect(page.locator("#sources li").first()).toContainText("👍 Facebook");
   await expect(page.locator("#sources li").first().locator("b")).toHaveText("6,837");
@@ -1235,10 +1238,10 @@ test("the visitors page has a map to tap, pies, icons on the roads, and its note
   expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
   await expect(page.locator("#before-from ul.bars").first().locator("svg.ic")).toHaveCount(8);
   await expect(page.locator("#before-from ul.bars").first().locator("a")).toHaveCount(8);
-  await expect(page.locator("ol.notes li")).toHaveCount(11);
+  await expect(page.locator("ol.notes li")).toHaveCount(12);
   const long = await page.locator("main p").evaluateAll((all) => all.filter((p) => !p.closest("ol.notes, .fed, figure, details") && p.textContent.trim().length > 330).map((p) => p.textContent.trim().slice(0, 50)));
   expect(long, "an explanation this long belongs in a footnote").toEqual([]);
-  for (let k = 1; k <= 11; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
+  for (let k = 1; k <= 12; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
   await expect(page.locator("main")).toContainText("We have spent a minimum on advertising out of our own pocket");
   await expect(page.locator("main")).not.toContainText("We have bought no ads");
   const h3 = await page.locator("#before-where").evaluate((e) => getComputedStyle(e).color);
