@@ -56,3 +56,22 @@
     }
   }catch(e){}
 })();
+
+// Search, in the corner of every page. It stays put while the page scrolls and folds out when tapped.
+(function(){
+  try{
+    if(location.pathname.indexOf("/search")===0)return;
+    var st=document.createElement("style");
+    st.textContent=".findit{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:21;font:inherit}.findit>button{min-width:48px;min-height:48px;border-radius:999px;border:3px solid #7fe7dc;background:#150a3a;color:#f4e9ff;font-size:1.3rem;cursor:pointer}.findit form{display:flex;gap:.4rem;align-items:center;padding:.4rem;border:3px solid #7fe7dc;border-radius:999px;background:#150a3a}.findit input{width:min(62vw,17rem);min-height:44px;font-size:16px;padding:0 .8rem;border-radius:999px;border:2px solid #a78bfa;background:#0d0626;color:#f4e9ff}.findit form button{min-height:44px;min-width:44px;border-radius:999px;border:0;background:#b6f24a;color:#150a3a;font-weight:700;padding:0 .9rem;cursor:pointer}.findit :focus-visible{outline:3px solid #b6f24a;outline-offset:2px}.findit [hidden]{display:none}";
+    document.head.appendChild(st);
+    var d=document.createElement("div");d.className="findit";d.setAttribute("role","search");
+    d.innerHTML='<button type="button" aria-expanded="false" aria-controls="findit-form" aria-label="Search this site">\uD83D\uDD0D</button><form id="findit-form" action="/search/" method="get" hidden><label for="findit-q" style="position:absolute;left:-999em">Search this site</label><input id="findit-q" name="q" type="search" placeholder="Search the whole house" enterkeyhint="search" autocomplete="off"><button type="submit">Go</button><button type="button" class="findit-x" aria-label="Close search">\u2715</button></form>';
+    document.body.appendChild(d);
+    var b=d.firstChild,f=d.querySelector("form"),q=d.querySelector("input");
+    function open_(on){f.hidden=!on;b.hidden=on;b.setAttribute("aria-expanded",on?"true":"false");if(on)q.focus();else b.focus()}
+    b.addEventListener("click",function(){open_(true)});
+    d.querySelector(".findit-x").addEventListener("click",function(){open_(false)});
+    d.addEventListener("keydown",function(e){if(e.key==="Escape"&&!f.hidden)open_(false)});
+    f.addEventListener("submit",function(e){if(!q.value.trim()){e.preventDefault();q.focus()}});
+  }catch(e){}
+})();
