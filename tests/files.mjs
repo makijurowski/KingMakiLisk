@@ -317,7 +317,7 @@ function checkSync() {
   const flow = chart("emails went.");
   same("index.html", "the mail chart and the total", sum(flow.map((r) => r[0])), parts ? n(parts[1]) : NaN);
   const words = chart("Dictated into <a href=\"#read\">");
-  same("index.html", "the ten word counts and the footnote", sum(words.map((r) => r[0])), n(plain(home).match(/The ten counts add to ([\d,]+)/)?.[1]));
+  same("index.html", "the word counts and the footnote", sum(words.map((r) => r[0])), n(plain(home).match(/The \w+ counts add to ([\d,]+)/)?.[1]));
   for (const [v, b] of [...flow, ...words]) same("index.html", "a bar and its label", v, b);
 
   // The wrong list. One count, everywhere it is billed, and every bar drawn to its number.
@@ -374,12 +374,34 @@ function checkSitemap() {
   for (const a of listed) if (!real.has(a)) fail("sitemap.xml", `lists ${a}, which does not exist`);
 }
 
+// Numbers that have drifted apart before. Each check names the pages that have to agree.
+function checkDrift() {
+  const home = pages.get("index.html"), email = pages.get("email/index.html"), giving = pages.get("giving/index.html"), stats = pages.get("stats/index.html");
+  const tree = home.match(/<figure class="viz" id="words"[\s\S]*?<\/figure>/)[0];
+  const words = [...tree.matchAll(/data-v="(\d+)"/g)].reduce((n, [, v]) => n + Number(v), 0);
+  const said = home.match(/counts add to ([\d,]+):/);
+  if (!said || Number(said[1].replace(/,/g, "")) !== words) fail("index.html", `the word chart adds to ${words} and footnote 37 says ${said?.[1]}`);
+  const round = (Math.floor(words / 1000) * 1000).toLocaleString("en-US");
+  for (const [file, html] of [["index.html", home], ["email/index.html", email]]) {
+    for (const [, n] of html.matchAll(/\b(1,3\d\d,000)\+?(?= words|<\/b><span>words)/g)) if (n !== round) fail(file, `says ${n} words and the word chart says ${round}`);
+  }
+  const raw = giving.match(/<ul[^>]*>(?:(?!<\/ul>)[\s\S])*What it cost us to do it[\s\S]*?<\/ul>/);
+  if (raw) {
+    const order = [...raw[0].matchAll(/<b>\$([\d,]+)<\/b>/g)].map(([, v]) => Number(v.replace(/,/g, "")));
+    for (let i = 1; i < order.length; i++) if (order[i] > order[i - 1]) fail("giving/index.html", `the list of what was given is out of order at $${order[i].toLocaleString("en-US")}`);
+  }
+  if (/\)\*2\+7\)/.test(stats)) fail("stats/index.html", "the live map dots are shifted off the countries again");
+  if (home.includes("Read a third time") && /read our own analytics twice/.test(home)) fail("index.html", "says we read LinkedIn twice and then reports a third reading");
+  for (const [f, html] of pages) if (f.startsWith("stories/") && /azure\.microsoft\.com/.test(html)) fail(f, "Bob's Azure eyes are linked to Microsoft again");
+}
+
 for (const [file, html] of pages) checkPage(file, html);
 for (const file of files.filter((f) => /\.(html|js|mjs|json|md|css|csv|txt|xml)$/.test(f))) checkSecrets(file, readFileSync(join(ROOT, file), "utf8"));
 checkNumbers();
 checkSync();
 checkSitemap();
 checkSearch();
+checkDrift();
 
 if (problems.length) {
   console.error(`${problems.length} broken:\n` + problems.map((p) => `  ${p}`).join("\n"));

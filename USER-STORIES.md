@@ -104,6 +104,24 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Served by: The Franklin Lisk universe.
 - Done when: the card says what it is.
 
+**The builder who makes art with new tools.** As somebody who codes and makes things with generated sound and video, I want to see how one person wired all of it into a single body of work, and take the parts I can use.
+- Served by: the music page, Hotel Deadland, the template section and the open repository.
+- Done when: the home page links to the music page, Hotel Deadland and the repository, and the README says how the pieces lock together.
+- Test: "the four audiences each have a door on the home page, and the README says what the work says about us".
+
+**The lore hunter.** As somebody who loves a story where the life and the show blur, I want recurring characters, repeating symbols and a way to chase one clue across every room.
+- Served by: Hotel Deadland, the stories, the Book and the search page.
+- Done when: search reaches every page, and a link into a shut drawer opens it.
+- Test: the same test, and "a link into a shut drawer opens it on pages that had no opener, and Bob keeps his own eyes".
+
+**The outsider-music listener.** As a listener who wants raw, autobiographical, darkly funny songs, I want every song behind its own player.
+- Served by: /music/.
+- Test: "the music page has every song behind a player and folds after five".
+
+**The neighbor.** As somebody from Seattle, Bellevue or Cedar Rapids who knows us, I want the real places and people under the story to be recognizable.
+- Served by: the story of our life, the email page and the visitor map.
+- Test: the visitors page test, which checks the map and the country drawers.
+
 ## Voters
 
 **The write-in voter.** As a voter with an unopposed race on my ballot, I want to know what Maki would do and how to spell the name.

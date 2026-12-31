@@ -57,6 +57,24 @@ Those fuckers are going down.
 - **A lawyer, a judge or a caseworker's boss** who was handed the link and needs each letter, its date and its context.
 - **Someone who has never added up what they give** and wants a template. The Giving Ledger is one person's whole record, with the math shown, so the next person can do their own.
 - **A collaborator or a client** who wants the work history and the code in the same place, which is here.
+- **A builder who makes art with new tools** and wants to see generated sound, a custom voice and a hand-built website used for one person's art instead of a product launch.
+- **A lore hunter** who likes a story where it is hard to say where the life ends and the show begins. Frank Lisk and Kairo Sol keep coming back, the symbols repeat, and the timeline rewards whoever pieces it together.
+- **A listener who likes outsider music**: raw, autobiographical and darkly funny, a diary set to a theatrical soundtrack.
+- **Somebody from Seattle, Bellevue or Cedar Rapids** who knows the real streets, the inside jokes and the people under the story.
+
+## What the work says about us
+
+- **We think in systems, so we build worlds.** An engineer designs modules, states and rules that lock together, and we do the same thing to a story. Hotel Deadland, the Book, the songs, the letters and the hashtags all point at each other, so no piece stands alone.
+- **We do not wait for a gatekeeper.** No publisher, label or studio signed off on any of this. Code and new tools let one person ship a song, a video, a page and a chapter in the same afternoon, and we learn every tool in public without sanding it down first.
+- **Myth and jokes carry the heavy things.** A hackathon win, a court filing, a tarot pull and the Slime Sovereign of King County sit on the same page on purpose. Playing life as a game turns a bad week into plot.
+- **The engineer and the goblin are one person.** Mirrors, static, twins outside of time and Maki's Virtual Twin keep coming back because we will not hide either half to make the other one comfortable.
+
+## What it is worth
+
+- **A blueprint for one person doing the work of a studio.** One technically fluent person, with open platforms and new tools, can run a whole world that crosses music, video, books and software. We keep the rough edges, the inside jokes and the mood swings in, because polish was never the point.
+- **Engineering that helps people who are not us.** MirrorHR, the open epilepsy alarm for kids built at Microsoft's hackathon with FightTheStroke, came first. Deception Pass and TransTrackr came after. The website is one more tool, and it is a canvas too.
+- **Folklore, written as it happens.** The road between Seattle and Cedar Rapids, the marriage to Franklin Gerald Lisk and every fight worth keeping get turned into a serial while they are still happening. Ordinary life becomes legend on purpose.
+- **Permission.** Anybody watching learns they can make the thing without asking first, and anybody paying attention gets a puzzle that pays them back.
 
 ## What is actually in this repo
 
