@@ -1005,7 +1005,7 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#sources li").first().locator("b")).toHaveText("7");
   await expect(page.locator("#tags-t tbody tr")).toContainText("email-seattle");
   await expect(page.locator("#urls-t tbody tr")).toContainText("https://www.linkedin.com/feed/");
-  await expect(page.locator("#places-t tbody tr")).toContainText("Washington, DC, United States");
+  await expect(page.locator("#places-t tbody tr")).toContainText("Washington, DC, 🇺🇸 United States");
   await expect(page.locator("#days li.mark")).toHaveCount(2);
   await expect(page.locator("#hours li")).toHaveCount(48);
   await expect(page.locator("#since")).toHaveText("Wednesday, December 30th, 2026 at 6:40 PM Pacific");
@@ -1100,8 +1100,10 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
 test("the host's log is drawn as bars on the visitors page", async ({ page }) => {
   await page.route("**/rpc/maki_site_stats", (route) => route.abort());
   await page.goto("/stats/");
-  await expect(page.locator("#before-days + ol.dcols li")).toHaveCount(8);
-  await expect(page.locator("#before-days + ol.dcols li.sent")).toHaveCount(3);
+  await expect(page.locator("#before-days + figure.combo rect.day")).toHaveCount(8);
+  await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(5);
+  await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
+  await expect(page.locator("ul.fresh li")).toHaveCount(4);
   await expect(page.locator("#relations + ul.rel li")).toHaveCount(8);
   await expect(page.locator("#before-where + ul.bars li").first()).toContainText("8,095");
   await expect(page.locator("#before-nets + ul.bars")).toContainText("42,796 requests");
@@ -1195,8 +1197,15 @@ test("the tally is at the bottom of every page, the top of the visitors page, an
   await page.goto("/stats/");
   await expect(page.locator("#t-tally")).toHaveText((2356265 + room.totals.all.views).toLocaleString("en-US"));
   await expect(page.locator("#tally-sum")).toHaveText((2356265 + room.totals.all.views).toLocaleString("en-US"));
-  await expect(page.locator("#li-d7")).toBeHidden();
-  await expect(page.locator("#li-d30")).toBeHidden();
+  await expect(page.locator("#f-today")).toHaveText((100802 + room.totals.today.views).toLocaleString("en-US"));
+  await expect(page.locator("#f-week")).toHaveText((383651 + room.totals.d7.views).toLocaleString("en-US"));
+  await expect(page.locator("#f-all")).toHaveText((384165 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#f-readers")).toHaveText((9700 + room.totals.all.visitors).toLocaleString("en-US"));
+  for (const [tile, to] of [["#f-today", "#before-days"], ["#f-all", "#before"], ["#f-readers", "#where"], ["#t-tally", "#tally"]]) await expect(page.locator(`li:has(> ${tile}) > a.go`)).toHaveAttribute("href", to);
+  await expect(page.locator("#tiles .spark")).toHaveCount(3);
+  await expect(page.locator("#countries li")).toHaveCount(11);
+  await expect(page.locator("#countries li").nth(1)).toContainText("1,329");
+  await expect(page.locator("#countries li").nth(1)).toContainText("1,325 addresses in the host");
   const shown = await page.locator("#tiles > li:visible b").allTextContents();
   expect(new Set(shown).size, shown.join(" ")).toBeGreaterThan(4);
   await expect(page.locator("h1")).toHaveCSS("color", "rgb(255, 216, 107)");
