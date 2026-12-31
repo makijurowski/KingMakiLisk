@@ -1084,7 +1084,8 @@ test("the one who wants to do this too: the template is offered and the code is 
   await expect(page.locator("#template ~ p").first()).toContainText("refuses to be shamed or put into boxes");
   await expect(page.locator('a[href="https://github.com/makijurowski/KingMakiLisk"]').first()).toBeAttached();
   expect(readFileSync(new URL("../LICENSE", import.meta.url), "utf8")).toContain("MIT License");
-  await expect(page.locator("ul.li2 li")).toHaveCount(2);
+  await expect(page.locator("ul.li2 li")).toHaveCount(3);
+  await expect(page.locator("ul.li2")).toHaveAttribute("aria-label", "Three of the readings");
   await expect(page.locator("ul.cmp li")).toHaveCount(9);
   await expect(page.locator("ul.kudos li").first()).toContainText("Colorado Attorney General");
   await page.goto("/giving/");
@@ -1392,7 +1393,10 @@ test("the KARMA blast is on the email page with our words and the robot that ans
   await expect(k).toContainText("175 addresses");
   await expect(k).toContainText("ya'll fucked with the wrong mama dragon");
   await expect(k).toContainText("How can I assist you today with anything related to Cult Gaia?");
-  await expect(k.locator("li")).toHaveCount(7);
+  await expect(k).toContainText("A colleague is taking this up.");
+  await expect(k).toContainText("Your feedback has been received and will be logged with our team.");
+  await expect(k).toContainText("35 notices on this one letter");
+  await expect(k.locator("li")).toHaveCount(11);
 });
 test("the LinkedIn comparison bars sit one over the other, close together", async ({ page }) => {
   await page.goto("/");
