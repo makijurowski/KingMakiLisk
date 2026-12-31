@@ -889,18 +889,19 @@ test("companies are links wherever a paragraph names them", async ({ page }) => 
 test("the Book reader: the section says it is a game and how it plays", async ({ page }) => {
   await page.goto("/");
   const book = page.locator("#read");
-  await expect(book.getByRole("heading", { name: "It is also a game", exact: true })).toBeVisible();
+  await expect(book.getByRole("heading", { name: "The game is the Book", exact: true })).toBeVisible();
   const items = book.locator("ul.game li");
   expect(await items.count()).toBeGreaterThanOrEqual(12);
   for (const words of ["Every page is a Room", "every door is somebody", "Kairo is Player One", "You grow a character", "Boss fights", "A map draws itself", "Cards open doors"]) await expect(items.filter({ hasText: words })).toHaveCount(1);
   await expect(book).toContainText("The website is free");
   await expect(book).toContainText("Remember me, or Forget me");
-  expect(await book.locator('a[href^="/book"]').count()).toBe(0);
+  await expect(book.locator('a[href="/book/"]')).toHaveCount(1);
+  await expect(items.filter({ hasText: "Frank is the co-author" })).toHaveCount(1);
 });
 
-test("the book spec is hidden from search, and its door math is right", async ({ page }) => {
+test("the book spec is linked from the Book section, and its door math is right", async ({ page }) => {
   await page.goto("/book/");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   const rows = await page.locator("table tbody tr").evaluateAll((all) => all.map((tr) => [...tr.cells].map((c) => c.textContent)));
   expect(rows.length).toBeGreaterThan(30);
   const weigh = (name) => [...name.toUpperCase()].filter((c) => c >= "A" && c <= "Z").reduce((n, c) => n + ((c.charCodeAt(0) - 65) % 9) + 1, 0);

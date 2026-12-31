@@ -78,7 +78,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 **The Book reader.** As somebody waiting on The Book of Maki, I want the date and a way to be told.
 - Served by: The Book of Maki, Get on my list.
 - Done when: the release date is in the first line of the section.
-- Done when: the section says the Book is a game and names how it plays: Rooms, doors, Player One, the character you grow, boss fights, the map, the cards, and that it is free.
+- Done when: the section says the Book is a game and names how it plays: Rooms, doors, Player One, the character you grow, boss fights, the map, the cards, that it is free, that Frank is the co-author, and it links to the whole spec.
 
 **The music fan.** As a listener, I want to press play.
 - Served by: Music.
