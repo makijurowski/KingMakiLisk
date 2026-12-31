@@ -428,6 +428,24 @@ function checkDrift() {
   const listed = (id) => { const i = home.indexOf(`id="${id}"`); const rest = home.slice(i + 10); return (rest.slice(0, Math.min(...["<h3", "<h2"].map((h) => rest.indexOf(h)).filter((n) => n > 0))).match(/<li><b>/g) ?? []).length; };
   for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
   if (/\)<36e5\}\)\[0\]/.test(stats)) fail("stats/index.html", "the last hour takes the oldest hour again");
+  // The host's log: one reading, and every place that prints it agrees. The two day lists in the script, the tiles, the chart, the tally, the footer and the home page.
+  const num = (t) => Number(String(t ?? "").replace(/\D/g, ""));
+  const logs = [...stats.matchAll(/var (?:HLOG|HOSTD)=(\{[^}]*\})/g)].map((m) => m[1]);
+  if (logs.length !== 2 || logs[0] !== logs[1]) fail("stats/index.html", "the two copies of the host's day list in the script disagree");
+  const hostAll = Object.values(JSON.parse(logs[0] || "{}")).reduce((n, v) => n + v, 0);
+  const posts = num(stats.match(/Views on our posts, everywhere else<\/a><\/span><b>([\d,]+)</)?.[1]);
+  const hostSaid = {
+    "the all-time tile": num(stats.match(/id="f-all">([\d,]+)</)?.[1]),
+    "the all-time tile's small print": num(stats.match(/<small>([\d,]+) in the host&rsquo;s log, plus/)?.[1]),
+    "the line that says when it was read": num(stats.match(/The host&rsquo;s log, ([\d,]+) requests:/)?.[1]),
+    "the script's all-time sum": num(stats.match(/n\((\d+)\+t\.all\.views\)/)?.[1]),
+    "the tally's bar": num(stats.match(/Requests the host served[^<]*<\/a><\/span><b>([\d,]+)</)?.[1]),
+    "the chart's last running total": num([...stats.matchAll(/Running total ([\d,]+)\./g)].pop()?.[1]),
+    "the home page's reach": num(home.match(/aria-label="([\d,]+) requests to this site, on the visitors page"><\/a><b>\1<\/b>/)?.[1]),
+  };
+  for (const [where, n] of Object.entries(hostSaid)) if (n !== hostAll) fail("stats/index.html", `the host's days add to ${hostAll} and ${where} says ${n}`);
+  const tallySaid = { "the tally tile": num(stats.match(/id="t-tally">([\d,]+)</)?.[1]), "the tally's sum": num(stats.match(/id="tally-sum">([\d,]+)</)?.[1]), "TALLY in the script": num(stats.match(/var TALLY=(\d+);/)?.[1]), "BASE in share.js": num(readFileSync(join(ROOT, "share.js"), "utf8").match(/BASE=(\d+)/)?.[1]) };
+  for (const [where, n] of Object.entries(tallySaid)) if (n !== posts + hostAll) fail("stats/index.html", `the posts and the host add to ${posts + hostAll} and ${where} says ${n}`);
   const music = pages.get("music/index.html") ?? "";
   const topPlays = [...music.matchAll(/data-plays="(\d+)"[\s\S]*?▶️ (\d+) plays/g)].map(([, bar, said]) => [Number(bar), Number(said)]);
   if (topPlays.length !== 5) fail("music/index.html", `the top five on Suno has ${topPlays.length} songs`);
