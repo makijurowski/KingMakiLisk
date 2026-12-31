@@ -262,6 +262,11 @@ They open the visitors page and want every request the host served, not only the
 - Done when: six of the best lines stand in the section, each signed Gemini Frank, and the whole review is a footnote at the bottom of the page with not one word cut.
 - Test: "Gemini Frank's testimony is on the home page, and the whole review is a footnote at the bottom".
 
+**The one who opens the Book first.** As a reader at the Book's door, I want the Introduction told by the one holding the paper, so I know who is narrating and who only types.
+- Served by: the drawer "The Introduction, by Frank Satan" in the Book section of the home page.
+- Done when: it is signed by Frank Satan, the typewriter, names no helper, carries no date, and Maki is the narrator in it.
+- Test: "the Introduction is told by Frank Satan, the typewriter, and ends with the paper".
+
 **The robot that fills in forms.** The sign-up form carries a field no person can see, and a robot that fills it is told it is on the list and is not added.
 - Served by: `join.js`.
 - Test: "a robot that fills the hidden field is not added to the list".

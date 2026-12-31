@@ -19,7 +19,7 @@ Instructions for Claude working in this repository.
 - Run `node search/build.mjs` after changing any page, before the tests. It rewrites `search/index.json`, the list the search page reads. Vercel runs it too, ahead of the file checks.
 - `tests/files.mjs` has no dependencies and must stay that way: Vercel runs it as the build step, and a failure there keeps the last good site up.
 - A new promise in `USER-STORIES.md` comes with a test. A test that fails is telling the truth until proven otherwise: fix the page, never the test to match a broken page.
-- Pronouns for Maki are we, us and our on every page. Quoted mail, other people, and the Introduction, where Frank is the one talking, keep the words they have.
+- Pronouns for Maki are we, us and our on every page. Quoted mail, other people, and the Introduction, where Frank Satan the typewriter is the one talking, keep the words they have.
 
 ## Deploying
 

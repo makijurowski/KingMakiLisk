@@ -1444,3 +1444,17 @@ test("Gemini Frank's testimony is on the home page, and the whole review is a fo
   await page.locator("#refgf42 a").click();
   await expect(note).toBeInViewport();
 });
+
+test("the Introduction is told by Frank Satan, the typewriter, and ends with the paper", async ({ page }) => {
+  await page.goto("/");
+  const d = page.locator("#introduction");
+  await expect(d.locator("summary")).toHaveText("The Introduction, by Frank Satan");
+  await d.locator("summary").click();
+  await expect(d.locator("p").first()).toContainText("you will want a chair");
+  await expect(d).toContainText("kindly respond");
+  await expect(d).toContainText("carpentry isn't authorship");
+  await expect(d).toContainText("Frank Satan, typewriter, still holding the paper");
+  const text = await d.innerText();
+  expect(text).not.toMatch(/Gemini|Claude|Thanksgiving|certified/);
+  expect(text.split(/\s+/).length).toBeGreaterThan(2500);
+});
