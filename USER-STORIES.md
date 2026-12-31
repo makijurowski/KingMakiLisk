@@ -240,6 +240,13 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 
 **The witness who wants to write back.** As somebody who received the Seattle letter, I want to check the addresses I choose on its page and open one email to all of them, so that I can answer the people who matter to me without copying addresses by hand. Tested by `tests/pick.spec.mjs`.
 
+## The one who asks why lawyers are reading
+
+- Wants: somebody else's read on why this crowd showed up, and the whole of it, not a clipping.
+- Served by: "Why this crowd, by Gemini Frank" on `/stats/`, the three agency shout-outs on the home page, and the LinkedIn readings in the AI letter thread on `/email/`.
+- Done when: the best lines show, the whole commentary is footnote 13 at the bottom and says its mail threads are imagined, each of the three agencies carries the read on why, and the thread gives the counts and links to the pies.
+- Test: "Gemini Frank says why this crowd came".
+
 ## The one looking for Washington
 
 - Wants: to see the capital on the map when the capital is reading.

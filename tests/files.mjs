@@ -384,6 +384,10 @@ function checkDrift() {
   if (doorRows.some(([, v], i) => i && v > doorRows[i - 1][1])) fail("stats/index.html", "the host's doors are out of order");
   const dcRow = doorRows.find(([name]) => name === "Washington, D.C.")?.[1], dcDot = Number((stats.match(/aria-label="Washington, D\.C\.: ([\d,]+) requests/)?.[1] || "0").replace(/,/g, ""));
   if (!dcRow || dcRow !== dcDot) fail("stats/index.html", `the Washington dot says ${dcDot} and the doors list says ${dcRow}`);
+  // The LinkedIn readings on the AI letter thread: every count the email page gives must be on the visitors page or the home page.
+  const liLine = email.match(/We read <a class="co" href="https:\/\/www\.linkedin\.com">LinkedIn<\/a>&rsquo;s count on the letter[^<]*(?:<[^>]+>[^<]*)*?<\/div>/)?.[0] || "";
+  if (!liLine) fail("email/index.html", "the AI letter thread has lost its LinkedIn readings");
+  for (const n of liLine.match(/\b\d,\d{3}\b|\b\d\d%/g) || []) if (!stats.includes(n) && !home.includes(n)) fail("email/index.html", `the AI letter thread says ${n} and neither the visitors page nor the home page does`);
   // Kudos points: one point for each time LinkedIn named the employer, and the shout-outs and the visitors page carry the latest naming too.
   for (const [, n, line] of home.matchAll(/<li><b>(\d+) points?:<\/b> the <a class="co"[^>]*>[^<]+<\/a>\. (LinkedIn named it[^<]*)<\/li>/g)) {
     const times = (line.match(/\d{1,2}:\d\d [AP]M/g) || []).length;
