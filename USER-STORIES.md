@@ -84,6 +84,10 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Served by: Give the shout-outs, the email dashboard.
 - Done when: the section thanks our people first, then the heroes, then the teachers, and links to who wrote back.
 
+**The one who came to see who is watching.** As a reader, a reporter or one of us, I want to see how many people are here, who came back, and which email or post sent them.
+- Served by: Who Is in the Room (`/stats/`), the door counter on every page.
+- Done when: the page reads the live count back by itself, sorts visits by road, tag, site, exact address, page, city and country, shows who came back, and never prints an IP address.
+
 **The music fan.** As a listener, I want to press play.
 - Served by: Music.
 - Done when: Music is its own section with a Listen button in the jump row, and the links go straight to where the songs are.
