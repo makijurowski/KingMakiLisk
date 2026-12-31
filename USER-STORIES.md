@@ -251,3 +251,8 @@ They open the visitors page and want every request the host served, not only the
 - Served by: "Our reach, everywhere else" and "The hall of fame" on `/stats/`, "What the numbers say" on the home page.
 - Done when: views and followers are drawn by platform, every bar and tile links to the footnote, account or list behind it, the hall of fame counts our people, the heroes and the teachers and sends the reader to the one list on the home page, and the analysis links its research.
 - Test: "our reach, the hall of fame and what the numbers say are on the page and drill down".
+
+**Maki, who wants one number and not six counters.** As the one who runs this house, I want every counter folded into each other: the host's log, our own counter, the social dashboards and the mail. I never want two lists of the same thing side by side, on the site or in my digest.
+- Served by: the tiles at the top of `/stats/`, the one country list under "Where in the world", the tally at the bottom of every page, and the daily digest.
+- Done when: every tile adds the host's log to our own counter and says which part is which in small type; today, the week and the whole run are different numbers; every tile links to its section and carries a small chart; there is one country list, with the host's addresses and our counter's visitors added together; the digest has charts, pies, emojis and our artwork, and one country list.
+- Test: "the tally is at the bottom of every page, the top of the visitors page, and the tiles do not repeat one number".
