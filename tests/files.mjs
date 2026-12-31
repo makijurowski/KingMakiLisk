@@ -377,6 +377,13 @@ function checkSitemap() {
 // Numbers that have drifted apart before. Each check names the pages that have to agree.
 function checkDrift() {
   const home = pages.get("index.html"), email = pages.get("email/index.html"), giving = pages.get("giving/index.html"), stats = pages.get("stats/index.html");
+  // The host's doors: one list, biggest first, adding up to the total it states, and the Washington dot says the Washington row.
+  const doorRows = [...(stats.match(/<h3 id="doors">[\s\S]*?<\/details>/)?.[0] || "").matchAll(/<span>([^<]+)<\/span><b>([\d,]+)<\/b>/g)].map(([, name, n]) => [name, Number(n.replace(/,/g, ""))]);
+  const doorSaid = Number((stats.match(/id="doors-total">([\d,]+)</)?.[1] || "0").replace(/,/g, ""));
+  if (!doorRows.length || doorRows.reduce((n, [, v]) => n + v, 0) !== doorSaid) fail("stats/index.html", `the host's doors add to ${doorRows.reduce((n, [, v]) => n + v, 0)} and the page says ${doorSaid}`);
+  if (doorRows.some(([, v], i) => i && v > doorRows[i - 1][1])) fail("stats/index.html", "the host's doors are out of order");
+  const dcRow = doorRows.find(([name]) => name === "Washington, D.C.")?.[1], dcDot = Number((stats.match(/aria-label="Washington, D\.C\.: ([\d,]+) requests/)?.[1] || "0").replace(/,/g, ""));
+  if (!dcRow || dcRow !== dcDot) fail("stats/index.html", `the Washington dot says ${dcDot} and the doors list says ${dcRow}`);
   // Kudos points: one point for each time LinkedIn named the employer, and the shout-outs and the visitors page carry the latest naming too.
   for (const [, n, line] of home.matchAll(/<li><b>(\d+) points?:<\/b> the <a class="co"[^>]*>[^<]+<\/a>\. (LinkedIn named it[^<]*)<\/li>/g)) {
     const times = (line.match(/\d{1,2}:\d\d [AP]M/g) || []).length;

@@ -240,6 +240,13 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 
 **The witness who wants to write back.** As somebody who received the Seattle letter, I want to check the addresses I choose on its page and open one email to all of them, so that I can answer the people who matter to me without copying addresses by hand. Tested by `tests/pick.spec.mjs`.
 
+## The one looking for Washington
+
+- Wants: to see the capital on the map when the capital is reading.
+- Served by: the gold dot on the map on `/stats/` and "The host's doors" under the country list.
+- Done when: Washington, D.C. is a dot that can be tapped and reads out its count, the doors list shows the top five and folds the rest into one drawer, and the dot and the list say the same number.
+- Test: "Washington lights up on the map".
+
 ## The one who wants to know who the robots are
 
 They open the visitors page and want every request the host served, not only the ones our counter caught.
