@@ -282,10 +282,10 @@ h1{color:var(--gold);text-shadow:0 3px 0 #5a1f6e}
 <p>Who is paying attention, what each of them earned, and our thank-yous. The names, the trophies and the links are kept in one place, on the home page, so nothing is told twice.</p>
 <ul class="tiles" aria-label="The hall of fame">
 <li style="--c:var(--lime)"><b>4</b><span><a href="/#people">our people</a></span><small>who we do this for</small></li>
-<li style="--c:var(--gold)"><b>15</b><span><a href="/#heroes">heroes</a></span><small>who answered, read or passed it on</small></li>
-<li style="--c:var(--lip)"><b>10</b><span><a href="/#teachers">Golden Doorknobs</a></span><small>Golden Doorknobs, for showing us where the door is not</small></li>
+<li style="--c:var(--gold)"><b>16</b><span><a href="/#heroes">heroes</a></span><small>who answered, read or passed it on</small></li>
+<li style="--c:var(--lip)"><b>12</b><span><a href="/#teachers">Golden Doorknobs</a></span><small>Golden Doorknobs, for showing us where the door is not</small></li>
 </ul>
-<p class="foldnote">LinkedIn named three employers among the readers.<sup class="nref" id="nr9"><a href="#n9" aria-label="Note 9">9</a></sup></p>
+<p class="foldnote">LinkedIn named four government employers among the readers.<sup class="nref" id="nr9"><a href="#n9" aria-label="Note 9">9</a></sup></p>
 
 <h2 id="passed">Who passed it on</h2>
 <p>There is a share bar at the bottom of every page. Each tap on it is counted here, by platform and by page, and a visitor who arrives by a shared link shows up under the tags above as <code>share-</code> and the platform.</p>
@@ -425,7 +425,7 @@ h1{color:var(--gold);text-shadow:0 3px 0 #5a1f6e}
     [["today",t.today],["d7",t.d7],["d30",t.d30],["all",t.all]].forEach(function(x){$("t-"+x[0]).textContent=n(x[1].views);$("t-"+x[0]+"-v").textContent=plural(x[1].visitors,"visitor","visitors")});
     // The week and the month only show once the counter is old enough for them to differ from today.
     if($("fresh-live"))$("fresh-live").textContent="live, last read "+stamp(s.now);var HLOG={"2026-12-23":514,"2026-12-24":10341,"2026-12-25":32611,"2026-12-26":36864,"2026-12-27":39582,"2026-12-28":42727,"2026-12-29":120724,"2026-12-30":100802},pk="";try{pk=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles"}).format(new Date(s.now))}catch(e){}var hT=HLOG[pk]||0,hW=0;for(var di=0;di<7;di++){var dk=pk?new Date(Date.parse(pk+"T12:00:00Z")-di*864e5).toISOString().slice(0,10):"";hW+=HLOG[dk]||0}if($("h-today"))$("h-today").textContent=n(hT);if($("h-week"))$("h-week").textContent=n(hW);$("f-today").textContent=n(hT+t.today.views);$("f-week").textContent=n(hW+t.d7.views);$("f-all").textContent=n(384165+t.all.views);$("f-readers").textContent=n(9700+t.all.visitors);
-    var hr=(s.hours||[]).filter(function(x){return new Date(s.now)-new Date(x.t)<36e5})[0];
+    var hr=(s.hours||[]).filter(function(x){var d=new Date(s.now)-new Date(x.t);return d>=0&&d<36e5}).slice(-1)[0];
     $("t-hour").textContent=n(hr?hr.views:0);$("t-hour-v").textContent=plural(hr?hr.visitors:0,"visitor","visitors");
     $("t-tally").textContent=n(TALLY+t.all.views);if($("tally-live"))$("tally-live").textContent=n(t.all.views);if($("tally-sum"))$("tally-sum").textContent=n(TALLY+t.all.views);
     $("live").className="";
