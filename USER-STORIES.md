@@ -221,3 +221,11 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - Anyone on the King County page can watch the three videos we filmed of our arrest on February 21st, 2025, on TikTok or as our own copy kept on the site, and read what was said at our door. Checked in `tests/files.mjs`.
 
 **The witness who wants to write back.** As somebody who received the Seattle letter, I want to check the addresses I choose on its page and open one email to all of them, so that I can answer the people who matter to me without copying addresses by hand. Tested by `tests/pick.spec.mjs`.
+
+## The one who wants to know who the robots are
+
+They open the visitors page and want every request the host served, not only the ones our counter caught.
+
+- The page shows the request log by day, by sending site, by country and by network, as bars.
+- It says in plain words what Microsoft's 42,796 requests are and where the India traffic came from.
+- Test: "the host's log is drawn as bars on the visitors page".
