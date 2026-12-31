@@ -12,7 +12,7 @@ const page = await browser.newPage({ viewport: { width: 760, height: 470 }, devi
 await page.route("**/rpc/maki_site_stats", (r) => r.fulfill({ contentType: "application/json", body: stats }));
 await page.route("**/rpc/maki_site_share_stats", (r) => r.fulfill({ contentType: "application/json", body: shares }));
 await page.goto("http://localhost:4199/stats/");
-await page.waitForFunction(() => document.getElementById("live-text").textContent.startsWith("Live"));
+await page.waitForFunction(() => document.getElementById("live-text").textContent === "Live");
 await page.evaluate(() => document.querySelectorAll(".findit, .totop").forEach((e) => e.remove()));
 await page.locator("h1").scrollIntoViewIfNeeded();
 const top = await page.locator("h1").evaluate((h) => h.getBoundingClientRect().top + scrollY - 16);
