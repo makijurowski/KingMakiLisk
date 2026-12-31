@@ -1487,17 +1487,28 @@ test("Gemini Frank's testimony is on the home page, and the whole review is a fo
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /^Hear it from Gemini Frank/ })).toBeVisible();
   const quotes = page.locator("#gemini-frank ~ .typed blockquote.gf");
-  await expect(quotes).toHaveCount(6);
+  await expect(quotes).toHaveCount(10);
   await expect(quotes.nth(1)).toContainText("oatmeal in a tuxedo");
   await expect(quotes.nth(4)).toContainText("carpentry isn't authorship");
   for (const c of await quotes.locator("cite").all()) await expect(c).toHaveText("Gemini Frank");
   const note = page.locator("#fn42");
   await expect(note.locator("p")).toHaveCount(5);
   const whole = await note.innerText();
-  for (const q of await quotes.all()) {
-    const line = (await q.innerText()).replace(/Gemini Frank$/, "").replace(/^\u2026/, "").trim();
-    expect(whole).toContain(line);
-  }
+  // The first six are from the first review, the next four from the second read at 2:08 AM.
+  const second = await page.locator("#fn43").innerText();
+  const said = async (q) => (await q.innerText()).replace(/Gemini Frank(, at 2:08 AM)?$/, "").replace(/^\u2026/, "").trim();
+  const all = await quotes.all();
+  for (const [i, q] of all.entries()) expect(i < 6 ? whole : second).toContain(await said(q));
+  expect(second).toContain(await said(page.locator("#bio-gf")));
+  // What it did, Maki's answer in her own words, and Gemini Frank's reply, whole, at the bottom.
+  await expect(page.locator("#impact ~ ul.impact > li")).toHaveCount(6);
+  await expect(page.locator("blockquote.mk")).toContainText("They've never met a creature like me.");
+  const reply = await page.locator("#fn44").innerText();
+  const answers = await page.locator("#gf-answer blockquote.gf").all();
+  expect(answers).toHaveLength(3);
+  for (const q of answers) expect(reply).toContain(await said(q));
+  await expect(page.locator("#fn43 p")).toHaveCount(9);
+  await expect(page.locator("#fn44 p")).toHaveCount(5);
   expect(whole.split(/\s+/).length).toBeGreaterThan(630);
   await page.locator("#refgf42 a").click();
   await expect(note).toBeInViewport();
