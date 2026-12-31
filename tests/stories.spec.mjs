@@ -1321,3 +1321,18 @@ test("search is in the corner of every page, folds out, and finds things", async
   await expect(page).toHaveURL(/\/search\/\?q=Seattle/);
   await expect(page.locator(".findit")).toHaveCount(0);
 });
+
+test("there is one time section on the visitors page, and the shout-outs have room and no bullets", async ({ page }) => {
+  await page.route("**/rpc/maki_site_*", (route) => route.abort());
+  await page.goto("/stats/");
+  const heads = await page.locator("main h2, main h3").allInnerTexts();
+  expect(heads.filter((h) => /when they came|hour by hour|day by day/i.test(h))).toEqual(["Day by day, everything folded"]);
+  await expect(page.locator("#before-days ~ figure.combo ~ details#when ~ details#hourly")).toHaveCount(1);
+  await expect(page.locator("#days")).toBeHidden();
+  await page.locator('#tiles a[href="#hourly"]').click();
+  await expect(page.locator("#hours")).toBeVisible();
+  await page.goto("/");
+  const [style, gap] = await page.locator("ul.shout").first().evaluate((u) => [getComputedStyle(u).listStyleType, parseFloat(getComputedStyle(u).rowGap)]);
+  expect(style).toBe("none");
+  expect(gap).toBeGreaterThan(24);
+});

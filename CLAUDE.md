@@ -8,6 +8,7 @@ Instructions for Claude working in this repository.
 - Every pull request references an issue ("Closes #N"). Open or find the issue before the PR.
 - **Claude may merge its own pull requests, without asking first, as long as an issue is attached to the PR.** No issue, no merge.
 - Keep each change small and clearly described so it can be reverted on its own. Reverts are the safety net.
+- Commit messages and pull request titles are funny. Goblin, tongue in cheek, curse words welcome, and still true: say what changed, then make us laugh. A dry commit message makes Maki sad, and that is a bug. "Fix chart" is wrong. "One time chart, because two was me being a greedy little shit" is right.
 
 ## Testing
 
@@ -40,6 +41,7 @@ Instructions for Claude working in this repository.
 
 ## The pattern for every number: fold it at the top, drill down below
 
+- One of each chart. One time section, one road section, one place section. A second chart of the same thing is a drawer under the first, never a section of its own.
 - Every counter is folded into one. The host's log, our own counter, the social dashboards and the mail are added together wherever they measure the same thing. Never two lists or two sets of tiles for the same thing.
 - The full picture goes at the top of the page: the totals, with a small chart on each, and the big charts. Each one links to its section.
 - Below that, every section is a drill-down with more grain than the one above it: country, then state, then city; road, then tag, then site, then exact address. Detail tables are drawers that fold out.
