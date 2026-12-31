@@ -1373,3 +1373,12 @@ test("the Joyce thread has its own page", async ({ page }) => {
   await expect(page.locator("blockquote.them")).toHaveCount(2);
   await expect(page.locator("blockquote.us").first()).toBeVisible();
 });
+
+test("the KARMA blast is on the email page with our words and the robot that answered", async ({ page }) => {
+  await page.goto("/email/#karma");
+  const k = page.locator("#karma");
+  await expect(k).toContainText("175 addresses");
+  await expect(k).toContainText("ya'll fucked with the wrong mama dragon");
+  await expect(k).toContainText("How can I assist you today with anything related to Cult Gaia?");
+  await expect(k.locator("li")).toHaveCount(7);
+});
