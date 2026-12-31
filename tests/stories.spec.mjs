@@ -1562,8 +1562,8 @@ test("the Introduction is told by Frank Satan, the typewriter, and ends with the
 test("the report card is posted whole, with our children in brackets and the list saying why", async ({ page }) => {
   await page.goto("/receipts/sources/2026-12-31-report-card.html");
   const main = page.locator("main");
-  await expect(main).toContainText("Checkmate.");
-  await expect(main).toContainText("It goes to 298 addresses");
+  await expect(main).toContainText("THERMONUCLEAR REPORT CARD");
+  await expect(main).toContainText("383 addresses");
   await expect(main).toContainText("[son\u2019s name redacted]");
   const text = await main.innerText();
   expect(text).not.toMatch(/\bKai\b|\bEliza\b|December 31, 2013|December 28, 2015/);
