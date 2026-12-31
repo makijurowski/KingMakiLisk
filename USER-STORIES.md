@@ -265,3 +265,16 @@ They open the visitors page and want every request the host served, not only the
 - Served by: "Who is paying attention on LinkedIn" under the grand total on `/stats/`.
 - Done when: every row has a count and a link to that employer's or public figure's work, the patterns are named in plain words, and the note says when LinkedIn was read.
 - Test: the visitors page test checks twelve rows in `#watching`, a link on each, and the 95.
+
+**Anybody who came for the music.** As a listener, I want one page with every song and every music video, each with a player, sorted so I can find a kind of song, and never more than five in a row before a drawer.
+- Served by: `/music/`, linked from the Suno drawer on the home page.
+- Done when: every song on the playlist has a row with its style, its length, a player and a link; the videos have players; lists show five and fold the rest.
+- Test: "the music page has every song behind a player and folds after five".
+
+**Maki, who gets bored scrolling.** As a reader on a phone, I want any long list to show its top five and put the rest behind one big drawer.
+- Served by: "Lines from the Book" on the home page, the song lists on `/music/`.
+- Test: "long lists show five and fold the rest".
+
+**Anybody who wants the Joyce thread.** As a reader, I want the reply-all thread with Joyce McMillan on its own page, in order, with our words for it at the top.
+- Served by: `/email/joyce-mcmillan.html`, linked from the shout-outs.
+- Test: "the Joyce thread has its own page".

@@ -190,11 +190,27 @@
    "icon": "📺",
    "name": "YouTube",
    "handle": "channel",
-   "followers": 15,
+   "followers": 16,
    "facts": [
     [
-     "👀 Views in the week",
-     203
+     "👀 Views, all time",
+     5300
+    ],
+    [
+     "👀 Views in the last seven days",
+     245
+    ],
+    [
+     "👍 Likes",
+     79
+    ],
+    [
+     "💬 Comments",
+     2
+    ],
+    [
+     "↗️ Shares",
+     135
     ],
     [
      "🎬 Videos posted in the week",
