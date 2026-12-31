@@ -424,6 +424,10 @@ function checkDrift() {
   const top = (html) => Number(html.match(/LinkedIn, [^<]*<\/strong>[^<]*?<a[^>]*>[^<]*<\/a> went up: ([\d,]+) impressions/)?.[1]?.replace(/,/g, ""));
   const cards = [...home.matchAll(/<ul class="li2"[\s\S]*?<\/ul>/g)][0]?.[0].match(/<b>([\d,]+)<\/b>/g)?.map((b) => Number(b.replace(/\D/g, ""))) ?? [];
   if (top(stats) !== Math.max(...cards)) fail("stats/index.html", `the LinkedIn reading says ${top(stats)} impressions and the home page's latest card says ${Math.max(...cards)}`);
+  const fameOf = (label) => Number(stats.match(new RegExp(`<b>(\\d+)</b><span><a href="/#${label}">`))?.[1]);
+  const listed = (id) => { const i = home.indexOf(`id="${id}"`); const rest = home.slice(i + 10); return (rest.slice(0, Math.min(...["<h3", "<h2"].map((h) => rest.indexOf(h)).filter((n) => n > 0))).match(/<li><b>/g) ?? []).length; };
+  for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
+  if (/\)<36e5\}\)\[0\]/.test(stats)) fail("stats/index.html", "the last hour takes the oldest hour again");
   const music = pages.get("music/index.html") ?? "";
   const topPlays = [...music.matchAll(/data-plays="(\d+)"[\s\S]*?▶️ (\d+) plays/g)].map(([, bar, said]) => [Number(bar), Number(said)]);
   if (topPlays.length !== 5) fail("music/index.html", `the top five on Suno has ${topPlays.length} songs`);
