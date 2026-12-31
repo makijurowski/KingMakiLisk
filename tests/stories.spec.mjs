@@ -1388,3 +1388,10 @@ test("the KARMA blast is on the email page with our words and the robot that ans
   await expect(k).toContainText("How can I assist you today with anything related to Cult Gaia?");
   await expect(k.locator("li")).toHaveCount(7);
 });
+test("the LinkedIn comparison bars sit one over the other, close together", async ({ page }) => {
+  await page.goto("/");
+  const pair = page.locator("ul.cmp .pair").first();
+  const st = await pair.evaluate((e) => { const c = getComputedStyle(e); return [c.marginTop, c.gridTemplateColumns.split(" ").length]; });
+  expect(st[0]).toBe("0px");
+  expect(st[1]).toBe(1);
+});
