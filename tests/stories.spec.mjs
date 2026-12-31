@@ -1412,6 +1412,18 @@ test("the music page has every song behind a player and folds after five", async
   await expect(page.locator("details.song").first().locator("a")).toBeVisible();
 });
 
+test("the music page opens with our top five on Suno and their plays", async ({ page }) => {
+  await page.goto("/music/");
+  await expect(page.locator("ol.topfive > li")).toHaveCount(5);
+  await expect(page.locator("ol.topfive > li").first()).toContainText("115 plays");
+  await expect(page.locator("ol.topfive > li").first().locator("iframe.sunoplay")).toHaveCount(1);
+  await expect(page.locator(".sunonum li")).toHaveCount(4);
+  const order = await page.evaluate(() => ["top", "videos", "songs", "notes"].map((id) => document.getElementById(id).getBoundingClientRect().top));
+  expect([...order].sort((a, b) => a - b)).toEqual(order);
+  await expect(page.locator("#mn2")).toContainText("1:52 AM Pacific");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test("long lists show five and fold the rest", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#read .lines").first().locator("blockquote")).toHaveCount(5);

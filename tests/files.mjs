@@ -424,6 +424,14 @@ function checkDrift() {
   const top = (html) => Number(html.match(/LinkedIn, [^<]*<\/strong>[^<]*?<a[^>]*>[^<]*<\/a> went up: ([\d,]+) impressions/)?.[1]?.replace(/,/g, ""));
   const cards = [...home.matchAll(/<ul class="li2"[\s\S]*?<\/ul>/g)][0]?.[0].match(/<b>([\d,]+)<\/b>/g)?.map((b) => Number(b.replace(/\D/g, ""))) ?? [];
   if (top(stats) !== Math.max(...cards)) fail("stats/index.html", `the LinkedIn reading says ${top(stats)} impressions and the home page's latest card says ${Math.max(...cards)}`);
+  const music = pages.get("music/index.html") ?? "";
+  const topPlays = [...music.matchAll(/data-plays="(\d+)"[\s\S]*?▶️ (\d+) plays/g)].map(([, bar, said]) => [Number(bar), Number(said)]);
+  if (topPlays.length !== 5) fail("music/index.html", `the top five on Suno has ${topPlays.length} songs`);
+  for (const [bar, said] of topPlays) if (bar !== said) fail("music/index.html", `a top song's bar says ${bar} plays and its label says ${said}`);
+  for (let i = 1; i < topPlays.length; i++) if (topPlays[i][0] > topPlays[i - 1][0]) fail("music/index.html", "the top five on Suno is out of order");
+  const sunoTiles = music.match(/<ul class="sunonum">([\s\S]*?)<\/ul>/)?.[1].match(/<b>([^<]+)<\/b>/g)?.map((b) => b.replace(/<[^>]+>/g, "")) ?? [];
+  const homeSuno = home.match(/played ([\d.,K]+) times, and (\d+) people follow us there[\s\S]*?at (\d+) plays/);
+  if (!homeSuno || homeSuno[1] !== sunoTiles[0] || homeSuno[2] !== sunoTiles[1] || Number(homeSuno[3]) !== topPlays[0]?.[0]) fail("index.html", "the Suno plays, followers or top song disagree with the music page");
   for (const [f, html] of pages) if (f.startsWith("stories/") && /azure\.microsoft\.com/.test(html)) fail(f, "Bob's Azure eyes are linked to Microsoft again");
 }
 
