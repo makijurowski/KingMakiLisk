@@ -1053,7 +1053,7 @@ test("the one who came to see who is watching: the room is counted live, by road
   expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(200);
   await expect(page.locator("#map-say a")).toHaveAttribute("href", "#geo-IN");
   await expect(page.locator("#days li.mark")).toHaveCount(3);
-  await expect(page.locator("#days li").last()).toHaveAttribute("aria-label", /100,814 requests, 100,802 in the host/);
+  await expect(page.locator("#days li").last()).toHaveAttribute("aria-label", /106,380 requests, 106,368 in the host/);
   expect(await page.evaluate(() => document.getElementById("before-days").compareDocumentPosition(document.getElementById("back")) & 4)).toBe(4);
   await expect(page.locator("#hours li")).toHaveCount(48);
   await expect(page.locator("#since")).toHaveText("Wednesday, December 30th, 2026 at 6:40 PM Pacific");
@@ -1122,7 +1122,7 @@ test("the trophies, the stats card, the three Instagrams, the receipt buttons an
   await expect(page.locator("a.statcard img")).toHaveAttribute("alt", /Who Is in the Room/);
   for (const handle of ["@realitybends1221", "@realitybendsover", "@realitybendskairoover"]) await expect(page.getByText(handle, { exact: true }).first()).toBeAttached();
   await page.goto("/stats/");
-  await expect(page.locator("#tiles li", { hasText: "since the site went up" })).toContainText("384,165 in the host");
+  await expect(page.locator("#tiles li", { hasText: "since the site went up" })).toContainText("395,307 in the host");
   await expect(page.locator("#before ~ ul.tiles", { hasText: "requests to this site" })).toHaveCount(0);
   await page.goto("/giving/");
   expect(await page.locator("p.rcpt a").count()).toBe(10);
@@ -1149,7 +1149,7 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
 test("the host's log is drawn as bars on the visitors page", async ({ page }) => {
   await page.route("**/rpc/maki_site_stats", (route) => route.abort());
   await page.goto("/stats/");
-  await expect(page.locator("#before-days + figure.combo rect.day")).toHaveCount(8);
+  await expect(page.locator("#before-days + figure.combo rect.day")).toHaveCount(9);
   await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(5);
   await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
   await expect(page.locator("ul.fresh li")).toHaveCount(4);
@@ -1241,16 +1241,16 @@ test("the tally is at the bottom of every page, the top of the visitors page, an
   for (const path of ["/", "/email/", "/journals/"]) {
     await page.goto(path);
     await expect(page.locator("p.grandtally a"), path).toHaveAttribute("href", "/stats/#tally");
-    await expect(page.locator("#tally-n"), path).toHaveText("2,361,565");
+    await expect(page.locator("#tally-n"), path).toHaveText("2,372,707");
   }
   await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.goto("/stats/");
-  await expect(page.locator("#t-tally")).toHaveText((2361565 + room.totals.all.views).toLocaleString("en-US"));
-  await expect(page.locator("#tally-sum")).toHaveText((2361565 + room.totals.all.views).toLocaleString("en-US"));
-  await expect(page.locator("#f-today")).toHaveText((100802 + room.totals.today.views).toLocaleString("en-US"));
-  await expect(page.locator("#f-week")).toHaveText((383651 + room.totals.d7.views).toLocaleString("en-US"));
-  await expect(page.locator("#f-all")).toHaveText((384165 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#t-tally")).toHaveText((2372707 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#tally-sum")).toHaveText((2372707 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#f-today")).toHaveText((106368 + room.totals.today.views).toLocaleString("en-US"));
+  await expect(page.locator("#f-week")).toHaveText((389217 + room.totals.d7.views).toLocaleString("en-US"));
+  await expect(page.locator("#f-all")).toHaveText((395307 + room.totals.all.views).toLocaleString("en-US"));
   await expect(page.locator("#f-readers")).toHaveText((9700 + room.totals.all.visitors).toLocaleString("en-US"));
   for (const [tile, to] of [["#f-today", "#before-days"], ["#f-all", "#before"], ["#f-readers", "#where"], ["#t-tally", "#tally"]]) await expect(page.locator(`li:has(> ${tile}) > a.go`)).toHaveAttribute("href", to);
   await expect(page.locator("#tiles .spark")).toHaveCount(3);
@@ -1385,7 +1385,7 @@ test("footnotes sit at the bottom of the page, and the total reach leads the hom
   }
   await page.goto("/");
   const first = page.locator("#reach ~ .stats > div").first();
-  await expect(first.locator("b")).toHaveText("2.36M");
+  await expect(first.locator("b")).toHaveText("2.37M");
   await expect(first.locator("a.go")).toHaveAttribute("href", "/stats/#tally");
   await page.goto("/stats/");
   await page.locator("#metricool > summary").click();
@@ -1499,10 +1499,10 @@ test("the four audiences each have a door on the home page, and the README says 
   for (const line of ["## What the work says about us", "## What it is worth", "A lore hunter", "A builder who makes art with new tools"]) expect(readme).toContain(line);
 });
 test("after midnight the today tile stops adding yesterday's host log", async ({ page }) => {
-  await page.route("**/rest/v1/rpc/maki_site_stats", (r) => r.fulfill({ json: { now: "2026-12-31T09:30:00Z", totals: { today: { views: 3, visitors: 2 }, d7: { views: 20, visitors: 9 }, d30: { views: 20, visitors: 9 }, all: { views: 20, visitors: 9 }, hour: { views: 1, visitors: 1 } }, days: [], hours: [], sources: [], tags: [], refs: [], ref_urls: [], pages: [], devices: [], countries: [], places: [] } }));
+  await page.route("**/rest/v1/rpc/maki_site_stats", (r) => r.fulfill({ json: { now: "2027-01-01T09:30:00Z", totals: { today: { views: 3, visitors: 2 }, d7: { views: 20, visitors: 9 }, d30: { views: 20, visitors: 9 }, all: { views: 20, visitors: 9 }, hour: { views: 1, visitors: 1 } }, days: [], hours: [], sources: [], tags: [], refs: [], ref_urls: [], pages: [], devices: [], countries: [], places: [] } }));
   await page.goto("/stats/");
   await expect(page.locator("#f-today")).toHaveText("3");
-  await expect(page.locator("#f-week")).toHaveText("373,330");
+  await expect(page.locator("#f-week")).toHaveText("351,861");
 });
 
 test("Gemini Frank's testimony is on the home page, and the whole review is a footnote at the bottom", async ({ page }) => {
