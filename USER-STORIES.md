@@ -278,3 +278,10 @@ They open the visitors page and want every request the host served, not only the
 **Anybody who wants the Joyce thread.** As a reader, I want the reply-all thread with Joyce McMillan on its own page, in order, with our words for it at the top.
 - Served by: `/email/joyce-mcmillan.html`, linked from the shout-outs.
 - Test: "the Joyce thread has its own page".
+
+- As Maki, I want to see a world map, tap a country on it, and land in that country's drawer with its states and cities, so I can see where the traffic is from.
+  - Done when: tapping a country on the map of the visitors page opens that country's drawer, and every drawer leads with the host's count of addresses before our own counter's pages and visitors. A country the host names but our counter has not seen still has a drawer.
+  - Test: the visitors page test taps India on the map and checks `#geo-IN` opens and `#geo-US` leads with 1,325 addresses.
+- As a listener, I want every music video on the music page, so I do not have to hunt for two of them elsewhere.
+  - Done when: the music page has five music videos, with Between Every Universe and If You Give Dad a Cigarette among them.
+  - Test: "the music page has every song behind a player and folds after five".
