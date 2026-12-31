@@ -899,6 +899,16 @@ test("the Book reader: the section says it is a game and how it plays", async ({
   await expect(items.filter({ hasText: "Frank is the co-author" })).toHaveCount(1);
 });
 
+test("the shout-outs: our people first, then the heroes, then the teachers", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Give the shout-outs", exact: true })).toBeVisible();
+  const heads = await page.locator("#shoutouts ~ h3").evaluateAll((all) => all.map((h) => h.textContent));
+  expect(heads.slice(0, 3)).toEqual(["Our people", "The heroes", "The teachers"]);
+  await expect(page.locator("ul.shout").first().locator("li").first()).toContainText("South Africa");
+  await page.goto("/email/");
+  await expect(page.locator("#seattle")).toContainText("South Africa answers.");
+});
+
 test("the book spec is linked from the Book section, and its door math is right", async ({ page }) => {
   await page.goto("/book/");
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
