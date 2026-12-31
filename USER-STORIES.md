@@ -80,6 +80,10 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Done when: the release date is in the first line of the section.
 - Done when: the section says the Book is a game and names how it plays: Rooms, doors, Player One, the character you grow, boss fights, the map, the cards, that it is free, that Frank is the co-author, and it links to the whole spec.
 
+**The one who helped.** As somebody who answered us, stood by us or taught us something, I want to be thanked by name.
+- Served by: Give the shout-outs, the email dashboard.
+- Done when: the section thanks our people first, then the heroes, then the teachers, and links to who wrote back.
+
 **The music fan.** As a listener, I want to press play.
 - Served by: Music.
 - Done when: Music is its own section with a Listen button in the jump row, and the links go straight to where the songs are.
