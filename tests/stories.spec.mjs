@@ -1017,19 +1017,21 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#tags-t tbody tr")).toContainText("email-seattle");
   await expect(page.locator("#urls-t tbody tr")).toContainText("https://www.linkedin.com/feed/");
   await expect(page.locator("#places-t tbody tr")).toContainText("Washington, DC, 🇺🇸 United States");
-  await page.locator("#geo > details > summary").first().click();
-  await page.locator("#geo details.sub > summary").first().click();
+  await page.locator("#geo-US > summary").click();
+  await page.locator("#geo-US details.sub > summary").first().click();
+  await expect(page.locator("#geo > details").first()).toHaveAttribute("id", "geo-IN");
   await expect(page.locator("#geo ul.cities li").first()).toContainText("Washington: 6 pages, 2 visitors");
   // The map opens the drill-down, and the drill-down leads with the host's count.
   await expect(page.locator("#geo-US > summary")).toContainText("1,325 addresses in the host");
   await expect(page.locator("#geo-IE > summary")).toContainText("61 addresses in the host");
+  await page.locator('.map circle[aria-label^="India"]').scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => window.scrollY);
   await page.locator('.map circle[aria-label^="India"]').click();
   await expect(page.locator("#geo-IN")).toHaveAttribute("open", "");
   expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(200);
   await expect(page.locator("#map-say a")).toHaveAttribute("href", "#geo-IN");
   await expect(page.locator("#days li.mark")).toHaveCount(3);
-  await expect(page.locator("#days li").last()).toHaveAttribute("aria-label", /100,814 pages/);
+  await expect(page.locator("#days li").last()).toHaveAttribute("aria-label", /100,814 requests, 100,802 in the host/);
   expect(await page.evaluate(() => document.getElementById("before-days").compareDocumentPosition(document.getElementById("back")) & 4)).toBe(4);
   await expect(page.locator("#hours li")).toHaveCount(48);
   await expect(page.locator("#since")).toHaveText("Wednesday, December 30th, 2026 at 6:40 PM Pacific");
@@ -1404,4 +1406,16 @@ test("a link into a shut drawer opens it on pages that had no opener, and Bob ke
   await expect(page.locator("#" + id)).toHaveAttribute("open", "");
   for (const f of ["../stories/planet-shatter.html", "../stories/makis-inception.html"]) expect(readFileSync(new URL(f, import.meta.url), "utf8")).not.toContain("azure.microsoft.com");
   expect(readFileSync(new URL("../hotel-deadland/index.html", import.meta.url), "utf8").split("YES! Burn it all down! Best check-in ever!").length).toBe(2);
+});
+test("the four audiences each have a door on the home page, and the README says what the work says about us", async ({ page }) => {
+  await page.goto("/");
+  for (const href of ["/hotel-deadland/", "/music/", "/search/", "https://github.com/makijurowski/KingMakiLisk"]) await expect(page.locator(`a[href^="${href}"]`).first(), href).toBeAttached();
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  for (const line of ["## What the work says about us", "## What it is worth", "A lore hunter", "A builder who makes art with new tools"]) expect(readme).toContain(line);
+});
+test("after midnight the today tile stops adding yesterday's host log", async ({ page }) => {
+  await page.route("**/rest/v1/rpc/maki_site_stats", (r) => r.fulfill({ json: { now: "2026-12-31T09:30:00Z", totals: { today: { views: 3, visitors: 2 }, d7: { views: 20, visitors: 9 }, d30: { views: 20, visitors: 9 }, all: { views: 20, visitors: 9 }, hour: { views: 1, visitors: 1 } }, days: [], hours: [], sources: [], tags: [], refs: [], ref_urls: [], pages: [], devices: [], countries: [], places: [] } }));
+  await page.goto("/stats/");
+  await expect(page.locator("#f-today")).toHaveText("3");
+  await expect(page.locator("#f-week")).toHaveText("373,330");
 });
