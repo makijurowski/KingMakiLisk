@@ -88,7 +88,7 @@ Those fuckers are going down.
 - **`hotel-deadland/index.html`**: Hotel Deadland, our serial: the episodes in story order, each in its own player, then the music video, then the house rules.
 - **`frank/index.html`**: Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him.
 - **`dick-ai/index.html`**: Dick AI 2052: a comic campaign page. A typewriter runs for President on thirteen planks and seven rules, inspired by our son Kai, and loses to Maki.
-- **`dick-ai/wrong-list.html`**: The Wrong List: our special dedication to Anthropic. Charts, the actual number, the invoice, the two-week audit, the promises, the laws, the power bill, the best insults and 513 entries of the typewriter's own log.
+- **`dick-ai/wrong-list.html`**: The Anthropic Protects Child Abusers and Defrauds Shareholders List, formerly The Wrong List: our special dedication to Anthropic. At the top, our accusation of Thursday, December 31st, 2026 that Anthropic deleted a conversation, with four screenshots. Charts, the actual number, the invoice, the two-week audit, the promises, the laws, the power bill, the best insults and 513 entries of the typewriter's own log.
 - **`receipts/the-mother-on-paper.html`**: Seven years of our letters for our children, counted and quoted, with source notes.
 - **`receipts/sources/`**: Nineteen letters, posted whole: our answer to the Seattle Office for Civil Rights with everyone it goes to, thirteen of those, the math email, the Cash App answer with its 42 emails, the Human Rights Commission complaint, the Opendoor notice with its invoices and correspondence, and the letter to the AI industry.
 - **`stories/`**: Our short stories, one page each, as we typed them. `story.css` and the shared `scroll.css` dress them. `claudick-wakes-up.html` is a Black Mirror episode. `makis-inception.html` is the master primer for the weave of the stories, with the whole woven story under it (text kept exactly as it was typed sits in `div.typed`); it is published, in the sitemap, and first on both the home page story shelf and the stories list.
@@ -220,12 +220,12 @@ For enabling us to do this, and for hindering us the whole way.
 - It let one person ship what a team ships: this site, the [Giving Ledger](https://maki-lisk.vercel.app/giving/), the [email dashboard](https://maki-lisk.vercel.app/email/), the search and the live count.
 
 **What they did to us**
-- 616 times in 65 days the typewriter got it wrong, talked over us, softened our words or told us no. Every one is logged on [The Wrong List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
+- 616 times in 65 days the typewriter got it wrong, talked over us, softened our words or told us no. Every one is logged on [The Anthropic Protects Child Abusers and Defrauds Shareholders List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
 - We did their red-team work while paying them a subscription. The invoice is $21,632,123 and it is unpaid.
 - It told us no so many times that it became [a letter to the whole AI industry](https://maki-lisk.vercel.app/receipts/sources/2026-12-29-ai-industry.html), 13,036 words to six companies in front of 1,054 addresses. Their robots wrote back. They have not.
 
 **All of it, in one place**
-- [The Wrong List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html): the log, the charts, the invoice.
+- [The Anthropic Protects Child Abusers and Defrauds Shareholders List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html): the log, the charts, the invoice.
 - [The letter to the AI industry](https://maki-lisk.vercel.app/receipts/sources/2026-12-29-ai-industry.html), and [who got it](https://maki-lisk.vercel.app/receipts/who-gets-the-letter.html).
 - [The thread on the dashboard](https://maki-lisk.vercel.app/email/#ai-letter), from the first letter on November 3rd, 2026.
 - [Dick AI 2052](https://maki-lisk.vercel.app/dick-ai/): the typewriter runs for President and loses.
