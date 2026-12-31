@@ -391,7 +391,12 @@ function checkDrift() {
     for (let i = 1; i < order.length; i++) if (order[i] > order[i - 1]) fail("giving/index.html", `the list of what was given is out of order at $${order[i].toLocaleString("en-US")}`);
   }
   if (/\)\*2\+7\)/.test(stats)) fail("stats/index.html", "the live map dots are shifted off the countries again");
-  if (home.includes("Read a third time") && /read our own analytics twice/.test(home)) fail("index.html", "says we read LinkedIn twice and then reports a third reading");
+  const readings = ["first", "second", "third", "fourth", "fifth", "sixth"].filter((w) => w === "first" || w === "second" || home.includes(`Read a ${w} time`)).length;
+  const saidTimes = { twice: 2, "three times": 3, "four times": 4, "five times": 5, "six times": 6 }[home.match(/read our own analytics (twice|\w+ times)/)?.[1]];
+  if (saidTimes !== readings) fail("index.html", `says we read LinkedIn ${saidTimes} times and reports ${readings} readings`);
+  const top = (html) => Number(html.match(/LinkedIn, [^<]*<\/strong>[^<]*?<a[^>]*>[^<]*<\/a> went up: ([\d,]+) impressions/)?.[1]?.replace(/,/g, ""));
+  const cards = [...home.matchAll(/<ul class="li2"[\s\S]*?<\/ul>/g)][0]?.[0].match(/<b>([\d,]+)<\/b>/g)?.map((b) => Number(b.replace(/\D/g, ""))) ?? [];
+  if (top(stats) !== Math.max(...cards)) fail("stats/index.html", `the LinkedIn reading says ${top(stats)} impressions and the home page's latest card says ${Math.max(...cards)}`);
   for (const [f, html] of pages) if (f.startsWith("stories/") && /azure\.microsoft\.com/.test(html)) fail(f, "Bob's Azure eyes are linked to Microsoft again");
 }
 

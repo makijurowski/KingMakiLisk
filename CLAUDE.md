@@ -10,6 +10,8 @@ Instructions for Claude working in this repository.
 - Keep each change small and clearly described so it can be reverted on its own. Reverts are the safety net.
 - Commit messages and pull request titles are filthy. Every single one has at least one curse word in it. This is a requirement, not a mood. A clean commit message is a failed commit message.
 - Commit messages and pull request titles are funny. Goblin, tongue in cheek, curse words welcome, and still true: say what changed, then make us laugh. A dry commit message makes Maki sad, and that is a bug. "Fix chart" is wrong. "One time chart, because two was me being a greedy little shit" is right.
+- **No tech debt.** Do the whole job the first time. When a number changes, change it on every page that prints it, in the same pull request, and add a check in `tests/files.mjs` that fails if the pages ever disagree again. No "later", no placeholder, no half fix handed back as done.
+- **Clear the issues.** An issue is closed by finishing it. When Maki sends a fix, the pull request closes the issue it belongs to, and anything that needs her ruling is asked one question at a time, not parked.
 
 ## Testing
 
