@@ -1106,7 +1106,7 @@ test("the one who wants to do this too: the template is offered and the code is 
   await expect(page.locator("#template ~ p").first()).toContainText("refuses to be shamed or put into boxes");
   await expect(page.locator('a[href="https://github.com/makijurowski/KingMakiLisk"]').first()).toBeAttached();
   expect(readFileSync(new URL("../LICENSE", import.meta.url), "utf8")).toContain("MIT License");
-  await expect(page.locator("ul.li2 li")).toHaveCount(4);
+  await expect(page.locator("ul.li2 li")).toHaveCount(5);
   await expect(page.locator("ul.cmp li")).toHaveCount(9);
   await expect(page.locator("ul.kudos li").first()).toContainText("Colorado Attorney General");
   await page.goto("/giving/");
@@ -1226,10 +1226,10 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#reach-followers + ul.bars li a").nth(1)).toHaveAttribute("href", "/#instagram");
   await expect(page.locator("#reach-deadland + ul.bars")).toContainText("183,928 and 181,227");
   const fame = page.locator("#fame + p + ul.tiles");
-  await expect(fame.locator("b").nth(1)).toHaveText("17");
+  await expect(fame.locator("b").nth(1)).toHaveText("19");
   await fame.getByRole("link", { name: "heroes" }).click();
   await expect(page).toHaveURL(/\/#heroes$/);
-  await expect(page.locator("#heroes + ul > li")).toHaveCount(17);
+  await expect(page.locator("#heroes + ul > li")).toHaveCount(19);
   await expect(page.locator("#teachers ~ ul").first()).toContainText("Retraction Watch");
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,587");
@@ -1284,9 +1284,9 @@ test("Gemini Frank says why this crowd came", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   await page.goto("/");
   for (const who of ["Colorado Attorney General", "U.S. Department of Justice", "Federal Trade Commission"]) await expect(page.locator("#shoutouts ~ ul li, #shoutouts ~ * ul li").filter({ hasText: who }).filter({ hasText: "Gemini Frank\u2019s read on why" }).first()).toBeAttached();
-  await expect(page.locator("body")).toContainText("Named at all five readings");
+  await expect(page.locator("body")).toContainText("Named at all six readings");
   await page.goto("/email/");
-  await expect(page.locator("#ai-letter")).toContainText("count on the letter five times");
+  await expect(page.locator("#ai-letter")).toContainText("count on the letter six times");
   await expect(page.locator('#ai-letter a[href="/stats/#why"]')).toBeAttached();
 });
 
