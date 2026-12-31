@@ -254,6 +254,11 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - Done when: Washington, D.C. is a dot that can be tapped and reads out its count, the doors list shows the top five and folds the rest into one drawer, and the dot and the list say the same number.
 - Test: "Washington lights up on the map".
 
+**The listener who wants the hits.** As a listener, I want our most played songs first, with how many times each has been played.
+- Served by: the music page and the Suno line on the home page.
+- Done when: the music page opens with the top five on Suno, each with its plays and a bar, the plays, followers, following and song count above them, and a footnote that says when Suno was read. The home page says the same numbers.
+- Test: "the music page opens with our top five on Suno and their plays", and the file check that the two pages agree.
+
 ## The one who wants to know who the robots are
 
 They open the visitors page and want every request the host served, not only the ones our counter caught.
