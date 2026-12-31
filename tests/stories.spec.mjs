@@ -1020,6 +1020,12 @@ test("the one who came to see who is watching: the room is counted live, by road
   await page.locator("#geo > details > summary").first().click();
   await page.locator("#geo details.sub > summary").first().click();
   await expect(page.locator("#geo ul.cities li").first()).toContainText("Washington: 6 pages, 2 visitors");
+  // The map opens the drill-down, and the drill-down leads with the host's count.
+  await expect(page.locator("#geo-US > summary")).toContainText("1,325 addresses in the host");
+  await expect(page.locator("#geo-IE > summary")).toContainText("61 addresses in the host");
+  await page.locator('.map circle[aria-label^="India"]').click();
+  await expect(page.locator("#geo-IN")).toHaveAttribute("open", "");
+  await expect(page.locator("#map-say a")).toHaveAttribute("href", "#geo-IN");
   await expect(page.locator("#days li.mark")).toHaveCount(3);
   await expect(page.locator("#days li").last()).toHaveAttribute("aria-label", /100,814 pages/);
   expect(await page.evaluate(() => document.getElementById("before-days").compareDocumentPosition(document.getElementById("back")) & 4)).toBe(4);
@@ -1190,7 +1196,7 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("b")).toHaveText("1.98M");
   await expect(page.locator("#reach-pies .pie")).toHaveCount(3);
   await expect(page.locator("#reach ~ ul.tiles", { hasText: "views on our posts" })).toHaveCount(0);
-  await expect(page.locator("#reach-views + ul.bars li")).toHaveCount(4);
+  await expect(page.locator("#reach-views + ul.bars li")).toHaveCount(5);
   await expect(page.locator("#reach-followers + ul.bars li a").nth(1)).toHaveAttribute("href", "/#instagram");
   await expect(page.locator("#reach-deadland + ul.bars")).toContainText("183,928 and 181,227");
   const fame = page.locator("#fame + p + ul.tiles");
@@ -1348,7 +1354,7 @@ test("there is one time section on the visitors page, and the shout-outs have ro
 test("the music page has every song behind a player and folds after five", async ({ page }) => {
   await page.goto("/music/");
   await expect(page.locator("details.song iframe.sunoplay")).toHaveCount(39);
-  await expect(page.locator("#videos + ul details.song iframe.tube")).toHaveCount(3);
+  await expect(page.locator("#videos + ul details.song iframe.tube")).toHaveCount(5);
   for (const ul of await page.locator("h3 + ul.songs").all()) expect(await ul.locator("> li").count()).toBeLessThanOrEqual(5);
   await page.locator("details.song summary").first().click();
   await expect(page.locator("details.song").first().locator("a")).toBeVisible();
