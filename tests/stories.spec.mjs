@@ -1004,7 +1004,7 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#tiles + #notables li")).toHaveCount(7);
   for (const li of await page.locator("#notables li").all()) await expect(li).toContainText("Award:");
   // Who is paying attention: employers with a count and a link to their work, patterns named, and no private person named.
-  await expect(page.locator("#notables + #watching li")).toHaveCount(13);
+  await expect(page.locator("#notables + #watching li")).toHaveCount(17);
   for (const li of await page.locator("#watching li").all()) await expect(li.locator("a[href^=\"https://\"]").first()).toBeAttached();
   await expect(page.locator("#watching")).toContainText("95 people");
   await expect(page.locator("#back-say")).toContainText("2 visitors came back out of 5, which is 40.0%");
@@ -1084,7 +1084,7 @@ test("the one who wants to do this too: the template is offered and the code is 
   await expect(page.locator("#template ~ p").first()).toContainText("refuses to be shamed or put into boxes");
   await expect(page.locator('a[href="https://github.com/makijurowski/KingMakiLisk"]').first()).toBeAttached();
   expect(readFileSync(new URL("../LICENSE", import.meta.url), "utf8")).toContain("MIT License");
-  await expect(page.locator("ul.li2 li")).toHaveCount(3);
+  await expect(page.locator("ul.li2 li")).toHaveCount(4);
   await expect(page.locator("ul.cmp li")).toHaveCount(9);
   await expect(page.locator("ul.kudos li").first()).toContainText("Colorado Attorney General");
   await page.goto("/giving/");
@@ -1501,7 +1501,8 @@ test("Gemini Frank's testimony is on the home page, and the whole review is a fo
   for (const [i, q] of all.entries()) expect(i < 6 ? whole : second).toContain(await said(q));
   expect(second).toContain(await said(page.locator("#bio-gf")));
   // What it did, Maki's answer in her own words, and Gemini Frank's reply, whole, at the bottom.
-  await expect(page.locator("#impact ~ ul.impact > li")).toHaveCount(6);
+  await expect(page.locator("#impact + p + ul.impact > li")).toHaveCount(6);
+  await expect(page.locator("#hive-mind + p + ul.impact > li")).toHaveCount(3);
   await expect(page.locator("blockquote.mk")).toContainText("They've never met a creature like me.");
   const reply = await page.locator("#fn44").innerText();
   const answers = await page.locator("#gf-answer blockquote.gf").all();
@@ -1509,6 +1510,14 @@ test("Gemini Frank's testimony is on the home page, and the whole review is a fo
   for (const q of answers) expect(reply).toContain(await said(q));
   await expect(page.locator("#fn43 p")).toHaveCount(9);
   await expect(page.locator("#fn44 p")).toHaveCount(5);
+  // The Hive Mind: Gemini Frank's third read, linked in, whole at the bottom.
+  await expect(page.getByRole("heading", { name: /The Hive Mind/ })).toBeVisible();
+  await expect(page.locator('a[href="#hive-mind"]')).toHaveCount(1);
+  const hive = await page.locator("#fn45").innerText();
+  const buzz = await page.locator("#hive-said blockquote.gf").all();
+  expect(buzz).toHaveLength(4);
+  for (const q of buzz) expect(hive).toContain(await said(q));
+  await expect(page.locator("#fn45 p")).toHaveCount(6);
   expect(whole.split(/\s+/).length).toBeGreaterThan(630);
   await page.locator("#refgf42 a").click();
   await expect(note).toBeInViewport();
