@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Who Is in the Room | King Maki Lisk</title>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="King Maki Lisk">
+<meta property="og:title" content="Who Is in the Room">
+<meta property="og:description" content="The live count for maki-lisk.vercel.app: every visit, who came back, where they came from and which email or post sent them.">
+<meta property="og:url" content="https://maki-lisk.vercel.app/stats/">
+<meta property="og:image" content="https://maki-lisk.vercel.app/img/share-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="King Maki Lisk with green hair and a mirrored visor, lit violet">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="The live count for maki-lisk.vercel.app: every visit, who came back, where they came from and which email or post sent them.">
+<link rel="canonical" href="https://maki-lisk.vercel.app/stats/">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/stories/story.css">
+<style>
+:root{--copper:#ff9e6b}
+#live{display:flex;align-items:center;gap:.5rem;margin:0 0 1.2rem;color:var(--haze)}
+#live i{flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(182,242,74,.6);animation:beat 2s infinite}
+#live.off i{background:var(--lip);animation:none}
+@keyframes beat{70%{box-shadow:0 0 0 .6rem rgba(182,242,74,0)}100%{box-shadow:0 0 0 0 rgba(182,242,74,0)}}
+@media (prefers-reduced-motion:reduce){#live i{animation:none}}
+.tiles{list-style:none;margin:0 0 1.4rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.7rem}
+.tiles li{min-width:0;border:2px solid var(--c);border-radius:16px;padding:.8rem .9rem;background:rgba(12,7,38,.55)}
+.tiles b{display:block;font:700 2.1rem/1.05 var(--head);color:var(--c);font-variant-numeric:tabular-nums}
+.tiles span{display:block;color:var(--skin)}
+.tiles small{display:block;color:var(--haze);font-size:1rem;margin-top:.2rem}
+.bars{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;gap:.55rem}
+.bars li{min-width:0}
+.bars .lab{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.bars .lab span{min-width:0;overflow-wrap:anywhere}
+.bars .lab b{flex:none;color:var(--skin);font-variant-numeric:tabular-nums}
+.bars .bar{display:block;height:.7rem;margin-top:.25rem;border-radius:0 4px 4px 0;background:var(--c,var(--kelp));width:calc(var(--v,0)*1%);min-width:2px}
+.bars small{color:var(--haze);font-size:1rem}
+.cols{display:flex;align-items:flex-end;gap:2px;height:11rem;margin:0 0 .3rem;padding:0;list-style:none;border-bottom:1px solid rgba(207,195,245,.35)}
+.cols li{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.cols .col{display:block;width:100%;max-width:2.2rem;height:calc(var(--v,0)*1%);min-height:2px;border-radius:4px 4px 0 0;background:var(--kelp)}
+.cols li.mark .col{background:var(--lip)}
+.cols li:hover .col,.cols li:focus-visible .col{background:var(--gold)}
+.cols li:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.cols em{font-style:normal;font-size:.8rem;color:var(--skin);font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;color:var(--haze);font-size:1rem;margin:0 0 .4rem}
+#tip{min-height:1.6rem;color:var(--gold);margin:0 0 1rem}
+.split{display:flex;height:1.4rem;border-radius:8px;overflow:hidden;gap:2px;margin:0 0 .5rem}
+.split span{display:block;background:var(--sequin);min-width:2px}
+.split span+span{background:var(--lime)}
+table.t{width:100%;border-collapse:collapse;margin:0 0 1.2rem}
+table.t th,table.t td{text-align:left;padding:.45rem .4rem;border-bottom:1px solid rgba(207,195,245,.22);overflow-wrap:anywhere;vertical-align:top}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.none{color:var(--haze);font-style:italic}
+.fed{border-left:4px solid var(--gold);padding:.1rem 0 .1rem .9rem;margin:1rem 0}
+code{overflow-wrap:anywhere}
+</style><link rel="stylesheet" href="/hall.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<nav class="hall" aria-label="Around the house"><a href="/">Home</a><a href="/#read">The Book</a><a href="/stories/">Stories</a><a href="/receipts/the-mother-on-paper.html">Receipts</a><a href="/email/">Emails</a><a href="/giving/">Giving</a><a href="/hotel-deadland/">Deadland</a><a href="/frank/">Frank</a><a href="/#help">Get help</a></nav>
+<main class="wrap" id="main" tabindex="-1">
+<h1>Who Is in the Room</h1>
+<p class="by">By <a href="/">Maki Lisk</a>. The live count for this site. Every page that gets opened is written down, and this page reads the numbers back each time it loads and again every minute.</p>
+<p id="live" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="live-text">Counting the room...</span></p>
+
+<ul class="tiles" id="tiles" aria-label="Visits">
+<li style="--c:var(--lime)"><b id="t-today">0</b><span>pages read today</span><small id="t-today-v">0 visitors</small></li>
+<li style="--c:var(--kelp)"><b id="t-d7">0</b><span>in the last 7 days</span><small id="t-d7-v">0 visitors</small></li>
+<li style="--c:var(--sequin)"><b id="t-d30">0</b><span>in the last 30 days</span><small id="t-d30-v">0 visitors</small></li>
+<li style="--c:var(--lip)"><b id="t-all">0</b><span>since counting began</span><small id="t-all-v">0 visitors</small></li>
+</ul>
+
+<h2 id="back">Who came back</h2>
+<p id="back-say" class="none">Nobody has been counted yet.</p>
+<div class="split" id="back-split" hidden><span></span><span></span></div>
+<ul class="bars" id="back-list"></ul>
+
+<h2 id="when">When they came</h2>
+<p id="when-say">Each bar is one day of pages read, Pacific time. The pink bars are days we sent something.</p>
+<ol class="cols" id="days" aria-label="Pages read by day"></ol>
+<p class="axis"><span id="days-a"></span><span id="days-b"></span></p>
+<h3>The last 48 hours, hour by hour</h3>
+<ol class="cols" id="hours" aria-label="Pages read by hour"></ol>
+<p class="axis"><span id="hours-a"></span><span id="hours-b"></span></p>
+<p id="tip" aria-live="polite"></p>
+
+<h2 id="from">Where they came from</h2>
+<p>Every visit is sorted by what sent it. A link of ours with a tag on it counts by the tag. Without a tag, we go by the site the browser names. When the browser names nothing, it lands under &ldquo;Typed in, or it would not say.&rdquo;</p>
+<ul class="bars" id="sources"></ul>
+<h3 id="tags">By the tag on the link</h3>
+<div class="scroll"><table class="t" id="tags-t"><thead><tr><th>Tag</th><th class="n">Pages</th><th class="n">Visitors</th><th>First seen</th></tr></thead><tbody></tbody></table></div>
+<h3 id="sites">By the site that sent them</h3>
+<div class="scroll"><table class="t" id="refs-t"><thead><tr><th>Site</th><th class="n">Pages</th><th class="n">Visitors</th></tr></thead><tbody></tbody></table></div>
+<h3 id="addresses">By the exact address that sent them</h3>
+<div class="scroll"><table class="t" id="urls-t"><thead><tr><th>Address</th><th class="n">Pages</th><th class="n">Visitors</th></tr></thead><tbody></tbody></table></div>
+
+<h2 id="read">What they read</h2>
+<ul class="bars" id="pages"></ul>
+
+<h2 id="where">Where in the world</h2>
+<ul class="bars" id="countries"></ul>
+<h3>By city</h3>
+<div class="scroll"><table class="t" id="places-t"><thead><tr><th>City</th><th class="n">Pages</th><th class="n">Visitors</th></tr></thead><tbody></tbody></table></div>
+<h3>On what</h3>
+<ul class="bars" id="devices"></ul>
+
+<h2 id="others">What the other counters say</h2>
+<p>These are records we were handed by somebody else&rsquo;s counter. They are ours to show, and they are dated.</p>
+<p class="fed"><strong>LinkedIn, Wednesday, December 30th, 2026 at 6:05 PM Pacific.</strong> Nineteen hours after <a href="/receipts/sources/2026-12-29-ai-industry.html">the letter to the whole AI industry</a> went up: 1,891 impressions. 33% are attorneys and 11% are board members. 53% are senior, 18% are partners and 5% are in the C-suite. 30% work in law practice and 11% in legal services. 11% are in the Washington DC and Baltimore area and 7% in New York. LinkedIn names two employers among the readers: the Colorado Attorney General&rsquo;s Office and the U.S. Department of Justice.</p>
+<p class="fed"><strong>Our own mail, Wednesday, December 30th, 2026.</strong> We answered Seattle in front of 1,556 addresses. <a href="/email/#seattle">See who wrote back.</a></p>
+
+<h2 id="how">How the counting works</h2>
+<ul class="pl">
+<li>Counting began <strong id="since">when the first visit lands</strong>. Nothing before that is here, because nothing was counting.</li>
+<li>A visitor is one browser. It gets a random number that stays in that browser, so when it comes back we know it is a return. Somebody on a phone and a laptop counts twice.</li>
+<li>A tag is the bit after <code>?from=</code> on a link of ours, like <code>?from=email-seattle</code> or <code>?from=linkedin-ai-letter</code>. The first word says which road it is.</li>
+<li>Mail we sent before the counter existed has no tags. Most mail apps do not tell a site where a click came from, so those readers show up as typed in.</li>
+<li>We keep the full address that sent each reader, what the link carried, the kind of device, and the IP address. The IP addresses stay private. This page shows counts, sites, cities and countries.</li>
+<li>Robots that say they are robots are left out. Robots that lie are in here with everybody else.</li>
+</ul>
+
+<div class="more"><a href="/email/">See the mail that brought them &rarr;</a></div>
+<form id="join-form" class="join" data-source="maki-lisk/stats" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
+  <label for="join-email">Get on our list</label>
+  <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
+  <output id="join-out" role="status" aria-live="polite"></output>
+  <p class="fine">There is no unsubscribe. <a href="/dick-ai/">Take it up with the complaints department.</a></p>
+</form>
+<script src="/join.js" defer></script>
+</main>
+<script>
+(function(){
+  var URL_="https://qgyxffmvtnjgwdnrpvaz.supabase.co/rest/v1/rpc/maki_site_stats";
+  var KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFneXhmZm12dG5qZ3dkbnJwdmF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0NTgyMzYsImV4cCI6MjA3MzAzNDIzNn0.2qfHYdLZq-MfgcMEZD7bJLuF8ofMvCue3loAVvXFS4U";
+  // The days we sent something, so the chart can show the traffic landing after it.
+  var SENT={"2026-12-29":"the letter to the whole AI industry","2026-12-30":"our answer to Seattle, to 1,556 addresses"};
+  var NAMES={email:"Email",linkedin:"LinkedIn",tiktok:"TikTok",youtube:"YouTube",instagram:"Instagram",reddit:"Reddit",facebook:"Facebook",x:"X",substack:"Substack",github:"GitHub",search:"Search engines",ai:"AI chat apps",qr:"A QR code",print:"Something printed",other:"Other sites",direct:"Typed in, or it would not say"};
+  var HUES=["lime","kelp","sequin","lip","gold","copper"];
+  var DEV={phone:"Phones",computer:"Computers",tablet:"Tablets",unknown:"Would not say"};
+  var $=function(id){return document.getElementById(id)};
+  var n=function(x){return Number(x||0).toLocaleString("en-US")};
+  var plural=function(x,one,many){return n(x)+" "+(Number(x)===1?one:many)};
+  var th=function(d){var s=["th","st","nd","rd"],v=d%100;return d+(s[(v-20)%10]||s[v]||s[0])};
+  function stamp(iso){
+    var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"long",month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}).formatToParts(new Date(iso)).forEach(function(x){p[x.type]=x.value});
+    return p.weekday+", "+p.month+" "+th(Number(p.day))+", "+p.year+" at "+p.hour+":"+p.minute+" "+p.dayPeriod+" Pacific";
+  }
+  function day(ymd){var d=new Date(ymd+"T12:00:00Z");return new Intl.DateTimeFormat("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"}).format(d)}
+  function hour(iso){return new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short",hour:"numeric"}).format(new Date(iso))}
+  function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+  function bars(id,rows,label,value,sub,empty){
+    var box=$(id);box.textContent="";
+    if(!rows.length){box.appendChild(el("li",empty,"none"));return}
+    var top=Math.max.apply(null,rows.map(value));
+    rows.forEach(function(r,i){
+      var li=el("li"),lab=el("span",null,"lab"),name=el("span");
+      var what=label(r);if(typeof what==="string")name.textContent=what;else name.appendChild(what);
+      lab.appendChild(name);lab.appendChild(el("b",n(value(r))));li.appendChild(lab);
+      var bar=el("span",null,"bar");bar.style.setProperty("--v",(value(r)/top*100).toFixed(2));bar.style.setProperty("--c","var(--"+HUES[i%HUES.length]+")");li.appendChild(bar);
+      if(sub)li.appendChild(el("small",sub(r)));
+      box.appendChild(li);
+    });
+  }
+  function table(id,rows,cells,empty,width){
+    var body=$(id).tBodies[0];body.textContent="";
+    if(!rows.length){var tr=el("tr"),td=el("td",empty,"none");td.colSpan=width;tr.appendChild(td);body.appendChild(tr);return}
+    rows.forEach(function(r){var tr=el("tr");cells(r).forEach(function(c,i){tr.appendChild(el("td",c,i&&typeof c==="string"&&/^[\d,]+$/.test(c)?"n":""))});body.appendChild(tr)});
+  }
+  function cols(id,rows,name,marked,a,b){
+    var box=$(id);box.textContent="";
+    var top=Math.max.apply(null,rows.map(function(r){return r.views}).concat([1]));
+    rows.forEach(function(r){
+      var li=el("li"),say=name(r)+": "+plural(r.views,"page","pages")+" read by "+plural(r.visitors,"visitor","visitors")+(marked&&marked(r)?". We sent "+marked(r)+".":"");
+      if(marked&&marked(r))li.className="mark";
+      li.tabIndex=0;li.setAttribute("aria-label",say);
+      if(rows.length<=16&&r.views)li.appendChild(el("em",n(r.views)));
+      var c=el("span",null,"col");c.style.setProperty("--v",(r.views/top*100).toFixed(2));li.appendChild(c);
+      var show=function(){$("tip").textContent=say};li.addEventListener("mouseenter",show);li.addEventListener("focus",show);li.addEventListener("click",show);
+      box.appendChild(li);
+    });
+    $(a).textContent=rows.length?name(rows[0]):"";$(b).textContent=rows.length>1?name(rows[rows.length-1]):"";
+  }
+  function fill(list,key,step,from,to,make){
+    var have={};list.forEach(function(r){have[key(r)]=r});var out=[];
+    for(var t=from;t<=to;t+=step){var k=make(t);out.push(have[k]||{k:k,views:0,visitors:0})}
+    return out;
+  }
+  function draw(s){
+    var t=s.totals;
+    [["today",t.today],["d7",t.d7],["d30",t.d30],["all",t.all]].forEach(function(x){$("t-"+x[0]).textContent=n(x[1].views);$("t-"+x[0]+"-v").textContent=plural(x[1].visitors,"visitor","visitors")});
+    $("live").className="";
+    $("live-text").textContent=s.last?"Live. The last page was opened "+stamp(s.last)+". Read back "+stamp(s.now)+".":"Live, and nobody has walked in yet. The first visit starts the count.";
+    if(s.since)$("since").textContent=stamp(s.since);
+    var r=s.repeat,all=r.once+r.back;
+    if(all){
+      $("back-say").className="";
+      $("back-say").textContent=plural(r.back,"visitor","visitors")+" came back out of "+n(all)+", which is "+(r.back/all*100).toFixed(1)+"%. The most one visitor has come in is "+plural(r.most_visits,"time","times")+", and the most pages one visitor has read is "+n(r.most_views)+".";
+      var sp=$("back-split");sp.hidden=false;sp.children[0].style.flex=r.once+" 1 0";sp.children[1].style.flex=r.back+" 1 0";
+      bars("back-list",[{k:"Came once",v:r.once},{k:"Came back",v:r.back},{k:"Here on two different days",v:r.days2},{k:"Here on three days or more",v:r.days3}],function(x){return x.k},function(x){return x.v},null,"");
+    }
+    var days=s.days.map(function(d){return{k:d.d,views:d.views,visitors:d.visitors}});
+    if(days.length){
+      var D=86400000,a=Date.parse(days[0].k+"T12:00:00Z"),b=Date.parse(days[days.length-1].k+"T12:00:00Z");
+      a=Math.min(a,b-13*D);if((b-a)/D>89)a=b-89*D;
+      days=fill(days,function(x){return x.k},D,a,b,function(ms){return new Date(ms).toISOString().slice(0,10)});
+    }
+    cols("days",days,function(x){return day(x.k)},function(x){return SENT[x.k]},"days-a","days-b");
+    var H=3600000,end=Math.floor(Date.parse(s.now)/H)*H;
+    var hrs=fill(s.hours.map(function(h){return{k:Date.parse(h.t),views:h.views,visitors:h.visitors}}),function(x){return x.k},H,end-47*H,end,function(ms){return ms});
+    cols("hours",hrs,function(x){return hour(x.k)},null,"hours-a","hours-b");
+    bars("sources",s.sources,function(x){return NAMES[x.source]||x.source},function(x){return x.views},function(x){return plural(x.visitors,"visitor","visitors")},"No visits yet.");
+    table("tags-t",s.tags,function(x){return[x.tag,n(x.views),n(x.visitors),stamp(x.first)]},"No tagged link has been opened yet.",4);
+    table("refs-t",s.refs,function(x){return[x.host,n(x.views),n(x.visitors)]},"No site has sent anybody yet.",3);
+    table("urls-t",s.ref_urls,function(x){return[x.url,n(x.views),n(x.visitors)]},"No address has sent anybody yet.",3);
+    bars("pages",s.pages,function(x){var a=el("a",x.path);a.href=x.path;return a},function(x){return x.views},function(x){return plural(x.visitors,"visitor","visitors")},"Nothing has been read yet.");
+    var land;try{land=new Intl.DisplayNames(["en"],{type:"region"})}catch(e){}
+    var country=function(c){try{return c==="??"?"Would not say":land?land.of(c):c}catch(e){return c}};
+    bars("countries",s.countries,function(x){return country(x.country)},function(x){return x.visitors},function(x){return plural(x.views,"page","pages")+" read"},"No visits yet.");
+    table("places-t",s.places,function(x){return[x.city+(x.region?", "+x.region:"")+", "+country(x.country||"??"),n(x.views),n(x.visitors)]},"No city yet.",3);
+    bars("devices",s.devices,function(x){return DEV[x.device]||x.device},function(x){return x.visitors},function(x){return plural(x.views,"page","pages")+" read"},"No visits yet.");
+  }
+  function load(){
+    fetch(URL_,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},body:"{}"})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(draw)
+    .catch(function(){$("live").className="off";$("live-text").textContent="The counter could not be reached just now, so these numbers are not live. The visits are still being written down. Try again in a minute."});
+  }
+  load();setInterval(function(){if(!document.hidden)load()},60000);
+})();
+</script>
+<script src="/stats.js" defer></script>
+</body>
+</html>

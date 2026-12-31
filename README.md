@@ -51,6 +51,9 @@ Every other website on the internet wants your email, your location, and a small
 | `king-county/index.html` | Our battle with King County: what led up to the arrest, the three arrest videos (`king-county/arrest-1.mp4` to `arrest-3.mp4` are our own copies), every case number, the March 11th hearing word for word, the protection order taken while we were in jail, our answer to each charge, and the emails with our lawyers. |
 | `journals/index.html` | The jail journals, March 2025: thirteen scans in `img/journals/` with every word typed out. Public since December 30th, 2026. |
 | `join.js` | The list sign-up, written once and used by every page. It writes one row to a table the page can add to but cannot read. |
+| `stats.js` | The door counter, written once and loaded by every page. It tells `api/hit.js` which page was opened, the tag on the link (`?from=`, or `utm_source`), the full address that sent the reader and everything after the question mark. A random number in the reader's own browser marks a return visit. |
+| `api/hit.js` | One small function on Vercel. It adds the country, state and city Vercel reads from the request, the device and the IP address, and writes one row to `maki_site_hits`. The table cannot be read from a page. |
+| `stats/index.html` | Who Is in the Room. It calls the database function `maki_site_stats()`, which returns counts only (no IP addresses, no single rows), and draws them. It reads again every minute. |
 | `USER-STORIES.md` | Who shows up, what they came for, where the page hands it to them, and which test holds us to it. |
 | `tests/` and `.github/workflows/` | The checks, and the two robots that run them. |
 | `img/` | Our own photos, plus `img/sites/`, pictures of the finished sites we built. The photos are re-encoded with the location metadata stripped out, because a queen does not leave their coordinates in a JPEG. |
@@ -129,3 +132,11 @@ Every line is open source and free, so anyone can read exactly what it does: [gi
 **Watch it:** [Hotel Deadland](https://maki-lisk.vercel.app/hotel-deadland/) | [YouTube](https://www.youtube.com/@MakiLisk77) | [TikTok](https://www.tiktok.com/@makijane0)
 
 **Find us:** [LinkedIn](https://www.linkedin.com/in/makijurowski) | [Instagram](https://www.instagram.com/makimotherfuckinglisk) | [Reddit](https://www.reddit.com/user/Qthulu) | [makijurowski](https://github.com/makijurowski) | [Glass Finch](https://github.com/Glass-Finch) | [HiveCrafted](https://github.com/HiveCrafted) | [Mochimoji](https://github.com/Mochimoji)
+
+## The door counter
+
+- **Tags.** Put `?from=road-name` on any link we hand out. The first word is the road: `email`, `linkedin`, `tiktok`, `youtube`, `instagram`, `reddit`, `facebook`, `x`, `substack`, `github`, `qr` or `print`. Examples: `https://maki-lisk.vercel.app/?from=email-seattle`, `https://maki-lisk.vercel.app/?from=linkedin-ai-letter`, `https://maki-lisk.vercel.app/?from=tiktok-bio`.
+- **Our own devices.** Open `/stats/?mine=1` once in a browser and it stops being counted. `/stats/?mine=0` puts it back.
+- **Where it lives.** Table `maki_site_hits` and functions `maki_site_hit(jsonb)` and `maki_site_stats()` in the same Supabase project as the list. Only rows from the host `maki-lisk.vercel.app` are counted on the page, so previews and tests stay out.
+- **To trace a number.** `select source, count(*) from maki_site_hits where host = 'maki-lisk.vercel.app' group by 1;` and the same for `tag`, `ref_host`, `ref_url`, `path`, `city`.
+- **Counting began** Wednesday, December 30th, 2026. Nothing before that was counted.

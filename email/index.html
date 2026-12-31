@@ -2164,5 +2164,6 @@ document.addEventListener('click',function(e){if(quiet())return;if(e.target.clos
   var loaded=false;function load(){if(loaded)return;loaded=true;var s=document.createElement('script');s.src='/vendor/echarts-5.5.0.min.js';s.onload=go;s.onerror=function(){dr.classList.add('off')};document.head.appendChild(s);}var dr=document.getElementById('drawn');if(dr)dr.classList.remove('off');if('IntersectionObserver' in window&&dr){var lz=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){lz.disconnect();load()}},{rootMargin:'900px'});lz.observe(dr)}else{load()}
 })();
 </script>
+<script src="/stats.js" defer></script>
 </body>
 </html>

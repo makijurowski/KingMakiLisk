@@ -904,5 +904,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.matches('details.fold')&&e.target.open){var b=e.target.querySelector('summary');if(b)b.querySelector('.oc').textContent='Close'}else if(e.target.matches&&e.target.matches('details.fold')){var c=e.target.querySelector('summary');if(c)c.querySelector('.oc').textContent='Open'}},true);
 })();
 </script>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('sup a[href^="#mn"],sup a[href^="#fn"],sup a[href^="#gn-"]');if(!a)return;var note=document.getElementById(a.getAttribute('href').slice(1)),back=note&&note.querySelector('a[href^="#r"],a[href^="#fr"],a.back');if(!back)return;if(!a.id)a.id='from-'+Math.random().toString(36).slice(2);back.setAttribute('href','#'+a.id);back.setAttribute('aria-label','Back to where you were reading')});</script></body>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('sup a[href^="#mn"],sup a[href^="#fn"],sup a[href^="#gn-"]');if(!a)return;var note=document.getElementById(a.getAttribute('href').slice(1)),back=note&&note.querySelector('a[href^="#r"],a[href^="#fr"],a.back');if(!back)return;if(!a.id)a.id='from-'+Math.random().toString(36).slice(2);back.setAttribute('href','#'+a.id);back.setAttribute('aria-label','Back to where you were reading')});</script><script src="/stats.js" defer></script>
+</body>
 </html>

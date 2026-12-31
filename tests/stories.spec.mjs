@@ -1,4 +1,5 @@
 // One test for each promise in USER-STORIES.md that a browser can check.
+import { readFileSync } from "node:fs";
 import { test, expect, allPages, storyPages } from "./helpers.mjs";
 
 const signUp = async (page, address) => {
@@ -975,4 +976,50 @@ test("the King County page opens every drawer, keeps its footnotes in order, and
   for (const said of ["did not have actual notice", "25-1-00945-5", "25-2-06621-5", "The taxi driver called Sandon", "spiritual warfare"]) expect(text.toLowerCase()).toContain(said.toLowerCase().replace("the taxi driver called sandon", "the taxi driver called sandon"));
   for (const phone of text.match(/\d{3}-\d{3}-\d{4}/g) || []) expect(["206-492-6461", "206-477-6653"]).toContain(phone);
   expect(text).not.toMatch(/passcode|garage: the code|Seaspray|sandonjurowski@/i);
+});
+
+const room = {
+  now: "2026-12-31T03:00:00Z", since: "2026-12-31T02:40:00Z", last: "2026-12-31T02:59:00Z",
+  totals: { today: { views: 12, visitors: 5 }, d7: { views: 12, visitors: 5 }, d30: { views: 12, visitors: 5 }, all: { views: 12, visitors: 5, visits: 7 } },
+  repeat: { once: 3, back: 2, days2: 0, days3: 0, most_visits: 3, most_views: 6 },
+  days: [{ d: "2026-12-30", views: 12, visitors: 5 }],
+  hours: [{ t: "2026-12-31T02:00:00+00:00", views: 12, visitors: 5 }],
+  sources: [{ source: "email", views: 7, visitors: 3 }, { source: "linkedin", views: 4, visitors: 1 }, { source: "direct", views: 1, visitors: 1 }],
+  tags: [{ tag: "email-seattle", views: 7, visitors: 3, first: "2026-12-31T02:40:00Z" }],
+  refs: [{ host: "linkedin.com", views: 4, visitors: 1 }],
+  ref_urls: [{ url: "https://www.linkedin.com/feed/", views: 4, visitors: 1, last: "2026-12-31T02:50:00Z" }],
+  pages: [{ path: "/", views: 8, visitors: 5 }, { path: "/email/", views: 4, visitors: 2 }],
+  devices: [{ device: "phone", views: 9, visitors: 4 }, { device: "computer", views: 3, visitors: 1 }],
+  countries: [{ country: "US", views: 11, visitors: 4 }, { country: "ZA", views: 1, visitors: 1 }],
+  places: [{ city: "Washington", region: "DC", country: "US", views: 6, visitors: 2 }],
+};
+
+test("the one who came to see who is watching: the room is counted live, by road and by return", async ({ page }) => {
+  await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
+  await page.goto("/stats/");
+  await expect(page.locator("#t-all")).toHaveText("12");
+  await expect(page.locator("#t-all-v")).toHaveText("5 visitors");
+  await expect(page.locator("#live-text")).toContainText("Wednesday, December 30th, 2026 at 6:59 PM Pacific");
+  await expect(page.locator("#back-say")).toContainText("2 visitors came back out of 5, which is 40.0%");
+  await expect(page.locator("#sources li").first()).toContainText("Email");
+  await expect(page.locator("#sources li").first().locator("b")).toHaveText("7");
+  await expect(page.locator("#tags-t tbody tr")).toContainText("email-seattle");
+  await expect(page.locator("#urls-t tbody tr")).toContainText("https://www.linkedin.com/feed/");
+  await expect(page.locator("#places-t tbody tr")).toContainText("Washington, DC, United States");
+  await expect(page.locator("#days li.mark")).toHaveCount(2);
+  await expect(page.locator("#hours li")).toHaveCount(48);
+  await expect(page.locator("#since")).toHaveText("Wednesday, December 30th, 2026 at 6:40 PM Pacific");
+  expect(await page.content()).not.toMatch(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/);
+});
+
+test("the stats page says so when the counter cannot be reached, and every page carries the door counter", async ({ page }) => {
+  await page.goto("/stats/");
+  await expect(page.locator("#live-text")).toContainText("could not be reached");
+  await expect(page.locator("#sources")).toBeEmpty();
+  for (const path of allPages) {
+    const html = readFileSync(new URL(`..${path.endsWith("/") ? path + "index.html" : path}`, import.meta.url), "utf8");
+    expect(html.split('src="/stats.js"').length, path).toBe(2);
+  }
+  await page.goto("/");
+  await expect(page.locator('a[href="/stats/"]').last()).toBeVisible();
 });
