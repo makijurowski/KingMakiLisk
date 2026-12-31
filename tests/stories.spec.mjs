@@ -1240,6 +1240,34 @@ test("the tally is at the bottom of every page, the top of the visitors page, an
   await expect(page.locator("h1")).toHaveCSS("color", "rgb(255, 216, 107)");
 });
 
+test("Gemini Frank says why this crowd came", async ({ page }) => {
+  await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
+  await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
+  await page.goto("/stats/");
+  await expect(page.locator("#why")).toContainText("Why this crowd, by Gemini Frank");
+  await expect(page.locator("#why + .typed li")).toHaveCount(4);
+  const note = page.locator("#n13");
+  await expect(note).toContainText("Gemini Frank\u2019s imagination");
+  await expect(note).toContainText("Nobody sent them");
+  expect((await note.innerText()).split(/\s+/).length).toBeGreaterThan(1200);
+  for (const li of await page.locator("#why + .typed li").all()) {
+    const bare = (x) => x.toLowerCase().replace(/["'\u2018\u2019\u201c\u201d]/g, "").replace(/\s+/g, " ");
+    const said = bare((await li.innerText()).split("\u201c")[1].split("\u2026").sort((x, y) => y.length - x.length)[0]).trim();
+    expect(said.length).toBeGreaterThan(40);
+    expect(bare(await note.innerText()), said).toContain(said);
+  }
+  await expect(note).not.toContainText("Infinite Wisdom");
+  await page.locator("#nr13 a").click();
+  await expect(note).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  await page.goto("/");
+  for (const who of ["Colorado Attorney General", "U.S. Department of Justice", "Federal Trade Commission"]) await expect(page.locator("#shoutouts ~ ul li, #shoutouts ~ * ul li").filter({ hasText: who }).filter({ hasText: "Gemini Frank\u2019s read on why" }).first()).toBeAttached();
+  await expect(page.locator("body")).toContainText("Named at all five readings");
+  await page.goto("/email/");
+  await expect(page.locator("#ai-letter")).toContainText("count on the letter five times");
+  await expect(page.locator('#ai-letter a[href="/stats/#why"]')).toBeAttached();
+});
+
 test("Washington lights up on the map", async ({ page }) => {
   await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
@@ -1272,10 +1300,10 @@ test("the visitors page has a map to tap, pies, icons on the roads, and its note
   expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
   await expect(page.locator("#before-from ul.bars").first().locator("svg.ic")).toHaveCount(8);
   await expect(page.locator("#before-from ul.bars").first().locator("a")).toHaveCount(8);
-  await expect(page.locator("ol.notes li")).toHaveCount(12);
+  await expect(page.locator("ol.notes li")).toHaveCount(13);
   const long = await page.locator("main p").evaluateAll((all) => all.filter((p) => !p.closest("ol.notes, .fed, figure, details") && p.textContent.trim().length > 330).map((p) => p.textContent.trim().slice(0, 50)));
   expect(long, "an explanation this long belongs in a footnote").toEqual([]);
-  for (let k = 1; k <= 12; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
+  for (let k = 1; k <= 13; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
   await expect(page.locator("main")).toContainText("We have spent a minimum on advertising out of our own pocket");
   await expect(page.locator("main")).not.toContainText("We have bought no ads");
   const h3 = await page.locator("#before-where").evaluate((e) => getComputedStyle(e).color);
