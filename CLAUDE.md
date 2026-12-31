@@ -11,7 +11,8 @@ Instructions for Claude working in this repository.
 
 ## Testing
 
-- `npm install` once, then `npm test` before every pull request. It takes about two minutes.
+- `npm install` once, then `npm test` before every pull request. The whole browser run takes about six minutes.
+- Run `node search/build.mjs` after changing any page, before the tests. It rewrites `search/index.json`, the list the search page reads. Vercel runs it too, ahead of the file checks.
 - `tests/files.mjs` has no dependencies and must stay that way: Vercel runs it as the build step, and a failure there keeps the last good site up.
 - A new promise in `USER-STORIES.md` comes with a test. A test that fails is telling the truth until proven otherwise: fix the page, never the test to match a broken page.
 - Pronouns for Maki are we, us and our on every page. Quoted mail, other people, and the Introduction, where Frank is the one talking, keep the words they have.
@@ -20,6 +21,13 @@ Instructions for Claude working in this repository.
 
 - The live site is the Vercel project `maki-lisk` (maki-lisk.vercel.app). It is connected to this repository, so every merge to `main` deploys by itself: `vercel.json` runs the file checks first, and the Live site workflow reads the result back.
 - A second project, `king-maki-lisk`, is connected to this repository too and rebuilds on every push.
+
+## The door counter and the search
+
+- `stats.js` is on every page and `api/hit.js` writes each visit to the table `maki_site_hits` in Supabase. `/stats/` reads counts back through `maki_site_stats()`. IP addresses are stored privately and are never printed on a page or returned by that function.
+- Only rows whose host is `maki-lisk.vercel.app` are counted, so previews and tests stay out. Never send a test visit to the live address.
+- Links we hand out carry a tag: `?from=email-seattle`, `?from=linkedin-ai-letter`. The first word is the road.
+- A new page gets the hall with all ten doors, the sign-up form, `stats.js`, a line in `sitemap.xml`, a row in the README and a story with a test.
 
 ## Recounting
 

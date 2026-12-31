@@ -73,7 +73,7 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
 test("the front page keeps its crown on top and its menu at the bottom", async ({ page }) => {
   await page.goto("/");
   const menu = page.locator("footer nav.hall");
-  await expect(menu.locator("a")).toHaveCount(9);
+  await expect(menu.locator("a")).toHaveCount(10);
   await expect(menu).toHaveCSS("position", "static");
 });
 
@@ -93,7 +93,7 @@ test("the healers, the tickets and the cost section add up", async ({ page }) =>
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
   for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
-    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Deadland", "Frank", "Get help"]);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Deadland", "Frank", "Get help", "Search"]);
   }
 });
 
@@ -1022,4 +1022,47 @@ test("the stats page says so when the counter cannot be reached, and every page 
   }
   await page.goto("/");
   await expect(page.locator('a[href="/stats/"]').last()).toBeVisible();
+});
+
+test("the one looking for a name: search finds it anywhere on the site and opens at the place", async ({ page }) => {
+  await page.goto("/search/?q=South+Africa");
+  await expect(page.locator("#say")).toContainText("for \u201cSouth Africa\u201d");
+  const first = page.locator("#hits li").first();
+  await expect(first.locator("mark").first()).toHaveText(/south africa/i);
+  const all = await page.locator("#hits a.to").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+  expect(all.some((href) => href.startsWith("/email/#"))).toBe(true);
+  expect(all.some((href) => href.startsWith("/#"))).toBe(true);
+  await page.getByRole("searchbox", { name: "Search this site" }).fill("saettle kent");
+  await expect(page.locator("#hits li").filter({ hasText: "Kent Joseph Saettle" }).first()).toBeVisible();
+  await expect(page).toHaveURL(/\?q=saettle\+kent$/);
+  await page.getByRole("searchbox").fill('"zzqx nothing here"');
+  await expect(page.locator("#say")).toContainText("Nothing on this site says");
+  await expect(page.locator("#hits li")).toHaveCount(0);
+  await page.getByRole("button", { name: "Opendoor" }).click();
+  await expect(page.locator("#hits li").first()).toBeVisible();
+  await page.keyboard.press("Tab");
+});
+
+test("the search list holds every page in the sitemap and matches the pages as they stand", async () => {
+  const index = JSON.parse(readFileSync(new URL("../search/index.json", import.meta.url), "utf8"));
+  expect(index.pages).toEqual(allPages.filter((p) => p !== "/search/"));
+  for (const path of index.pages) expect(index.rows.some((r) => r.p === path), path).toBe(true);
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  expect(home).toContain("Give the shout-outs");
+  expect(index.rows.some((r) => r.p === "/" && r.h === "Give the shout-outs")).toBe(true);
+});
+
+test("the one who wants to do this too: the template is offered and the code is linked", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Take the template", exact: true })).toBeVisible();
+  await expect(page.locator("#template ~ p").first()).toContainText("refuses to be shamed or put into boxes");
+  await expect(page.locator('a[href="https://github.com/makijurowski/KingMakiLisk"]').first()).toBeAttached();
+  expect(readFileSync(new URL("../LICENSE", import.meta.url), "utf8")).toContain("MIT License");
+  await expect(page.locator("ul.li2 li")).toHaveCount(2);
+  await expect(page.locator("ul.cmp li")).toHaveCount(9);
+  await expect(page.locator("ul.kudos li").first()).toContainText("Colorado Attorney General");
+  await page.goto("/giving/");
+  await page.locator("#jesus details.fold > summary").click();
+  await expect(page.locator("#vs-ai")).toBeVisible();
+  await expect(page.locator("#vs-ai ~ ul.vsrec li")).toHaveCount(5);
 });

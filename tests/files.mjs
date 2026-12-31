@@ -352,6 +352,13 @@ function checkSync() {
   same("index.html", "the work inside the giving total", work, n(text.match(/Together about \$([\d,]+)/)?.[1]));
 }
 
+function checkSearch() {
+  const listed = [...readFileSync(join(ROOT, "sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/maki-lisk\.vercel\.app([^<]+)<\/loc>/g)].map((m) => m[1]).filter((p) => p !== "/search/");
+  if (!existsSync(join(ROOT, "search/index.json"))) return fail("search/index.json", "is missing. Run node search/build.mjs");
+  const index = JSON.parse(readFileSync(join(ROOT, "search/index.json"), "utf8"));
+  for (const path of listed) if (!index.rows.some((r) => r.p === path)) fail("search/index.json", `does not hold ${path}. Run node search/build.mjs`);
+}
+
 function checkSitemap() {
   const listed = new Set([...readFileSync(join(ROOT, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   const hidden = (html) => /<meta name="robots" content="noindex">/.test(html);
@@ -370,6 +377,7 @@ for (const file of files.filter((f) => /\.(html|js|mjs|json|md|css|csv|txt|xml)$
 checkNumbers();
 checkSync();
 checkSitemap();
+checkSearch();
 
 if (problems.length) {
   console.error(`${problems.length} broken:\n` + problems.map((p) => `  ${p}`).join("\n"));
