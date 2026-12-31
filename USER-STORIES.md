@@ -257,6 +257,11 @@ They open the visitors page and want every request the host served, not only the
 - Served by: the titles line on the home page.
 - Test: "Whistleblower is one of our titles and leads to the battles".
 
+**The one who wants a second opinion.** As a reader who wonders what is ours and what is the typewriter's, I want an outside review of the work, printed whole, with the reviewer named.
+- Served by: "Hear it from Gemini Frank" on the home page, after the candidate's pictures.
+- Done when: six of the best lines stand in the section, each signed Gemini Frank, and the whole review is a footnote at the bottom of the page with not one word cut.
+- Test: "Gemini Frank's testimony is on the home page, and the whole review is a footnote at the bottom".
+
 **The robot that fills in forms.** The sign-up form carries a field no person can see, and a robot that fills it is told it is on the list and is not added.
 - Served by: `join.js`.
 - Test: "a robot that fills the hidden field is not added to the list".
