@@ -331,7 +331,7 @@ h1{color:var(--gold);text-shadow:0 3px 0 #5a1f6e}
   var SENT={"2026-12-28":"five letters","2026-12-29":"the letter to the whole AI industry","2026-12-30":"our answer to Seattle, to 1,556 addresses"};
   var NAMES={email:"Email",linkedin:"LinkedIn",tiktok:"TikTok",youtube:"YouTube",instagram:"Instagram",reddit:"Reddit",facebook:"Facebook",x:"X",substack:"Substack",github:"GitHub",search:"Search engines",ai:"AI chat apps",qr:"A QR code",print:"Something printed",other:"Other sites",direct:"Typed in, or it would not say"};
   var HUES=["lime","kelp","sequin","lip","gold","copper"];
-  function mapSay(e){var c=e.target.closest&&e.target.closest(".map circle");if(!c||(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" "))return;if(e.type==="keydown")e.preventDefault();[].forEach.call(document.querySelectorAll(".map circle.on"),function(o){o.classList.remove("on")});c.classList.add("on");var ms=$("map-say");ms.textContent=c.getAttribute("data-say").replace("\u2019","’")+" ";var cc=CC[(c.getAttribute("aria-label")||"").split(":")[0]];if(cc){var go=document.createElement("a");go.href="#geo-"+cc;go.textContent="Open its states and cities ↓";ms.appendChild(go);if(e.type!=="focusin"){var d=document.getElementById("geo-"+cc);if(d){d.open=true;d.scrollIntoView({block:"start"})}}}}
+  function mapSay(e){var c=e.target.closest&&e.target.closest(".map circle");if(!c||(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" "))return;if(e.type==="keydown")e.preventDefault();[].forEach.call(document.querySelectorAll(".map circle.on"),function(o){o.classList.remove("on")});c.classList.add("on");var ms=$("map-say");ms.textContent=c.getAttribute("data-say").replace("\u2019","’")+" ";var nm=(c.getAttribute("aria-label")||"").split(":")[0],cc=CC[nm]||(/^[A-Z]{2}$/.test(nm)?nm:"");if(cc){var go=document.createElement("a");go.href="#geo-"+cc;go.textContent="Open its states and cities ↓";ms.appendChild(go);var d=document.getElementById("geo-"+cc);if(d&&e.type!=="focusin")d.open=true;}}
   var CC={"India":"IN","United States":"US","Ireland":"IE","Denmark":"DK","Germany":"DE","United Kingdom":"GB","Canada":"CA","Netherlands":"NL","Nepal":"NP","Sweden":"SE"};
   document.addEventListener("click",mapSay);document.addEventListener("keydown",mapSay);document.addEventListener("focusin",mapSay);
   // Everything counted somewhere else: 1,977,400 views on our posts and 384,165 requests the host served.
@@ -370,7 +370,7 @@ h1{color:var(--gold);text-shadow:0 3px 0 #5a1f6e}
     var box=$(id);box.textContent="";
     var top=Math.max.apply(null,rows.map(function(r){return r.views}).concat([1]));
     rows.forEach(function(r){
-      var li=el("li"),say=name(r)+": "+plural(r.views,"page","pages")+" read by "+plural(r.visitors,"visitor","visitors")+(marked&&marked(r)?". We sent "+marked(r)+".":"");
+      var li=el("li"),say=name(r)+": "+(r.host?n(r.views)+" requests, "+n(r.host)+" in the host’s log and "+plural(r.views-r.host,"page","pages")+" on our counter from "+plural(r.visitors,"visitor","visitors"):plural(r.views,"page","pages")+" read by "+plural(r.visitors,"visitor","visitors"))+(marked&&marked(r)?". We sent "+marked(r)+".":"");
       if(marked&&marked(r))li.className="mark";
       li.tabIndex=0;li.setAttribute("aria-label",say);
       if(rows.length<=16&&r.views)li.appendChild(el("em",n(r.views)));
@@ -412,7 +412,7 @@ h1{color:var(--gold);text-shadow:0 3px 0 #5a1f6e}
       days=fill(days,function(x){return x.k},D,a,b,function(ms){return new Date(ms).toISOString().slice(0,10)});
     }
     var HOSTD={"2026-12-23":514,"2026-12-24":10341,"2026-12-25":32611,"2026-12-26":36864,"2026-12-27":39582,"2026-12-28":42727,"2026-12-29":120724,"2026-12-30":100802};
-    days.forEach(function(x){if(HOSTD[x.k])x.views+=HOSTD[x.k]});
+    days.forEach(function(x){if(HOSTD[x.k]){x.views+=HOSTD[x.k];x.host=HOSTD[x.k]}});
     cols("days",days,function(x){return day(x.k)},function(x){return SENT[x.k]},"days-a","days-b");
     var H=3600000,end=Math.floor(Date.parse(s.now)/H)*H;
     var hrs=fill(s.hours.map(function(h){return{k:Date.parse(h.t),views:h.views,visitors:h.visitors}}),function(x){return x.k},H,end-47*H,end,function(ms){return ms});
