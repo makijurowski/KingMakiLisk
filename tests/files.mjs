@@ -388,6 +388,12 @@ function checkDrift() {
   const liLine = email.match(/We read <a class="co" href="https:\/\/www\.linkedin\.com">LinkedIn<\/a>&rsquo;s count on the letter[^<]*(?:<[^>]+>[^<]*)*?<\/div>/)?.[0] || "";
   if (!liLine) fail("email/index.html", "the AI letter thread has lost its LinkedIn readings");
   for (const n of liLine.match(/\b\d,\d{3}\b|\b\d\d%/g) || []) if (!stats.includes(n) && !home.includes(n)) fail("email/index.html", `the AI letter thread says ${n} and neither the visitors page nor the home page does`);
+  // The newest LinkedIn count leads the visitors page and is carried by the home page, the email page and the letter's own page. The pie of jobs adds to 100.
+  const liNow = stats.match(/<p class="fed"><strong>LinkedIn,[^<]*<\/strong>[^<]*<a[^>]*>[^<]*<\/a> went up: ([\d,]+) impressions and ([\d,]+) members reached/);
+  if (!liNow) fail("stats/index.html", "the LinkedIn reading has lost its count");
+  else for (const [file, html] of [["index.html", home], ["email/index.html", email], ["receipts/sources/2026-12-29-ai-industry.html", pages.get("receipts/sources/2026-12-29-ai-industry.html")]]) for (const n of [liNow[1], liNow[2]]) if (!html.includes(n)) fail(file, `LinkedIn now says ${n} on the visitors page and this page does not`);
+  const jobPie = (stats.match(/aria-label="By job: ([^"]+)"/)?.[1].match(/\d+(?=%)/g) || []).reduce((n, v) => n + Number(v), 0);
+  if (jobPie !== 100) fail("stats/index.html", `the pie of jobs adds to ${jobPie}`);
   // Kudos points: one point for each time LinkedIn named the employer, and the shout-outs and the visitors page carry the latest naming too.
   for (const [, n, line] of home.matchAll(/<li><b>(\d+) points?:<\/b> the <a class="co"[^>]*>[^<]+<\/a>\. (LinkedIn named it[^<]*)<\/li>/g)) {
     const times = (line.match(/\d{1,2}:\d\d [AP]M/g) || []).length;
