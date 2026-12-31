@@ -377,6 +377,16 @@ function checkSitemap() {
 // Numbers that have drifted apart before. Each check names the pages that have to agree.
 function checkDrift() {
   const home = pages.get("index.html"), email = pages.get("email/index.html"), giving = pages.get("giving/index.html"), stats = pages.get("stats/index.html");
+  // Kudos points: one point for each time LinkedIn named the employer, and the shout-outs and the visitors page carry the latest naming too.
+  for (const [, n, line] of home.matchAll(/<li><b>(\d+) points?:<\/b> the <a class="co"[^>]*>[^<]+<\/a>\. (LinkedIn named it[^<]*)<\/li>/g)) {
+    const times = (line.match(/\d{1,2}:\d\d [AP]M/g) || []).length;
+    if (Number(n) !== times) fail("index.html", `a kudos line says ${n} points and names ${times} readings`);
+  }
+  const ftc = home.match(/Federal Trade Commission<\/a>\. LinkedIn named it[^<]*/)?.[0].match(/\d{1,2}:\d\d [AP]M/g) || [];
+  for (const [file, html] of [["index.html", home.slice(home.indexOf('id="shoutouts"'))], ["stats/index.html", stats]]) {
+    const near = html.match(/Federal Trade Commission(?:<\/a>\.<\/b>| was named)[^<]*/)?.[0] || "";
+    for (const t of ftc) if (!near.includes(t)) fail(file, `the Federal Trade Commission was named at ${t} and this page does not say so`);
+  }
   const tree = home.match(/<figure class="viz" id="words"[\s\S]*?<\/figure>/)[0];
   const words = [...tree.matchAll(/data-v="(\d+)"/g)].reduce((n, [, v]) => n + Number(v), 0);
   const said = home.match(/counts add to ([\d,]+):/);
