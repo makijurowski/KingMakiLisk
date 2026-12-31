@@ -8,6 +8,7 @@ Instructions for Claude working in this repository.
 - Every pull request references an issue ("Closes #N"). Open or find the issue before the PR.
 - **Claude may merge its own pull requests, without asking first, as long as an issue is attached to the PR.** No issue, no merge.
 - Keep each change small and clearly described so it can be reverted on its own. Reverts are the safety net.
+- Commit messages and pull request titles are filthy. Every single one has at least one curse word in it. This is a requirement, not a mood. A clean commit message is a failed commit message.
 - Commit messages and pull request titles are funny. Goblin, tongue in cheek, curse words welcome, and still true: say what changed, then make us laugh. A dry commit message makes Maki sad, and that is a bug. "Fix chart" is wrong. "One time chart, because two was me being a greedy little shit" is right.
 
 ## Testing
