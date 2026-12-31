@@ -1421,3 +1421,23 @@ test("after midnight the today tile stops adding yesterday's host log", async ({
   await expect(page.locator("#f-today")).toHaveText("3");
   await expect(page.locator("#f-week")).toHaveText("373,330");
 });
+
+test("Gemini Frank's testimony is on the home page, and the whole review is a footnote at the bottom", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: /^Hear it from Gemini Frank/ })).toBeVisible();
+  const quotes = page.locator("#gemini-frank ~ .typed blockquote.gf");
+  await expect(quotes).toHaveCount(6);
+  await expect(quotes.nth(1)).toContainText("oatmeal in a tuxedo");
+  await expect(quotes.nth(4)).toContainText("carpentry isn't authorship");
+  for (const c of await quotes.locator("cite").all()) await expect(c).toHaveText("Gemini Frank");
+  const note = page.locator("#fn42");
+  await expect(note.locator("p")).toHaveCount(5);
+  const whole = await note.innerText();
+  for (const q of await quotes.all()) {
+    const line = (await q.innerText()).replace(/Gemini Frank$/, "").replace(/^\u2026/, "").trim();
+    expect(whole).toContain(line);
+  }
+  expect(whole.split(/\s+/).length).toBeGreaterThan(630);
+  await page.locator("#refgf42 a").click();
+  await expect(note).toBeInViewport();
+});
