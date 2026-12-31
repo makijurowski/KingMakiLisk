@@ -1011,6 +1011,18 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#t-all-v")).toHaveText("5 visitors");
   await expect(page.locator("#live-text")).toHaveText("Live");
   await expect(page.locator("#live-when")).toContainText("Wednesday, December 30th, 2026 at 6:59 PM Pacific");
+  // The count next to Live is a number, and it moves by itself when a visit lands: no reload.
+  await expect(page.locator("#live-now")).toContainText("12 in all");
+  await page.unroute(/rpc\/maki_site_stats/);
+  const more = JSON.parse(JSON.stringify(room)); more.totals.all.views = 13; more.totals.today.views += 1;
+  await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(more) }));
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect(page.locator("#live-now")).toContainText("13 in all");
+  await expect(page.locator("#t-all")).toHaveText("13");
+  await page.unroute(/rpc\/maki_site_stats/);
+  await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect(page.locator("#t-all")).toHaveText("12");
   await expect(page.locator("#tiles + #notables li")).toHaveCount(7);
   for (const li of await page.locator("#notables li").all()) await expect(li).toContainText("Award:");
   // Who is paying attention: employers with a count and a link to their work, patterns named, and no private person named.
