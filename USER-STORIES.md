@@ -229,3 +229,25 @@ They open the visitors page and want every request the host served, not only the
 - The page shows the request log by day, by sending site, by country and by network, as bars.
 - It says in plain words what Microsoft's 42,796 requests are and where the India traffic came from.
 - Test: "the host's log is drawn as bars on the visitors page".
+
+**The one who wants to pass it on.** As a reader who just found something, I want to send this page, or the whole site, to the place I talk to people, without hunting for a button.
+- Served by: the share bar at the bottom of every page (`share.js`), and "Who passed it on" on `/stats/`.
+- Done when: every page ends with one bar that says what it does, offers this page or the whole house, links LinkedIn, Facebook, X, Bluesky, Threads, Reddit, WhatsApp and email, copies the link, and every link carries a `?from=share-` tag so the visitors page can count the arrivals and the taps.
+- Test: "the share bar is at the bottom of every page and sends this page or the whole house".
+
+**The one who wants to know what we are.** As a reader skimming the titles, I want Whistleblower on the list and one tap to the battles that earned it.
+- Served by: the titles line on the home page.
+- Test: "Whistleblower is one of our titles and leads to the battles".
+
+**The robot that fills in forms.** The sign-up form carries a field no person can see, and a robot that fills it is told it is on the list and is not added.
+- Served by: `join.js`.
+- Test: "a robot that fills the hidden field is not added to the list".
+
+**The one reading the jail journals.** They are evidence. They are dressed like the other records, on the dark page, and never like a story on a scroll.
+- Served by: `/journals/`.
+- Test: "the jail journals are a record, not a story".
+
+**The one who wants our whole reach in one place.** As a reporter, an investigator or one of us, I want the social numbers, the hotel's views and the list of who is paying attention on the same page as the live visitor count, and I want every line to lead to its proof.
+- Served by: "Our reach, everywhere else" and "The hall of fame" on `/stats/`, "What the numbers say" on the home page.
+- Done when: views and followers are drawn by platform, every bar and tile links to the footnote, account or list behind it, the hall of fame counts our people, the heroes and the teachers and sends the reader to the one list on the home page, and the analysis links its research.
+- Test: "our reach, the hall of fame and what the numbers say are on the page and drill down".

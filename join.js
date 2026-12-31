@@ -8,8 +8,11 @@
   if(!form)return;
   window.joinReady=true;
   var out=document.getElementById("join-out"),go=document.getElementById("join-go");
+  // A trap for robots: a field no person can see. Anything typed in it means a robot filled the form.
+  var trap=document.createElement("textarea");trap.name="website";trap.tabIndex=-1;trap.autocomplete="off";trap.hidden=true;trap.setAttribute("aria-hidden","true");form.appendChild(trap);
   form.addEventListener("submit",function(e){
     e.preventDefault();
+    if(trap.value){form.reset();out.textContent="You are on it. Forever. Welcome to the full room.";return;}
     var email=form.email.value.trim().toLowerCase();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){out.textContent="That is not an email address. Try one with an @ in it.";form.email.focus();return;}
     var row={email:email,agreed_never_leaving:true,source:form.getAttribute("data-source")||"maki-lisk"};
