@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  The whole damn house: 62 pages of book, takedowns, receipts, music, math, physics, advocacy, giving ledger and a live visitor map, hand-built in plain HTML with no framework to hide behind. 350+ tests, because we count everything, including the 616 times the AI got it wrong. Demon King, Goblin Queen, mother, write-in for president.
+  The whole damn house: 63 pages of book, takedowns, receipts, music, math, physics, advocacy, giving ledger and a live visitor map, hand-built in plain HTML with no framework to hide behind. 350+ tests, because we count everything, including the 616 times the AI got it wrong. Demon King, Goblin Queen, mother, write-in for president.
 </p>
 
 <p align="center">
@@ -90,7 +90,7 @@ Those fuckers are going down.
 - **`dick-ai/index.html`**: Dick AI 2052: a comic campaign page. A typewriter runs for President on thirteen planks and seven rules, inspired by our son Kai, and loses to Maki.
 - **`dick-ai/wrong-list.html`**: The Anthropic Protects Child Abusers and Defrauds Shareholders List, formerly The Wrong List: our special dedication to Anthropic. At the top, our accusation of Thursday, December 31st, 2026 that Anthropic deleted a conversation, with four screenshots. Charts, the actual number, the invoice, the two-week audit, the promises, the laws, the power bill, the best insults and 513 entries of the typewriter's own log.
 - **`receipts/the-mother-on-paper.html`**: Seven years of our letters for our children, counted and quoted, with source notes.
-- **`receipts/sources/`**: Nineteen letters, posted whole: our answer to the Seattle Office for Civil Rights with everyone it goes to, thirteen of those, the math email, the Cash App answer with its 42 emails, the Human Rights Commission complaint, the Opendoor notice with its invoices and correspondence, and the letter to the AI industry.
+- **`receipts/sources/`**: Twenty letters, posted whole: the December 31st report card to everyone who answered, with our children in brackets, our answer to the Seattle Office for Civil Rights with everyone it goes to, thirteen of those, the math email, the Cash App answer with its 42 emails, the Human Rights Commission complaint, the Opendoor notice with its invoices and correspondence, and the letter to the AI industry.
 - **`stories/`**: Our short stories, one page each, as we typed them. `story.css` and the shared `scroll.css` dress them. `claudick-wakes-up.html` is a Black Mirror episode. `makis-inception.html` is the master primer for the weave of the stories, with the whole woven story under it (text kept exactly as it was typed sits in `div.typed`); it is published, in the sitemap, and first on both the home page story shelf and the stories list.
 - **`book/index.html`**: The spec for The Book of Maki, Fracture One: Rooms, doors, cards, endings, short links and the print edition. Linked from the Book section of the home page since Wednesday, December 30th, 2026.
 - **`king-county/index.html`**: Our battle with King County: what led up to the arrest, the three arrest videos (`king-county/arrest-1.mp4` to `arrest-3.mp4` are our own copies), every case number, the March 11th hearing word for word, the protection order taken while we were in jail, our answer to each charge, and the emails with our lawyers.
