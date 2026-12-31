@@ -1580,4 +1580,6 @@ test("the report card is posted whole, with our children in brackets and the lis
   await expect(page.locator("#redacted")).toContainText("Anthropic redacted our children");
   await page.goto("/receipts/sources/");
   await expect(page.locator("main")).toContainText("December 31, 2026: the report card");
+  await page.goto("/");
+  await expect(page.locator("#battles > p").first().locator('a[href="/receipts/sources/2026-12-31-report-card.html"]')).toHaveCount(1);
 });
