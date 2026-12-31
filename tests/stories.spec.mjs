@@ -1004,7 +1004,7 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#tiles + #notables li")).toHaveCount(7);
   for (const li of await page.locator("#notables li").all()) await expect(li).toContainText("Award:");
   // Who is paying attention: employers with a count and a link to their work, patterns named, and no private person named.
-  await expect(page.locator("#notables + #watching li")).toHaveCount(12);
+  await expect(page.locator("#notables + #watching li")).toHaveCount(13);
   for (const li of await page.locator("#watching li").all()) await expect(li.locator("a[href^=\"https://\"]").first()).toBeAttached();
   await expect(page.locator("#watching")).toContainText("95 people");
   await expect(page.locator("#back-say")).toContainText("2 visitors came back out of 5, which is 40.0%");
@@ -1207,7 +1207,7 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(fame.locator("b").nth(1)).toHaveText("15");
   await fame.getByRole("link", { name: "heroes" }).click();
   await expect(page).toHaveURL(/\/#heroes$/);
-  expect(await page.locator("#heroes + ul > li").count()).toBe(15);
+  expect(await page.locator("#heroes + ul > li").count()).toBe(16);
   await expect(page.locator("#teachers ~ ul").first()).toContainText("Retraction Watch");
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,587");
@@ -1248,7 +1248,9 @@ test("the visitors page has a map to tap, pies, icons on the roads, and its note
   await expect(page.locator("#map-live circle")).toHaveCount(2);
   await page.locator('#map-host circle[aria-label^="India"]').focus();
   await expect(page.locator("#map-say")).toContainText("India: 8,095 addresses");
-  await expect(page.locator("#li-pies .pie")).toHaveCount(4);
+  await expect(page.locator("#li-pies .pie")).toHaveCount(5);
+  for (const dl of await page.locator("#li-pies dl").all()) expect(await dl.locator("dd.n").count()).toBeGreaterThanOrEqual(6);
+  await expect(page.locator("#li-more li")).toHaveCount(5);
   expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
   await expect(page.locator("#before-from ul.bars").first().locator("svg.ic")).toHaveCount(8);
   await expect(page.locator("#before-from ul.bars").first().locator("a")).toHaveCount(8);
