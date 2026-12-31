@@ -202,3 +202,5 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - Anyone on the email dashboard can switch between chaos and calm from the bar at the top, and the button says what it will do.
 - A lawyer or a reporter who lands on the battles finds the whole King County case on one page: the timeline, the case numbers, the hearing word for word, our answer to each charge, and who everybody is.
 - Anyone on the King County page can watch the three videos we filmed of our arrest on February 21st, 2025, on TikTok or as our own copy kept on the site, and read what was said at our door. Checked in `tests/files.mjs`.
+
+**The witness who wants to write back.** As somebody who received the Seattle letter, I want to check the addresses I choose on its page and open one email to all of them, so that I can answer the people who matter to me without copying addresses by hand. Tested by `tests/pick.spec.mjs`.
