@@ -1,0 +1,229 @@
+{
+ "read": "Wednesday, December 30th, 2026, 8:45 PM Pacific",
+ "window": "December 23rd to 29th, 2026",
+ "accounts": [
+  {
+   "icon": "🎵",
+   "name": "TikTok",
+   "handle": "@makijane0",
+   "followers": 27226,
+   "facts": [
+    [
+     "🎬 Videos posted in the week",
+     20
+    ]
+   ],
+   "dayLabel": "followers",
+   "days": [
+    [
+     "December 23rd",
+     27211
+    ],
+    [
+     "December 24th",
+     27277
+    ],
+    [
+     "December 25th",
+     27270
+    ],
+    [
+     "December 26th",
+     27264
+    ],
+    [
+     "December 27th",
+     27254
+    ],
+    [
+     "December 28th",
+     27237
+    ],
+    [
+     "December 29th",
+     27226
+    ]
+   ]
+  },
+  {
+   "icon": "📸",
+   "name": "Instagram",
+   "handle": "@realitybendsover",
+   "followers": 4327,
+   "facts": [
+    [
+     "👀 Views in the week",
+     47715
+    ],
+    [
+     "🧩 Posts, reels and stories in the week",
+     15
+    ],
+    [
+     "💬 Likes, comments, saves and shares",
+     3458
+    ]
+   ],
+   "dayLabel": "views",
+   "days": [
+    [
+     "December 23rd",
+     5457
+    ],
+    [
+     "December 24th",
+     6580
+    ],
+    [
+     "December 25th",
+     5254
+    ],
+    [
+     "December 26th",
+     7355
+    ],
+    [
+     "December 27th",
+     9478
+    ],
+    [
+     "December 28th",
+     13591
+    ]
+   ]
+  },
+  {
+   "icon": "👍",
+   "name": "Facebook",
+   "handle": "page",
+   "followers": 29,
+   "facts": [
+    [
+     "👀 Views in the week",
+     330049
+    ],
+    [
+     "🧩 Posts, reels and stories in the week",
+     9
+    ],
+    [
+     "💬 Interactions",
+     23
+    ]
+   ],
+   "dayLabel": "views",
+   "days": [
+    [
+     "December 23rd",
+     0
+    ],
+    [
+     "December 24th",
+     11232
+    ],
+    [
+     "December 25th",
+     70361
+    ],
+    [
+     "December 26th",
+     76760
+    ],
+    [
+     "December 27th",
+     73790
+    ],
+    [
+     "December 28th",
+     49793
+    ],
+    [
+     "December 29th",
+     48113
+    ]
+   ]
+  },
+  {
+   "icon": "💼",
+   "name": "LinkedIn",
+   "handle": "profile",
+   "followers": 1468,
+   "facts": [
+    [
+     "👀 Impressions in the week",
+     282
+    ]
+   ],
+   "dayLabel": "impressions",
+   "days": [
+    [
+     "December 23rd",
+     98
+    ],
+    [
+     "December 24th",
+     39
+    ],
+    [
+     "December 25th",
+     57
+    ],
+    [
+     "December 26th",
+     44
+    ],
+    [
+     "December 27th",
+     20
+    ],
+    [
+     "December 28th",
+     12
+    ],
+    [
+     "December 29th",
+     12
+    ]
+   ]
+  },
+  {
+   "icon": "📺",
+   "name": "YouTube",
+   "handle": "channel",
+   "followers": 15,
+   "facts": [
+    [
+     "👀 Views in the week",
+     203
+    ],
+    [
+     "🎬 Videos posted in the week",
+     5
+    ]
+   ],
+   "dayLabel": "views",
+   "days": [
+    [
+     "December 23rd",
+     6
+    ],
+    [
+     "December 24th",
+     51
+    ],
+    [
+     "December 25th",
+     88
+    ],
+    [
+     "December 26th",
+     48
+    ],
+    [
+     "December 27th",
+     10
+    ]
+   ]
+  }
+ ]
+}

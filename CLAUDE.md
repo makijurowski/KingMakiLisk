@@ -37,3 +37,16 @@ Instructions for Claude working in this repository.
 - A number that could not be recounted is named in the reply, with the reason. Never leave a stale number standing in silence.
 - Documentation moves with the code. When a page changes, the README, `docs/` and this file are read again and corrected in the same pull request.
 - Material that comes from outside the mailboxes (Reddit, Messenger, exports) is kept whole in two places: the issue it was logged on, and the Project shelf.
+
+## The pattern for every number: fold it at the top, drill down below
+
+- Every counter is folded into one. The host's log, our own counter, the social dashboards and the mail are added together wherever they measure the same thing. Never two lists or two sets of tiles for the same thing.
+- The full picture goes at the top of the page: the totals, with a small chart on each, and the big charts. Each one links to its section.
+- Below that, every section is a drill-down with more grain than the one above it: country, then state, then city; road, then tag, then site, then exact address. Detail tables are drawers that fold out.
+- Small type under a folded number says which counter each part came from and when it was last read.
+- Location data gets a map. Shares of a whole get a pie. Days get columns with the running total. Use emojis and icons on labels.
+- Notes about method are numbered footnotes at the bottom, with a mark in the text above. A paragraph of explanation in the middle of a page is a bug: it becomes a footnote with a link. The test "the visitors page has a map to tap..." fails on any loose paragraph over 330 characters.
+- Footnotes go at the bottom of the page, always. Nothing but the sign-up form and the footer comes after them. No footnote text inline, no boxed explanation under a list: a mark in the text and the words at the bottom. The test "footnotes sit at the bottom of the page..." checks the home, visitors and email pages.
+- The social numbers in `stats/metricool.json` come from Metricool. The scheduled task "Maki's Metricool sync" rewrites that file once a day in a pull request with an issue.
+- Lists of features or rules are drawers: a short line with an emoji, and the detail folds out.
+- The daily digest email follows the same pattern.

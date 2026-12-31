@@ -1001,12 +1001,21 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#t-all-v")).toHaveText("5 visitors");
   await expect(page.locator("#live-text")).toContainText("Wednesday, December 30th, 2026 at 6:59 PM Pacific");
   await expect(page.locator("#back-say")).toContainText("2 visitors came back out of 5, which is 40.0%");
-  await expect(page.locator("#sources li").first()).toContainText("Email");
-  await expect(page.locator("#sources li").first().locator("b")).toHaveText("7");
+  await expect(page.locator("#sources li").first()).toContainText("👍 Facebook");
+  await expect(page.locator("#sources li").first().locator("b")).toHaveText("6,837");
+  await expect(page.locator("#sources li", { hasText: "Email" }).locator("b")).toHaveText("22");
+  await expect(page.locator("#from ~ details.fold:has(table)")).toHaveCount(4);
+  await expect(page.locator("#from ~ #before-from")).toHaveCount(1);
+  await expect(page.locator("#pages li").first()).toContainText("🚪");
   await expect(page.locator("#tags-t tbody tr")).toContainText("email-seattle");
   await expect(page.locator("#urls-t tbody tr")).toContainText("https://www.linkedin.com/feed/");
   await expect(page.locator("#places-t tbody tr")).toContainText("Washington, DC, 🇺🇸 United States");
-  await expect(page.locator("#days li.mark")).toHaveCount(2);
+  await page.locator("#geo > details > summary").first().click();
+  await page.locator("#geo details.sub > summary").first().click();
+  await expect(page.locator("#geo ul.cities li").first()).toContainText("Washington: 6 pages, 2 visitors");
+  await expect(page.locator("#days li.mark")).toHaveCount(3);
+  await expect(page.locator("#days li").last()).toHaveAttribute("aria-label", /100,814 pages/);
+  expect(await page.evaluate(() => document.getElementById("before-days").compareDocumentPosition(document.getElementById("back")) & 4)).toBe(4);
   await expect(page.locator("#hours li")).toHaveCount(48);
   await expect(page.locator("#since")).toHaveText("Wednesday, December 30th, 2026 at 6:40 PM Pacific");
   expect(await page.content()).not.toMatch(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/);
@@ -1074,7 +1083,8 @@ test("the trophies, the stats card, the three Instagrams, the receipt buttons an
   await expect(page.locator("a.statcard img")).toHaveAttribute("alt", /Who Is in the Room/);
   for (const handle of ["@realitybends1221", "@realitybendsover", "@realitybendskairoover"]) await expect(page.getByText(handle, { exact: true }).first()).toBeAttached();
   await page.goto("/stats/");
-  await expect(page.locator("#before + p + ul.tiles b").first()).toHaveText("384,165");
+  await expect(page.locator("#tiles li", { hasText: "since the site went up" })).toContainText("384,165 in the host");
+  await expect(page.locator("#before ~ ul.tiles", { hasText: "requests to this site" })).toHaveCount(0);
   await page.goto("/giving/");
   expect(await page.locator("p.rcpt a").count()).toBe(10);
   await expect(page.locator("#names p.big b")).toHaveText("$1,840.62");
@@ -1170,7 +1180,9 @@ test("the buttons at the top lead to the visitors, the reach, the hall of fame, 
 test("our reach, the hall of fame and what the numbers say are on the page and drill down", async ({ page }) => {
   await page.route("**/rpc/maki_site_*", (route) => route.abort());
   await page.goto("/stats/");
-  await expect(page.locator("#reach + p + ul.tiles b").first()).toHaveText("1.97M");
+  await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("b")).toHaveText("1.97M");
+  await expect(page.locator("#reach-pies .pie")).toHaveCount(3);
+  await expect(page.locator("#reach ~ ul.tiles", { hasText: "views on our posts" })).toHaveCount(0);
   await expect(page.locator("#reach-views + ul.bars li")).toHaveCount(4);
   await expect(page.locator("#reach-followers + ul.bars li a").nth(1)).toHaveAttribute("href", "/#instagram");
   await expect(page.locator("#reach-deadland + ul.bars")).toContainText("183,928 and 181,227");
@@ -1180,7 +1192,7 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page).toHaveURL(/\/#heroes$/);
   expect(await page.locator("#heroes + ul > li").count()).toBe(15);
   await expect(page.locator("#teachers ~ ul").first()).toContainText("Retraction Watch");
-  await expect(page.locator("ul.reachread li")).toHaveCount(8);
+  await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,585");
   await expect(page.locator("#fn38")).toContainText("224,327");
   await expect(page.locator("#fn40")).toContainText("more than 860,000 views");
@@ -1221,14 +1233,16 @@ test("the visitors page has a map to tap, pies, icons on the roads, and its note
   await expect(page.locator("#map-say")).toContainText("India: 8,095 addresses");
   await expect(page.locator("#li-pies .pie")).toHaveCount(4);
   expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
-  await expect(page.locator("#before-from ~ ul.bars").first().locator("svg.ic")).toHaveCount(8);
-  await expect(page.locator("#before-from ~ ul.bars").first().locator("a")).toHaveCount(8);
-  await expect(page.locator("ol.notes li")).toHaveCount(6);
-  for (let k = 1; k <= 6; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
+  await expect(page.locator("#before-from ul.bars").first().locator("svg.ic")).toHaveCount(8);
+  await expect(page.locator("#before-from ul.bars").first().locator("a")).toHaveCount(8);
+  await expect(page.locator("ol.notes li")).toHaveCount(11);
+  const long = await page.locator("main p").evaluateAll((all) => all.filter((p) => !p.closest("ol.notes, .fed, figure, details") && p.textContent.trim().length > 330).map((p) => p.textContent.trim().slice(0, 50)));
+  expect(long, "an explanation this long belongs in a footnote").toEqual([]);
+  for (let k = 1; k <= 11; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
   await expect(page.locator("main")).toContainText("We have spent a minimum on advertising out of our own pocket");
   await expect(page.locator("main")).not.toContainText("We have bought no ads");
-  const h3 = await page.locator("#before-from").evaluate((e) => getComputedStyle(e).color);
-  const p = await page.locator("#before-from + p").evaluate((e) => getComputedStyle(e).color);
+  const h3 = await page.locator("#before-where").evaluate((e) => getComputedStyle(e).color);
+  const p = await page.locator("#map-say").evaluate((e) => getComputedStyle(e).color);
   expect(h3).not.toBe(p);
 });
 
@@ -1247,4 +1261,63 @@ test("the Suno songs play in place, the Instagram trio has its handles, and ever
   const colors = await page.locator("#heroes + ul li a").evaluateAll((all) => [...new Set(all.map((a) => getComputedStyle(a).color))]);
   expect(colors.length).toBeGreaterThan(2);
   expect(colors).not.toContain("rgb(255, 255, 255)");
+});
+
+test("the game is a list of drawers, the Suno players carry their own titles, and the Instagram icon sits beside the handle", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("ul.game:not(.reachread) > li > details")).toHaveCount(15);
+  const first = page.locator("ul.game:not(.reachread) details").first();
+  await expect(first.locator("p")).toBeHidden();
+  await first.locator("summary").click();
+  await expect(first.locator("p")).toContainText("Dictionary of Numbers");
+  await expect(page.locator(".ep > p > a > b")).toHaveCount(0);
+  await expect(page.locator("p.sunolink a")).toHaveCount(4);
+  await expect(page.locator("details.sunocat a")).toHaveCount(4);
+  const [icon, name] = await page.locator('a[href="https://www.instagram.com/realitybends1221"]').evaluate((a) => [a.querySelector("svg").getBoundingClientRect(), a.querySelector("b").getBoundingClientRect()].map((r) => [r.top, r.bottom]));
+  expect(icon[0]).toBeLessThan(name[1]);
+  expect(name[0]).toBeLessThan(icon[1]);
+});
+
+test("the reach numbers on the home page are the ones on the visitors page", async ({ page }) => {
+  await page.route("**/rpc/maki_site_*", (route) => route.abort());
+  await page.goto("/stats/");
+  const views = await page.locator("#tiles li", { hasText: "views on our posts" }).locator("b").innerText();
+  const followers = (await page.locator("#reach").locator("xpath=following-sibling::p[1]").innerText()).match(/([\d,]+) followers/)[1];
+  await page.goto("/");
+  await expect(page.locator(".stats > div", { hasText: "📱 views on our posts" }).locator("b")).toHaveText(views);
+  await expect(page.locator("#followers")).toHaveAttribute("data-total", followers);
+});
+
+test("footnotes sit at the bottom of the page, and the total reach leads the home page", async ({ page }) => {
+  for (const [path, list] of [["/", "ol.fnotes"], ["/stats/", "ol.notes"], ["/email/", "ol.enotes"]]) {
+    await page.goto(path);
+    const after = await page.locator(list).evaluate((ol) => [...document.querySelectorAll("main h2, main h3, body > section h2")].filter((h) => ol.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING && !ol.contains(h)).map((h) => h.textContent.trim()));
+    expect(after, `nothing comes after the footnotes on ${path}`).toEqual([]);
+    expect(await page.locator("p.foot").count(), `no loose footnote paragraphs on ${path}`).toBe(0);
+  }
+  await page.goto("/");
+  const first = page.locator("#reach ~ .stats > div").first();
+  await expect(first.locator("b")).toHaveText("2.36M");
+  await expect(first.locator("a.go")).toHaveAttribute("href", "/stats/#tally");
+  await page.goto("/stats/");
+  await page.locator("#metricool > summary").click();
+  await expect(page.locator("#mc details")).toHaveCount(5);
+  await expect(page.locator("#mc details").first().locator("summary")).toContainText("TikTok @makijane0: 27,226 followers");
+});
+
+test("search is in the corner of every page, folds out, and finds things", async ({ page }) => {
+  for (const path of ["/", "/stats/", "/email/", "/giving/"]) {
+    await page.goto(path);
+    const open = page.locator(".findit > button");
+    await expect(open).toBeVisible();
+    await expect(open).toBeInViewport();
+    await page.mouse.wheel(0, 3000);
+    await expect(open).toBeInViewport();
+  }
+  await page.locator(".findit > button").click();
+  await expect(page.locator("#findit-q")).toBeFocused();
+  await page.locator("#findit-q").fill("Seattle");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/search\/\?q=Seattle/);
+  await expect(page.locator(".findit")).toHaveCount(0);
 });
