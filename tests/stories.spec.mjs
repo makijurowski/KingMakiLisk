@@ -1565,6 +1565,10 @@ test("the report card is posted whole, with our children in brackets and the lis
   await expect(main).toContainText("THERMONUCLEAR REPORT CARD");
   await expect(main).toContainText("382 addresses");
   await expect(page.locator("#named li")).toHaveCount(328);
+  await expect(page.locator("#people li")).toHaveCount(31);
+  await expect(page.locator("#people")).toContainText("13 inboxes in our children");
+  expect(await page.locator("#people").innerText()).not.toMatch(/@/);
+  await expect(main).toContainText("1,686 addresses have now been notified");
   expect(await page.locator("#named").innerText()).not.toMatch(/gmail\.com|yahoo\.com|hotmail\.com|icloud\.com/);
   await expect(main).toContainText("[son\u2019s name redacted]");
   const text = await main.innerText();
