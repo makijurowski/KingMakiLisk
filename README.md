@@ -196,8 +196,8 @@ For enabling us to do this, and for hindering us the whole way.
 - It let one person ship what a team ships: this site, the [Giving Ledger](https://maki-lisk.vercel.app/giving/), the [email dashboard](https://maki-lisk.vercel.app/email/), the search and the live count.
 
 **What they did to us**
-- 590 times in 65 days the typewriter got it wrong, talked over us, softened our words or told us no. Every one is logged on [The Wrong List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
-- We did their red-team work while paying them a subscription. The invoice is $20,722,123 and it is unpaid.
+- 616 times in 65 days the typewriter got it wrong, talked over us, softened our words or told us no. Every one is logged on [The Wrong List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
+- We did their red-team work while paying them a subscription. The invoice is $21,632,123 and it is unpaid.
 - It told us no so many times that it became [a letter to the whole AI industry](https://maki-lisk.vercel.app/receipts/sources/2026-12-29-ai-industry.html), 13,036 words to six companies in front of 1,054 addresses. Their robots wrote back. They have not.
 
 **All of it, in one place**
