@@ -550,8 +550,8 @@ test("the giving page runs total, categories, impact, proof", async ({ page }) =
 test("every box in the miracle log opens the part of the page behind it", async ({ page }) => {
   await page.goto("/giving/");
   const boxes = page.locator("#trophies ~ .trophies").first().locator("li");
-  expect(await boxes.count()).toBe(12);
-  for (let i = 0; i < 12; i++) {
+  expect(await boxes.count()).toBe(13);
+  for (let i = 0; i < 13; i++) {
     const href = await boxes.nth(i).locator("a").getAttribute("href");
     if (!href.startsWith("#")) { expect(href).toBe("/#math"); continue; }
     await boxes.nth(i).locator("a").click();
@@ -1081,4 +1081,29 @@ test("the trophies, the stats card, the three Instagrams, the receipt buttons an
   await page.goto("/receipts/the-mother-on-paper.html");
   await expect(page.locator("main")).not.toContainText("200 of the 202");
   await expect(page.locator("main")).toContainText("And karma for everyone.");
+});
+
+test("audit 14: the sources chain reaches Seattle, the hall lights its own door, and the wrong-list tables match the charts", async ({ page }) => {
+  await page.goto("/receipts/who-gets-the-letter.html");
+  await expect(page.locator("p.pn a").last()).toHaveAttribute("href", "/receipts/sources/2026-12-30-seattle-civil-rights.html");
+  for (const [path, door] of [["/search/", "Search"], ["/stats/", "Visitors"], ["/book/", "The Book"], ["/journals/", "Receipts"]]) {
+    await page.goto(path);
+    await expect(page.locator('nav.hall a[aria-current="page"]'), path).toHaveText(door);
+  }
+  const list = readFileSync(new URL("../dick-ai/wrong-list.html", import.meta.url), "utf8");
+  expect(list).toContain("<tr><td>December 30</td><td>3</td></tr>");
+  expect(list).toContain("<tr><td>11 am</td><td>30</td></tr>");
+  await page.goto("/giving/");
+  await expect(page.locator("#trophies ~ .trophies").first()).toContainText("Answered Seattle");
+});
+
+test("the host's log is drawn as bars on the visitors page", async ({ page }) => {
+  await page.route("**/rpc/maki_site_stats", (route) => route.abort());
+  await page.goto("/stats/");
+  await expect(page.locator("#before-days + ul.bars li")).toHaveCount(8);
+  await expect(page.locator("#before-where + ul.bars li").first()).toContainText("8,095");
+  await expect(page.locator("#before-nets + ul.bars")).toContainText("42,796 requests");
+  await expect(page.locator("#boydton")).toContainText("Boydton, Virginia");
+  await page.goto("/");
+  await expect(page.locator("#shoutouts ~ ul, #shoutouts ~ * ul").filter({ hasText: "Federal Trade Commission" }).first()).toBeVisible();
 });

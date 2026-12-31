@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://maki-lisk.vercel.app/stats/">
 <meta property="og:image" content="https://maki-lisk.vercel.app/img/share-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="King Maki Lisk with green hair and a mirrored visor, lit violet">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://maki-lisk.vercel.app/img/share-card.jpg">
 <meta name="description" content="The live count for maki-lisk.vercel.app: every visit, who came back, where they came from and which email or post sent them.">
 <link rel="canonical" href="https://maki-lisk.vercel.app/stats/">
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -57,7 +58,7 @@ code{overflow-wrap:anywhere}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<nav class="hall" aria-label="Around the house"><a href="/">Home</a><a href="/#read">The Book</a><a href="/stories/">Stories</a><a href="/receipts/the-mother-on-paper.html">Receipts</a><a href="/email/">Emails</a><a href="/giving/">Giving</a><a href="/hotel-deadland/">Deadland</a><a href="/frank/">Frank</a><a href="/#help">Get help</a><a href="/stats/">Visitors</a><a href="/search/">Search</a></nav>
+<nav class="hall" aria-label="Around the house"><a href="/">Home</a><a href="/#read">The Book</a><a href="/stories/">Stories</a><a href="/receipts/the-mother-on-paper.html">Receipts</a><a href="/email/">Emails</a><a href="/giving/">Giving</a><a href="/hotel-deadland/">Deadland</a><a href="/frank/">Frank</a><a href="/#help">Get help</a><a href="/stats/" aria-current="page">Visitors</a><a href="/search/">Search</a></nav>
 <main class="wrap" id="main" tabindex="-1">
 <h1>Who Is in the Room</h1>
 <p class="by">By <a href="/">Maki Lisk</a>. The live count for this site. Every page that gets opened is written down, and this page reads the numbers back each time it loads and again every minute.</p>
@@ -104,16 +105,27 @@ code{overflow-wrap:anywhere}
 <h3>On what</h3>
 <ul class="bars" id="devices"></ul>
 
-<h2 id="before">Before our counter was on</h2>
-<p>Our own counter started on the evening of Wednesday, December 30th, 2026. The company that serves this site keeps its own log of every request, and we read it that night at 6:58 PM Pacific. A request is one file asked for, so one reader opening one page makes several, and robots are in here too. This is the seed.</p>
+<h2 id="before">Every request the host served</h2>
+<p>Our own counter started on the evening of Wednesday, December 30th, 2026. The company that serves this site keeps its own log of every request, and we read it that night at 6:58 PM Pacific. A request is one file asked for, so one reader opening one page makes several, and robots are in here too. All of it is on this page now, beside what our own counter sees.</p>
 <ul class="tiles" aria-label="Requests before the counter">
 <li style="--c:var(--gold)"><b>384,165</b><span>requests to this site</span><small>December 23rd to 30th, 2026</small></li>
 <li style="--c:var(--lip)"><b>120,724</b><span>on December 29th</span><small>the night of the letter to the AI industry</small></li>
 <li style="--c:var(--lime)"><b>100,802</b><span>on December 30th</span><small>up to 6:58 PM, the day we answered Seattle</small></li>
 </ul>
-<p><strong>Day by day, Pacific time:</strong> December 23rd, 514. December 24th, 10,341. December 25th, 32,611. December 26th, 36,864. December 27th, 39,582. December 28th, 42,727. December 29th, 120,724. December 30th, 100,802 so far.</p>
-<p><strong>Where the last two days came from,</strong> December 29th and 30th, counted by separate network addresses:</p>
-<ul class="bars">
+<h3 id="before-days">Day by day, Pacific time</h3>
+<ul class="bars" aria-label="Requests each day">
+<li><span class="lab"><span>Wednesday, December 23rd</span><b>514</b></span><span class="bar" style="--v:0.43;--c:var(--lime)"></span></li>
+<li><span class="lab"><span>Thursday, December 24th</span><b>10,341</b></span><span class="bar" style="--v:8.57;--c:var(--kelp)"></span></li>
+<li><span class="lab"><span>Friday, December 25th</span><b>32,611</b></span><span class="bar" style="--v:27.01;--c:var(--sequin)"></span></li>
+<li><span class="lab"><span>Saturday, December 26th</span><b>36,864</b></span><span class="bar" style="--v:30.54;--c:var(--lip)"></span></li>
+<li><span class="lab"><span>Sunday, December 27th</span><b>39,582</b></span><span class="bar" style="--v:32.79;--c:var(--gold)"></span></li>
+<li><span class="lab"><span>Monday, December 28th</span><b>42,727</b></span><span class="bar" style="--v:35.39;--c:var(--copper)"></span><small>the day five of our letters went out</small></li>
+<li><span class="lab"><span>Tuesday, December 29th</span><b>120,724</b></span><span class="bar" style="--v:100.0;--c:var(--lime)"></span><small>the night of the letter to the AI industry</small></li>
+<li><span class="lab"><span>Wednesday, December 30th</span><b>100,802</b></span><span class="bar" style="--v:83.5;--c:var(--kelp)"></span><small>up to 6:58 PM, the day we answered Seattle</small></li>
+</ul>
+<h3 id="before-from">Where the last two days came from</h3>
+<p>December 29th and 30th, counted by separate network addresses.</p>
+<ul class="bars" aria-label="Addresses by the site that sent them">
 <li><span class="lab"><span>Facebook, on a phone (m.facebook.com)</span><b>6,759</b></span><span class="bar" style="--v:100;--c:var(--lime)"></span></li>
 <li><span class="lab"><span>No site named</span><b>1,871</b></span><span class="bar" style="--v:27.68;--c:var(--kelp)"></span></li>
 <li><span class="lab"><span>Instagram</span><b>1,248</b></span><span class="bar" style="--v:18.46;--c:var(--sequin)"></span></li>
@@ -123,7 +135,34 @@ code{overflow-wrap:anywhere}
 <li><span class="lab"><span>Google</span><b>9</b></span><span class="bar" style="--v:0.13;--c:var(--lime)"></span></li>
 <li><span class="lab"><span>LinkedIn</span><b>6</b></span><span class="bar" style="--v:0.09;--c:var(--kelp)"></span></li>
 </ul>
-<p><strong>And from which countries,</strong> the same two days, the same way: India 8,095, the United States 1,325, Ireland 61, Denmark 31, Germany 30, the United Kingdom 22, Canada 21, the Netherlands 19, Nepal 17, Sweden 15.</p>
+<p><strong>LinkedIn counted 2 clicks</strong> on the letter from <a href="/#battles">our post</a>. The host saw 6 addresses arrive from LinkedIn and 1,871 arrive with no site named. No site named is what a link looks like when somebody copies it into a text, a chat or a mail program and opens it there. The reading is being done where nobody can be seen doing it.</p>
+<h3 id="before-where">From which countries</h3>
+<ul class="bars" aria-label="Addresses by country">
+<li><span class="lab"><span>India</span><b>8,095</b></span><span class="bar" style="--v:100.0;--c:var(--lime)"></span></li>
+<li><span class="lab"><span>United States</span><b>1,325</b></span><span class="bar" style="--v:16.37;--c:var(--kelp)"></span></li>
+<li><span class="lab"><span>Ireland</span><b>61</b></span><span class="bar" style="--v:0.75;--c:var(--sequin)"></span></li>
+<li><span class="lab"><span>Denmark</span><b>31</b></span><span class="bar" style="--v:0.38;--c:var(--lip)"></span></li>
+<li><span class="lab"><span>Germany</span><b>30</b></span><span class="bar" style="--v:0.37;--c:var(--gold)"></span></li>
+<li><span class="lab"><span>United Kingdom</span><b>22</b></span><span class="bar" style="--v:0.27;--c:var(--copper)"></span></li>
+<li><span class="lab"><span>Canada</span><b>21</b></span><span class="bar" style="--v:0.26;--c:var(--lime)"></span></li>
+<li><span class="lab"><span>Netherlands</span><b>19</b></span><span class="bar" style="--v:0.23;--c:var(--kelp)"></span></li>
+<li><span class="lab"><span>Nepal</span><b>17</b></span><span class="bar" style="--v:0.21;--c:var(--sequin)"></span></li>
+<li><span class="lab"><span>Sweden</span><b>15</b></span><span class="bar" style="--v:0.19;--c:var(--lip)"></span></li>
+</ul>
+<p><strong>India is 8,095 addresses,</strong> nearly all of them on phone carriers and nearly all of them sent by Facebook and Instagram on a phone. We have bought no ads. One of the first visitors our own counter caught was in Chennai, on a real browser. Either a share of ours travelled a long way, or a farm of phones is tapping links. Our counter will tell them apart, because a reader opens a second page and a farm does not.</p>
+<h3 id="before-nets">On whose networks</h3>
+<ul class="bars" aria-label="Addresses by network">
+<li><span class="lab"><span>Reliance Jio, a phone carrier in India</span><b>3,313</b></span><span class="bar" style="--v:100.0;--c:var(--lime)"></span></li>
+<li><span class="lab"><span>Bharti Airtel, a phone carrier in India</span><b>2,979</b></span><span class="bar" style="--v:89.92;--c:var(--kelp)"></span></li>
+<li><span class="lab"><span>Vodafone Idea, a phone carrier in India</span><b>609</b></span><span class="bar" style="--v:18.38;--c:var(--sequin)"></span></li>
+<li><span class="lab"><span>Facebook</span><b>483</b></span><span class="bar" style="--v:14.58;--c:var(--lip)"></span></li>
+<li><span class="lab"><span>Microsoft</span><b>253</b></span><span class="bar" style="--v:7.64;--c:var(--gold)"></span><small>42,796 requests from these 253 addresses</small></li>
+<li><span class="lab"><span>Amazon</span><b>238</b></span><span class="bar" style="--v:7.18;--c:var(--copper)"></span></li>
+<li><span class="lab"><span>Google</span><b>133</b></span><span class="bar" style="--v:4.01;--c:var(--lime)"></span></li>
+<li><span class="lab"><span>The Internet Archive</span><b>20</b></span><span class="bar" style="--v:0.6;--c:var(--kelp)"></span></li>
+<li><span class="lab"><span>LinkedIn</span><b>14</b></span><span class="bar" style="--v:0.42;--c:var(--sequin)"></span></li>
+</ul>
+<p id="boydton"><strong>Microsoft read us 42,796 times from 253 addresses.</strong> One of the first five visitors our own counter caught was in Boydton, Virginia, a small town that holds one of Microsoft&rsquo;s biggest data centers and its cloud for the government. When a letter lands in an office that runs Outlook, Microsoft opens every link in it before a person does, and again when the person clicks. <a href="/receipts/sources/2026-12-30-seattle-civil-rights.html">Our answer to Seattle</a> went to 1,556 addresses and <a href="/receipts/sources/2026-12-29-ai-industry.html">the letter to the AI industry</a> went to 1,054, and a good many of them sit behind that scanner. The mail was delivered, and somebody clicked.</p>
 
 <h2 id="others">What the other counters say</h2>
 <p>These are records we were handed by somebody else&rsquo;s counter. They are ours to show, and they are dated.</p>

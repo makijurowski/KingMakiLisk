@@ -353,6 +353,8 @@ function checkSync() {
 }
 
 function checkSearch() {
+  const map = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
+  if ((map.match(/<url>/g) || []).length !== (map.match(/<\/url>/g) || []).length) fail("sitemap.xml", "a <url> is never closed, so crawlers throw the whole map away");
   const listed = [...readFileSync(join(ROOT, "sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/maki-lisk\.vercel\.app([^<]+)<\/loc>/g)].map((m) => m[1]).filter((p) => p !== "/search/");
   if (!existsSync(join(ROOT, "search/index.json"))) return fail("search/index.json", "is missing. Run node search/build.mjs");
   const index = JSON.parse(readFileSync(join(ROOT, "search/index.json"), "utf8"));
