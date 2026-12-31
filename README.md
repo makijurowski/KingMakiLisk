@@ -25,6 +25,7 @@ Every other website on the internet wants your email, your location, and a small
 
 - **The door counter.** `stats.js` and `api/hit.js` count every page opened, and `/stats/` shows it live.
 - **The host's own log.** `/stats/` also carries every request the host served, by day, by sending site, by country and by network, read on Wednesday, December 30th, 2026 at 6:58 PM Pacific.
+- **The share bar.** `share.js` puts one bar at the bottom of every page. Its links carry `?from=share-` and the platform, and each tap is counted in `maki_site_shares` through `api/hit.js`.
 - **The inbox sync.** A scheduled task reads our mailboxes every three hours, publishes replies from offices and companies on the email page and in the shout-outs, and moves the totals. It sends nothing.
 - **The daily digest.** One email to ourselves each evening with the day's visitors, referrals, new pages and changelog.
 

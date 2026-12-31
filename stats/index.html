@@ -105,6 +105,12 @@ code{overflow-wrap:anywhere}
 <h3>On what</h3>
 <ul class="bars" id="devices"></ul>
 
+<h2 id="passed">Who passed it on</h2>
+<p>There is a share bar at the bottom of every page. Each tap on it is counted here, by platform and by page, and a visitor who arrives by a shared link shows up under the tags above as <code>share-</code> and the platform.</p>
+<p id="share-say">Nobody has tapped it yet.</p>
+<ul class="bars" id="share-pl"></ul>
+<ul class="bars" id="share-pg"></ul>
+
 <h2 id="before">Every request the host served</h2>
 <p>Our own counter started on the evening of Wednesday, December 30th, 2026. The company that serves this site keeps its own log of every request, and we read it that night at 6:58 PM Pacific. A request is one file asked for, so one reader opening one page makes several, and robots are in here too. All of it is on this page now, beside what our own counter sees.</p>
 <ul class="tiles" aria-label="Requests before the counter">
@@ -285,9 +291,20 @@ code{overflow-wrap:anywhere}
     .then(draw)
     .catch(function(){$("live").className="off";$("live-text").textContent="The counter could not be reached just now, so these numbers are not live. The visits are still being written down. Try again in a minute."});
   }
-  load();setInterval(function(){if(!document.hidden)load()},60000);
+  function shares(){
+    fetch(URL_.replace("maki_site_stats","maki_site_share_stats"),{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},body:"{}"})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(d){
+      if(!d||!d.total)return;
+      $("share-say").textContent=plural(d.total,"tap","taps")+" on the share bar, by "+plural(d.people,"visitor","visitors")+".";
+      bars("share-pl",d.platforms,function(x){return x.platform},function(x){return x.n},function(){return""},"");
+      bars("share-pg",d.pages,function(x){return x.path},function(x){return x.n},function(){return""},"");
+    }).catch(function(){});
+  }
+  load();shares();setInterval(function(){if(!document.hidden){load();shares()}},60000);
 })();
 </script>
 <script src="/stats.js" defer></script>
+<script src="/share.js" defer></script>
 </body>
 </html>

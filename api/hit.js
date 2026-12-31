@@ -25,7 +25,16 @@ export default async function handler(req, res) {
   const text = (key, max) => (typeof sent[key] === "string" ? sent[key].slice(0, max) : "");
   const visitor = text("v", 36);
   const agent = head(req, "user-agent");
-  if (!UUID.test(visitor) || BOT.test(agent)) return res.status(204).end();
+  if (BOT.test(agent)) return res.status(204).end();
+  // A tap on the share bar: which platform, which page. No address, no agent, nothing else.
+  if (sent.k === "share") {
+    const tap = { host: (head(req, "x-forwarded-host") || head(req, "host")).split(":")[0], visitor: UUID.test(visitor) ? visitor : "", path: text("p", 200) || "/", platform: text("pl", 12), scope: text("sc", 4) };
+    try {
+      const saved = await fetch(DB.replace(/maki_site_hit$/, "maki_site_share"), { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p: tap }) });
+      return res.status(saved.ok ? 204 : 502).end();
+    } catch { return res.status(502).end(); }
+  }
+  if (!UUID.test(visitor)) return res.status(204).end();
   const row = {
     host: (head(req, "x-forwarded-host") || head(req, "host")).split(":")[0],
     visitor,

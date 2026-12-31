@@ -950,8 +950,8 @@ test("the jail journals keep every transcript in a drawer that opens, and the we
   const count = (text, list) => (text.match(/[a-z][a-z']*/g) || []).filter((w) => list.includes(w)).length;
   const we = ["we", "us", "our", "we're"], me = ["i", "me", "my", "mine", "i'm", "i've", "i'd", "myself"];
   const map = await wordsOf("march-13-8pm"), statement = await wordsOf("march-14-8am");
-  await expect(page.locator(".paper")).toContainText(`says we, us and our ${count(map, we)} times, and I, me and my only ${count(map, me)}`);
-  await expect(page.locator(".paper")).toContainText(`says I, me and my ${count(statement, me)} times`);
+  await expect(page.locator("main")).toContainText(`says we, us and our ${count(map, we)} times, and I, me and my only ${count(map, me)}`);
+  await expect(page.locator("main")).toContainText(`says I, me and my ${count(statement, me)} times`);
   expect(count(statement, we)).toBe(0);
   const refs = await page.locator('sup a[href^="#fn"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")));
   const notes = await page.locator("ol.notes > li").evaluateAll((all) => all.map((li) => `#${li.id}`));
@@ -1106,4 +1106,59 @@ test("the host's log is drawn as bars on the visitors page", async ({ page }) =>
   await expect(page.locator("#boydton")).toContainText("Boydton, Virginia");
   await page.goto("/");
   await expect(page.locator("#shoutouts ~ ul, #shoutouts ~ * ul").filter({ hasText: "Federal Trade Commission" }).first()).toBeVisible();
+});
+
+test("the share bar is at the bottom of every page and sends this page or the whole house", async ({ page }) => {
+  for (const path of ["/", "/giving/", "/receipts/the-mother-on-paper.html", "/stats/"]) {
+    await page.goto(path);
+    const bar = page.locator("nav.share");
+    await expect(bar, path).toBeVisible();
+    await expect(bar.locator("a")).toHaveCount(8);
+  }
+  await page.goto("/giving/");
+  const bar = page.locator("nav.share");
+  await expect(bar.locator('a[data-p="linkedin"]')).toHaveAttribute("href", /maki-lisk\.vercel\.app%2Fgiving%2F%3Ffrom%3Dshare-linkedin/);
+  await bar.getByRole("button", { name: "the whole house" }).click();
+  await expect(bar.locator('a[data-p="reddit"]')).toHaveAttribute("href", /maki-lisk\.vercel\.app%2F%3Ffrom%3Dshare-reddit/);
+  await expect(bar.locator(".share-out")).toHaveText("The links now send the whole house.");
+  await page.goto("/stats/");
+  await expect(page.getByRole("heading", { name: "Who passed it on" })).toBeVisible();
+});
+
+test("Whistleblower is one of our titles and leads to the battles", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("p.jobs a", { hasText: "Whistleblower" })).toHaveAttribute("href", "#battles");
+  await expect(page.locator("#battles")).toHaveCount(1);
+});
+
+test("a robot that fills the hidden field is not added to the list", async ({ page }) => {
+  let asked = 0;
+  await page.route("**/rest/v1/maki_email_list", (route) => { asked++; route.fulfill({ status: 201, body: "" }); });
+  await page.goto("/stats/");
+  await page.waitForFunction(() => window.joinReady === true);
+  await page.locator("#join-form input[name=email]").fill("robot@example.com");
+  await page.evaluate(() => { document.querySelector('#join-form textarea[name="website"]').value = "spam"; });
+  await page.locator("#join-go").click();
+  await expect(page.locator("#join-out")).toHaveText("You are on it. Forever. Welcome to the full room.");
+  expect(asked).toBe(0);
+});
+
+test("the jail journals are a record, not a story", async ({ page }) => {
+  await page.goto("/journals/");
+  await expect(page.locator("body")).toHaveClass("record");
+  await expect(page.locator(".scroll, .paper")).toHaveCount(0);
+  await expect(page.locator('link[href="/scroll.css"]')).toHaveCount(0);
+  const thumbs = page.locator("ul.thumbs a");
+  await expect(thumbs).toHaveCount(13);
+  for (const src of await thumbs.locator("img").evaluateAll((all) => all.map((i) => i.getAttribute("src")))) expect((await page.request.get(src)).status(), src).toBe(200);
+  await thumbs.nth(8).click();
+  await expect(page.locator(await thumbs.nth(8).getAttribute("href"))).toBeInViewport();
+});
+
+test("the buttons at the top lead to the visitors, the reach, the hall of fame, search, the journals and the template", async ({ page }) => {
+  await page.goto("/");
+  const jump = page.locator("nav.jump");
+  for (const [name, href] of [["See who is reading", "/stats/"], ["Our reach", "#reach"], ["The hall of fame", "#shoutouts"], ["Search the house", "/search/"], ["The jail journals", "/journals/"], ["Take the template", "#template"]]) {
+    await expect(jump.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+  }
 });
