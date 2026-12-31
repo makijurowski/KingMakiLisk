@@ -260,3 +260,8 @@ They open the visitors page and want every request the host served, not only the
 - Served by: the tiles at the top of `/stats/`, the one country list under "Where in the world", the tally at the bottom of every page, and the daily digest.
 - Done when: every tile adds the host's log to our own counter and says which part is which in small type; today, the week and the whole run are different numbers; every tile links to its section and carries a small chart; there is one country list, with the host's addresses and our counter's visitors added together; the digest has charts, pies, emojis and our artwork, and one country list.
 - Test: "the tally is at the bottom of every page, the top of the visitors page, and the tiles do not repeat one number".
+
+**Maki, and anyone else who is being watched and wants to watch back.** As the one whose profile and site get looked at, I want to see the patterns and who is paying attention: which employers, which towns, which kinds of work, how many from each, with a link to what they do.
+- Served by: "Who is paying attention on LinkedIn" under the grand total on `/stats/`.
+- Done when: every row has a count and a link to that employer's or public figure's work, the patterns are named in plain words, and the note says when LinkedIn was read.
+- Test: the visitors page test checks twelve rows in `#watching`, a link on each, and the 95.

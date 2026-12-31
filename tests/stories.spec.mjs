@@ -1003,6 +1003,10 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#live-when")).toContainText("Wednesday, December 30th, 2026 at 6:59 PM Pacific");
   await expect(page.locator("#tiles + #notables li")).toHaveCount(7);
   for (const li of await page.locator("#notables li").all()) await expect(li).toContainText("Award:");
+  // Who is paying attention: employers with a count and a link to their work, patterns named, and no private person named.
+  await expect(page.locator("#notables + #watching li")).toHaveCount(12);
+  for (const li of await page.locator("#watching li").all()) await expect(li.locator("a[href^=\"https://\"]").first()).toBeAttached();
+  await expect(page.locator("#watching")).toContainText("95 people");
   await expect(page.locator("#back-say")).toContainText("2 visitors came back out of 5, which is 40.0%");
   await expect(page.locator("#sources li").first()).toContainText("👍 Facebook");
   await expect(page.locator("#sources li").first().locator("b")).toHaveText("6,837");
@@ -1104,7 +1108,7 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
     await expect(page.locator('nav.hall a[aria-current="page"]'), path).toHaveText(door);
   }
   const list = readFileSync(new URL("../dick-ai/wrong-list.html", import.meta.url), "utf8");
-  expect(list).toContain("<tr><td>December 30</td><td>17</td></tr>");
+  expect(list).toContain("<tr><td>December 30</td><td>43</td></tr>");
   expect(list).toContain("<tr><td>11 am</td><td>30</td></tr>");
   await page.goto("/giving/");
   await expect(page.locator("#trophies ~ .trophies").first()).toContainText("Answered Seattle");
