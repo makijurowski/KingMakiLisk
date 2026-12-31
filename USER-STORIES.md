@@ -246,3 +246,8 @@ They open the visitors page and want every request the host served, not only the
 **The one reading the jail journals.** They are evidence. They are dressed like the other records, on the dark page, and never like a story on a scroll.
 - Served by: `/journals/`.
 - Test: "the jail journals are a record, not a story".
+
+**The one who wants our whole reach in one place.** As a reporter, an investigator or one of us, I want the social numbers, the hotel's views and the list of who is paying attention on the same page as the live visitor count, and I want every line to lead to its proof.
+- Served by: "Our reach, everywhere else" and "The hall of fame" on `/stats/`, "What the numbers say" on the home page.
+- Done when: views and followers are drawn by platform, every bar and tile links to the footnote, account or list behind it, the hall of fame counts our people, the heroes and the teachers and sends the reader to the one list on the home page, and the analysis links its research.
+- Test: "our reach, the hall of fame and what the numbers say are on the page and drill down".

@@ -900,11 +900,11 @@ test("the Book reader: the section says it is a game and how it plays", async ({
   await expect(items.filter({ hasText: "Frank is the co-author" })).toHaveCount(1);
 });
 
-test("the shout-outs: our people first, then the heroes, then the teachers", async ({ page }) => {
+test("the shout-outs: our people first, then the heroes, then the Golden Doorknobs", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Give the shout-outs", exact: true })).toBeVisible();
   const heads = await page.locator("#shoutouts ~ h3").evaluateAll((all) => all.map((h) => h.textContent));
-  expect(heads.slice(0, 3)).toEqual(["Our people", "The heroes", "The teachers"]);
+  expect(heads.slice(0, 3)).toEqual(["Our people", "The heroes", "The Golden Doorknobs"]);
   await expect(page.locator("#shoutouts ~ h3", { hasText: "The heroes" }).locator("+ ul.shout").locator("li").first()).toContainText("South Africa");
   await page.goto("/email/");
   await expect(page.locator("#seattle")).toContainText("South Africa answers.");
@@ -1072,7 +1072,7 @@ test("the trophies, the stats card, the three Instagrams, the receipt buttons an
   expect(await page.locator("#shoutouts ~ ul.shout li").count()).toBe(await page.locator("#shoutouts ~ ul.shout li .tro").count());
   await expect(page.getByRole("heading", { name: "The ones who know now" })).toHaveCount(0);
   await expect(page.locator("a.statcard img")).toHaveAttribute("alt", /Who Is in the Room/);
-  for (const handle of ["@realitybends1221", "@realitybendsover", "Reality Bends Kairo Over"]) await expect(page.getByText(handle, { exact: true }).first()).toBeAttached();
+  for (const handle of ["@realitybends1221", "@realitybendsover", "@realitybendskairoover"]) await expect(page.getByText(handle, { exact: true }).first()).toBeAttached();
   await page.goto("/stats/");
   await expect(page.locator("#before + p + ul.tiles b").first()).toHaveText("384,165");
   await page.goto("/giving/");
@@ -1091,7 +1091,7 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
     await expect(page.locator('nav.hall a[aria-current="page"]'), path).toHaveText(door);
   }
   const list = readFileSync(new URL("../dick-ai/wrong-list.html", import.meta.url), "utf8");
-  expect(list).toContain("<tr><td>December 30</td><td>3</td></tr>");
+  expect(list).toContain("<tr><td>December 30</td><td>17</td></tr>");
   expect(list).toContain("<tr><td>11 am</td><td>30</td></tr>");
   await page.goto("/giving/");
   await expect(page.locator("#trophies ~ .trophies").first()).toContainText("Answered Seattle");
@@ -1100,7 +1100,9 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
 test("the host's log is drawn as bars on the visitors page", async ({ page }) => {
   await page.route("**/rpc/maki_site_stats", (route) => route.abort());
   await page.goto("/stats/");
-  await expect(page.locator("#before-days + ul.bars li")).toHaveCount(8);
+  await expect(page.locator("#before-days + ol.dcols li")).toHaveCount(8);
+  await expect(page.locator("#before-days + ol.dcols li.sent")).toHaveCount(3);
+  await expect(page.locator("#relations + ul.rel li")).toHaveCount(8);
   await expect(page.locator("#before-where + ul.bars li").first()).toContainText("8,095");
   await expect(page.locator("#before-nets + ul.bars")).toContainText("42,796 requests");
   await expect(page.locator("#boydton")).toContainText("Boydton, Virginia");
@@ -1161,4 +1163,79 @@ test("the buttons at the top lead to the visitors, the reach, the hall of fame, 
   for (const [name, href] of [["See who is reading", "/stats/"], ["Our reach", "#reach"], ["The hall of fame", "#shoutouts"], ["Search the house", "/search/"], ["The jail journals", "/journals/"], ["Take the template", "#template"]]) {
     await expect(jump.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   }
+});
+
+test("our reach, the hall of fame and what the numbers say are on the page and drill down", async ({ page }) => {
+  await page.route("**/rpc/maki_site_*", (route) => route.abort());
+  await page.goto("/stats/");
+  await expect(page.locator("#reach + p + ul.tiles b").first()).toHaveText("1.97M");
+  await expect(page.locator("#reach-views + ul.bars li")).toHaveCount(4);
+  await expect(page.locator("#reach-followers + ul.bars li a").nth(1)).toHaveAttribute("href", "/#instagram");
+  await expect(page.locator("#reach-deadland + ul.bars")).toContainText("183,928 and 181,227");
+  const fame = page.locator("#fame + p + ul.tiles");
+  await expect(fame.locator("b").nth(1)).toHaveText("15");
+  await fame.getByRole("link", { name: "heroes" }).click();
+  await expect(page).toHaveURL(/\/#heroes$/);
+  expect(await page.locator("#heroes + ul > li").count()).toBe(15);
+  await expect(page.locator("#teachers ~ ul").first()).toContainText("Retraction Watch");
+  await expect(page.locator("ul.reachread li")).toHaveCount(8);
+  await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,585");
+  await expect(page.locator("#fn38")).toContainText("224,327");
+  await expect(page.locator("#fn40")).toContainText("more than 860,000 views");
+});
+
+test("the tally is at the bottom of every page, the top of the visitors page, and the tiles do not repeat one number", async ({ page }) => {
+  for (const path of ["/", "/email/", "/journals/"]) {
+    await page.goto(path);
+    await expect(page.locator("p.grandtally a"), path).toHaveAttribute("href", "/stats/#tally");
+    await expect(page.locator("#tally-n"), path).toHaveText("2,356,265");
+  }
+  await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
+  await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
+  await page.goto("/stats/");
+  await expect(page.locator("#t-tally")).toHaveText((2356265 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#tally-sum")).toHaveText((2356265 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#li-d7")).toBeHidden();
+  await expect(page.locator("#li-d30")).toBeHidden();
+  const shown = await page.locator("#tiles > li:visible b").allTextContents();
+  expect(new Set(shown).size, shown.join(" ")).toBeGreaterThan(4);
+  await expect(page.locator("h1")).toHaveCSS("color", "rgb(255, 216, 107)");
+});
+
+test("the visitors page has a map to tap, pies, icons on the roads, and its notes as footnotes", async ({ page }) => {
+  await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
+  await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
+  await page.goto("/stats/");
+  await expect(page.locator("#map-host circle")).toHaveCount(10);
+  await expect(page.locator("#map-live circle")).toHaveCount(2);
+  await page.locator('#map-host circle[aria-label^="India"]').focus();
+  await expect(page.locator("#map-say")).toContainText("India: 8,095 addresses");
+  await expect(page.locator("#li-pies .pie")).toHaveCount(4);
+  expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
+  await expect(page.locator("#before-from ~ ul.bars").first().locator("svg.ic")).toHaveCount(8);
+  await expect(page.locator("#before-from ~ ul.bars").first().locator("a")).toHaveCount(8);
+  await expect(page.locator("ol.notes li")).toHaveCount(6);
+  for (let k = 1; k <= 6; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
+  await expect(page.locator("main")).toContainText("We have spent a minimum on advertising out of our own pocket");
+  await expect(page.locator("main")).not.toContainText("We have bought no ads");
+  const h3 = await page.locator("#before-from").evaluate((e) => getComputedStyle(e).color);
+  const p = await page.locator("#before-from + p").evaluate((e) => getComputedStyle(e).color);
+  expect(h3).not.toBe(p);
+});
+
+test("the Suno songs play in place, the Instagram trio has its handles, and every trophy is a badge", async ({ page }) => {
+  await page.goto("/");
+  const players = page.locator("#suno ~ * iframe.sunoplay, #suno iframe.sunoplay, iframe.sunoplay");
+  await expect(players).toHaveCount(4);
+  for (const src of await players.evaluateAll((all) => all.map((f) => f.getAttribute("src")))) expect(src).toMatch(/^https:\/\/suno\.com\/embed\/[0-9a-f-]{36}$/);
+  await expect(page.locator('button.play[data-src*="suno"]')).toHaveCount(0);
+  for (const handle of ["@realitybends1221", "@realitybendsover", "@realitybendskairoover"]) await expect(page.locator(`a[href="https://www.instagram.com/${handle.slice(1)}"]`).locator("svg.ig")).toHaveCount(1);
+  await expect(page.locator('a.go[href="/email/#roster"]')).toHaveCount(1);
+  await expect(page.locator("#teachers")).toHaveText("The Golden Doorknobs");
+  await expect(page.locator("#teachers ~ ul.shout").first()).toContainText("Joyce McMillan");
+  const tro = page.locator("#heroes + ul .tro").first();
+  expect(await tro.evaluate((e) => getComputedStyle(e).borderTopStyle)).toBe("solid");
+  const colors = await page.locator("#heroes + ul li a").evaluateAll((all) => [...new Set(all.map((a) => getComputedStyle(a).color))]);
+  expect(colors.length).toBeGreaterThan(2);
+  expect(colors).not.toContain("rgb(255, 255, 255)");
 });

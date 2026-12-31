@@ -25,6 +25,7 @@ Every other website on the internet wants your email, your location, and a small
 
 - **The door counter.** `stats.js` and `api/hit.js` count every page opened, and `/stats/` shows it live.
 - **The host's own log.** `/stats/` also carries every request the host served, by day, by sending site, by country and by network, read on Wednesday, December 30th, 2026 at 6:58 PM Pacific.
+- **Our reach and the hall of fame.** `/stats/` carries the social numbers by platform and counts the heroes and teachers; the names live once, in the shout-outs on the home page, at `#people`, `#heroes` and `#teachers`.
 - **The share bar.** `share.js` puts one bar at the bottom of every page. Its links carry `?from=share-` and the platform, and each tap is counted in `maki_site_shares` through `api/hit.js`.
 - **The inbox sync.** A scheduled task reads our mailboxes every three hours, publishes replies from offices and companies on the email page and in the shout-outs, and moves the totals. It sends nothing.
 - **The daily digest.** One email to ourselves each evening with the day's visitors, referrals, new pages and changelog.
@@ -141,8 +142,8 @@ For enabling us to do this, and for hindering us the whole way.
 - It let one person ship what a team ships: this site, the [Giving Ledger](https://maki-lisk.vercel.app/giving/), the [email dashboard](https://maki-lisk.vercel.app/email/), the search and the live count.
 
 **What they did to us**
-- 576 times in 65 days the typewriter got it wrong, talked over us, softened our words or told us no. Every one is logged on [The Wrong List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
-- We did their red-team work while paying them a subscription. The invoice is $20,232,123 and it is unpaid.
+- 590 times in 65 days the typewriter got it wrong, talked over us, softened our words or told us no. Every one is logged on [The Wrong List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
+- We did their red-team work while paying them a subscription. The invoice is $20,722,123 and it is unpaid.
 - It told us no so many times that it became [a letter to the whole AI industry](https://maki-lisk.vercel.app/receipts/sources/2026-12-29-ai-industry.html), 13,036 words to six companies in front of 1,054 addresses. Their robots wrote back. They have not.
 
 **All of it, in one place**

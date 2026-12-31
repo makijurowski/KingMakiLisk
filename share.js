@@ -43,6 +43,16 @@
       }else if(name==="phone"){navigator.share({title:title,url:link("phone")}).catch(function(){})}
     });
     set();
-    (document.querySelector("main")||document.body).appendChild(nav);
+    var home=document.querySelector("main")||document.body;
+    home.appendChild(nav);
+    // The tally: everything counted everywhere, plus the pages our own counter has seen, read live.
+    var BASE=2356265,tally=document.createElement("p");tally.className="grandtally";
+    tally.innerHTML='<a href="/stats/#tally"><span>Opened </span><b id="tally-n">'+BASE.toLocaleString("en-US")+'</b><span> times, everywhere, and counting</span></a>';
+    home.appendChild(tally);
+    if(location.hostname!=="localhost"&&location.hostname!=="127.0.0.1"&&!navigator.webdriver){
+      var K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFneXhmZm12dG5qZ3dkbnJwdmF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0NTgyMzYsImV4cCI6MjA3MzAzNDIzNn0.2qfHYdLZq-MfgcMEZD7bJLuF8ofMvCue3loAVvXFS4U";
+      var read=function(){fetch("https://qgyxffmvtnjgwdnrpvaz.supabase.co/rest/v1/rpc/maki_site_stats",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(d){if(d&&d.totals)document.getElementById("tally-n").textContent=(BASE+d.totals.all.views).toLocaleString("en-US")}).catch(function(){})};
+      read();setInterval(function(){if(!document.hidden)read()},60000);
+    }
   }catch(e){}
 })();

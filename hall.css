@@ -27,3 +27,12 @@ a.co{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-
 .share a:hover,.share button:hover{background:#7fe7dc;color:#150a3a}
 .share a:focus-visible,.share button:focus-visible{outline:3px solid #ff6fb5;outline-offset:2px}
 .share-out{display:block;margin-top:.5rem;color:#b6f24a;overflow-wrap:anywhere}
+
+/* The tally at the bottom of every page. Rainbow, on purpose. */
+.grandtally{margin:1rem auto 2rem;max-width:46rem;text-align:center;font-size:1.05rem;line-height:1.3}
+.grandtally a{display:block;padding:.9rem 1rem;border-radius:18px;text-decoration:none;color:#f4e9ff;border:3px solid transparent;background:linear-gradient(#150a3a,#150a3a) padding-box,linear-gradient(90deg,#ff5f6d,#ffb84d,#ffd86b,#b6f24a,#7fe7dc,#a78bfa,#ff6fb5,#ff5f6d) border-box;background-size:auto,300% 100%;animation:tally-slide 9s linear infinite}
+.grandtally b{display:block;font-size:clamp(2.2rem,11vw,3.6rem);line-height:1.05;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#ff5f6d,#ffb84d,#ffd86b,#b6f24a,#7fe7dc,#a78bfa,#ff6fb5,#ff5f6d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tally-slide 9s linear infinite}
+.grandtally a:focus-visible{outline:3px solid #ff6fb5;outline-offset:3px}
+@keyframes tally-slide{to{background-position:0 0,300% 0}}
+@media (prefers-reduced-motion:reduce){.grandtally a,.grandtally b{animation:none}}
+@media (forced-colors:active){.grandtally b{background:none;color:CanvasText}}
