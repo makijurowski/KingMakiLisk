@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Search the Whole House | King Maki Lisk</title>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="King Maki Lisk">
+<meta property="og:title" content="Search the Whole House">
+<meta property="og:description" content="Search every page of maki-lisk.vercel.app in plain words: your own name, a date, an agency, a topic. Each result opens at the exact place.">
+<meta property="og:url" content="https://maki-lisk.vercel.app/search/">
+<meta property="og:image" content="https://maki-lisk.vercel.app/img/share-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="King Maki Lisk with green hair and a mirrored visor, lit violet">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Search every page of maki-lisk.vercel.app in plain words: your own name, a date, an agency, a topic. Each result opens at the exact place.">
+<link rel="canonical" href="https://maki-lisk.vercel.app/search/">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/stories/story.css">
+<style>
+#q-form{display:flex;gap:.5rem;margin:0 0 .6rem}
+#q{flex:1 1 auto;min-width:0;min-height:52px;font:inherit;font-size:1.15rem;padding:.6rem .8rem;border-radius:14px;border:2px solid var(--kelp);background:rgba(12,7,38,.7);color:var(--skin)}
+#q:focus-visible,#q-go:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+#q-go{flex:none;min-height:52px;min-width:5.5rem;font:700 1.05rem var(--head);border:0;border-radius:14px;background:var(--lime);color:var(--deep);cursor:pointer}
+#say{color:var(--haze);min-height:1.6rem;margin:0 0 1rem}
+#hits{list-style:none;margin:0 0 1.4rem;padding:0;display:grid;gap:.8rem}
+#hits li{min-width:0;border:2px solid var(--haze);border-radius:16px;padding:.8rem .9rem;background:rgba(12,7,38,.55)}
+#hits a.to{display:block;font:700 1.15rem/1.3 var(--head);overflow-wrap:anywhere}
+#hits small{display:block;color:var(--haze);font-size:1rem;margin:.15rem 0 .4rem}
+#hits p{margin:.3rem 0 0;overflow-wrap:anywhere}
+#hits mark{background:var(--gold);color:var(--deep);border-radius:3px;padding:0 .15em}
+.try{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1.2rem;padding:0}
+.try button{min-height:48px;padding:0 .9rem;font:inherit;border-radius:999px;border:2px solid var(--sequin);background:none;color:var(--skin);cursor:pointer}
+.try button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+</style><link rel="stylesheet" href="/hall.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<nav class="hall" aria-label="Around the house"><a href="/">Home</a><a href="/#read">The Book</a><a href="/stories/">Stories</a><a href="/receipts/the-mother-on-paper.html">Receipts</a><a href="/email/">Emails</a><a href="/giving/">Giving</a><a href="/hotel-deadland/">Deadland</a><a href="/frank/">Frank</a><a href="/#help">Get help</a><a href="/search/">Search</a></nav>
+<main class="wrap" id="main" tabindex="-1">
+<h1>Search the Whole House</h1>
+<p class="by">By <a href="/">Maki Lisk</a>. Every page of this site is in here, down to the receipts. Type your own name, an agency, a date or a topic, and each result opens at the exact place it is written.</p>
+<form id="q-form" role="search" action="/search/" method="get">
+<label class="skip" for="q">Search this site</label>
+<input id="q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="A name, a date, an agency, anything" enterkeyhint="search">
+<button id="q-go" type="submit">Search</button>
+</form>
+<p id="say" role="status" aria-live="polite">Loading every page...</p>
+<ul class="try" aria-label="Try one">
+<li><button type="button" data-q="South Africa">South Africa</button></li>
+<li><button type="button" data-q="Department of Justice">Department of Justice</button></li>
+<li><button type="button" data-q="Cash App">Cash App</button></li>
+<li><button type="button" data-q="Opendoor">Opendoor</button></li>
+<li><button type="button" data-q="Frank">Frank</button></li>
+<li><button type="button" data-q="Sean and Devin">Sean and Devin</button></li>
+</ul>
+<ol id="hits"></ol>
+<h2 id="how">How it looks</h2>
+<ul class="pl">
+<li>It finds the words you type, in any order, anywhere on the site. Capital letters, accents and punctuation do not matter.</li>
+<li>Put quotation marks around words to find them exactly as a phrase, like <code>"due consideration"</code>.</li>
+<li>Results that hold your whole phrase come first, then headings, then everything else.</li>
+<li>The list is rebuilt from the pages every time the site is published, so it holds what the site holds.</li>
+<li>You can send a search to somebody. The address bar keeps it, like <code>/search/?q=South+Africa</code>.</li>
+</ul>
+<form id="join-form" class="join" data-source="maki-lisk/search" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
+  <label for="join-email">Get on our list</label>
+  <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
+  <output id="join-out" role="status" aria-live="polite"></output>
+  <p class="fine">There is no unsubscribe. <a href="/dick-ai/">Take it up with the complaints department.</a></p>
+</form>
+<script src="/join.js" defer></script>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},box=$("q"),say=$("say"),hits=$("hits"),rows=null,pages=0,failed=false,MAX=60;
+  var fold=function(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"')};
+  var n=function(x){return x.toLocaleString("en-US")};
+  function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+  function parts(q){
+    var out=[],m,re=/"([^"]+)"|(\S+)/g;q=fold(q);
+    while((m=re.exec(q))){var w=(m[1]||m[2]).replace(/^[^\w@$#]+|[^\w%]+$/g,"");if(w)out.push(w)}
+    return out;
+  }
+  function snippet(row,terms,whole){
+    var p=el("p"),low=row.f,at=whole?low.indexOf(whole):-1;
+    if(at<0)at=low.indexOf(terms[0]);
+    var from=Math.max(0,at-90),to=Math.min(row.x.length,at+210);
+    if(from>0){var sp=row.x.indexOf(" ",from);if(sp>0&&sp<at)from=sp+1}
+    var piece=row.x.slice(from,to),lowPiece=low.slice(from,to),marks=[];
+    terms.concat(whole?[whole]:[]).forEach(function(t){for(var i=lowPiece.indexOf(t);i>=0;i=lowPiece.indexOf(t,i+t.length))marks.push([i,i+t.length])});
+    marks.sort(function(a,b){return a[0]-b[0]||b[1]-a[1]});
+    var pos=0;if(from>0)p.appendChild(document.createTextNode("\u2026 "));
+    marks.forEach(function(m){if(m[0]<pos)return;p.appendChild(document.createTextNode(piece.slice(pos,m[0])));p.appendChild(el("mark",piece.slice(m[0],m[1])));pos=m[1]});
+    p.appendChild(document.createTextNode(piece.slice(pos)+(to<row.x.length?" \u2026":"")));
+    return p;
+  }
+  function count(hay,needle){var c=0;for(var i=hay.indexOf(needle);i>=0;i=hay.indexOf(needle,i+needle.length))c++;return c}
+  function run(push){
+    var q=box.value.trim();hits.textContent="";
+    if(push!==false){var u=q?"/search/?q="+encodeURIComponent(q).replace(/%20/g,"+"):"/search/";try{history.replaceState(null,"",u)}catch(e){}}
+    if(failed){say.textContent="The search list could not be loaded, so nothing can be found right now. Reload the page to try again.";return}
+    if(!rows){say.textContent="Loading every page...";return}
+    var terms=parts(q);
+    if(!terms.length||q.length<2){say.textContent="Ready. "+n(rows.length)+" places in "+n(pages)+" pages.";return}
+    var whole=terms.length>1?terms.join(" "):"",found=[],total=0;
+    rows.forEach(function(r){
+      for(var i=0;i<terms.length;i++)if(r.f.indexOf(terms[i])<0&&r.hf.indexOf(terms[i])<0)return;
+      var c=whole?count(r.f,whole):0,score=c*50;
+      if(whole&&r.hf.indexOf(whole)>=0)score+=400;
+      terms.forEach(function(t){var k=count(r.f,t);total+=whole?0:k;score+=Math.min(k,20)+(r.hf.indexOf(t)>=0?40:0)});
+      total+=c;found.push({r:r,s:score,c:c||count(r.f,terms[0])});
+    });
+    found.sort(function(a,b){return b.s-a.s});
+    if(!found.length){say.textContent="Nothing on this site says \u201c"+q+"\u201d. Try fewer words, or one name at a time.";return}
+    var where={};found.forEach(function(f){where[f.r.p]=1});
+    say.textContent=n(found.length)+(found.length===1?" place":" places")+" on "+n(Object.keys(where).length)+(Object.keys(where).length===1?" page":" pages")+" for \u201c"+q+"\u201d."+(found.length>MAX?" The first "+MAX+" are here. Add a word to narrow it.":"");
+    found.slice(0,MAX).forEach(function(f){
+      var r=f.r,li=el("li"),a=el("a",r.h||r.t,"to");a.href=r.p+(r.i?"#"+encodeURIComponent(r.i):"");
+      li.appendChild(a);li.appendChild(el("small",(r.h?r.t+". ":"")+r.p+(f.c>1?". "+n(f.c)+" times here.":"")));
+      li.appendChild(snippet(r,terms,whole&&r.f.indexOf(whole)>=0?whole:""));hits.appendChild(li);
+    });
+  }
+  var wait;box.addEventListener("input",function(){clearTimeout(wait);wait=setTimeout(run,140)});
+  $("q-form").addEventListener("submit",function(e){e.preventDefault();clearTimeout(wait);run()});
+  document.querySelectorAll(".try button").forEach(function(b){b.addEventListener("click",function(){box.value=b.getAttribute("data-q");run();box.focus()})});
+  try{box.value=new URLSearchParams(location.search).get("q")||""}catch(e){}
+  fetch("/search/index.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    pages=d.pages.length;rows=d.rows;rows.forEach(function(r){r.f=fold(r.x);r.hf=fold(r.h+" "+r.t)});run(false);
+  }).catch(function(){failed=true;run(false)});
+})();
+</script>
+<script src="/stats.js" defer></script>
+</body>
+</html>

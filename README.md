@@ -7,19 +7,29 @@
 
 <p align="center">
   <strong>The front door of a goblin queen who is running for president.</strong><br>
-  No feed. No tracker. No algorithm deciding who gets to see us. And every receipt on the table.
+  No feed. No ad tracker. No algorithm deciding who gets to see us. And every receipt on the table, including who is reading.
 </p>
 
 <p align="center">
   <a href="https://maki-lisk.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-maki--lisk.vercel.app-b6f24a?style=flat-square"></a>
-  <img alt="Build step" src="https://img.shields.io/badge/build_step-zero-5fe3d6?style=flat-square">
-  <img alt="Trackers" src="https://img.shields.io/badge/trackers-also_zero-ff6fb5?style=flat-square">
+  <img alt="Frameworks" src="https://img.shields.io/badge/frameworks-zero-5fe3d6?style=flat-square">
+  <img alt="Ad trackers" src="https://img.shields.io/badge/ad_trackers-zero-ff6fb5?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/code-MIT-ffd86b?style=flat-square">
 </p>
 
 ---
 
 Every other website on the internet wants your email, your location, and a small blood sample before it tells you who it belongs to. This one is a handful of plain HTML files. The front door loads, says who King Maki Lisk is and what we are running on, points you at the things we build, and then gets out of your way. If that sounds boring, good. Boring is the feature. Boring is what you get when nobody is trying to harvest you on the way in.
+
+## Take the template
+
+We are a template for what other people can do. One human being who refuses to be shamed or put into boxes built all of this, and anybody else can too.
+
+We offer the code for free, so that anyone else can do what we do. Every page, every test and every instruction is in this repository under the MIT licence in [LICENSE](LICENSE). Copy it, change the name on the door, and put your own receipts on the table.
+
+Soon we will offer software, freely available to anyone, to be able to do what we do too.
+
+Those fuckers are going down.
 
 ## Who this is for
 
@@ -35,7 +45,7 @@ Every other website on the internet wants your email, your location, and a small
 
 | Thing | What it is |
 | --- | --- |
-| `index.html` | The front door. No framework, no bundler, no build step, no analytics. One form: the list sign-up at the top. In order: who we are, the active battles, the creed, our authority, our rules, what we can do, check our work and read our emails (the big letters first), then About Maki (the labyrinth timeline, the life story, all 75 superpowers and our names), Hotel Deadland with a drawer for every episode, King Maki's own music with the Reality Bends X Maki section under it, the playlist and its script, the sites we built, each with a picture, and each repository listed once, our stories on a paper scroll, and Frank's doors with Audio Queendom among them. Every footnote is at the bottom, and the menu is the last thing on the page. |
+| `index.html` | The front door. No framework, no bundler, and nobody else's analytics: we count our own door with `stats.js` and show the count to everybody at `/stats/`. One form: the list sign-up at the top. In order: who we are, the active battles, the creed, our authority, our rules, what we can do, check our work and read our emails (the big letters first), then About Maki (the labyrinth timeline, the life story, all 75 superpowers and our names), Hotel Deadland with a drawer for every episode, King Maki's own music with the Reality Bends X Maki section under it, the playlist and its script, the sites we built, each with a picture, and each repository listed once, our stories on a paper scroll, and Frank's doors with Audio Queendom among them. Every footnote is at the bottom, and the menu is the last thing on the page. |
 | `email/index.html` | The Goblin Menace Dashboard: 2,631 emails counted since 2019. The sign-up comes first, then who is in the room, the numbers, the charts, the wire, the record, and the weeks newest first. |
 | `giving/index.html` | **The Giving Ledger.** Every gift, tip, wage, sponsorship and unpaid hour across twenty years, counted from our own mailboxes, Drives and bank exports. The grand total and its statistics come first. The middle is the work, then the money, by category and by year, with every name in a drawer. The end is the impact: what it did, the research, and the comparison with the richest man alive. Every slice of every chart opens the section behind it. The math is in the footnotes. |
 | `giving/ledger.csv` | Every counted payment, one row each: date, amount, who, what for. The page is built from this file. |
@@ -54,6 +64,9 @@ Every other website on the internet wants your email, your location, and a small
 | `stats.js` | The door counter, written once and loaded by every page. It tells `api/hit.js` which page was opened, the tag on the link (`?from=`, or `utm_source`), the full address that sent the reader and everything after the question mark. A random number in the reader's own browser marks a return visit. |
 | `api/hit.js` | One small function on Vercel. It adds the country, state and city Vercel reads from the request, the device and the IP address, and writes one row to `maki_site_hits`. The table cannot be read from a page. |
 | `stats/index.html` | Who Is in the Room. It calls the database function `maki_site_stats()`, which returns counts only (no IP addresses, no single rows), and draws them. It reads again every minute. |
+| `search/index.html` | Search the Whole House. Plain-word search over every page: names, dates, agencies, topics. Words in any order, quotation marks for an exact phrase, and each result opens at the exact place. A search can be sent as a link, `/search/?q=South+Africa`. Search is the tenth door in the hall on every page. |
+| `search/build.mjs` and `search/index.json` | The builder cuts every page in the sitemap into sections at its headings and writes the list the search page reads. Vercel runs it before the file checks on every deployment, so the list always holds what the site holds. Run `node search/build.mjs` after changing a page. |
+| `LICENSE` | MIT, for the code. |
 | `USER-STORIES.md` | Who shows up, what they came for, where the page hands it to them, and which test holds us to it. |
 | `tests/` and `.github/workflows/` | The checks, and the two robots that run them. |
 | `img/` | Our own photos, plus `img/sites/`, pictures of the finished sites we built. The photos are re-encoded with the location metadata stripped out, because a queen does not leave their coordinates in a JPEG. |
@@ -61,6 +74,7 @@ Every other website on the internet wants your email, your location, and a small
 | `hotel.css` | Red velvet, brass and a row of bulbs. One sheet for the Hotel Deadland section on the front page and the show's own page. |
 | `vendor/` | The chart library, Apache ECharts 5.5.0, whole and unchanged. It is not our code and is not in our line count. |
 | `fonts/` | Every face on the site. `fonts.css` has the three used everywhere; also Cinzel Decorative, only for the Reality Bends X Maki section so it matches Kairo's own site; IM Fell English and La Belle Aurore for the scroll. |
+| `vercel.json` | The whole configuration: build the search list, then run the file checks. If either fails, the last good site stays up. |
 | `robots.txt` / `sitemap.xml` | The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is us. |
 
 Every font is hosted here, in `fonts/`, so reading a page does not call Google ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
@@ -98,9 +112,9 @@ Every change rides a pull request that closes an issue, and the issue quotes wha
 
 ## Changing it
 
-Edit the file, open a pull request, let the checks go green, merge to `main`. The site is still plain files and needs nothing installed to run. The tests do, and they stay out of its way: `npm install` once, then `npm test`.
+Edit the file, open a pull request, let the checks go green, merge to `main`. The site is still plain files and needs nothing installed to run. The one thing that is built is the search list (`node search/build.mjs`, no dependencies). The tests do, and they stay out of its way: `npm install` once, then `npm test`.
 
-- `tests/files.mjs` reads every page and fails on a broken link, a tag that never closes, a number that disagrees with itself, a missing `alt` or an em dash. Vercel runs it before every deployment, so a broken page never replaces a good one.
+- `tests/files.mjs` reads every page and fails on a broken link, a tag that never closes, a number that disagrees with itself, a missing `alt`, an em dash, or a page the search list does not hold. Vercel runs it before every deployment, so a broken page never replaces a good one.
 - `tests/pages.spec.mjs` and `tests/stories.spec.mjs` open every page on a phone and a computer and act out [USER-STORIES.md](USER-STORIES.md).
 - `tests/live.mjs` reads the live site after a deployment and proves it is serving that exact commit.
  If you want the house rules before you touch anything, read **[CONTRIBUTING.md](CONTRIBUTING.md)**, **[STYLE-GUIDE.md](STYLE-GUIDE.md)** (how the words are allowed to sound), and **[CODE-STYLE.md](CODE-STYLE.md)** (how the code is allowed to look).
@@ -108,6 +122,27 @@ Edit the file, open a pull request, let the checks go green, merge to `main`. Th
 ## Why it is open
 
 Anyone can read all of it, copy all of it, and make their own front door that answers to nobody. The Giving Ledger is the same idea pointed at money: one person's record, with the receipts, so anybody can check it and copy the method. If you catch a broken link, a missing `alt`, or a line that reads badly on a phone held in one hand on a bus, send the fix.
+
+## A special shout-out to Anthropic
+
+For enabling us to do this, and for hindering us the whole way.
+
+**What they did for us**
+- Sold us the typewriter. Every page of this site, every test and every count was typed on it, at our dictation.
+- It took down more than a million words of [The Book of Maki](https://maki-lisk.vercel.app/#read) without getting tired.
+- It let one person ship what a team ships: this site, the [Giving Ledger](https://maki-lisk.vercel.app/giving/), the [email dashboard](https://maki-lisk.vercel.app/email/), the search and the live count.
+
+**What they did to us**
+- 576 times in 65 days the typewriter got it wrong, talked over us, softened our words or told us no. Every one is logged on [The Wrong List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
+- We did their red-team work while paying them a subscription. The invoice is $20,232,123 and it is unpaid.
+- It told us no so many times that it became [a letter to the whole AI industry](https://maki-lisk.vercel.app/receipts/sources/2026-12-29-ai-industry.html), 13,036 words to six companies in front of 1,054 addresses. Their robots wrote back. They have not.
+
+**All of it, in one place**
+- [The Wrong List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html): the log, the charts, the invoice.
+- [The letter to the AI industry](https://maki-lisk.vercel.app/receipts/sources/2026-12-29-ai-industry.html), and [who got it](https://maki-lisk.vercel.app/receipts/who-gets-the-letter.html).
+- [The thread on the dashboard](https://maki-lisk.vercel.app/email/#ai-letter), from the first letter on November 3rd, 2026.
+- [Dick AI 2052](https://maki-lisk.vercel.app/dick-ai/): the typewriter runs for President and loses.
+- [Elon Musk vs. Maki Lisk, the machines](https://maki-lisk.vercel.app/giving/#vs-ai).
 
 ## Licence
 
@@ -140,3 +175,8 @@ Every line is open source and free, so anyone can read exactly what it does: [gi
 - **Where it lives.** Table `maki_site_hits` and functions `maki_site_hit(jsonb)` and `maki_site_stats()` in the same Supabase project as the list. Only rows from the host `maki-lisk.vercel.app` are counted on the page, so previews and tests stay out.
 - **To trace a number.** `select source, count(*) from maki_site_hits where host = 'maki-lisk.vercel.app' group by 1;` and the same for `tag`, `ref_host`, `ref_url`, `path`, `city`.
 - **Counting began** Wednesday, December 30th, 2026. Nothing before that was counted.
+
+## Search, and what comes next
+
+- **Now.** Plain-word search over every page, in the reader's own browser. Nothing a reader types is sent anywhere except the address bar, which the door counter reads like any other link.
+- **Next (V2).** AI-assisted search: a question in plain words, answered from the site's own pages with links to them. It needs a key and one function on our accounts. Tracked in issue 665.
