@@ -1023,8 +1023,10 @@ test("the one who came to see who is watching: the room is counted live, by road
   // The map opens the drill-down, and the drill-down leads with the host's count.
   await expect(page.locator("#geo-US > summary")).toContainText("1,325 addresses in the host");
   await expect(page.locator("#geo-IE > summary")).toContainText("61 addresses in the host");
+  const before = await page.evaluate(() => window.scrollY);
   await page.locator('.map circle[aria-label^="India"]').click();
   await expect(page.locator("#geo-IN")).toHaveAttribute("open", "");
+  expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(200);
   await expect(page.locator("#map-say a")).toHaveAttribute("href", "#geo-IN");
   await expect(page.locator("#days li.mark")).toHaveCount(3);
   await expect(page.locator("#days li").last()).toHaveAttribute("aria-label", /100,814 pages/);
@@ -1394,4 +1396,12 @@ test("the LinkedIn comparison bars sit one over the other, close together", asyn
   const st = await pair.evaluate((e) => { const c = getComputedStyle(e); return [c.marginTop, c.gridTemplateColumns.split(" ").length]; });
   expect(st[0]).toBe("0px");
   expect(st[1]).toBe(1);
+});
+test("a link into a shut drawer opens it on pages that had no opener, and Bob keeps his own eyes", async ({ page }) => {
+  await page.goto("/music/");
+  const id = await page.evaluate(() => { const d = document.querySelector("details.shelf.more"); d.id = d.id || "probe-more"; return d.id; });
+  await page.evaluate((i) => { location.hash = i; }, id);
+  await expect(page.locator("#" + id)).toHaveAttribute("open", "");
+  for (const f of ["../stories/planet-shatter.html", "../stories/makis-inception.html"]) expect(readFileSync(new URL(f, import.meta.url), "utf8")).not.toContain("azure.microsoft.com");
+  expect(readFileSync(new URL("../hotel-deadland/index.html", import.meta.url), "utf8").split("YES! Burn it all down! Best check-in ever!").length).toBe(2);
 });

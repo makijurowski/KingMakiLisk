@@ -34,3 +34,9 @@
     if(!(navigator.sendBeacon&&navigator.sendBeacon("/api/hit",note)))fetch("/api/hit",{method:"POST",body:note,keepalive:true}).catch(function(){});
   }catch(e){}
 })();
+// A link to something inside a shut drawer opens every drawer around it, on every page.
+(function(){
+  function openTo(){try{var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=document.getElementById(id);if(!el)return;var shut=false;for(var d=el;d;d=d.parentElement)if(d.tagName==="DETAILS"&&!d.open){d.open=true;shut=true}if(shut)el.scrollIntoView()}catch(e){}}
+  window.addEventListener("hashchange",openTo);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",openTo);else openTo();
+})();
