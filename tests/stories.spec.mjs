@@ -73,7 +73,7 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
 test("the front page keeps its crown on top and its menu at the bottom", async ({ page }) => {
   await page.goto("/");
   const menu = page.locator("footer nav.hall");
-  await expect(menu.locator("a")).toHaveCount(10);
+  await expect(menu.locator("a")).toHaveCount(11);
   await expect(menu).toHaveCSS("position", "static");
 });
 
@@ -93,7 +93,7 @@ test("the healers, the tickets and the cost section add up", async ({ page }) =>
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
   for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
-    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Deadland", "Frank", "Get help", "Search"]);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Deadland", "Frank", "Get help", "Visitors", "Search"]);
   }
 });
 
@@ -905,7 +905,7 @@ test("the shout-outs: our people first, then the heroes, then the teachers", asy
   await expect(page.getByRole("heading", { name: "Give the shout-outs", exact: true })).toBeVisible();
   const heads = await page.locator("#shoutouts ~ h3").evaluateAll((all) => all.map((h) => h.textContent));
   expect(heads.slice(0, 3)).toEqual(["Our people", "The heroes", "The teachers"]);
-  await expect(page.locator("ul.shout").first().locator("li").first()).toContainText("South Africa");
+  await expect(page.locator("#shoutouts ~ h3", { hasText: "The heroes" }).locator("+ ul.shout").locator("li").first()).toContainText("South Africa");
   await page.goto("/email/");
   await expect(page.locator("#seattle")).toContainText("South Africa answers.");
 });
@@ -1065,4 +1065,20 @@ test("the one who wants to do this too: the template is offered and the code is 
   await page.locator("#jesus details.fold > summary").click();
   await expect(page.locator("#vs-ai")).toBeVisible();
   await expect(page.locator("#vs-ai ~ ul.vsrec li")).toHaveCount(5);
+});
+
+test("the trophies, the stats card, the three Instagrams, the receipt buttons and the one thank-you count", async ({ page }) => {
+  await page.goto("/");
+  expect(await page.locator("#shoutouts ~ ul.shout li").count()).toBe(await page.locator("#shoutouts ~ ul.shout li .tro").count());
+  await expect(page.getByRole("heading", { name: "The ones who know now" })).toHaveCount(0);
+  await expect(page.locator("a.statcard img")).toHaveAttribute("alt", /Who Is in the Room/);
+  for (const handle of ["@realitybends1221", "@realitybendsover", "Reality Bends Kairo Over"]) await expect(page.getByText(handle, { exact: true }).first()).toBeAttached();
+  await page.goto("/stats/");
+  await expect(page.locator("#before + p + ul.tiles b").first()).toHaveText("384,165");
+  await page.goto("/giving/");
+  expect(await page.locator("p.rcpt a").count()).toBe(10);
+  await expect(page.locator("#names p.big b")).toHaveText("$1,840.62");
+  await page.goto("/receipts/the-mother-on-paper.html");
+  await expect(page.locator("main")).not.toContainText("200 of the 202");
+  await expect(page.locator("main")).toContainText("And karma for everyone.");
 });
