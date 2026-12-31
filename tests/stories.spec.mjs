@@ -886,6 +886,18 @@ test("companies are links wherever a paragraph names them", async ({ page }) => 
   }
 });
 
+test("the Book reader: the section says it is a game and how it plays", async ({ page }) => {
+  await page.goto("/");
+  const book = page.locator("#read");
+  await expect(book.getByRole("heading", { name: "It is also a game", exact: true })).toBeVisible();
+  const items = book.locator("ul.game li");
+  expect(await items.count()).toBeGreaterThanOrEqual(12);
+  for (const words of ["Every page is a Room", "every door is somebody", "Kairo is Player One", "You grow a character", "Boss fights", "A map draws itself", "Cards open doors"]) await expect(items.filter({ hasText: words })).toHaveCount(1);
+  await expect(book).toContainText("The website is free");
+  await expect(book).toContainText("Remember me, or Forget me");
+  expect(await book.locator('a[href^="/book"]').count()).toBe(0);
+});
+
 test("the book spec is hidden from search, and its door math is right", async ({ page }) => {
   await page.goto("/book/");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
