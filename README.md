@@ -11,6 +11,10 @@
 </p>
 
 <p align="center">
+  The whole damn house: 62 pages of book, takedowns, receipts, music, math, physics, advocacy, giving ledger and a live visitor map, hand-built in plain HTML with no framework to hide behind. 350+ tests, because we count everything, including the 616 times the AI got it wrong. Demon King, Goblin Queen, mother, write-in for president.
+</p>
+
+<p align="center">
   <a href="https://maki-lisk.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-maki--lisk.vercel.app-b6f24a?style=flat-square"></a>
   <img alt="Frameworks" src="https://img.shields.io/badge/frameworks-zero-5fe3d6?style=flat-square">
   <img alt="Ad trackers" src="https://img.shields.io/badge/ad_trackers-zero-ff6fb5?style=flat-square">
