@@ -94,15 +94,69 @@ Every font is hosted here, in `fonts/`, so reading a page does not call Google (
 
 What this page opens onto, and why each one is in the same house. Our other READMEs point here instead of repeating it.
 
-- ****[Deception Pass](https://github.com/Glass-Finch/DeceptionPass)**<br>[Open the site](https://deception-pass.vercel.app)**: <a href="img/sites/deception-pass.webp"><img src="img/sites/deception-pass.webp" alt="Deception Pass, a picture of the site" width="170"></a> · A locked vault that lives only on your own phone, with know-your-rights cards that need no unlock. · The thesis of this whole page, taken to its hardest case: your data is yours, even when someone is standing over your shoulder.
-- ****[TransTrackr](https://github.com/Glass-Finch/transtrackr)**<br>[Open the site](https://transtrackr.vercel.app)**: <a href="img/sites/transtrackr.webp"><img src="img/sites/transtrackr.webp" alt="TransTrackr, a picture of the site" width="170"></a> · A map of the state laws that decide whether trans people are safe where they are standing. · Safety through knowing. The civic sibling of Deception Pass: one hides you, one tells you where the ground is solid.
-- ****[image-password](https://github.com/Glass-Finch/image-password)**<br>[Open the site](https://yugioh.shubadub.com)**: <a href="img/sites/trials-of-the-fairies.webp"><img src="img/sites/trials-of-the-fairies.webp" alt="image-password, a picture of the site" width="170"></a> · A door that opens for the people who were there: you prove who you are by recognising pictures, not by remembering a password. Ships a Yu-Gi-Oh fairy-deck challenge. · The "memories are the key" idea in its lightest form. Deception Pass is where it got serious.
-- ****[Starwoven](https://github.com/Glass-Finch/starwoven-site)**<br>[Open the site](https://starwoven.app)**: <a href="img/sites/starwoven.webp"><img src="img/sites/starwoven.webp" alt="Starwoven, a picture of the site" width="170"></a> · Five AI oracles answer one honest question, and a sixth weaves the answers into one. · The Cerebral Magic wing. Proof the studio builds for the soul as readily as for the lock screen.
-- ****[Audio Queendom](https://github.com/Glass-Finch/fl-server-site)**<br>[Open the site](https://fl-server-site.vercel.app)**: <a href="img/sites/audio-queendom.webp"><img src="img/sites/audio-queendom.webp" alt="Audio Queendom, a picture of the site" width="170"></a> · Watches a Spotify playlist and registers a domain for the newest track every fifteen minutes, forever. · The gremlin in the server room. Every serious studio needs one genuinely unhinged piece of infrastructure, and this is ours.
-- ****[Reality Bends](https://github.com/Glass-Finch/realitybends)**<br>[Open the site](https://realitybends.vercel.app)**: <a href="img/sites/reality-bends.webp"><img src="img/sites/reality-bends.webp" alt="Reality Bends, a picture of the site" width="170"></a> · Kairo Sol's site: a carnival at the edge of the multiverse, a page and a short link for every song, and a switch that flips each one into its Fractured twin. · The music wing. We write with him as King Maki, and the Book links to his songs.
-- ****[TranscribeMe](https://github.com/makijurowski/transcribe-me-site)**<br>[Open the site](https://transcribe-me-site.vercel.app)**: <a href="img/sites/transcribe-me.webp"><img src="img/sites/transcribe-me.webp" alt="TranscribeMe, a picture of the site" width="170"></a> · Photograph a page of handwriting and get clean text back, with nothing kept. · Preservation with no data grab. The notebooks and the letters from your grandmother, saved before the paper fades.
-- ****[The Frank Network](https://github.com/Glass-Finch/fl-domain-site)**<br>[Open the site](https://www.franklisk.com/?device=frank)**: <a href="img/sites/frank-lisk.webp"><img src="img/sites/frank-lisk.webp" alt="Frank Lisk, a picture of the site" width="170"></a><br><a href="img/sites/fuck-the-seahawks.webp"><img src="img/sites/fuck-the-seahawks.webp" alt="Fuck the Seahawks, a picture of the site" width="170"></a><br><a href="img/sites/summer-save-file.webp"><img src="img/sites/summer-save-file.webp" alt="Summer Save File, a picture of the site" width="170"></a><br><a href="img/sites/not-frank-lisk.webp"><img src="img/sites/not-frank-lisk.webp" alt="Not Frank Lisk, a picture of the site" width="170"></a><br><a href="img/sites/pajama-party.webp"><img src="img/sites/pajama-party.webp" alt="The Vashon Island Pajama Party, a picture of the site" width="170"></a> · One engineer running a whole device-aware network of live domains, a self-writing AI blog, and a newsletter. · Owning your corner of the internet at scale, no platform in the middle. Home of [franklisk.com](https://franklisk.com/?device=frank) and the **Letters from a Ghost** chronicle at [summersavefile.com](https://summersavefile.com/?device=frank).
-- ****[WatPi](https://github.com/WatPi/WatPi)**<br>[Open the site](https://watpi.com)**: <a href="img/sites/watpi.webp"><img src="img/sites/watpi.webp" alt="WatPi, a picture of the site" width="170"></a> · A rover on a Raspberry Pi with a camera and a pair of googly eyes. Drive it from a dashboard and it posts its photos to a live gallery. · Built at Coding Dojo with Lex Myers and Lola Wang. We were project manager, camera and API integration.
+- **[Deception Pass](https://github.com/Glass-Finch/DeceptionPass)**  
+  [Open the site](https://deception-pass.vercel.app)
+
+  <a href="img/sites/deception-pass.webp"><img src="img/sites/deception-pass.webp" alt="Deception Pass, a picture of the site" width="170"></a>
+
+  A locked vault that lives only on your own phone, with know-your-rights cards that need no unlock. The thesis of this whole page, taken to its hardest case: your data is yours, even when someone is standing over your shoulder.
+
+- **[TransTrackr](https://github.com/Glass-Finch/transtrackr)**  
+  [Open the site](https://transtrackr.vercel.app)
+
+  <a href="img/sites/transtrackr.webp"><img src="img/sites/transtrackr.webp" alt="TransTrackr, a picture of the site" width="170"></a>
+
+  A map of the state laws that decide whether trans people are safe where they are standing. Safety through knowing. The civic sibling of Deception Pass: one hides you, one tells you where the ground is solid.
+
+- **[image-password](https://github.com/Glass-Finch/image-password)**  
+  [Open the site](https://yugioh.shubadub.com)
+
+  <a href="img/sites/trials-of-the-fairies.webp"><img src="img/sites/trials-of-the-fairies.webp" alt="image-password, a picture of the site" width="170"></a>
+
+  A door that opens for the people who were there: you prove who you are by recognising pictures, not by remembering a password. Ships a Yu-Gi-Oh fairy-deck challenge. The "memories are the key" idea in its lightest form. Deception Pass is where it got serious.
+
+- **[Starwoven](https://github.com/Glass-Finch/starwoven-site)**  
+  [Open the site](https://starwoven.app)
+
+  <a href="img/sites/starwoven.webp"><img src="img/sites/starwoven.webp" alt="Starwoven, a picture of the site" width="170"></a>
+
+  Five AI oracles answer one honest question, and a sixth weaves the answers into one. The Cerebral Magic wing. Proof the studio builds for the soul as readily as for the lock screen.
+
+- **[Audio Queendom](https://github.com/Glass-Finch/fl-server-site)**  
+  [Open the site](https://fl-server-site.vercel.app)
+
+  <a href="img/sites/audio-queendom.webp"><img src="img/sites/audio-queendom.webp" alt="Audio Queendom, a picture of the site" width="170"></a>
+
+  Watches a Spotify playlist and registers a domain for the newest track every fifteen minutes, forever. The gremlin in the server room. Every serious studio needs one genuinely unhinged piece of infrastructure, and this is ours.
+
+- **[Reality Bends](https://github.com/Glass-Finch/realitybends)**  
+  [Open the site](https://realitybends.vercel.app)
+
+  <a href="img/sites/reality-bends.webp"><img src="img/sites/reality-bends.webp" alt="Reality Bends, a picture of the site" width="170"></a>
+
+  Kairo Sol's site: a carnival at the edge of the multiverse, a page and a short link for every song, and a switch that flips each one into its Fractured twin. The music wing. We write with him as King Maki, and the Book links to his songs.
+
+- **[TranscribeMe](https://github.com/makijurowski/transcribe-me-site)**  
+  [Open the site](https://transcribe-me-site.vercel.app)
+
+  <a href="img/sites/transcribe-me.webp"><img src="img/sites/transcribe-me.webp" alt="TranscribeMe, a picture of the site" width="170"></a>
+
+  Photograph a page of handwriting and get clean text back, with nothing kept. Preservation with no data grab. The notebooks and the letters from your grandmother, saved before the paper fades.
+
+- **[The Frank Network](https://github.com/Glass-Finch/fl-domain-site)**  
+  [Open the site](https://www.franklisk.com/?device=frank)
+
+  <a href="img/sites/frank-lisk.webp"><img src="img/sites/frank-lisk.webp" alt="Frank Lisk, a picture of the site" width="170"></a><br><a href="img/sites/fuck-the-seahawks.webp"><img src="img/sites/fuck-the-seahawks.webp" alt="Fuck the Seahawks, a picture of the site" width="170"></a><br><a href="img/sites/summer-save-file.webp"><img src="img/sites/summer-save-file.webp" alt="Summer Save File, a picture of the site" width="170"></a><br><a href="img/sites/not-frank-lisk.webp"><img src="img/sites/not-frank-lisk.webp" alt="Not Frank Lisk, a picture of the site" width="170"></a><br><a href="img/sites/pajama-party.webp"><img src="img/sites/pajama-party.webp" alt="The Vashon Island Pajama Party, a picture of the site" width="170"></a>
+
+  One engineer running a whole device-aware network of live domains, a self-writing AI blog, and a newsletter. Owning your corner of the internet at scale, no platform in the middle. Home of [franklisk.com](https://franklisk.com/?device=frank) and the **Letters from a Ghost** chronicle at [summersavefile.com](https://summersavefile.com/?device=frank).
+
+- **[WatPi](https://github.com/WatPi/WatPi)**  
+  [Open the site](https://watpi.com)
+
+  <a href="img/sites/watpi.webp"><img src="img/sites/watpi.webp" alt="WatPi, a picture of the site" width="170"></a>
+
+  A rover on a Raspberry Pi with a camera and a pair of googly eyes. Drive it from a dashboard and it posts its photos to a live gallery. Built at Coding Dojo with Lex Myers and Lola Wang. We were project manager, camera and API integration.
+
 
 ## House rules for the words
 
