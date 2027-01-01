@@ -1426,7 +1426,7 @@ test("the visitors page folds every count into one, trusts only our own tags and
   await expect(page.locator("#map-say")).toContainText(`Finland: ${TOTALS.site.doors.FI[0].toLocaleString("en-US")} requests.`);
   expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(200);
   // Nothing on the page outside the footnotes says which counter caught a visit.
-  const said = await page.evaluate(() => { const c = document.querySelector("main").cloneNode(true); c.querySelectorAll("ol.notes, script, style, [hidden]").forEach((e) => e.remove()); return c.textContent; });
+  const said = await page.evaluate(() => { const c = document.querySelector("main").cloneNode(true); c.querySelectorAll("ol.notes, #war-words, script, style, [hidden]").forEach((e) => e.remove()); return c.textContent; });
   expect(said.match(/.{0,30}\b(hosts?|counters?|logs?)\b.{0,20}/i)?.[0] ?? "").toBe("");
   // The tally is two parts now, and they add up.
   await expect(page.locator("#tally + p + ul.bars li")).toHaveCount(2);

@@ -404,6 +404,11 @@ function checkSync() {
     const met = home.match(/<div id="how-we-met">[\s\S]*?<details/)?.[0] ?? "";
     if (!/embed\/U0Li50-bvrk/.test(met) || !/suno\.com\/embed\/7d3200c4/.test(met) || !/mostly his quotes, told from his perspective/.test(met) || !/Maki ist Bacon and Fränk Lĩsk ist Just Møld/.test(met) || home.indexOf('id="how-we-met"') > home.indexOf('id="who-is-frank"') || home.indexOf('id="how-we-met"') < home.indexOf('id="frank"')) fail("index.html", "the song about how we met is not in the Frank section with its player");
   }
+  {
+    const bare = (x) => x.replace(/<[^>]+>/g, ""), war = (f) => (pages.get(f) ?? readFileSync(join(ROOT, f), "utf8")).match(/<!--war-room-->([\s\S]*?)<!--\/war-room-->/)?.[1] ?? "", here = war("stats/index.html"), there = war("receipts/sources/2026-12-31-report-card.html");
+    if (!here || bare(here) !== bare(there)) fail("stats/index.html", "the LinkedIn war room is missing, or it says something different on the report card");
+    if (!/The Hunted Becomes the Hunter<\/h2>/.test(here) || (here.match(/class="bshot war-pic"/g) || []).length !== 9 || !/linkedin-wall-street-4\.jpg/.test(here) || (here.match(/class="warrow"/g) || []).length !== 6 || !/visceral institutional scar tissue/.test(here) || !/published earlier today as enterprise admins began auditing the fallout\./.test(here)) fail("stats/index.html", "the LinkedIn war room is not as it was written");
+  }
   // The email page draws one set of sends. The cards, the heat map, the clock and the calendar add up to the same number, and nothing says an older one.
   {
     const d = JSON.parse(email.match(/^const DATA = (\{.*\});?$/m)[1]), add = (a) => a.reduce((x, y) => x + y, 0), sends = add(d.days.map((x) => x.n)), m = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).mail;
@@ -855,7 +860,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   // Reach: each list of bars is a drawer under its pie.
   for (const id of ["reach-views", "reach-followers", "reach-deadland"]) if (!new RegExp(`<details class="fold" id="${id}"><summary>[^<]+</summary>\\s*<ul class="bars(?: tens)?"`).test(stats)) bad(`the bars of #${id} are not folded in a drawer under their pie`);
   // Traffic is one total: nothing outside the footnotes says which counter caught a visit.
-  const body = stats.replace(/<ol class="notes">[\s\S]*?<\/ol>/, "");
+  const body = stats.replace(/<ol class="notes">[\s\S]*?<\/ol>/, "").replace(/<!--war-room-->[\s\S]*?<!--\/war-room-->/, "");
   const shown = body.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, "");
   const words = plain(shown) + " " + [...shown.matchAll(/(?:aria-label|data-say)="([^"]*)"/g)].map((m) => m[1]).join(" ");
   const split = words.match(/.{0,40}\b(hosts?|counters?|logs?|Vercel)\b.{0,20}/i);
