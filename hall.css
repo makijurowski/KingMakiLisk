@@ -62,7 +62,7 @@ main details>summary:not(:has(span,b,small)){font-weight:800;font-size:1.35rem!i
 /* A bar wears the color of the number at its right (Maki, Friday, January 1st, 2027 at 12:44 PM Pacific). */
 .ppl li:has(>b.rb0)>i{background:#ff6fb5!important}.ppl li:has(>b.rb1)>i{background:#ff9e6b!important}.ppl li:has(>b.rb2)>i{background:#ffd86b!important}.ppl li:has(>b.rb3)>i{background:#b6f24a!important}.ppl li:has(>b.rb4)>i{background:#5fe3d6!important}.ppl li:has(>b.rb5)>i{background:#a78bfa!important}.ppl li:has(>b.rb6)>i{background:#ffc2d9!important}
 /* The report card opens like a film: the picture starts at the very top of the page, behind the menu, drifts slowly, and fades into the page under the title. The file itself is never edited (Maki, Friday, January 1st, 2027). */
-body:has(>.cine){position:relative;overflow-x:clip;--film:min(133.4vw,92svh)}
+body:has(>.cine){position:relative;overflow-x:clip;--film:min(133.4vw,90svh)}
 .cine{position:absolute;inset:0 0 auto;height:var(--film);overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 .cine img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform-origin:45% 62%;animation:cine 32s ease-in-out infinite alternate}
 @keyframes cine{from{transform:scale(1)}to{transform:scale(1.14)}}
