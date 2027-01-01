@@ -75,3 +75,28 @@
     f.addEventListener("submit",function(e){if(!q.value.trim()){e.preventDefault();q.focus()}});
   }catch(e){}
 })();
+
+// Players wait their turn. A player inside a shut drawer has data-src and no src, so it asks its host for
+// nothing until the drawer opens. A brass door (a.door[data-embed]) becomes its player when it is tapped,
+// and with no script it is still a plain link to the video.
+(function(){
+  try{
+    function wake(box){[].forEach.call(box.querySelectorAll("iframe[data-src]"),function(f){
+      for(var d=f.parentElement;d;d=d.parentElement)if(d.tagName==="DETAILS"&&!d.open)return;
+      f.src=f.getAttribute("data-src");f.removeAttribute("data-src");
+    })}
+    document.addEventListener("toggle",function(e){if(e.target&&e.target.tagName==="DETAILS"&&e.target.open)wake(e.target)},true);
+    wake(document);
+    document.addEventListener("click",function(e){
+      var a=e.target.closest&&e.target.closest("a.door[data-embed]");
+      if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      var f=document.createElement("iframe"),u=a.getAttribute("data-embed");
+      f.title=a.getAttribute("data-title")||a.textContent;
+      f.allow="autoplay; "+(a.getAttribute("data-allow")||"fullscreen; encrypted-media");
+      f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
+      f.src=u+(u.indexOf("?")<0?"?":"&")+"autoplay=1";
+      a.parentNode.replaceChild(f,a);f.focus();
+    });
+  }catch(e){}
+})();
