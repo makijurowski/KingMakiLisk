@@ -549,6 +549,7 @@ checkDrift();
   const card = read("receipts/sources/2026-12-31-report-card.html");
   const top = card.slice(card.indexOf("<h1"), card.indexOf("<h2>"));
   if (/\b1,742\b/.test(top)) fail("receipts/sources/2026-12-31-report-card.html", "1,742 is in the text above the letter; it belongs in the footnote");
+  if (!/\[names redacted\],<sup id="r4"><a href="#n4">4<\/a><\/sup>/.test(card) || !/id="n4">Claude, the Anthropic machine that built this page, erased our children's names from this letter without our consent\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the note that the names were erased without our consent is gone");
   if (!/id="n2">The subject line says 1,742\. That was just the beginning\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the footnote on 1,742 is missing");
 }
 
