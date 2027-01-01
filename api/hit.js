@@ -14,6 +14,18 @@ const place = (req, name) => {
   try { return decodeURIComponent(head(req, name)); } catch { return ""; }
 };
 
+// The database sometimes answers 503 for a moment when a lot of doors open at once. Ask once more
+// before giving up, so a busy minute does not cost us the visit.
+const send = async (url, body) => {
+  const ask = () => fetch(url, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body });
+  try {
+    const first = await ask();
+    if (first.ok || first.status < 500) return first.ok;
+  } catch { /* fall through to the second try */ }
+  await new Promise((done) => setTimeout(done, 400));
+  try { return (await ask()).ok; } catch { return false; }
+};
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   // The page posts one small JSON note. A plain link with ?d={...} works too, for checking by hand.
@@ -29,10 +41,7 @@ export default async function handler(req, res) {
   // A tap on the share bar: which platform, which page. No address, no agent, nothing else.
   if (sent.k === "share") {
     const tap = { host: (head(req, "x-forwarded-host") || head(req, "host")).split(":")[0], visitor: UUID.test(visitor) ? visitor : "", path: text("p", 200) || "/", platform: text("pl", 12), scope: text("sc", 4) };
-    try {
-      const saved = await fetch(DB.replace(/maki_site_hit$/, "maki_site_share"), { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p: tap }) });
-      return res.status(saved.ok ? 204 : 502).end();
-    } catch { return res.status(502).end(); }
+    return res.status((await send(DB.replace(/maki_site_hit$/, "maki_site_share"), JSON.stringify({ p: tap }))) ? 204 : 502).end();
   }
   if (!UUID.test(visitor)) return res.status(204).end();
   const row = {
@@ -54,14 +63,5 @@ export default async function handler(req, res) {
     region: head(req, "x-vercel-ip-country-region"),
     city: place(req, "x-vercel-ip-city"),
   };
-  try {
-    const saved = await fetch(DB, {
-      method: "POST",
-      headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ p: row }),
-    });
-    return res.status(saved.ok ? 204 : 502).end();
-  } catch {
-    return res.status(502).end();
-  }
+  return res.status((await send(DB, JSON.stringify({ p: row }))) ? 204 : 502).end();
 }
