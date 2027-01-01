@@ -4,7 +4,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const ROOT = new URL("..", import.meta.url);
-const read = (path) => readFileSync(new URL(path, ROOT), "utf8");
+// The number markers data/stamp.mjs writes between are not words.
+const read = (path) => readFileSync(new URL(path, ROOT), "utf8").replace(/<!--\/?n(?::[\w.]+)?-->/g, "");
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "\u2019", lsquo: "\u2018", rdquo: "\u201d", ldquo: "\u201c", hellip: "\u2026", ndash: "\u2013", middot: "\u00b7", rarr: "\u2192", larr: "\u2190", asymp: "\u2248", times: "\u00d7", eacute: "\u00e9", copy: "\u00a9" };
 const decode = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&([a-z]+);/gi, (m, n) => NAMED[n] ?? m);
 const text = (html) => decode(html.replace(/<(br|\/p|\/li|\/h\d|\/div|\/tr|\/td|\/th|\/blockquote|\/summary|\/figcaption)\b[^>]*>/gi, " ").replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
