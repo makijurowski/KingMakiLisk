@@ -641,6 +641,8 @@ checkDrift();
   if (/href="\/stats\/#tally"/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8"))) fail("share.js", "the tally at the foot of every page drops the reader halfway down the visitors page");
   if (!/if\(!location\.hash\)\{history\.scrollRestoration="manual";window\.scrollTo\(0,0\)/.test(readFileSync(new URL("../stats/index.html", import.meta.url), "utf8"))) fail("stats/index.html", "the visitors page does not put itself at the top when it opens");
 }
+// No underline rules under the headings on the visitors page (Maki, Thursday, December 31st, 2026, 7:40 PM Pacific).
+if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.html", import.meta.url), "utf8"))) fail("stats/index.html", "a heading on the visitors page has an underline rule again");
 // How popular the place is shows right away: one card with the grand total under our titles, where a redundant line about GitHub used to sit.
 {
   const h = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -650,6 +652,7 @@ checkDrift();
   else if (card.match(/id="pop-n">([\d,]+)</)?.[1].replace(/,/g, "") !== base) fail("index.html", "the visitor total card and the tally at the bottom of every page disagree");
   if (h.indexOf('class="popcard"') > h.indexOf('id="join"') && h.indexOf('id="join"') > 0) fail("index.html", "the visitor total card is below the sign-up, not right at the top");
   if (/All our code is on/.test(h)) fail("index.html", "the redundant line about GitHub is back at the top");
+  if (h.indexOf('class="popcard"') > h.indexOf("<h1>King") ) fail("index.html", "the visitor total is not the first thing on the page, above our name");
   const short = (Math.floor(Number(base) / 10000) / 100).toFixed(2) + "M";
   if (!h.includes(`<b>${short}</b><span>🌈 our total reach`)) fail("index.html", `the reach tile does not say ${short}, the tally rounded down`);
 }
@@ -774,15 +777,15 @@ checkDrift();
   for (const icon of ["favicon.ico", "favicon.svg"]) if (!existsSync(join(ROOT, icon)) || statSync(join(ROOT, icon)).size < 200) fail(icon, "the icon every browser asks for is missing from the root");
   const musicPage = pages.get("music/index.html") ?? "", hotelPage = pages.get("hotel-deadland/index.html") ?? "";
   const live = (html) => (html.match(/<iframe\b[^>]*\ssrc="/g) || []).length;
-  if (live(musicPage) !== 1) fail("music/index.html", `${live(musicPage)} players load with the page; only the most played song may, the rest wait in data-src for their drawer`);
-  for (const [drawer] of musicPage.matchAll(/<details class="(?:song|play)">[\s\S]*?<\/details>/g)) if (/<iframe\b[^>]*\ssrc="/.test(drawer) || !/<iframe\b[^>]*\sdata-src="https:\/\/(?:suno\.com\/embed|www\.youtube-nocookie\.com\/embed)\//.test(drawer)) fail("music/index.html", `a shut drawer's player is not waiting in data-src: ${drawer.slice(0, 90)}`);
+  if (/<details class="(?:song|play)">/.test(musicPage)) fail("music/index.html", "a song or video player is folded shut; embeds are shown wherever there is one");
+  if (/<small>music video<\/small>/.test(musicPage)) fail("music/index.html", "every video under The music videos says music video again");
+  if (/<iframe\b[^>]*\sdata-src=/.test(musicPage) || [...musicPage.matchAll(/<iframe\b[^>]*>/g)].some(([t]) => !/\ssrc="https:\/\/(?:suno\.com\/embed|www\.youtube-nocookie\.com\/embed)\//.test(t) || !/loading="lazy"/.test(t))) fail("music/index.html", "every song is a full player with its own src, loaded lazily, in the top five and in the list (Maki, Thursday, December 31st, 2026, 7:40 PM Pacific)");
   const topFive = musicPage.match(/<ol class="topfive">[\s\S]*?<\/ol>/)?.[0] ?? "";
   if (/suno\.com\/@/.test(topFive) || (topFive.match(/<iframe\b/g) || []).length !== 5) fail("music/index.html", "a top five song sends people to the profile instead of having its own player");
   for (const [, id] of topFive.matchAll(/suno\.com\/embed\/([0-9a-f-]{36})/g)) if (musicPage.split(id).length < 4) fail("music/index.html", `top five player ${id} is not a song on the playlist below`);
-  if (live(hotelPage) !== 1 || (hotelPage.match(/<a class="door" href="[^"]+" data-embed="https:\/\/(?:www\.tiktok\.com\/player\/v1\/\d{19}|www\.youtube-nocookie\.com\/embed\/)[^"]*" data-title="[^"]+"/g) || []).length !== 16) fail("hotel-deadland/index.html", "only episode 1 may load with the page; the other 15 episodes and the music video are doors that load on a tap");
+  if ((hotelPage.match(/<iframe\b[^>]*\bsrc="https:\/\/(?:www\.tiktok\.com\/player\/v1\/\d{19}|www\.youtube-nocookie\.com\/embed\/)[^"]*"[^>]*loading="lazy"/g) || []).length !== 17 || /class="door"/.test(hotelPage)) fail("hotel-deadland/index.html", "every one of the 16 episodes and the music video is a full player on the page, not a door that has to be tapped (Maki, Thursday, December 31st, 2026, 7:39 PM Pacific)");
   for (const [file, html] of pages) for (const [tag] of html.matchAll(/<iframe\b[^>]*youtube[^>]*>/g)) if (/^(music|hotel-deadland)\//.test(file) && !/referrerpolicy="strict-origin-when-cross-origin"/.test(tag)) fail(file, "a YouTube player has no referrerpolicy, so YouTube refuses to play it");
   if (/72 KBS/.test(hotelPage)) fail("hotel-deadland/index.html", "says 72 KBS; the unit is kbps");
-  if (!/iframe\[data-src\]/.test(readFileSync(join(ROOT, "share.js"), "utf8"))) fail("share.js", "nothing wakes the players that wait in data-src");
   if (!/<a href="\/music\/" aria-current="page">/.test(musicPage)) fail("music/index.html", "the Music door is not marked as this page");
   if (/aria-current="page"/.test((pages.get("journals/index.html") ?? "").match(/<nav class="hall"[\s\S]*?<\/nav>/)?.[0] ?? "")) fail("journals/index.html", "tells screen readers the Receipts door is this page; it is the parent, so it wears class here");
 }

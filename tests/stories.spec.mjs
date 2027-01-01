@@ -594,22 +594,16 @@ test("Hotel Deadland: one player on the front page, every episode on its own pag
   await page.locator(".hotel a.bell").click();
   await expect(page).toHaveURL(/\/hotel-deadland\/$/);
   await expect(page.locator(".room:not(.video)")).toHaveCount(16);
-  // Only episode 1 loads with the page. Every other room is a brass door that becomes its player on a tap.
-  await expect(page.locator(".rooms iframe")).toHaveCount(1);
-  await expect(page.locator(".room.video a.door")).toHaveAttribute("data-embed", /youtube-nocookie\.com\/embed\/TuhZizX8yKY/);
+  // Every room is a full player on the page: 16 episodes and the music video.
+  await expect(page.locator(".rooms iframe")).toHaveCount(17);
+  await expect(page.locator(".room a.door")).toHaveCount(0);
+  await expect(page.locator(".room.video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/TuhZizX8yKY/);
+  await expect(page.locator(".room.video iframe")).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
   await expect(page.locator(".room.video .tt")).toHaveAttribute("href", "https://youtu.be/TuhZizX8yKY");
-  const videos = [await page.locator(".room:not(.video) iframe").getAttribute("src"), ...(await page.locator(".room:not(.video) a.door").evaluateAll((all) => all.map((a) => a.dataset.embed)))];
+  const videos = await page.locator(".room:not(.video) iframe").evaluateAll((all) => all.map((f) => f.getAttribute("src")));
   expect(new Set(videos).size).toBe(videos.length);
   expect(videos.length).toBe(16);
   for (const src of videos) expect(src).toMatch(/^https:\/\/www\.tiktok\.com\/player\/v1\/\d{19}/);
-  const door = page.locator(".room:not(.video) a.door").first(), wanted = await door.getAttribute("data-embed");
-  await door.click();
-  await expect(page).toHaveURL(/\/hotel-deadland\/$/);
-  await expect(page.locator(".rooms iframe")).toHaveCount(2);
-  expect(await page.locator(".rooms iframe").nth(1).getAttribute("src")).toContain(wanted);
-  await page.locator(".room.video a.door").click();
-  await expect(page.locator(".room.video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/TuhZizX8yKY/);
-  await expect(page.locator(".room.video iframe")).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
   expect(await page.locator(".room:not(.video) .tt").count()).toBe(16);
 });
 
@@ -1513,20 +1507,13 @@ test("the music page has every song behind a player and folds after five", async
   await expect(page.locator("details.song iframe.sunoplay")).toHaveCount(39);
   await expect(page.locator("#videos + ul details.song iframe.tube")).toHaveCount(5);
   for (const ul of await page.locator("h3 + ul.songs").all()) expect(await ul.locator("> li").count()).toBeLessThanOrEqual(5);
-  // No player in a shut drawer asks its host for anything. Opening the drawer wakes that one player and no other.
-  expect(await page.locator("details iframe[src]").count()).toBe(0);
-  await expect(page.locator("iframe[src]")).toHaveCount(1);
+  // Every song and every video is a full player, open on the page, with its own src. Nothing has to be tapped to get a player.
+  expect(await page.locator("iframe:not([src])").count()).toBe(0);
+  expect(await page.locator("details.song:not([open]), details.play:not([open])").count()).toBe(0);
   const firstVideo = page.locator("#videos + ul details.song").first();
-  await firstVideo.locator("summary").click();
-  await expect(firstVideo.locator("a")).toBeVisible();
   await expect(firstVideo.locator("iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/oMr5n3aCo9Y/);
   await expect(firstVideo.locator("iframe")).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-  const more = page.locator("details.shelf.more").first();
-  await more.locator("> summary").click();
-  expect(await more.locator("iframe[src]").count()).toBe(0);
-  await more.locator("details.song summary").first().click();
-  await expect(more.locator("details.song").first().locator("iframe")).toHaveAttribute("src", /^https:\/\/suno\.com\/embed\/[0-9a-f-]{36}$/);
-  await expect(page.locator("iframe[src]")).toHaveCount(3);
+  await expect(page.locator("#videos + ul")).not.toContainText("music video");
 });
 
 test("the music page opens with our top five on Suno and their plays", async ({ page }) => {
@@ -1538,8 +1525,6 @@ test("the music page opens with our top five on Suno and their plays", async ({ 
   await expect(page.locator("ol.topfive a[href*=\"suno.com/@\"]")).toHaveCount(0);
   await expect(page.locator("ol.topfive details.play")).toHaveCount(4);
   const second = page.locator("ol.topfive > li").nth(1).locator("details.play");
-  await expect(second.locator("iframe")).not.toHaveAttribute("src", /./);
-  await second.locator("summary").click();
   await expect(second.locator("iframe")).toHaveAttribute("src", "https://suno.com/embed/cf192f9b-652b-4519-9b34-dd4d8b6620d8");
   await expect(second.locator("a")).toHaveAttribute("href", "https://suno.com/song/cf192f9b-652b-4519-9b34-dd4d8b6620d8");
   await expect(page.locator(".sunonum li")).toHaveCount(4);
