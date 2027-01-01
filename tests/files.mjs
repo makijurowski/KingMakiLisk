@@ -562,6 +562,12 @@ checkDrift();
   if (/class="by">[^<]*\b(batches|addresses at)\b/.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "a send tally is sitting under the title again");
 }
 
+// A heading or a bold lead is not repeated as the first sentence under it, and a back link is the arrow, never the word.
+{
+  const h = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  for (const [, head, first] of h.matchAll(/<(?:h3|b)[^>]*>([^<]{12,80}?)\.?<\/(?:h3|b)>(?:<\/summary>)?\s*<p[^>]*>([^<]{12,80}?)\. /g)) if (head.trim() === first.trim()) fail("index.html", `"${head}" is said twice in a row`);
+  for (const f of ["receipts/sources/2026-12-31-report-card.html", "receipts/sources/2026-12-30-seattle-civil-rights.html"]) if (/<a href="#r\d+">Back<\/a>/.test(readFileSync(new URL("../" + f, import.meta.url), "utf8"))) fail(f, "a footnote's back link is the word Back, not the arrow");
+}
 // The top of the visitors page is one number for today and when it was updated. No tile and no live line
 // says which counter caught what (Maki, Thursday, December 31st, 2026, 6:14 PM Pacific).
 {
