@@ -873,7 +873,7 @@ test('the battles banner is at the very top, leaves when you scroll, and opens a
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await banner.click();
   await expect(page.locator('#battles')).toHaveAttribute('open', '');
-  await expect(page.locator('#battles h3.grp')).toHaveCount(8);
+  await expect(page.locator('#battles h3.grp')).toHaveCount(9);
 });
 
 test('the math and Frankenphysics each have their own drawer', async ({ page }) => {
