@@ -1254,13 +1254,13 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await page.locator("#reach-views > summary").click();
   await expect(page.locator("#reach-views ul.bars")).toBeVisible();
   const fame = page.locator("#fame + p + ul.tiles");
-  await expect(fame.locator("b").nth(1)).toHaveText("28");
+  await expect(fame.locator("b").nth(1)).toHaveText("37");
   await fame.getByRole("link", { name: "heroes" }).click();
   await expect(page).toHaveURL(/\/#heroes$/);
-  await expect(page.locator("#heroes + ul > li")).toHaveCount(28);
+  await expect(page.locator("#heroes + ul > li")).toHaveCount(37);
   await expect(page.locator("#heroes + ul")).toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
-  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(8);
+  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(9);
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,587");
   await expect(page.locator("#fn38")).toContainText("224,327");
