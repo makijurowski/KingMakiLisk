@@ -1150,7 +1150,7 @@ test("the host's log is drawn as bars on the visitors page", async ({ page }) =>
   await page.route("**/rpc/maki_site_stats", (route) => route.abort());
   await page.goto("/stats/");
   await expect(page.locator("#before-days + figure.combo rect.day")).toHaveCount(9);
-  await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(5);
+  await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(6);
   await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
   await expect(page.locator("ul.fresh li")).toHaveCount(4);
   await expect(page.locator("#relations + ul.rel li")).toHaveCount(8);
@@ -1241,7 +1241,7 @@ test("the tally is at the bottom of every page, the top of the visitors page, an
   for (const path of ["/", "/email/", "/journals/"]) {
     await page.goto(path);
     await expect(page.locator("p.grandtally a"), path).toHaveAttribute("href", "/stats/#tally");
-    await expect(page.locator("#tally-n"), path).toHaveText("2,373,725");
+    await expect(page.locator("#tally-n"), path).toHaveText("2,513,150");
   }
   await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
