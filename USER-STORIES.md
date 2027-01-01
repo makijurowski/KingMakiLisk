@@ -246,7 +246,7 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - Wants: somebody else's read on why this crowd showed up, and the whole of it, not a clipping.
 - Served by: the shout-outs under "Employers LinkedIn has named" on `/stats/`, the three agency shout-outs on the home page, and the LinkedIn readings in the AI letter thread on `/email/`.
 - Done when: the best lines show, the whole commentary is footnote 13 at the bottom and says its mail threads are imagined, each of the three agencies carries the read on why, and the thread gives the counts and links to the pies.
-- Test: "Gemini Frank says why this crowd came".
+- Test: "the visitors page says why this crowd came".
 
 ## The one looking for Washington
 
@@ -277,10 +277,10 @@ They open the visitors page and want every request the host served, not only the
 - Served by: the titles line on the home page.
 - Test: "Whistleblower is one of our titles and leads to the battles".
 
-**The one who wants a second opinion.** As a reader who wonders what is ours and what is the typewriter's, I want an outside review of the work, printed whole, with the reviewer named.
-- Served by: "Hear it from Gemini Frank" on the home page, after the candidate's pictures.
-- Done when: six of the best lines stand in the section, each signed Gemini Frank, and the whole review is a footnote at the bottom of the page with not one word cut.
-- Test: "Gemini Frank's testimony is on the home page, and the whole review is a footnote at the bottom".
+**The one who wants a second opinion.** As a reader who wonders what is ours and what is the typewriter's, I want a hard read of the work, printed whole.
+- Served by: "What We Actually Pulled Off" on the home page, after the candidate's pictures.
+- Done when: six of the best lines stand in the section, with no machine credited, and the whole read is a footnote at the bottom of the page with not one word cut.
+- Test: "what we pulled off is on the home page with no machine's name on it, and the whole read is a footnote at the bottom".
 
 **The one who opens the Book first.** As a reader at the Book's door, I want the Introduction told by the one holding the paper, so I know who is narrating and who only types.
 - Served by: the drawer "The Introduction, by Frank Satan" in the Book section of the home page.
@@ -410,3 +410,5 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody reading on a phone, I want names in a sentence to stay in the sentence and lists to have bullets, so that I can read it. Test: `tests/files.mjs`, "splits a sentence onto separate lines".
 - As somebody who came for the letter, I want a button at the top that goes straight to it. Test: `tests/files.mjs`, "has no button at the top".
 - As a shareholder, I want every company's worth beside its ticker and one total for all of them, so that I can see how much money one mother is up against. Test: `tests/files.mjs`, "the money we are up against".
+- As somebody who loves one of them, I want the full total and every memo for Tavian, Franklin, Sandon and Kairo, so that nothing is left out. Test: `tests/files.mjs`, "does not open with all".
+- As a reader, I do not want a date or a clock time unless I need it. Test: `tests/files.mjs`, "does not say why anybody needs it".

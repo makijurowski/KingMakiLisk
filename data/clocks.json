@@ -1,0 +1,11 @@
+{
+ "about": "Every clock time printed on a page, outside the receipts, the quotes and the notes, and why a reader needs it. tests/files.mjs fails a page that prints one that is not here (Maki, Friday, January 1st, 2027 at 12:49 PM Pacific). Before adding one, ask: is this necessary?",
+ "times": {
+  "10:43 PM": "when we were born; the whole chart hangs on it",
+  "4:51 AM": "when Frank was born",
+  "1:05 AM": "the joke is the hour",
+  "4:05 AM": "the joke is the hour",
+  "5:00 PM": "Opendoor's deadline",
+  "8:30 AM": "the hearing we were up all night for"
+ }
+}

@@ -101,7 +101,7 @@ export function lists(html, { links, words, plain, private: own }) {
 }
 // A desk with its address beside it: the name links to the address's own website, and the address links to the mail.
 const FREE = /^(?:gmail|googlemail|yahoo|hotmail|outlook|live|msn|aol|icloud|me|mac|proton|protonmail|pm|comcast|att|sbcglobal|ymail|mail|gmx|zoho|fastmail|hey|tutanota|tuta|earthlink|verizon|duck)\./i, MAIL = "[\\w.+'-]+@[\\w-]+(?:\\.[\\w-]+)+";
-const home = (mail, urls) => { const h = mail.split("@")[1].toLowerCase().replace(/^(?:mail|email|support|shop|e|info|news)\.(?=[^.]+\.[^.]+)/, ""); return urls.find((u) => host(u) === h) ?? `https://${h.split(".").length === 2 ? "www." : ""}${h}`; };
+const home = (mail, urls) => { const h = mail.split("@")[1].toLowerCase().replace(/^(?:mail|email|support|shop|e|info|news)\.(?=[^.]+\.[^.]+)/, ""); return urls.find((u) => host(u) === h && !/\.\w+\/[^/?#]/.test(u)) ?? `https://${h.split(".").length === 2 ? "www." : ""}${h}`; };
 export function desks(html, { links }) {
   const urls = Object.values(links), free = (m) => FREE.test(m.split("@")[1]), to = (m) => free(m) ? m : `<a href="mailto:${m}">${m}</a>`, out = (name, m) => /<a\b/.test(name) || free(m) || !name.trim() ? name : `<a class="co desk" href="${home(m, urls)}">${name}</a>`;
   return html

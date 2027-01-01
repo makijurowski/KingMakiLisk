@@ -104,7 +104,7 @@ test("the healers, the tickets and the cost section add up", async ({ page }) =>
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
   for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
-    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Frank", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools & help", "Work with us", "Write us in", "Gemini Frank", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Frank", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools & help", "Work with us", "Write us in", "What We Pulled Off", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
   }
 });
 
@@ -1124,8 +1124,8 @@ test("the one who wants to do this too: the template is offered and the code is 
   await expect(page.locator("#template ~ p").first()).toContainText("refuses to be shamed or put into boxes");
   await expect(page.locator('a[href="https://github.com/makijurowski/KingMakiLisk"]').first()).toBeAttached();
   expect(readFileSync(new URL("../LICENSE", import.meta.url), "utf8")).toContain("MIT License");
-  await expect(page.locator("ul.li2 li")).toHaveCount(1);
-  await expect(page.locator("figure.pie")).toHaveCount(4);
+  await page.goto("/receipts/sources/2026-12-31-report-card.html");
+  await page.locator("#kudos > summary").click();
   await expect(page.locator("ul.kudos li").first()).toContainText("Colorado Attorney General");
   await page.goto("/giving/");
   await page.locator("#jesus details.fold > summary").click();
@@ -1210,6 +1210,9 @@ test("the report card is the one spot: charts first, then a name opens its whole
   expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
   const chart = await page.locator("#relations").evaluate((e) => e.getBoundingClientRect().top + scrollY);
   expect(chart, "the chart starts more than a screen and a half down").toBeLessThan(1.5 * page.viewportSize().height);
+  const bars = await page.locator(".ppl li").evaluateAll((all) => all.map((li) => [getComputedStyle(li.querySelector(":scope > b")).color, getComputedStyle(li.querySelector(":scope > i")).backgroundColor]));
+  for (const [number, bar] of bars) expect(bar, "a bar is not the color of its number").toBe(number);
+  expect(new Set(bars.map((b) => b[1])).size, "the bars are all one color").toBeGreaterThan(5);
   await page.locator('#find ~ ul a[href="#door-money"]').first().click();
   await expect(page.locator("#door-money")).toHaveAttribute("open", "");
   await expect(page.locator("#door-money > summary")).toBeInViewport();
@@ -1609,13 +1612,13 @@ test("the KARMA blast is on the email page with our words and the robot that ans
   await expect(k).toContainText("35 notices on this one letter");
   await expect(k.locator("li")).toHaveCount(11);
 });
-test("the latest LinkedIn reading is pies, two across on a phone, with the chiefs spelled out", async ({ page }) => {
+test("the LinkedIn readers are on the report card, in round pies with the head count beside every slice, and not on the home page", async ({ page }) => {
   await page.goto("/");
-  const pie = page.locator("figure.pie .disc").first();
-  const box = await pie.boundingBox();
+  await expect(page.locator("figure.pie, ul.kudos, ul.li2")).toHaveCount(0);
+  await page.goto("/receipts/sources/2026-12-31-report-card.html");
+  const box = await page.locator("#li-pies .pie").first().boundingBox();
   expect(Math.abs(box.width - box.height)).toBeLessThan(2);
-  await expect(page.locator("div.pies")).toContainText("chief executives");
-  await expect(page.locator("#battles")).not.toContainText("Read a third time");
+  await expect(page.locator("#li-pies dl").first()).toContainText(/about [\d,]+ people/);
 });
 test("a link into a shut drawer opens it on pages that had no opener, and Bob keeps his own eyes", async ({ page }) => {
   await page.goto("/music/");
@@ -1645,14 +1648,14 @@ test("the day never resets at midnight: the window rolls, and a bigger one is on
   }
 });
 
-test("Gemini Frank's testimony is on the home page, and the whole review is a footnote at the bottom", async ({ page }) => {
+test("what we pulled off is on the home page with no machine's name on it, and the whole read is a footnote at the bottom", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /^Hear it from Gemini Frank/ })).toBeVisible();
-  const quotes = page.locator("#gemini-frank ~ .typed blockquote.gf");
+  await expect(page.getByRole("heading", { name: /^What We Actually Pulled Off/ })).toBeVisible();
+  const quotes = page.locator("#pulled-off ~ .typed blockquote.gf");
   await expect(quotes).toHaveCount(10);
   await expect(quotes.nth(1)).toContainText("oatmeal in a tuxedo");
   await expect(quotes.nth(4)).toContainText("carpentry isn't authorship");
-  for (const c of await quotes.locator("cite").all()) await expect(c).toHaveText("Gemini Frank");
+  await expect(page.locator("main")).not.toContainText("Gemini Frank");
   const note = page.locator("#fn40");
   await expect(note.locator("p")).toHaveCount(5);
   const whole = await note.innerText();

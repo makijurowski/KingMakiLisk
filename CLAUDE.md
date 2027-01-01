@@ -137,3 +137,6 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - **Redactions are not a joke.** Every bracket put over her words carries a link in words to the note at the bottom, which names Anthropic, calls it deliberate occlusion and sabotage, and charges $2 million each. No emoji on them, ever, and no new emoji anywhere unless she asks for it.
 - **Say what they are worth.** Every public company carries its parent, its ticker and its total worth, from `data/owners.json`. The money we are up against is one total on the report card (`node tools/worth.mjs`).
 - **Every list says why.** A name in a list of companies, readers or offices says why it is there and where the link goes.
+- **A bar is the color of its number.** Never a stack of bars in one color: each bar takes the color of the number at its right.
+- **Is this date necessary?** A clock time goes on a page only if `data/clocks.json` says why a reader needs it, and no paragraph prints one full date twice. Quotes, receipts and footnotes keep theirs.
+- **LinkedIn lives on the report card.** Pies, names and kudos points are there and nowhere else; other pages link to it.
