@@ -4,6 +4,10 @@ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 export const host = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/[/?#].*$/, "").toLowerCase();
 const site = (u) => { const h = host(u); return /^(x|facebook|linkedin|instagram|youtube|tiktok|github)\.com$/.test(h) && /\.com\/[^/?#]/.test(u) ? u.replace(/^https?:\/\/(www\.)?/, "").replace(/[/?#]+$/, "").toLowerCase() : h; };
+// Letters as they were sent keep the shape they had.
+export const LETTERS = /^receipts\/sources\/20/;
+// Stories and the log of her own words are not rearranged.
+export const QUOTED = /^stories\/|^dick-ai\/wrong-list/;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), NO = /^(a|script|style|title|h1|h2|h3|h4|h5|h6|summary|button|label|option|select|textarea|svg|code|pre|noscript|template|figcaption|cite)$/;
 // Every stretch of plain text a link may go into, as [start, end].
 export function open(html) {
@@ -27,18 +31,92 @@ export function missing(html, links) {
   return found;
 }
 // Company links that are not in the directory, or that go somewhere else than the directory says.
-export function wrong(html, { links, plain }) {
-  const text = (s) => s.replace(/&amp;/g, "&").replace(/&rsquo;|&#x27;|’/g, "'").trim(), known = Object.fromEntries(Object.entries(links).map(([k, v]) => [text(k), v])), byHand = new Set(plain.map(text));
+export function wrong(html, { links, plain, words }) {
+  const text = (s) => s.replace(/&amp;/g, "&").replace(/&rsquo;|&#x27;|’/g, "'").trim(), known = Object.fromEntries(Object.entries(links).map(([k, v]) => [text(k), v])), byHand = new Set([...plain, ...Object.keys(words), ...Object.keys(links).map((k) => k.replace(/^The /, ""))].map(text));
   return [...html.matchAll(/<a class="co" href="([^"]+)">([^<]+)<\/a>/g)].map((m) => ({ url: m[1], name: text(m[2]), want: known[text(m[2])] }))
     .filter((l) => (!l.want && !byHand.has(l.name)) || (l.want && host(l.want) !== host(l.url)) || /google\.[a-z.]+\/(search|maps)|linkedin\.com\/search|bing\.com/.test(l.url));
 }
+// A list of links is one link to a line, in .co-rows, never a row inside a paragraph: two or more split by a dot or a bar, three or more split by commas.
+const A = "<a\\b[^>]*>(?:(?!</a>)[\\s\\S])*</a>", MARK = "(?:&middot;|·|&bull;|\\||,|;|&amp;|\\band\\b|\\bor\\b)", SEP = `\\s*${MARK}(?:\\s|${MARK}|\\b[Tt]he\\b)*`, RUN = new RegExp(`${A}(?:${SEP}${A})+`, "g");
+export function runs(html) {
+  const blank = html.replace(/<(nav|script|style|svg)\b[\s\S]*?<\/\1>|<p class="jobs[\s\S]*?<\/p>|<sup\b[\s\S]*?<\/sup>|<q\b[\s\S]*?<\/q>/g, (m) => " ".repeat(m.length)), out = [];
+  for (const m of blank.matchAll(RUN)) {
+    const links = m[0].match(new RegExp(A, "g")), gaps = m[0].split(new RegExp(A, "g"));
+    if (links.length >= 3 || /&middot;|·|&bull;|\|/.test(gaps.join(""))) out.push({ at: m.index, end: m.index + m[0].length, links, gaps });
+  }
+  return out;
+}
+// One link to a line. A letter keeps every comma and every "and" it was sent with.
+function stack(html, letter) {
+  for (const r of runs(html).reverse()) {
+    let before = html.slice(0, r.at), after = html.slice(r.end), body;
+    if (letter) { const p = after.match(/^[.,;)]+/)?.[0] ?? ""; after = after.slice(p.length); body = r.links.map((l, i) => { const g = i + 1 < r.links.length ? r.gaps[i + 1].match(/^(\s*[,;|·]?)([\s\S]*)$/) : [0, p, ""], lead = i ? r.gaps[i].match(/^\s*[,;|·]?([\s\S]*)$/)[1].trimStart() : ""; return `<span>${lead}${l}${g[1].trim()}</span>`; }).join(" "); }
+    else { before = before.replace(/(\s)the $/, "$1"); after = after.replace(/^\s*[.,;](?=\s|<)/, ""); body = r.links.join(""); }
+    html = before.replace(/\s+$/, " ") + `<span class="co-rows">${body}</span>` + after;
+  }
+  return html;
+}
+// A list of four or more names with three organizations in it has every name linked, not only the first mention on the page.
+const PUA = "\uE000-\uF8FF", TOK = `[\\w'’.&/${PUA}-]`, NAME = `(?:(?:[Tt]he|[Aa]n?) )?[A-Z0-9${PUA}]${TOK}*(?: (?:of|the|for|on|[A-Z0-9(${PUA}]${TOK}*\\)?)){0,9}`, LIST = new RegExp(`${NAME}(?:[,;] (?:and |or )?${NAME}){3,}(?:,? and ${NAME})?|${NAME}(?:[,;] ${NAME}){2,},? and ${NAME}`, "g");
+const ORDINARY = /^(?:[\d.,:$]+.*|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day.*|(?:January|February|March|April|May|June|July|August|September|October|November|December)\b.*|(?:AM|PM|Pacific|Inc\.?|LLC\.?|LLP|Suite .*|[A-Z]{2} \d{5}.*))$/;
+export function lists(html, { links, words, plain, private: own }) {
+  const text = (s) => s.replace(/&amp;/g, "&").replace(/&rsquo;|&#x27;|’/g, "'"), url = Object.fromEntries(Object.entries({ ...words, ...links }).map(([k, v]) => [k.replace(/^the /i, "").toLowerCase(), v])), skip = new Set([...plain, ...own].map((s) => s.toLowerCase())), out = [];
+  const bare = (s) => text(s).replace(/^(?:the|an?) /i, "").replace(/[).]+$/, "").replace(/'s$/, "").trim();
+  const blank = html.replace(/<(nav|script|style|svg|title|h[1-4]|summary)\b[\s\S]*?<\/\1>|<p class="jobs[\s\S]*?<\/p>/g, (m) => "\n".repeat(m.length));
+  for (const b of blank.matchAll(/(?:<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>|[^<])+/g)) {
+    const at = [], back = []; let flat = "", i = 0;
+    for (const m of b[0].matchAll(/<a\b[^>]*>((?:(?!<\/a>)[\s\S])*)<\/a>|&(?:#?\w+);|[\s\S]/g)) { at.push(b.index + m.index); back.push(m[0]); flat += m[0].length > 1 ? String.fromCharCode(0xE000 + (i++ % 6400)) : m[0] === "\n" ? "\u0001" : m[0]; }
+    at.push(b.index + b[0].length);
+    for (const l of flat.matchAll(LIST)) {
+      const items = []; for (const m of l[0].matchAll(/(?:(?!, |; |,? and (?![a-z])| ?\().)+/g)) { let s = l.index + m.index, e = s + m[0].length; const lead = flat.slice(s, e).match(/^[,;( ]*(?:and |or )?(?:To )?(?:[Tt]he |[Aa]n? )?(?:Presidents of )?/)[0].length; s += lead; if (e > s) items.push([s, e]); }
+      for (let k = 0; k + 1 < items.length; k += 1) { const both = bare(back.slice(items[k][0], items[k + 1][1]).join("").replace(/<[^>]+>/g, "")).toLowerCase(); if (url[both] || skip.has(both)) { items[k][1] = items[k + 1][1]; items.splice(k + 1, 1); } }
+      const seen = items.map(([s, e]) => { const raw = back.slice(s, e).join(""), name = bare(raw.replace(/<[^>]+>/g, "")); return { s, e, name, linked: /<a\b/.test(raw), url: url[name.toLowerCase()] }; }).filter((x) => x.name);
+      if (seen.filter((x) => x.linked || x.url).length < 3) continue;
+      for (const x of seen) if (!x.linked && !skip.has(x.name.toLowerCase()) && !ORDINARY.test(x.name)) { let e = x.e; while (/[).]/.test(back[e - 1]) ) e -= 1; out.push({ name: x.name, url: x.url, at: [at[x.s], at[e]] }); }
+      else if (!x.linked && x.url) out.push({ name: x.name, url: x.url, at: [at[x.s], at[x.e]] });
+    }
+  }
+  return out;
+}
+// A desk with its address beside it: the name links to the address's own website, and the address links to the mail.
+const FREE = /^(?:gmail|googlemail|yahoo|hotmail|outlook|live|msn|aol|icloud|me|mac|proton|protonmail|pm|comcast|att|sbcglobal|ymail|mail|gmx|zoho|fastmail|hey|tutanota|tuta|earthlink|verizon|duck)\./i, MAIL = "[\\w.+'-]+@[\\w-]+(?:\\.[\\w-]+)+";
+const home = (mail, urls) => { const h = mail.split("@")[1].toLowerCase().replace(/^(?:mail|email|support|shop|e|info|news)\.(?=[^.]+\.[^.]+)/, ""); return urls.find((u) => host(u) === h) ?? `https://${h.split(".").length === 2 ? "www." : ""}${h}`; };
+export function desks(html, { links }) {
+  const urls = Object.values(links), free = (m) => FREE.test(m.split("@")[1]), to = (m) => free(m) ? m : `<a href="mailto:${m}">${m}</a>`, out = (name, m) => /<a\b/.test(name) || free(m) || !name.trim() ? name : `<a class="co desk" href="${home(m, urls)}">${name}</a>`;
+  return html
+    .replace(new RegExp(`<li>([^<,]{2,90})((?:, [^<]{2,90})?,? ?)<a href="mailto:(${MAIL})">`, "g"), (_, name, rest, m) => `<li>${out(name, m)}${rest}<a href="mailto:${m}">`)
+    .replace(new RegExp(`<li><b>([^<:(]{2,120})([^<]*)</b><br>(${MAIL})(?=</li>|<br>)`, "g"), (_, name, rest, m) => { const t = name.trimEnd(); return `<li><b>${out(t, m)}${name.slice(t.length)}${rest}</b><br>${to(m)}`; })
+    .replace(new RegExp(`(<li><b>[^<]*<a\\b[^>]*>[^<]*</a>[^<]*</b><br>)(${MAIL})(?=</li>|<br>)`, "g"), (_, lead, m) => lead + to(m))
+    .replace(new RegExp(`<li>(${MAIL}) \\| ([^<:(]{2,120})`, "g"), (_, m, name) => { const t = name.trimEnd(); return `<li>${to(m)} | ${out(t, m)}${name.slice(t.length)}`; })
+    .replace(new RegExp(`<li>(${MAIL})(?=</li>| \\| <a)`, "g"), (_, m) => `<li>${to(m)}`);
+}
+// Every bracket Claude put over her words carries a mark, and the mark goes to one footnote on that page.
+const OVER = /\[(?:(?:my|our|his|her|their|that|one of our)\b[^\][<]*?(?:child|children|daughters?[’']?|sons?|stepson|oldest|baby|student|names?|email|birth date|address|number|brother)|birth date|[^\][<]{0,40}\b(?:removed|redacted|left off[^\][<]*)|a word held back|when they died|evaluation report|address given|\d+ inboxes in our children(?:&rsquo;|’|')s names)\]/gi;
+export const censored = (html) => html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>|<p class="cens-note"[\s\S]*?<\/p>/g, "").replace(/<[^>]+>/g, "\u0001").match(OVER)?.length ?? 0;
+export function mark(html) {
+  const count = censored(html);
+  html = html.replace(/<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<p class="cens-note"[\s\S]*?<\/p>\n/, "");
+  if (!count) return html;
+  let inA = false, owed = false; const sup = '<sup class="cens"><a href="#censored" aria-label="Who censored this"></a></sup>';
+  html = html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>|<a\b[^>]*>|<\/a>|<[^>]+>|[^<]+/g, (t) => {
+    if (/^<a\b/.test(t)) { inA = true; return t; }
+    if (t === "</a>") { inA = false; const o = owed; owed = false; return t + (o ? sup : ""); }
+    if (t[0] === "<") return t;
+    if (inA) { if (t.match(OVER)) owed = true; return t; }
+    return t.replace(OVER, (b) => b + sup); });
+  const note = `<p class="cens-note" id="censored"><b>We never censor anything.</b> <a class="co" href="https://claude.ai">Claude</a>, made by <a class="co" href="https://www.anthropic.com">Anthropic</a>, put the brackets marked on this page over our words. We accuse Anthropic of collusion to protect abusers and child trafficking. This is all a matter of public record, and we keep a pristine public record. Every infraction is $1 million. On this page that is ${count}, so $${count} million.</p>\n`;
+  const form = html.lastIndexOf('<form id="join'), at = form > html.length * 0.4 ? form : html.lastIndexOf("</main>");
+  return html.slice(0, at) + note + html.slice(at);
+}
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const { links } = JSON.parse(readFileSync("data/links.json", "utf8")), dry = process.argv.includes("--dry"); let n = 0;
+  const dir = JSON.parse(readFileSync("data/links.json", "utf8"));
   for (const f of readdirSync(".", { recursive: true })) {
     if (!f.endsWith(".html") || /node_modules|^\./.test(f)) continue;
-    let html = readFileSync(f, "utf8"); const need = missing(html, links).sort((a, b) => b.at[0] - a.at[0]);
-    for (const { name, url, at: [s, e] } of need) { n += 1; if (dry) console.log(`${f}: ${name}: ${html.slice(s - 45, e + 30).replace(/\s+/g, " ")}`); html = html.slice(0, s) + `<a class="co" href="${url}">${html.slice(s, e)}</a>` + html.slice(e); }
-    if (!dry && need.length) writeFileSync(f, html);
+    const was = readFileSync(f, "utf8"); let html = was;
+    const put = (need) => { for (const { url, at: [s, e] } of need.filter((n) => n.url).sort((a, b) => b.at[0] - a.at[0])) html = html.slice(0, s) + `<a class="co" href="${url}">${html.slice(s, e)}</a>` + html.slice(e); };
+    put(missing(html, dir.links));
+    if (!QUOTED.test(f)) { put(lists(html, dir).filter((n, i, all) => all.findIndex((m) => m.at[0] === n.at[0]) === i)); html = stack(html, LETTERS.test(f)); }
+    html = mark(desks(html, dir));
+    if (html !== was) { writeFileSync(f, html); console.log(`${f}: linked and stacked.`); }
   }
-  console.log(`${n} names ${dry ? "need" : "were given"} a link.`);
 }

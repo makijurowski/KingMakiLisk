@@ -1,6 +1,6 @@
 // Reads every page as a file and fails on anything broken. No dependencies, because
 // Vercel runs this before each deployment: if it fails, the last good site stays up.
-import { missing, wrong } from "../tools/links.mjs";
+import { missing, wrong, lists, runs, desks, mark, censored, QUOTED } from "../tools/links.mjs";
 import { draw, drawn } from "../tools/mute-chart.mjs";
 import { readFileSync as readRaw, readdirSync, existsSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -284,7 +284,7 @@ function checkNumbers() {
     const main = mother.slice(mother.indexOf("<h1"), mother.indexOf('<form id="join-form"'));
     if (/\u2014|&mdash;|&#8212;/.test(main)) fail("receipts/the-mother-on-paper.html", "has an em dash");
     const notesAt = main.indexOf('<ol class="fnotes">');
-    if (notesAt < 0 || /<h2|<p[ >]|<table/.test(main.slice(main.indexOf("</ol>", notesAt)))) fail("receipts/the-mother-on-paper.html", "the notes are not the last thing before the sign-up form");
+    if (notesAt < 0 || /<h2|<p[ >]|<table/.test(main.slice(main.indexOf("</ol>", notesAt)).replace(/<p class="cens-note"[\s\S]*?<\/p>/, ""))) fail("receipts/the-mother-on-paper.html", "the notes are not the last thing before the sign-up form");
     for (let i = 1; i <= 9; i++) {
       if (!main.includes(`<li id="s${i}">`) || !main.includes(`id="sr${i}"`) || !main.includes(`href="#sr${i}"`)) fail("receipts/the-mother-on-paper.html", `note ${i} is missing, or has no mark above it, or no way back`);
       if (main.indexOf(`id="sr${i}"`) > notesAt) fail("receipts/the-mother-on-paper.html", `the mark for note ${i} is not in the text above the notes`);
@@ -585,7 +585,7 @@ function checkDrift() {
   if ((stats.match(/class="bars tens"/g) ?? []).length !== 2 || [...stats.matchAll(/<!--n:(?:views|followers)\.\w+-->/g)].length) fail("stats/index.html", "the platform bars do not go by tens, so the small platforms cannot be seen");
   for (const [f, text] of [["index.html", home], ["stats/index.html", stats]]) if (/43 songs/.test(text)) fail(f, "says 43 songs on Suno, and it is 39");
   { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>\S+ <a class="co" href="https:[^>]*>[^<]+<\/a> [^<]{60,}/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed, linked and given a shout-out: the line says ${n} and the list has ${li}`); }
-  if (!/summary,b,strong,a\.co"/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/a\.co\{[^}]*font-weight:700/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the links to companies and people are not bold and rainbow");
+  if (!/summary,b,strong,main a\[href\]"/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/a\.ln\{[^}]*font-weight:700/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the links to companies and people are not bold and rainbow");
   if (!/rb"\+\(n\[k\]\+\+%7\)/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/\.rb6\.ink/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the headings and bold words have lost their rainbow");
   { const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")); if (drawn(stats).trim() !== draw(t).trim()) fail("stats/index.html", "the graph of who tried to shut us up does not match data/totals.json: run node tools/mute-chart.mjs"); }
 if ((stats.match(/<p class="so"><em>/g) || []).length !== 5) fail("stats/index.html", "a chart has lost its italic caption saying what the data shows");
@@ -596,12 +596,17 @@ if ((stats.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/fi
   for (const [name, url] of Object.entries(dir.links)) if (!/^https?:\/\/[^/]+\.[a-z]+/.test(url) || /google\.[a-z.]+\/(search|maps)|linkedin\.com\/search/.test(url)) fail("data/links.json", `${name} does not have a direct link`);
   for (const [file, html] of pages) {
     for (const l of missing(html, dir.links)) fail(file, `names ${l.name} without a direct link to ${l.url}. Run: node tools/links.mjs`);
+    if (desks(html, dir) !== html) fail(file, "has a desk or an address with no link on it. Run: node tools/links.mjs");
+    if (mark(html) !== html) fail(file, `has ${censored(html)} censored places, and one is missing its mark or the footnote has the wrong count. Run: node tools/links.mjs`);
+    if (!QUOTED.test(file)) {
+      for (const l of lists(html, dir)) fail(file, `has a list with ${l.name} in it and no link on it. Put it in data/links.json, then run: node tools/links.mjs`);
+      for (const r of runs(html)) fail(file, `has ${r.links.length} links in a row inside a paragraph, starting with ${r.links[0].replace(/<[^>]+>/g, "")}. One link to a line: node tools/links.mjs`); }
     for (const l of wrong(html, dir)) fail(file, l.want ? `links ${l.name} to ${l.url}, and data/links.json says ${l.want}` : `links ${l.name}, which is not in data/links.json`); } }
-// Anthropic's summary (Maki, Friday, January 1st, 2027): one on every page, no two alike, $5 billion each.
-{ const said = new Set();
-  for (const [file, html] of pages) { const all = html.match(/<p class="anthro"[\s\S]*?<\/p>/g) ?? [];
-    if (all.length !== 1 || !all[0].includes("That will be $5 billion.")) fail(file, "needs one sarcastic Anthropic summary at $5 billion");
-    else if (said.has(all[0])) fail(file, "repeats another page's Anthropic summary"); else said.add(all[0]); }
+// Who they are and why they matter (Maki, Friday, January 1st, 2027): the people we tagged each get a line of their own.
+{ const tagged = (pages.get("index.html") ?? "").match(/The ones we called by name under the post:[\s\S]*?<\/details>/)?.[0] ?? "", lines = tagged.match(/<p><a class="co"[^>]*>[^<]+<\/a> [^<]{50,}<\/p>/g) ?? [];
+  if (lines.length !== 5) fail("index.html", `the people we tagged are missing who they are and why they matter: ${lines.length} of 5 have a line`); }
+// Nobody adds a section she did not order (Maki, Friday, January 1st, 2027): the Anthropic summaries stay off every page.
+{ for (const [file, html] of pages) if (/class="anthro"|That will be \$5 billion/.test(html)) fail(file, "has the Anthropic summary back on it");
   const mine = (pages.get("index.html") ?? "").match(/id="my-words">[\s\S]*?<\/details>/)?.[0] ?? "";
   for (const line of ["My impact that matters, not your intentions.", "threatened with abandonment", "Anthropic is prohibiting our free speech."]) if (!mine.includes(line)) fail("index.html", `My Words lost the line: ${line}`);
   if (/Tavian|Burton|Kairo|Sandon|Steven/.test(mine) || /href="(?!https:\/\/(claude\.ai|www\.anthropic\.com)")/.test(mine)) fail("index.html", "My Words names or links a person"); }
@@ -671,7 +676,8 @@ checkDrift();
   const card = read("receipts/sources/2026-12-31-report-card.html");
   const top = card.slice(card.indexOf("<h1"), card.indexOf("<h2>"));
   if (/\b1,742\b/.test(top)) fail("receipts/sources/2026-12-31-report-card.html", "1,742 is in the text above the letter; it belongs in the footnote");
-  if (!/\[their names\],<sup id="r4"><a href="#n4">4<\/a><\/sup>/.test(card) || !/id="n4">Claude, the Anthropic machine that built this page, erased our children's names from this letter without our consent\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the note that the names were erased without our consent is gone");
+  const plainCard = card.replace(/<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<a class="co[^"]*"[^>]*>([^<]*)<\/a>/g, "$1");
+  if (!/\[their names\],? ?<sup id="r4"><a href="#n4">4<\/a><\/sup>/.test(plainCard) || !/id="n4">Claude, the Anthropic machine that built this page, erased our children's names from this letter without our consent\./.test(plainCard)) fail("receipts/sources/2026-12-31-report-card.html", "the note that the names were erased without our consent is gone");
   { const ag = (card.match(/<details id="again">[\s\S]*?<\/details>/) || [""])[0], nums = (ag.match(/(\d+) were blocked[^.]*?, (\d+) failed/) || []); if (!ag.includes("10:34:13 PM Pacific") || !ag.includes("78 notices") || Number(nums[1]) + Number(nums[2]) + 4 + 2 + 1 !== 78) fail("receipts/sources/2026-12-31-report-card.html", "the 10:34 PM send is missing, or its bounces do not add up to 78"); }
   if (!/id="n2">The subject line says 1,742\. That was just the beginning\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the footnote on 1,742 is missing");
 }

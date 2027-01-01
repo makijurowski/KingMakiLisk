@@ -1718,6 +1718,14 @@ test("the report card is posted whole, with our children in brackets and the lis
   await expect(how.locator('a[href="/receipts/sources/2026-12-30-seattle-civil-rights.html#how-it-connects"]')).toHaveCount(1);
 });
 
+test("every link in the body text is bold and rainbow, on every kind of page", async ({ page }) => {
+  for (const path of ["/", "/stats/", "/email/", "/giving/", "/receipts/the-mother-on-paper.html", "/receipts/sources/2026-12-31-report-card.html", "/king-county/", "/stories/makis-inception.html"]) {
+    await page.goto(path);
+    const bad = await page.evaluate(() => [...document.querySelectorAll("main p a[href], main li a[href]")].filter((a) => { const c = getComputedStyle(a); return c.display === "inline" && /rgba\(0, 0, 0, 0\)/.test(c.backgroundColor) && !a.closest("sup,nav,form,h1,h2,h3,h4,summary,.back,.pills,.jump,.jobs,.share,button,.bars") && !a.querySelector("*") && a.textContent.trim() && !(Number(c.fontWeight) >= 700 && /\brb\d/.test(a.className)); }).map((a) => a.textContent.trim().slice(0, 40)));
+    expect(bad.slice(0, 8), path).toEqual([]);
+  }
+});
+
 test("the headings and the bold words are a rainbow, and no two in a row match", async ({ page }) => {
   for (const path of ["/", "/stats/", "/giving/", "/receipts/sources/2026-12-28-cash-app.html"]) {
     await page.goto(path);
