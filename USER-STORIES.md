@@ -308,7 +308,7 @@ They open the visitors page and want every request the host served, not only the
 - Done when: every tile adds the host's log to our own counter and says which part is which in small type; today, the week and the whole run are different numbers; every tile links to its section and carries a small chart; there is one country list, with the host's addresses and our counter's visitors added together; the digest has charts, pies, emojis and our artwork, and one country list.
 - Test: "the tally is at the bottom of every page, the top of the visitors page, and the tiles do not repeat one number".
 
-**Maki, and anyone else who is being watched and wants to watch back.** As the one whose profile and site get looked at, I want to see the patterns and who is paying attention: which employers, which towns, which kinds of work, how many from each, with a link to what they do.
+**Maki, and anyone else who is being watched and wants to watch back.** As the one whose profile and site get looked at, I want to see the patterns and who is paying attention: which employers, which towns, which kinds of work, with a link to what they do.
 - Served by: "Who is paying attention on LinkedIn" under the grand total on `/stats/`.
 - Done when: every row has a count and a link to that employer's or public figure's work, the patterns are named in plain words, and the note says when LinkedIn was read.
 - Test: the visitors page test checks twelve rows in `#watching`, a link on each, and the 95.
@@ -386,3 +386,15 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
   - Done when: the visitor total is the first thing on the home page, above our name, and it opens the visitors page. The GitHub code line is gone.
   - Test: file check "the visitor total is not the first thing on the page, above our name"; browser test "the titles box and the sign-up have air between them, now that the code line is gone".
 
+- As Maki, I want the day on the visitors page to be the last 24 hours, not whatever has happened since midnight, and I want to pick a bigger window.
+  - Done when: the top number covers the last 24 hours to the minute it was read, and 48 hours, three days, seven days and everything are one tap away.
+  - Test: file check "the top number resets at midnight instead of rolling"; browser test "the day never resets at midnight: the window rolls, and a bigger one is one tap away".
+- As Maki, I want every payment memo printed the way I wrote it, dirty jokes included, and no payment dropped.
+  - Done when: every memo in the ledger is word for word and each partner's receipt page lists every payment with its memo.
+  - Test: file checks "the memo is cut out" and the double payment check.
+- As a reader, I want each battle short enough to finish and the receipts right under it.
+  - Done when: every battle is three paragraphs and a list of links with headings worth tapping.
+  - Test: file check "paragraphs, not three".
+- As a reader, I want the footnotes numbered in the order I meet them and every room in the top bar once.
+  - Done when: footnotes run from one up as the page is read, and King County, Jail Journals and the Wrong List are in the bar on every page.
+  - Test: file checks "turns up where footnote" and "the top bar does not have".

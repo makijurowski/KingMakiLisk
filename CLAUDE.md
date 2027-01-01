@@ -84,6 +84,8 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - A title is never all lowercase and never one block in one color. Title case, the name in one color and the rest in a second, smaller.
 - No send counts or batch tallies under a title. They go stale in an hour.
 - Lists of people or organizations: the name with its link, the achievement under it, and a caret on the achievement that opens the explanation. Show the top 10, the rest in one drawer.
+- The day is the last 24 hours, rolling. Nothing on the visitors page resets at midnight, and a bigger window is one tap away. When the host log is read again, `site.hours` in `data/totals.json` and `HOURS` in `stats/index.html` change together.
+- Footnotes on the home page are numbered in reading order. A new one goes where the reader meets it and the rest move down.
 - Traffic is one total. Add every counter together and print the sum. Never break a visit count down by which counter or host caught it, not in a chart, a label or small type. `tests/files.mjs` fails a traffic chart that names a counter.
 - A chart tells a story: what happened, when, and what we did to cause it. It fills the width of the phone. A chart nobody can read without squinting is a bug.
 - Only the latest count. A stack of earlier readings of the same number is bloat. Replace the number; do not pile the old ones under it.

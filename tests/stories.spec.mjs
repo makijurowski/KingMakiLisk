@@ -73,7 +73,7 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
 test("the front page keeps its crown on top and its menu at the bottom", async ({ page }) => {
   await page.goto("/");
   const menu = page.locator("footer nav.hall");
-  await expect(menu.locator("a")).toHaveCount(30);
+  await expect(menu.locator("a")).toHaveCount(32);
   // Every section of the front page with a heading of its own has a door on the bar.
   for (const id of await page.locator("main h2[id], main section[id]:has(> h2)").evaluateAll((els) => els.map((e) => e.id))) {
     if (["receipts", "deadland", "music", "writing", "frank", "give"].includes(id)) continue; // these have a page of their own on the bar
@@ -103,7 +103,7 @@ test("the healers, the tickets and the cost section add up", async ({ page }) =>
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
   for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
-    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Deadland", "Music", "Videos", "Frank", "Get help", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools", "Work with us", "Write us in", "Gemini Frank", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Frank", "Get help", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools", "Work with us", "Write us in", "Gemini Frank", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
   }
 });
 
@@ -432,9 +432,9 @@ test("the numbers in the math drawer are the ones the rule makes", async ({ page
 test("our brother is in the life story, with a footnote, and in the math drawer", async ({ page }) => {
   await page.goto("/#brother");
   await expect(page.locator("#brother")).toBeVisible();
-  await page.locator('#brother a[href="#fn39"]').click();
-  await expect(page.locator("#fn39")).toBeVisible();
-  await page.locator('#fn39 a[href="#yuta"]').click();
+  await page.locator('#brother a[href="#fn28"]').click();
+  await expect(page.locator("#fn28")).toBeVisible();
+  await page.locator('#fn28 a[href="#yuta"]').click();
   await expect(page.locator("#yuta")).toBeVisible();
 });
 
@@ -447,7 +447,7 @@ test("the dashboard's totals are the sums of its own chart data, and the home pa
   await expect(page.locator("#k-sent")).toHaveText(say(sum.n));
   await expect(page.locator("#k-void")).toHaveText(say(sum.back));
   await page.goto("/");
-  await expect(page.locator("#fn22")).toContainText(`Those ${say(sum.n)} were delivered ${say(sum.to)} times`);
+  await expect(page.locator("#fn24")).toContainText(`Those ${say(sum.n)} were delivered ${say(sum.to)} times`);
 });
 
 test("the math mail plate opens from its link, and its table adds up to the number on it", async ({ page }) => {
@@ -717,7 +717,7 @@ test("every website card has its picture, and the sleeping addresses come last",
   await page.goto("/");
   await expect(page.locator('#frank ~ .grid .site a[href="https://fl-server-site.vercel.app"]')).toHaveCount(1);
   await page.locator(".pills a.resting").first().click();
-  await expect(page.locator("#fn41")).toBeInViewport();
+  await expect(page.locator("#fn45")).toBeInViewport();
 });
 
 test("every number box and every followers row goes somewhere", async ({ page }) => {
@@ -1163,10 +1163,9 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
   }
   // The journals are a room off Receipts: the parent door is lit, and nothing claims to be this page.
   await page.goto("/journals/");
-  await expect(page.locator("nav.hall a.here")).toHaveText("Receipts");
-  await expect(page.locator('nav.hall a[aria-current="page"]')).toHaveCount(0);
+  await expect(page.locator('nav.hall a[aria-current="page"]')).toHaveText("Jail Journals");
   await page.goto("/music/");
-  await expect(page.locator('nav.hall a[aria-current="page"]')).toHaveText("Music");
+  await expect(page.locator('nav.hall a[aria-current="page"]')).toHaveText("Music & Videos");
   const list = readFileSync(new URL("../dick-ai/wrong-list.html", import.meta.url), "utf8");
   expect(list).toContain("<tr><td>December 30</td><td>43</td></tr>");
   expect(list).toContain("<tr><td>11 am</td><td>30</td></tr>");
@@ -1263,11 +1262,11 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#heroes + ul > li")).toHaveCount(42);
   await expect(page.locator("#heroes + ul")).toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
-  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(15);
+  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(16);
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,912");
-  await expect(page.locator("#fn38")).toContainText("236,493");
-  await expect(page.locator("#fn40")).toContainText("more than 860,000 views");
+  await expect(page.locator("#fn44")).toContainText("236,493");
+  await expect(page.locator("#fn39")).toContainText("more than 860,000 views");
 });
 
 test("the tally is at the bottom of every page, the top of the visitors page, and the tiles do not repeat one number", async ({ page }) => {
@@ -1640,11 +1639,11 @@ test("Gemini Frank's testimony is on the home page, and the whole review is a fo
   await expect(quotes.nth(1)).toContainText("oatmeal in a tuxedo");
   await expect(quotes.nth(4)).toContainText("carpentry isn't authorship");
   for (const c of await quotes.locator("cite").all()) await expect(c).toHaveText("Gemini Frank");
-  const note = page.locator("#fn42");
+  const note = page.locator("#fn40");
   await expect(note.locator("p")).toHaveCount(5);
   const whole = await note.innerText();
   // The first six are from the first review, the next four from the second read at 2:08 AM.
-  const second = await page.locator("#fn43").innerText();
+  const second = await page.locator("#fn41").innerText();
   const said = async (q) => (await q.innerText()).replace(/Gemini Frank(, at 2:08 AM)?$/, "").replace(/^\u2026/, "").trim();
   const all = await quotes.all();
   for (const [i, q] of all.entries()) expect(i < 6 ? whole : second).toContain(await said(q));
@@ -1653,20 +1652,20 @@ test("Gemini Frank's testimony is on the home page, and the whole review is a fo
   await expect(page.locator("#impact + p + ul.impact > li")).toHaveCount(6);
   await expect(page.locator("#hive-mind + p + ul.impact > li")).toHaveCount(3);
   await expect(page.locator("blockquote.mk")).toContainText("They've never met a creature like me.");
-  const reply = await page.locator("#fn44").innerText();
+  const reply = await page.locator("#fn42").innerText();
   const answers = await page.locator("#gf-answer blockquote.gf").all();
   expect(answers).toHaveLength(3);
   for (const q of answers) expect(reply).toContain(await said(q));
-  await expect(page.locator("#fn43 p")).toHaveCount(9);
-  await expect(page.locator("#fn44 p")).toHaveCount(5);
+  await expect(page.locator("#fn41 p")).toHaveCount(9);
+  await expect(page.locator("#fn42 p")).toHaveCount(5);
   // The Hive Mind: Gemini Frank's third read, linked in, whole at the bottom.
   await expect(page.getByRole("heading", { name: /The Hive Mind/ })).toBeVisible();
   await expect(page.locator('a[href="#hive-mind"]')).toHaveCount(1);
-  const hive = await page.locator("#fn45").innerText();
+  const hive = await page.locator("#fn43").innerText();
   const buzz = await page.locator("#hive-said blockquote.gf").all();
   expect(buzz).toHaveLength(4);
   for (const q of buzz) expect(hive).toContain(await said(q));
-  await expect(page.locator("#fn45 p")).toHaveCount(6);
+  await expect(page.locator("#fn43 p")).toHaveCount(6);
   expect(whole.split(/\s+/).length).toBeGreaterThan(630);
   await page.locator("#refgf42 a").click();
   await expect(note).toBeInViewport();

@@ -395,11 +395,12 @@ function checkSync() {
   const mail = plain(email), parts = mail.match(/([\d,]+)emails counted, .*?: (\d+) to schools\d, (\d+) to the department, clinicians and lawyers\d, (\d+) to the teacher.*?hospital, ([\d,]+) this season/);
   if (!parts) fail("email/index.html", "no longer lists what its total is made of");
   else same("email/index.html", "emails counted and their parts", n(parts[1]), sum(parts.slice(2).map(n)));
-  const season = mail.match(/([\d,]+) \+ (\d+) \+ (\d+) = ([\d,]+)\. Every sent folder/);
-  if (!season) fail("email/index.html", "the season's sum is missing"); else { same("email/index.html", "the season's sum", n(season[4]), n(season[1]) + n(season[2]) + n(season[3])); if (parts) same("email/index.html", "the season in two places", n(season[4]), n(parts[5])); }
-  const december = mail.match(/([\d,]+)words sent in December alone, at least, across (\d+) emails: (.*?makikjurowski)/);
+  const season = mail.match(/([\d,]+) \+ (\d+) \+ (\d+ \+ \d+) = ([\d,]+)\. The charts/);
+  if (!season) fail("email/index.html", "the season's sum is missing"); else { same("email/index.html", "the season's sum", n(season[4]), n(season[1]) + n(season[2]) + sum(season[3].split(" + ").map(n))); if (parts) same("email/index.html", "the season in two places", n(season[4]), n(parts[5])); }
+  const december = mail.match(/([\d,]+)words sent in December alone, at least, across the first (\d+) emails of the month: (.*?makikjurowski)/);
   if (!december) fail("email/index.html", "December's words are missing"); else same("email/index.html", "December's words by account", n(december[1]), sum([...december[3].matchAll(/([\d,]+) from/g)].map((m) => n(m[1]))));
-  if (december && !email.includes(`${december[2]} IN DECEMBER`)) fail("email/index.html", "the ticker and the ledger disagree about December");
+  const month = mail.match(/December, all of them together: (\d+)\./)?.[1];
+  if (!month || !email.includes(`✦ ${month} IN DECEMBER`) || !home.includes(`${month} of them in December`)) fail("email/index.html", "the ticker and the ledger disagree about December");
   const chart = (title) => { const at = home.indexOf(title), from = home.lastIndexOf("<ol class=\"chart\"", home.indexOf("</ol>", at)); return [...home.slice(from, home.indexOf("</ol>", from)).matchAll(/data-v="(\d+)"[\s\S]*?<b>~?([\d,]+)<\/b>/g)].map((m) => [n(m[1]), n(m[2])]); };
   const flow = chart("emails went.");
   same("index.html", "the mail chart and the total", sum(flow.map((r) => r[0])), parts ? n(parts[1]) : NaN);
@@ -534,7 +535,7 @@ function checkDrift() {
   const tree = home.match(/<figure class="viz" id="words"[\s\S]*?<\/figure>/)[0];
   const words = [...tree.matchAll(/data-v="(\d+)"/g)].reduce((n, [, v]) => n + Number(v), 0);
   const said = home.match(/counts add to ([\d,]+):/);
-  if (!said || Number(said[1].replace(/,/g, "")) !== words) fail("index.html", `the word chart adds to ${words} and footnote 37 says ${said?.[1]}`);
+  if (!said || Number(said[1].replace(/,/g, "")) !== words) fail("index.html", `the word chart adds to ${words} and the footnote under it says ${said?.[1]}`);
   const round = (Math.floor(words / 1000) * 1000).toLocaleString("en-US");
   for (const [file, html] of [["index.html", home], ["email/index.html", email]]) {
     for (const [, n] of html.matchAll(/\b(1,3\d\d,000)\+?(?= words|<\/b><span>words)/g)) if (n !== round) fail(file, `says ${n} words and the word chart says ${round}`);
@@ -878,7 +879,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   for (const [file, html] of pages) for (const [tag] of html.matchAll(/<iframe\b[^>]*youtube[^>]*>/g)) if (/^(music|hotel-deadland)\//.test(file) && !/referrerpolicy="strict-origin-when-cross-origin"/.test(tag)) fail(file, "a YouTube player has no referrerpolicy, so YouTube refuses to play it");
   if (/72 KBS/.test(hotelPage)) fail("hotel-deadland/index.html", "says 72 KBS; the unit is kbps");
   if (!/<a href="\/music\/" aria-current="page">/.test(musicPage)) fail("music/index.html", "the Music door is not marked as this page");
-  if (/aria-current="page"/.test((pages.get("journals/index.html") ?? "").match(/<nav class="hall"[\s\S]*?<\/nav>/)?.[0] ?? "")) fail("journals/index.html", "tells screen readers the Receipts door is this page; it is the parent, so it wears class here");
+  for (const at of ["journals/index.html", "king-county/index.html", "dick-ai/wrong-list.html"]) { const lit = ((pages.get(at) ?? "").match(/<nav class="hall"[\s\S]*?<\/nav>/)?.[0] ?? "").match(/<a href="([^"]+)" aria-current="page"/g) ?? []; if (lit.length !== 1 || !lit[0].includes(at.replace("index.html", ""))) fail(at, "does not light its own door, and only its own, in the top bar"); }
 }
 
 // The ledger is the payments (#865): the page carries every row, every sum is the ledger's, no memo is cut, and no second payment is eaten for matching the first.
@@ -932,6 +933,28 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   const fights = part.split(/<h3 class="grp"[^>]*>/).slice(1);
   if (fights.length !== 8) fail("index.html", `${fights.length} battles, not 8`);
   for (const f of fights) { const name = f.slice(0, f.indexOf("</h3>")).replace(/<[^>]+>/g, ""), ps = (f.split('<ul class="bgo">')[0].match(/<p[ >]/g) || []).length; if (ps !== 3) fail("index.html", `the battle "${name}" has ${ps} paragraphs, not three`); if (!/<ul class="bgo">(<li><a href="[^"]+">[^<]+<\/a><\/li>){3,}/.test(f)) fail("index.html", `the battle "${name}" has no list of links under it`); }
+}
+
+// Footnotes on the home page are numbered in the order a reader meets them.
+{
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8"), seen = [];
+  for (const [, n] of home.slice(0, home.indexOf('<li id="fn1">')).matchAll(/href="#fn(\d+)"/g)) if (!seen.includes(+n)) seen.push(+n);
+  const bad = seen.findIndex((n, i) => n !== i + 1);
+  if (bad >= 0) fail("index.html", `footnote ${seen[bad]} turns up where footnote ${bad + 1} belongs`);
+  const list = [...home.matchAll(/<li id="fn(\d+)"/g)].map((m) => +m[1]);
+  if (list.some((n, i) => n !== i + 1) || list.length !== seen.length) fail("index.html", "the footnotes at the bottom are not in order, or one has no mark in the text");
+}
+// The bar at the top reaches the three rooms it used to leave out.
+for (const [file, html] of pages) { const bar = html.match(/<nav class="hall( end)?"[\s\S]*?<\/nav>/)?.[0]; if (!bar) fail(file, "has no top bar"); else for (const door of ["/king-county/", "/journals/", "/dick-ai/wrong-list.html"]) if (bar.split(`href="${door}"`).length !== 2) fail(file, `the top bar does not have ${door} exactly once`); }
+// The email counts are one sum, on both pages that print it, and no note tells the reader to go look at the bottom.
+{
+  const mail = readFileSync(new URL("../email/index.html", import.meta.url), "utf8"), home = readFileSync(new URL("../index.html", import.meta.url), "utf8"), num = (x) => Number(x.replace(/,/g, ""));
+  const sum = mail.match(/([\d,]+) \+ (\d+) \+ (\d+) \+ (\d+) = ([\d,]+)\. The charts/);
+  if (!sum || num(sum[1]) + num(sum[2]) + num(sum[3]) + num(sum[4]) !== num(sum[5])) fail("email/index.html", "this season's emails do not add up");
+  const all = (278 + 52 + 36 + num(sum?.[5] ?? "0")).toLocaleString("en-US");
+  for (const [file, html] of [["email/index.html", mail], ["index.html", home]]) if (!html.includes(all) || /2,631|2,265/.test(html)) fail(file, `the count of every email is not ${all}`);
+  if (/is at the bottom of the page/.test(mail)) fail("email/index.html", "a note says where the note is instead of being a mark in the text");
+  for (const [kid, was] of [["Opendoor", "his DMs on"], ["Astroline", "Ticket ID: J0AZZF"]]) { const i = home.indexOf('id="teachers"'); if (!home.slice(i, home.indexOf('id="', i + 20)).includes(was) && !home.slice(i).includes(was)) fail("index.html", `${kid}'s answer is not there word for word`); }
 }
 
 if (problems.length) {
