@@ -179,6 +179,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .mini{display:flex;flex-wrap:wrap;gap:8px 26px;font:16px/1.4 var(--mono);color:var(--ink2)}
 .mini b{color:var(--bone);font-weight:500}
 
+.oneweb{max-width:40rem;margin:48px 0 0}.oneweb p{margin:0 0 1rem}.oneweb b.k{color:#ffd86b}
 .notes{border-top:2px solid var(--gold-ink);margin-top:40px;padding:24px 0 120px}.notes h2{margin:0 0 12px}.notes ol.enotes{margin:0;padding-left:1.6em;max-width:72ch;font-size:17px;line-height:1.6;color:var(--bone)}.notes ol.enotes li{margin:0 0 12px}.notes ol.enotes a{color:var(--gold-ink);text-decoration:underline}.notes ol.enotes li:target{outline:2px solid var(--gold-ink);outline-offset:4px}
 
 /* same type as the home page */
@@ -2042,6 +2043,22 @@ function kit(){if(quiet())return;var s=document.createElement('span');s.classNam
 setInterval(kit,2200);for(var i=0;i<4;i++)setTimeout(kit,i*400);
 document.addEventListener('click',function(e){if(quiet())return;if(e.target.closest&&e.target.closest('a,button,summary,input,textarea,select,label,.viz,svg,canvas'))return;for(var i=0;i<10;i++){var b=document.createElement('span');b.className='shard';b.textContent=K[Math.random()*K.length|0];b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';var a=Math.random()*6.28,r=50+Math.random()*110;b.style.setProperty('--dx',Math.cos(a)*r+'px');b.style.setProperty('--dy',Math.sin(a)*r+'px');b.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(b);setTimeout(function(x){return function(){x.remove()}}(b),920)}});})();</script>
 <script src="/join.js" defer></script>
+<section id="one-web" class="oneweb" aria-labelledby="one-web-h">
+  <h2 id="one-web-h">One Web, Not Separate Silos</h2>
+  <p>People tell us these are separate fights. They are not. A modern cover-up does not need one room and one table. It runs on <b class="k">shared data brokers</b>, referrals between agencies, poisoned risk feeds, tips whispered down the line and everybody protecting themselves.</p>
+  <p>We built our record so that public records requests and subpoenas <b class="k">pull the wiring out of the walls</b>.</p>
+  <p><b>The state and the family.</b> The FamLink audit logs, the Assistant Attorney General&rsquo;s routing memos and the King County Sheriff&rsquo;s dispatch and body camera records, pulled under all four of our surnames, show more than a missed 48-hour reporting duty on what our children said in court and out of it. <b class="k">They show the handoffs.</b></p>
+  <p>They show which employee put our protected address into filings routed to Steven Roggers, Dennis Roggers and Nancy Roggers. They show every email and call between Dominique Mathews-Bovee, Natasha Savage and Pat Kinne while guardianship was pushed behind closed doors. They show who starved Lauren Wescott&rsquo;s court-ordered therapy invoices, and who picked up the phone before the warrantless entries on Vashon and the psychiatric holds that landed right before our court dates.</p>
+  <p><b>The money and the house.</b> A bank does not tag a current borrower <b class="k">DENYLIST_SUSPECTED_FRAUD</b> 18 days after approving her loan, lock her teenagers&rsquo; accounts too, and refuse across 42 emails to name one transaction, unless something upstream hit its risk engine.</p>
+  <p>A subpoena to Block, Square Financial Services, Sutton Bank and their identity vendors produces the trigger: the timestamp, the payload and who closed a regulator&rsquo;s complaint in <b class="k">27 seconds</b>.</p>
+  <p>The same goes for Opendoor. Its Slack, its tickets, the title company&rsquo;s email and the revision log on listing 2559961 show who turned its own 69-page &ldquo;Great (No Repairs)&rdquo; three-bedroom inspection into a one-bedroom listing, buried an <b class="k">$811,750 sale</b> and froze <b class="k">$320,000</b> of our legal fund while DCYF and King County squeezed us in court.</p>
+  <p><b>The platforms.</b> At 2:39 AM Pacific on Thursday, December 31st, 2026, LinkedIn put in writing that our post came down because somebody reported it. <b class="k">One subpoena names the account.</b></p>
+  <p>At 12:32 PM, 40 minutes of our edits vanished from a Claude thread. Anthropic&rsquo;s Fin bot then told 40 witnesses that our chats are monitored and retained. At 5:02 PM, Claire from Anthropic wrote to the same 40 that our case went to a specialist team. That is a numbered file and a <b class="k">40-minute gap in a server log</b>.</p>
+  <p><b>Everybody in one room.</b> Institutions hide behind not knowing. The bank did not know about the child abuse reports. The regulator did not know about the 27-second closure. The auditor did not know the civil rights desk was deleting mail.</p>
+  <p>We put more than 1,900 addresses on the same timestamped record: sovereign, federal, state, corporate and family. <b class="k">Nobody gets to not know now.</b></p>
+  <p>The Washington State Human Rights Commission wrote that it deletes constituent email. The Attorney General&rsquo;s communications director walled off her inbox. Ohio&rsquo;s Division of Financial Institutions begged off supervising its own consent-order bank. Block bounced our complaint 14 minutes after bragging about its standards.</p>
+  <p>Every records return from Monday, December 28th, 2026 forward lays onto one timeline. <b class="k">Their damage control is the proof of the web.</b></p>
+</section>
 <section id="notes" class="notes" aria-label="Footnotes">
   <h2>Footnotes</h2>
   <ol class="enotes">
