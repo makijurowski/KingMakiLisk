@@ -483,6 +483,7 @@ function checkDrift() {
     if (sum !== doorSaid) fail("stats/index.html", `the country drop-downs add to ${sum} requests and the page says ${doorSaid}`);
     if (Object.values(host).some(([total, doors]) => doors.reduce((n, d) => n + d[1], 0) !== total)) fail("stats/index.html", "a country's doors do not add up to the country");
     if (host.US?.[1][0][0] !== "iad1" || !/iad1":\["Washington, D\.C\."/.test(stats) || !/DC:"Washington, D\.C\."/.test(stats)) fail("stats/index.html", "Washington, D.C. is not first inside the United States drop-down with its total");
+    { const dc = usDoors.find(([name]) => name === "Washington, D.C.")?.[1] ?? 0, us = doorRows.find(([name]) => name === "United States")?.[1] ?? 0; if (dc > us || dc > (host.US?.[0] ?? 0)) fail("stats/index.html", `Washington, D.C. says ${dc} and the United States says ${us}: the capital cannot be bigger than the country it is in`); }
     if (!/figure",null,"cmap"/.test(stats)) fail("stats/index.html", "the country drop-downs have lost their maps"); }
   if (!usDoors.some(([name]) => name === "Washington, D.C.")) fail("stats/index.html", "Washington, D.C. is not inside the United States drawer of the doors");
   if (addUp(usDoors) !== doorRows.find(([name]) => name === "United States")?.[1]) fail("stats/index.html", `the doors in the United States add to ${addUp(usDoors)} and the country's row says ${doorRows.find(([name]) => name === "United States")?.[1]}`);
@@ -551,6 +552,7 @@ function checkDrift() {
   { const i = home.indexOf('id="heroes"'), h = home.slice(i, home.indexOf("</ul>", i)); if (/<li><b>/.test(h)) fail("index.html", "a hero is back in the plain list instead of a drawer"); if (/<summary>(?:(?!<\/summary>).)*<a /.test(h)) fail("index.html", "a hero drawer has a link inside its handle, which a screen reader cannot use"); }
     }
   }
+  { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>👁️ <a class="co" href="https:/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed and linked: the line says ${n} and the list has ${li}`); }
   if (!/id="muzzle"[\s\S]{0,900}2:39 AM Pacific[\s\S]{0,900}refused our \$5 a day ad/.test(stats)) fail("stats/index.html", "the post LinkedIn took down and the ad WordPress.com refused are off the visitors page");
   for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
   if (/\)<36e5\}\)\[0\]/.test(stats)) fail("stats/index.html", "the last hour takes the oldest hour again");
@@ -713,7 +715,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   else if (card.match(/id="pop-n">([\d,]+)</)?.[1].replace(/,/g, "") !== base) fail("index.html", "the visitor total card and the tally at the bottom of every page disagree");
   if (h.indexOf('class="popcard"') > h.indexOf('id="join"') && h.indexOf('id="join"') > 0) fail("index.html", "the visitor total card is below the sign-up, not right at the top");
   if (/All our code is on/.test(h)) fail("index.html", "the redundant line about GitHub is back at the top");
-  if (h.indexOf('class="popcard"') > h.indexOf("<h1>King") ) fail("index.html", "the visitor total is not the first thing on the page, above our name");
+  { const at = ['class="hi"', "<h1>King", 'class="jobs', 'class="popcard"'].map((x) => h.indexOf(x)); if (at.some((n, i) => n < 0 || (i && n < at[i - 1]))) fail("index.html", "the top of the home page is out of order: hi, our name, the titles, then the visitor total"); }
   const short = (Math.floor(Number(base) / 10000) / 100).toFixed(2) + "M";
   if (!h.includes(`<b>${short}</b><span>🌈 our total reach`)) fail("index.html", `the reach tile does not say ${short}, the tally rounded down`);
 }
