@@ -204,7 +204,7 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - The list under the name is 50 words at most, commas only, no periods, no duplicates, in the full rainbow, built from our own identifiers.
 - Bold text and drawer headings cycle through the same rainbow. Body text is one size from top to bottom, and every heading is bigger than the text under it.
 - The Jesus section is as specific about Maki now as it is about him then, and it never calls a miracle small.
-- Three emoji on the whole front page, each where it hits: the mic, the receipt, the skull. No more.
+- Emoji and icons go on drawer, chart and list labels, as `CLAUDE.md` says. The old limit of three on the front page is retired.
 - Yellow is one color of seven, never the default.
 - The Jesus section is short paragraphs. Every mic-drop line stands alone as its own paragraph, in the heading face.
 - The candidate line at the top links straight to the platform. The miracles are the big ones, each linked to its own section, and the resurrection leads.
@@ -332,3 +332,27 @@ They open the visitors page and want every request the host served, not only the
 - As a listener, I want every music video on the music page, so I do not have to hunt for two of them elsewhere.
   - Done when: the music page has five music videos, with Between Every Universe and If You Give Dad a Cigarette among them.
   - Test: "the music page has every song behind a player and folds after five".
+
+## The one who only wants the latest number
+
+Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
+
+- As a reader, I care about the latest number, so every count on a page is the newest reading and nothing else.
+  - Done when: the home page shows one LinkedIn reading card, the latest, and no stack of earlier readings.
+  - Test: file check "the LinkedIn readings show N cards" and "the fifteen promises in a row..." in the browser run.
+- As a reader who wants the numbers over time, I want one chart over time, not a pile of readings down the page.
+  - Done when: a number that has a history has one chart of it. A second chart of the same thing is a bug.
+  - Test: file check "the chart #report-card-spike breaks traffic down by counter" and the day chart's running total.
+- As a reader, I do not care which counter caught a visit, so traffic is one total from every source.
+  - Done when: the top of the visitors page says today's views as one number and when it was updated, and no tile names a host, a log or a counter.
+  - Test: file check "a tile at the top splits traffic by who counted it" and "the live line is not just today's total and when it was updated".
+- As a reader, I want the true count of who got the report card, so 1,742 is only a footnote.
+  - Done when: the home, giving and visitors pages print the true count, and the report card says "That was just the beginning."
+  - Test: file check "still prints 1,742" and "the true count".
+- As a reader on a phone, I want our face under our name, a top bar with every color, and a title in two colors.
+  - Done when: the portrait sits between the name and the titles, all the top bar links are colored, and the report card title is title case with a second color.
+  - Test: file checks under "Bugs of Thursday, December 31st, 2026".
+- As a reader, I want short paragraphs and the explaining at the bottom.
+  - Done when: a paragraph makes one point, numbers follow standard English practice, and notes are footnotes at the bottom of the page.
+  - Test: file check "style guide" on the report card.
+

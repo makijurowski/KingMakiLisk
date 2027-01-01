@@ -28,7 +28,7 @@ Every other website on the internet wants your email, your location, and a small
 ## What runs by itself
 
 - **The door counter.** `stats.js` and `api/hit.js` count every page opened, and `/stats/` shows it live.
-- **The host's own log.** `/stats/` also carries every request the host served, by day, by sending site, by country and by network, read on Wednesday, December 30th, 2026 at 6:58 PM Pacific.
+- **The host's own log.** `/stats/` also carries every request the host served, by day, by sending site, by country and by network, last read on Thursday, December 31st, 2026 at 6:18 PM Pacific.
 - **Our reach and the hall of fame.** `/stats/` carries the social numbers by platform and counts the heroes and teachers; the names live once, in the shout-outs on the home page, at `#people`, `#heroes` and `#teachers`.
 - **Fold at the top, drill down below.** On `/stats/` and in the daily digest every counter is added into one set of numbers at the top; the sections under it only add grain (country, state, city; road, tag, site, address). The rule is written out in `CLAUDE.md`.
 - **Search in the corner.** `share.js` also puts a search button in the bottom left corner of every page. It stays put while the page scrolls and folds out into a search box that lands on `/search/`.
@@ -83,7 +83,7 @@ Those fuckers are going down.
 - **`giving/index.html`**: **The Giving Ledger.** Every gift, tip, wage, sponsorship and unpaid hour across twenty years, counted from our own mailboxes, Drives and bank exports. The grand total and its statistics come first. The middle is the work, then the money, by category and by year, with every name in a drawer. The end is the impact: what it did, the research, and the comparison with the richest man alive. Every slice of every chart opens the section behind it. The math is in the footnotes.
 - **`giving/ledger.csv`**: Every counted payment, one row each: date, amount, who, what for. The page is built from this file.
 - **`giving/receipts/`**: The receipts behind the payments of $1,000 or more, one page per group: Franklin, Tavian, Sandon, family, friends, workers, creators, Gaza, meals, and what was given away.
-- **`music/index.html`**: The music. Thirty-nine King Maki songs sorted by kind, each with its own Suno player in a drawer, and the three music videos.
+- **`music/index.html`**: The music. Thirty-nine King Maki songs sorted by kind, each with its own Suno player in a drawer, and the five music videos.
 - **`email/joyce-mcmillan.html`**: The reply-all thread with Joyce McMillan of JMACforFamilies, December 23rd, 2026, on its own page.
 - **`hotel-deadland/index.html`**: Hotel Deadland, our serial: the episodes in story order, each in its own player, then the music video, then the house rules.
 - **`frank/index.html`**: Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him.

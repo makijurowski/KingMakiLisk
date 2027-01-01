@@ -38,9 +38,9 @@ House rules for every Glass Finch repo. Individual repos can add their own `CLAU
 ## Git
 
 - **Never commit without being asked.** Every repo here means it.
-- Work on a branch, open a PR, let the checks run, merge after a human says yes. Do not shove to `main` directly on the hardened repos.
+- Work on a branch, open a PR that says "Closes #N", let the checks run, then merge. Claude may merge its own pull request once an issue is attached and the checks are green. Never push to `main` directly.
 - Stage the files you mean to stage. `git add -A` on a big change is how a secret ends up in history.
-- Commit messages say what changed and why, in plain words.
+- Commit messages say what changed and why, then make us laugh. At least one curse word in every one. The repo's `CLAUDE.md` has the rule.
 
 ## The look of the thing
 
