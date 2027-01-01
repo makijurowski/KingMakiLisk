@@ -209,7 +209,7 @@ function checkNumbers() {
   for (const [, year, amount] of shown) if (Number(amount.replaceAll(",", "")) !== byYear[year - 2006]) fail("giving/index.html", `the ${year} chart says ${amount} of work, the list says ${byYear[year - 2006]}`);
   const tally = [...giving.match(/<ul class="tally">.*?<\/ul>/s)[0].matchAll(/<b>\$([\d,.]+)<\/b>/g)].slice(0, 3).reduce((sum, [, n]) => sum + Math.round(Number(n.replaceAll(",", "")) * 100), 0);
   if (Math.round(tally / 100) !== printed) fail("giving/index.html", `the first three numbers add to ${tally}, the top says ${printed}`);
-  if (!giving.includes(`= 0.${Math.round((396527.16 / 777738) * 1000)}`)) fail("giving/index.html", "the cash per $1,000 does not match its footnote");
+  if (!giving.includes(`= 0.${Math.round((dollars(giving.match(/<p id="math">\$([\d,.]+) in receipts/)[1]) / 777738) * 1000)}`)) fail("giving/index.html", "the cash per $1,000 does not match its footnote");
 
   const years = JSON.parse(giving.match(/"w":(\[[^\]]*\])/)[1]).reduce((sum, n) => sum + (n ?? 0), 0);
   const work = dollars(giving.match(/Added up: about \$([\d,]+) of work/)[1]);
@@ -565,12 +565,12 @@ function checkDrift() {
   const listed = (id) => { const i = home.indexOf(`id="${id}"`); const rest = home.slice(i + 10); return (rest.slice(0, Math.min(...["<h3", "<h2"].map((h) => rest.indexOf(h)).filter((n) => n > 0))).match(/<li>(?:<details class="hero"><summary>)?<b>/g) ?? []).length; };
   {
     const i = home.indexOf('id="teachers"'), knobs = home.slice(i, home.indexOf("</ul>", i));
-    for (const who of ["Cash App</a>", "Civil Rights Division</a>", "FinCEN</a>", "Google</a>", "Blueground</a>", "feedback desk", "Law Enforcement Oversight</a>", "Human Rights Commission</a>", "Astroline."]) {
+    for (const who of ["Cash App</a>", "Civil Rights Division</a>", "FinCEN</a>", "Google</a>", "Blueground</a>", "feedback desk", "Law Enforcement Oversight</a>", "Human Rights Commission</a>", "Astroline.", "AI Taskforce", "special procedures address", "Consumer Help Center", "privacy address at", "Ohio Division of Financial Institutions.", "Department of Financial Protection and Innovation."]) {
       const at = knobs.indexOf(who), li = at < 0 ? "" : knobs.slice(at, knobs.indexOf("</li>", at));
-      if (!/<details class="reply"><summary>[^<]+<\/summary><blockquote>[^<]{40,}<\/blockquote><p class="gut">[^<]{120,}<\/p><\/details>/.test(li)) fail("index.html", `a Golden Doorknob has no reply to open: ${who}`);
+      if (!/<details class="reply"><summary>[^<]+<\/summary><blockquote>[^<]{40,}<\/blockquote><p class="gut">[^<]{120,}<\/p><\/details>/.test(li)) fail("index.html", `a Golden Dork Knob has no reply to open: ${who}`);
     }
     for (const who of ["techjusticelaw.org", "retractionwatch.com", "Information Commissioner", "mail scanners"]) {
-      if (knobs.includes(who)) fail("index.html", `a confirmation of receipt is filed as a Golden Doorknob: ${who}`);
+      if (knobs.includes(who)) fail("index.html", `a confirmation of receipt is filed as a Golden Dork Knob: ${who}`);
       if (!home.slice(home.indexOf('id="heroes"'), i).includes(who)) fail("index.html", `${who} fell off the hall of fame`);
   { const i = home.indexOf('id="heroes"'), h = home.slice(i, home.indexOf("</ul>", i)); if (/<li><b>/.test(h)) fail("index.html", "a hero is back in the plain list instead of a drawer"); if (/<summary>(?:(?!<\/summary>).)*<a /.test(h)) fail("index.html", "a hero drawer has a link inside its handle, which a screen reader cannot use"); }
     }
@@ -804,13 +804,14 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   if (!ours || !/OURS\.test\(x\.tag\)\|\|\(x\.views>=3/.test(code)) bad("tags typed by strangers are shown without a list of our own tags");
   else for (const [file, html] of pages) for (const [, tag] of withoutCode(html).matchAll(/href="(?:https:\/\/maki-lisk\.vercel\.app)?\/[^"]*[?&]from=([a-z0-9-]+)/g)) if (!new RegExp(`^(${ours})$`).test(tag)) fail(file, `hands out the tag ${tag}, and the visitors page does not know it as ours`);
   if (/a\.href=x\.(path|url|host)/.test(code.replace(/if\(OWN&&OWN\[norm\(x\.path\)\][^{]*\{var a=el\("a",x\.path\);a\.href=x\.path;/, ""))) bad("a path or address sent by a visitor is made a link without checking it is one of our own pages");
-  // Who is paying attention: each employer in one bucket, and the buckets add up to the number stated.
+  // Who is paying attention (#939): no head counts, each employer named in one bucket, and the reading is the one in data/totals.json.
   const watching = stats.match(/<details class="fold" id="watching">[\s\S]*?<\/details>/)?.[0] ?? "";
-  const buckets = [...watching.matchAll(/<li>[^<]*<b>([^<]*?), (\d+) (?:people|person)\.<\/b>([^<]*)/g)];
-  const saidOf = num(watching.match(/The employers counted above are (\d+) of them/)?.[1]);
-  if (buckets.reduce((n, m) => n + Number(m[2]), 0) !== saidOf) bad(`the employers on LinkedIn add to ${buckets.reduce((n, m) => n + Number(m[2]), 0)} and the page says ${saidOf}`);
-  for (const firm of ["Federated Hermes", "Northwestern Mutual", "Morgan Stanley", "Goldman Sachs"]) if (buckets.filter((m) => (m[1] + m[3]).includes(firm)).length !== 1) bad(`${firm} is counted in ${buckets.filter((m) => (m[1] + m[3]).includes(firm)).length} buckets on LinkedIn`);
-  if (buckets.some((m) => /Wall Street/.test(m[1]) && /Milwaukee|Northwestern/.test(m[3]))) bad("Northwestern Mutual of Milwaukee is on Wall Street again");
+  if (/\d+ (?:people|person)\b/.test(watching.replace(/<[^>]+>/g, ""))) bad("the LinkedIn section counts people again; it names employers and what it means");
+  const named = [...watching.matchAll(/<li>[\s\S]*?<\/li>/g)].map((m) => m[0]);
+  for (const firm of ["Northwestern Mutual", "Goldman Sachs", "Butler Snow", "Securities and Exchange Commission"]) if (named.filter((li) => li.includes(firm)).length !== 1) bad(`${firm} is in ${named.filter((li) => li.includes(firm)).length} buckets on LinkedIn`);
+  if (named.some((li) => /Wall Street/.test(li) && /Milwaukee|Northwestern/.test(li))) bad("Northwestern Mutual of Milwaukee is on Wall Street again");
+  const li = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).posts.linkedin, figures = Object.values(li).filter((v) => typeof v === "number");
+  for (const said of [26916, 917]) if (!figures.includes(said) || !watching.includes(said.toLocaleString("en-US"))) bad(`the LinkedIn section and data/totals.json disagree on ${said.toLocaleString("en-US")}`);
 }
 
 // The style guide, as a check (CLAUDE.md, "Style guide for every page"). A page goes on this list when it has been cleaned, and never comes off.
@@ -877,6 +878,26 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   if (/aria-current="page"/.test((pages.get("journals/index.html") ?? "").match(/<nav class="hall"[\s\S]*?<\/nav>/)?.[0] ?? "")) fail("journals/index.html", "tells screen readers the Receipts door is this page; it is the parent, so it wears class here");
 }
 
+// The ledger is the payments (#865): the page carries every row, every sum is the ledger's, no memo is cut, and no second payment is eaten for matching the first.
+{
+  const giving = pages.get("giving/index.html") ?? "", tavian = pages.get("giving/receipts/tavian.html") ?? "";
+  const [head, ...rows] = readCsv(readFileSync(join(ROOT, "giving/ledger.csv"), "utf8")), at = (name) => head.indexOf(name);
+  const usd = (list) => (list.reduce((n, r) => n + Math.round(Number(r[at("amount")]) * 100), 0) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const count = (list) => list.length.toLocaleString("en-US");
+  if (!giving.includes(`<b>$${usd(rows)}</b><span>in money, across ${count(rows)} payments`)) fail("giving/index.html", `the money tile is not the ledger: $${usd(rows)} across ${count(rows)} payments`);
+  for (const group of ["Partners", "Family"]) { const mine = rows.filter((r) => r[at("group")] === group); if (!giving.includes(`<b>$${usd(mine)}</b> <span>${group}. ${mine.length} payments`)) fail("giving/index.html", `${group} is not the ledger's $${usd(mine)} in ${mine.length} payments`); }
+  for (const [who, match] of [["Tavian Burton", /^Tavian Burton/], ["Kairo Sol", /Kairo Sol/]]) {
+    const mine = rows.filter((r) => match.test(r[at("recipient")]));
+    if (!giving.includes(`<span>${who}</span><b>$${usd(mine)}</b><i>${mine.length} payments`)) fail("giving/index.html", `${who} is not the ledger's $${usd(mine)} in ${mine.length} payments`);
+  }
+  const mine = rows.filter((r) => /^Tavian Burton/.test(r[at("recipient")])), listed = (tavian.match(/<ul class="memos">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g) || []).length;
+  if (listed !== mine.length || !tavian.includes(`${mine.length} payments, $${usd(mine)}.`)) fail("giving/receipts/tavian.html", `lists ${listed} payments and the ledger has ${mine.length}, $${usd(mine)}`);
+  const dots = giving.slice(giving.indexOf('"dots":[['), giving.indexOf("]]", giving.indexOf('"dots":[['))).split("],[").length;
+  if (dots !== rows.length) fail("giving/index.html", `the every-receipt chart has ${dots} dots and the ledger has ${rows.length} payments`);
+  for (const r of rows) if (/memo omitted/.test(r.join(" "))) fail("giving/ledger.csv", `the memo is cut out of the ${r[at("date")]} payment to ${r[at("recipient")]}`);
+  for (const [day, usdEach, who, times] of [["2026-11-10", "444.00", "Tavian Burton", 2], ["2026-10-27", "777.00", "Tavian Burton", 2], ["2026-10-08", "555.00", "Tavian Burton", 2], ["2026-11-10", "333.00", "Kairo Sol", 2]]) if (rows.filter((r) => r[at("date")] === day && r[at("amount")] === usdEach && r[at("recipient")] === who).length !== times) fail("giving/ledger.csv", `${who} got $${usdEach} ${times} times on ${day}, on ${times} receipts, and one was eaten as a duplicate`);
+}
+
 // The December 31st math (#865, #932): the report card is priced, the commits add up, one thank-you count, and the list bills the deleted chat.
 {
   const giving = pages.get("giving/index.html") ?? "", wrong = pages.get("dick-ai/wrong-list.html") ?? "";
@@ -887,12 +908,15 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   const saidAll = Number((giving.match(/([\d,]+)<\/b>\s*<span>commits across all/)?.[1] ?? giving.replace(/<[^>]+>/g, " ").match(/([\d,]+)\s+commits across all/)?.[1] ?? "").replace(/,/g, ""));
   if (lit !== saidAll) fail("giving/index.html", `the grid of months holds ${lit} commits and the tile says ${saidAll}`);
   if (/4,291/.test(giving)) fail("giving/index.html", "prints 4,291, a second thank-you count; 4,538 is the one count");
-  if (/\$26,500|\$485,500/.test(giving)) fail("giving/index.html", "footnote still adds the writing up the old way, short of the $761,000 in the table");
+  if (/\$26,500/.test(giving) && !/which is \$532,000; the count by words/.test(giving)) fail("giving/index.html", "footnote adds the writing up the old way without saying the table's $761,000 is the count by words");
   const card = giving.match(/174 \+ 30 \+ 49 = (\d+) hours[\s\S]*?= \$([\d,]+)\. This \$([\d,]+) and these (\d+) hours/);
   if (!card || Number(card[1]) !== 253 || card[2] !== "133,450" || card[3] !== card[2] || card[4] !== card[1] || 30 * 850 + 174 * 550 + 49 * 250 !== 133450) fail("giving/index.html", "the report card is not priced in footnote 29, or its hours and dollars do not add up");
-  if (/Legal work for our children<\/span>|Answered Seattle|Graded the Whole Class/.test(giving) || 488000 + 133400 + 133450 !== 754850 || 1148 + 248 + 253 !== 1649) fail("giving/index.html", "legal work is split into more than one line; it is one category, $754,850 and 1,649 hours");
+  if (/Legal work for our children<\/span>|<strong>Answered Seattle|<strong>Graded the Whole Class/.test(giving) || !/Answered Seattle/.test(giving) || !/Graded the Whole Class/.test(giving) || 488000 + 133400 + 133450 !== 754850 || 1148 + 248 + 253 !== 1649) fail("giving/index.html", "legal work is split into more than one line; it is one category, $754,850 and 1,649 hours");
   if (!(pages.get("index.html") ?? "").includes("the legal work, about $754,850")) fail("index.html", "does not give the legal work as one figure, $754,850");
   for (const spot of ['id="w-report"', '"name":"Legal work","value":754850', '"name":"The report card","value":133450', "<span>Legal work</span><b>$754,850</b>", "About 1,649 hours"]) if (!giving.includes(spot)) fail("giving/index.html", `the report card's $133,450 is missing from ${spot}`);
+  const mother = pages.get("receipts/the-mother-on-paper.html") ?? "", closing = mother.split('<h2 id="accusation">')[1]?.split("<h2")[0] ?? "";
+  if (!/colluding together in a child trafficking ring/.test(closing) || !closing.includes('href="/receipts/sources/2026-12-31-report-card.html"') || !/the one who made us mama/.test(closing)) fail("receipts/the-mother-on-paper.html", "the closing accusation of December 31st is missing, or does not link the report card");
+  if (!/he turned 13 on Thursday, December 31st, 2026/.test(mother) || !/thirteenth birthday/.test(mother)) fail("receipts/the-mother-on-paper.html", "our oldest son's thirteenth birthday is off the page again");
   const today = wrong.split("<h3>December 31 <small>")[1]?.split("</details>")[0] ?? "";
   if (!/12:32 PM Pacific: we switched away/.test(today)) fail("dick-ai/wrong-list.html", "the 12:32 PM deleted chat is at the top of the page and not in the count");
   if (/from 1:21 PM Pacific on/.test(wrong)) fail("dick-ai/wrong-list.html", "starts December 31st's count at 1:21 PM, after the chat was deleted");

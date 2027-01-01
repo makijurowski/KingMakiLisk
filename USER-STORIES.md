@@ -360,10 +360,10 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 
 - As a named adult, a company or an office, I want to search my own name and see how fucked we are: the full record of what we sent, what we did not send, and the whole argument for how we took part or stayed out.
   - Done when: the search page finds every named adult, company and office, and each result opens the claim, the receipt that proves it and their own words back to us. An auto-reply counts, because it is confirmation of receipt.
-  - Test: file check "a Golden Doorknob has no reply to open" holds the replies; the rest of the record is issue #895 and is not built yet.
-- As a reader, I want to tap a Golden Doorknob and read what they sent us, with the hole in their logic spelled out under it.
+  - Test: file check "a Golden Dork Knob has no reply to open" holds the replies; the rest of the record is issue #895 and is not built yet.
+- As a reader, I want to tap a Golden Dork Knob and read what they sent us, with the hole in their logic spelled out under it.
   - Done when: a doorknob that wrote back carries its reply word for word in a drawer, with our answer under it. A plain confirmation of receipt is not a doorknob; it sits with the heroes.
-  - Test: file checks "a Golden Doorknob has no reply to open" and "a confirmation of receipt is filed as a Golden Doorknob"; browser test "the shout-outs: our people first, then the heroes, then the Golden Doorknobs".
+  - Test: file checks "a Golden Dork Knob has no reply to open" and "a confirmation of receipt is filed as a Golden Dork Knob"; browser test "the shout-outs: our people first, then the heroes, then the Golden Dork Knobs".
 
 ## The one who checks our promises
 
@@ -375,7 +375,7 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
   - Test: the "User story" job, on their pull requests.
 - As a reader, I want every new reply from an office or a company published the day it lands, in the same drawer format, so I can look it up in real time.
   - Done when: the scheduled task "Maki's reply shelf" sweeps the inboxes once a day and opens a pull request with each new reply word for word. Mail from a private person is listed for Maki and not published.
-  - Test: file check "a Golden Doorknob has no reply to open".
+  - Test: file check "a Golden Dork Knob has no reply to open".
 
 ## Maki, looking at the map
 

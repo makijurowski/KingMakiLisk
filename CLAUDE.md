@@ -87,4 +87,4 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 
 - Embeds wherever there is one. A song, a video or an episode is a full player on the page with its own `src`, loaded lazily. Never a link out, a tap-to-load door or a shut drawer in place of a player. The players are one reusable pattern: the same `iframe` markup on every page. A label is not repeated on every item under a heading that already says it.
 - No underline rules under headings.
-- A Golden Doorknob is a door that shut: a dead inbox, a bounce, a no. Each one that wrote back carries its reply word for word in a drawer, with the hole in its logic under it. A plain confirmation of receipt is a hero.
+- A Golden Dork Knob is a door that shut: a dead inbox, a bounce, a no. Each one that wrote back carries its reply word for word in a drawer, with the hole in its logic under it. A plain confirmation of receipt is a hero.

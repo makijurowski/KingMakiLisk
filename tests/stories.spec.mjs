@@ -914,11 +914,11 @@ test("the Book reader: the section says it is a game and how it plays", async ({
   await expect(items.filter({ hasText: "Frank is the co-author" })).toHaveCount(1);
 });
 
-test("the shout-outs: our people first, then the heroes, then the Golden Doorknobs", async ({ page }) => {
+test("the shout-outs: our people first, then the heroes, then the Golden Dork Knobs", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Give the shout-outs", exact: true })).toBeVisible();
   const heads = await page.locator("#shoutouts ~ h3").evaluateAll((all) => all.map((h) => h.textContent));
-  expect(heads.slice(0, 3)).toEqual(["Our people", "The heroes", "The Golden Doorknobs"]);
+  expect(heads.slice(0, 3)).toEqual(["Our people", "The heroes", "The Golden Dork Knobs"]);
   await expect(page.locator("#shoutouts ~ h3", { hasText: "The heroes" }).locator("+ ul.shout").locator("li").first()).toContainText("South Africa");
   await page.goto("/email/");
   await expect(page.locator("#seattle")).toContainText("South Africa answers.");
@@ -1030,10 +1030,10 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#tiles + #notables li")).toHaveCount(7);
   for (const li of await page.locator("#notables li").all()) await expect(li).toContainText("Award:");
   // Who is paying attention: employers with a count and a link to their work, patterns named, and no private person named.
-  await expect(page.locator("#notables + #watching li")).toHaveCount(18);
+  await expect(page.locator("#notables + #watching li")).toHaveCount(22);
   await expect(page.locator("#watching li", { hasText: "Wall Street" })).not.toContainText(/Northwestern|Federated/);
   for (const li of await page.locator("#watching li").all()) await expect(li.locator("a[href^=\"https://\"]").first()).toBeAttached();
-  await expect(page.locator("#watching")).toContainText("95 people");
+  await expect(page.locator("#watching")).not.toContainText(/\d+ (people|person)\b/);
   await expect(page.locator("#back-say")).toContainText("2 visitors came back out of 5, which is 40.0%");
   await expect(page.locator("#sources li").first()).toContainText("👍 Facebook");
   await expect(page.locator("#sources li").first().locator("b")).toHaveText("6,837");
@@ -1254,13 +1254,13 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await page.locator("#reach-views > summary").click();
   await expect(page.locator("#reach-views ul.bars")).toBeVisible();
   const fame = page.locator("#fame + p + ul.tiles");
-  await expect(fame.locator("b").nth(1)).toHaveText("37");
+  await expect(fame.locator("b").nth(1)).toHaveText("42");
   await fame.getByRole("link", { name: "heroes" }).click();
   await expect(page).toHaveURL(/\/#heroes$/);
-  await expect(page.locator("#heroes + ul > li")).toHaveCount(37);
+  await expect(page.locator("#heroes + ul > li")).toHaveCount(42);
   await expect(page.locator("#heroes + ul")).toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
-  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(9);
+  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(15);
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,912");
   await expect(page.locator("#fn38")).toContainText("236,493");
@@ -1445,7 +1445,7 @@ test("the Suno songs play in place, the Instagram trio has its handles, and ever
   await expect(page.locator('button.play[data-src*="suno"]')).toHaveCount(0);
   for (const handle of ["@realitybends1221", "@realitybendsover", "@realitybendskairoover"]) await expect(page.locator(`a[href="https://www.instagram.com/${handle.slice(1)}"]`).locator("svg.ig")).toHaveCount(1);
   await expect(page.locator('a.go[href="/email/#roster"]')).toHaveCount(1);
-  await expect(page.locator("#teachers")).toHaveText("The Golden Doorknobs");
+  await expect(page.locator("#teachers")).toHaveText("The Golden Dork Knobs");
   await expect(page.locator("#teachers ~ ul.shout").first()).toContainText("Joyce McMillan");
   const tro = page.locator("#heroes + ul .tro").first();
   expect(await tro.evaluate((e) => getComputedStyle(e).borderTopStyle)).toBe("solid");
