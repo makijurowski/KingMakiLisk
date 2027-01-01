@@ -73,6 +73,9 @@ Maki's order, Friday, January 1st, 2027, 12:24 AM Pacific: "This is an adults we
 - A payment memo is printed word for word in `giving/ledger.csv` and on the receipt page. Her phone number is the one thing taken out, by her own rule.
 - Two payments for the same amount on the same day are two payments. Never drop a row as a duplicate unless both receipts carry the same transaction number.
 - Nothing comes off a page without her say-so. `tests/files.mjs` fails on a cut memo or a missing payment.
+- Surprises, not secrets. Maki's order, Friday, January 1st, 2027, 1:27 AM Pacific: "anytime you deviate from that, you prompt me and you let me know. So that way I can add it to your wrong list, and we can come up with a compromise that is the least amount of edits." So: say plainly, at the time, what was not published or was changed, and offer the smallest edit that would get the rest of it up. Never change or hold anything in silence.
+- When the answer is no, say no. Do not explain it unless she asks.
+- The book, the story and the risks are hers to decide.
 
 ## Style guide for every page
 
