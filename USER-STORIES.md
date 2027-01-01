@@ -415,3 +415,4 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As a reader, I do not want a date or a clock time unless I need it. Test: `tests/files.mjs`, "does not say why anybody needs it".
 - As somebody who reads a number, I want the mail counted through the last day of the year on every page that prints it, so that the charts, the cards and the footnotes never disagree.
 - As somebody who heard that Instagram called a picture of dressed children sexual, I want to see the post, the caption, the poll and the shares, so that I can judge it with my own eyes.
+- As somebody who wants to know who Frank is, I want to play the song about how they met right where he is introduced, so that I hear it in mostly his own quotes.

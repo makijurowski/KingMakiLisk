@@ -400,6 +400,10 @@ function checkSync() {
   for (const [img, say] of [["train-post", "shared 5,912 times"], ["train-poll", "60% Say"]]) {
     if (!home.includes(`/img/2027-01-01-instagram-${img}.jpg`) || !home.includes(say) || !existsSync(join(ROOT, `img/2027-01-01-instagram-${img}.jpg`))) fail("index.html", `the Instagram ${img} is missing`);
   }
+  {
+    const met = home.match(/<div id="how-we-met">[\s\S]*?<\/iframe>/)?.[0] ?? "";
+    if (!/embed\/U0Li50-bvrk/.test(met) || !/mostly his quotes, told from his perspective/.test(met) || home.indexOf('id="how-we-met"') > home.indexOf('id="who-is-frank"') || home.indexOf('id="how-we-met"') < home.indexOf('id="frank"')) fail("index.html", "the song about how we met is not in the Frank section with its player");
+  }
   // The email page draws one set of sends. The cards, the heat map, the clock and the calendar add up to the same number, and nothing says an older one.
   {
     const d = JSON.parse(email.match(/^const DATA = (\{.*\});?$/m)[1]), add = (a) => a.reduce((x, y) => x + y, 0), sends = add(d.days.map((x) => x.n)), m = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).mail;
