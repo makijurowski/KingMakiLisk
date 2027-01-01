@@ -1,5 +1,6 @@
 // Reads every page as a file and fails on anything broken. No dependencies, because
 // Vercel runs this before each deployment: if it fails, the last good site stays up.
+import { draw, drawn } from "../tools/mute-chart.mjs";
 import { readFileSync as readRaw, readdirSync, existsSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join, posix } from "node:path";
@@ -583,7 +584,8 @@ function checkDrift() {
   if ((stats.match(/class="bars tens"/g) ?? []).length !== 2 || [...stats.matchAll(/<!--n:(?:views|followers)\.\w+-->/g)].length) fail("stats/index.html", "the platform bars do not go by tens, so the small platforms cannot be seen");
   for (const [f, text] of [["index.html", home], ["stats/index.html", stats]]) if (/43 songs/.test(text)) fail(f, "says 43 songs on Suno, and it is 39");
   { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>\S+ <a class="co" href="https:[^>]*>[^<]+<\/a> [^<]{60,}/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed, linked and given a shout-out: the line says ${n} and the list has ${li}`); }
-  if (!/id="muzzle"[\s\S]{0,900}2:39 AM Pacific[\s\S]{0,900}refused our \$5 a day ad/.test(stats)) fail("stats/index.html", "the post LinkedIn took down and the ad WordPress.com refused are off the visitors page");
+  { const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")); if (drawn(stats).trim() !== draw(t).trim()) fail("stats/index.html", "the graph of who tried to shut us up does not match data/totals.json: run node tools/mute-chart.mjs"); }
+for (const w of ["2:39 AM Pacific", "refused our $5 a day ad", "deliberately hindering the collection of evidence", "part of this conspiracy", "refused 26 times", "4:50 PM Pacific", "custom mail flow rule", "called it sexual"]) if (!stats.slice(stats.indexOf('id="muzzle"'), stats.indexOf('id="how"')).includes(w)) fail("stats/index.html", `the list of doors they slammed has lost: ${w}`);
   for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
   if (/\)<36e5\}\)\[0\]/.test(stats)) fail("stats/index.html", "the last hour takes the oldest hour again");
   // The scaredy cats: one list by organization, biggest first, adding up to the total it states, and the number on the drawer is the number of rows.

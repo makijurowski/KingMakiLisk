@@ -23,6 +23,26 @@
     "hoursStart": "2026-12-23T08:00:00Z",
     "hours": [0, 0, 0, 0, 1, 1, 15, 0, 0, 0, 0, 0, 72, 0, 7, 151, 155, 47, 16, 19, 23, 3, 0, 4, 7, 0, 4, 0, 10, 18, 0, 14, 0, 2, 2725, 83, 38, 7, 44, 106, 1, 13, 513, 868, 1564, 1078, 1372, 1874, 2050, 2280, 1628, 1448, 1885, 1879, 2283, 2316, 2670, 2541, 1539, 931, 689, 483, 329, 736, 1083, 930, 644, 627, 595, 885, 1067, 1093, 1708, 2874, 2477, 2598, 3159, 2744, 2986, 3378, 3388, 2883, 1791, 708, 592, 778, 522, 525, 412, 577, 495, 402, 373, 456, 522, 516, 668, 1113, 1296, 1351, 1864, 2510, 2481, 3607, 4179, 4261, 3223, 1501, 955, 649, 326, 856, 1325, 1076, 1061, 923, 1031, 1166, 1128, 1032, 1631, 1713, 1631, 2291, 2444, 1905, 2507, 2737, 2751, 2656, 2001, 1102, 1035, 849, 639, 469, 1280, 964, 857, 910, 1463, 1511, 3004, 4377, 5120, 5590, 5840, 5305, 5957, 7041, 6907, 7580, 8302, 5798, 5106, 2726, 1139, 1665, 1061, 1521, 965, 1310, 1671, 1898, 2004, 6659, 22556, 7003, 5102, 4728, 4175, 5016, 5739, 5462, 6033, 5089, 6164, 5171, 3912, 3151, 3597, 2915, 6307, 1352, 23232, 2219, 1470, 979, 601, 1723, 1369, 862, 1487, 709, 855, 388, 430, 478, 196, 502, 348, 317, 472, 406, 317, 2928, 2800, 38127, 38520, 56382, 1841, 1033, 943, 1134, 6431, 662]
   },
+  "mute": {
+    "about": "The graph of everybody who tried to shut us up against the loads. tools/mute-chart.mjs draws it on /stats/.",
+    "from": "2026-12-28T08:00:00Z",
+    "after": [1547, 1598, 207, 152, 349, 45, 149, 469, 351],
+    "letters": [
+      {"people": 1054, "what": "the letter to the AI industry", "hours": ["2026-12-30T05:00:00Z", "2026-12-30T06:00:00Z"]},
+      {"people": 1556, "what": "our answer to Seattle", "hours": ["2026-12-31T00:00:00Z"]},
+      {"people": 1907, "what": "the report card", "hours": ["2026-12-31T21:00:00Z", "2026-12-31T22:00:00Z", "2026-12-31T23:00:00Z", "2027-01-01T00:00:00Z", "2027-01-01T01:00:00Z"]}
+    ],
+    "answered": {"served": 1907, "desks": 46},
+    "hits": [
+      {"who": "Cash App", "href": "https://cash.app", "at": "2026-12-28T20:58:00Z", "did": "closed our complaint 27 seconds after we answered it."},
+      {"who": "WordPress.com", "href": "https://wordpress.com", "at": "2026-12-31T04:54:00Z", "did": "refused our $5 a day ad."},
+      {"who": "LinkedIn", "href": "https://www.linkedin.com", "at": "2026-12-31T10:39:00Z", "did": "took down our post because somebody reported it."},
+      {"who": "Anthropic", "href": "https://www.anthropic.com", "at": "2026-12-31T20:32:00Z", "did": "had our whole conversation vanish minutes after we accused it by name."},
+      {"who": "Google", "href": "https://www.google.com", "at": "2027-01-01T00:50:00Z", "did": "disabled one of our accounts while the report card was still going out."},
+      {"who": "Instagram", "href": "https://www.instagram.com", "at": "2027-01-01T15:43:00Z", "did": "looked at our dressed kids on a train and called it sexual."},
+      {"who": "Facebook", "href": "https://www.facebook.com", "at": "2027-01-01T16:15:00Z", "did": "put our whole account at risk of suspension."}
+    ]
+  },
   "posts": {
     "read": "Thursday, December 31st, 2026, 10:40 PM to 11:19 PM Pacific; the Facebook page, the arrest videos and YouTube on Wednesday, December 30th, 2026",
     "views": {
