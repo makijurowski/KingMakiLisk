@@ -543,7 +543,6 @@
   "Mein Grundeinkommen": "https://www.mein-grundeinkommen.de",
   "UK Information Commissioner's Office": "https://ico.org.uk",
   "Jack Dorsey": "https://x.com/jack",
-  "Oracle": "https://www.oracle.com",
   "Silver Lake": "https://www.silverlake.com",
   "law firm Ogletree Deakins": "https://ogletree.com"
  },
@@ -584,7 +583,12 @@
   "Waking Up",
   "Whop",
   "X",
-  "Zoom"
+  "Zoom",
+  "Oracle",
+  "TikTok USDS Joint Venture",
+  "DFI",
+  "HRC",
+  "ByteDance"
  ],
  "words": {
   "Apple": "https://www.apple.com",
@@ -636,7 +640,8 @@
   "Working Group on Arbitrary Detention": "https://www.ohchr.org/en/special-procedures/wg-arbitrary-detention",
   "Embassy of Japan": "https://www.us.emb-japan.go.jp",
   "Guardian": "https://www.theguardian.com",
-  "MGX": "https://www.mgx.ae"
+  "MGX": "https://www.mgx.ae",
+  "Oracle": "https://www.oracle.com"
  },
  "private": [
   "Europe",

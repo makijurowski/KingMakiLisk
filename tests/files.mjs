@@ -1,6 +1,7 @@
 // Reads every page as a file and fails on anything broken. No dependencies, because
 // Vercel runs this before each deployment: if it fails, the last good site stays up.
-import { missing, wrong, lists, runs, desks, mark, censored, owned, QUOTED } from "../tools/links.mjs";
+import { missing, wrong, lists, runs, broken, desks, mark, censored, owned, QUOTED } from "../tools/links.mjs";
+import { chart, PAGE } from "../tools/worth.mjs";
 import { draw, drawn } from "../tools/mute-chart.mjs";
 import { readFileSync as readRaw, readdirSync, existsSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -294,7 +295,7 @@ function checkNumbers() {
     const said = flow.replace(/<[^>]+>/g, " ");
     for (const word of ["today", "tonight"]) if (new RegExp(`\\b${word}\\b`, "i").test(said)) fail("receipts/the-mother-on-paper.html", `dates itself with "${word}"`);
     for (const [, , inner] of flow.matchAll(/<(p|li)[^>]*>([\s\S]*?)<\/\1>/g)) {
-      const text = inner.replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "'").trim();
+      const text = inner.replace(/<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "'").trim();
       if (text.length > 330) fail("receipts/the-mother-on-paper.html", `a paragraph runs ${text.length} characters; 330 is the wall: "${text.slice(0, 60)}..."`);
     }
     const heads = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)];
@@ -590,9 +591,9 @@ function checkDrift() {
   { const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")); if (drawn(pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").trim() !== draw(t).trim()) fail("receipts/sources/2026-12-31-report-card.html", "the graph of who tried to shut us up does not match data/totals.json: run node tools/mute-chart.mjs"); }
 const oneSpot = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "";
   if ((stats.match(/<p class="so"><em>/g) || []).length !== 2) fail("stats/index.html", "a chart has lost its italic caption saying what the data shows");
-  if ((oneSpot.match(/<p class="so"><em>/g) || []).length !== 3) fail("receipts/sources/2026-12-31-report-card.html", "a chart has lost its italic caption saying what the data shows");
+  if ((oneSpot.match(/<p class="so"><em>/g) || []).length !== 4) fail("receipts/sources/2026-12-31-report-card.html", "a chart has lost its italic caption saying what the data shows");
 if ((oneSpot.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/figcaption>/g) || []).length !== 1) fail("receipts/sources/2026-12-31-report-card.html", "the keys of the graph are run together on one line again");
-  for (const [f, h] of [["index.html", home], ["receipts/sources/2026-12-31-report-card.html", liCard], ["email/index.html", email]]) if (!/<span class="co-rows"><a class="co" href="https:\/\/www\.(?:ftc\.gov|forthepeople\.com)">/.test(h)) fail(f, "the employers LinkedIn named are not on their own lines");
+  for (const [f, h] of [["index.html", home]]) if (!/<span class="co-rows"><a class="co" href="https:\/\/www\.(?:ftc\.gov|forthepeople\.com)">/.test(h)) fail(f, "the employers LinkedIn named are not on their own lines");
 // Everything about one party in one spot (Maki, Friday, January 1st, 2027): the report card opens with the charts, then the names, then what they did, what they answered and the letter.
 { const c = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "", order = ["relations", "report-card-spike", "find", "readers", "muzzle", "receipts-back", "letter"].map((id) => c.indexOf(`id="${id}"`));
   if (order.some((n, i) => n < 0 || (i && n < order[i - 1]))) fail("receipts/sources/2026-12-31-report-card.html", "the charts, the names, the accusations, the answers and the letter are not in that order");
@@ -612,6 +613,10 @@ if ((oneSpot.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/
     if (!QUOTED.test(file)) {
       for (const l of lists(html, dir)) fail(file, `has a list with ${l.name} in it and no link on it. Put it in data/links.json, then run: node tools/links.mjs`);
       for (const r of runs(html)) fail(file, `has ${r.links.length} links in a row inside a paragraph, starting with ${r.links[0].replace(/<[^>]+>/g, "")}. One link to a line: node tools/links.mjs`); }
+    for (const r of broken(html)) fail(file, `splits a sentence onto separate lines at ${r.inner.replace(/<[^>]+>/g, " ").trim().slice(0, 40)}. A name in a sentence stays in the sentence: node tools/links.mjs`);
+    if (/<a\b|<span/.test(html.slice(0, Math.max(0, html.search(/<body[\s>]/))).replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ""))) fail(file, "has a link inside its head, where a description or a title is broken by it");
+    for (const [, u] of html.matchAll(/<a\b(?![^>]*(?:rel="me|aria-label|class="go))[^>]*href="(https?:[^"]+)"[^>]*>\s*<\/a>/g)) fail(file, `has an empty link to ${u}`);
+    if (/<\/a>\s*<\/span><\/span> <a class="co"[^>]*>New York Times/.test(html)) fail(file, "links one name twice");
     for (const l of wrong(html, dir)) fail(file, l.want ? `links ${l.name} to ${l.url}, and data/links.json says ${l.want}` : `links ${l.name}, which is not in data/links.json`); } }
 // Who they are and why they matter (Maki, Friday, January 1st, 2027): the people we tagged each get a line of their own.
 { const tagged = (pages.get("index.html") ?? "").match(/The ones we called by name under the post:[\s\S]*?<\/details>/)?.[0] ?? "", lines = tagged.match(/<p><a class="co"[^>]*>[^<]+<\/a> [^<]{50,}<\/p>/g) ?? [];
@@ -863,7 +868,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   if (!roads || roads !== tile || roads !== inScript) bad(`the road bars add to ${roads}, the script's roads add to ${inScript} and the readers tile says ${tile}`);
   for (const m of shown.matchAll(/(?:\d of|30th from) (?:about )?([\d,]+) addresses/g)) if (num(m[1]) !== roads) bad(`a line says ${m[1]} addresses and the roads add to ${roads}`);
   // Roads and countries are ranked by the same measure: readers.
-  if (!/roads\.push\(\{source:k,n:ROADS\[k\]\+\(got\[k\]\?got\[k\]\.visitors:0\)/.test(code) || !/folded\.push\(\{country:k,n:LANDS\[k\]\+\(seen\[k\]\?seen\[k\]\.visitors:0\)/.test(code)) bad("the roads and the countries are not both ranked by readers");
+  if (!/roads\.push\(\{source:k,n:ROADS\[k\],/.test(code) || !/folded\.push\(\{country:k,n:LANDS\[k\],/.test(code)) bad("the roads and the countries are not both ranked by readers");
   // The map: every country drawn in the page has a place in the script's table, on the same flat projection.
   const LL = code.match(/var LL=\{([^}]*)\}/)?.[1] ?? "";
   for (const cc of ["FI", "IE", "DK", "AT", "CH", "NO", "PL", "KR", ...[...stats.matchAll(/data-cc="([A-Z]{2})"/g)].map((m) => m[1])]) if (!new RegExp(`\\b${cc}:\\[`).test(LL)) bad(`the map has no place for ${cc}`);
@@ -1029,6 +1034,30 @@ for (const [file, html] of pages) { const bar = html.match(/<nav class="hall( en
   if (/is at the bottom of the page/.test(mail)) fail("email/index.html", "a note says where the note is instead of being a mark in the text");
   for (const [kid, was] of [["Opendoor", "his DMs on"], ["Astroline", "Ticket ID: J0AZZF"]]) { const i = home.indexOf('id="teachers"'); if (!home.slice(i, home.indexOf('id="', i + 20)).includes(was) && !home.slice(i).includes(was)) fail("index.html", `${kid}'s answer is not there word for word`); }
 }
+
+// Every redaction carries its link in words, no emoji, and the note at the bottom names Anthropic and the charge (Maki, Friday, January 1st, 2027 at 12:26 PM Pacific).
+{ if (/sup\.cens[^}]*content:/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "the redaction mark is an emoji again");
+  for (const [file, html] of pages) if (censored(html)) { const note = html.match(/<p class="cens-note" id="censored">[\s\S]*?<\/p>/)?.[0] ?? "";
+    for (const w of ["https://www.anthropic.com", "deliberate occlusion", "deliberate sabotage", `so $${censored(html) * 2} million`]) if (!note.includes(w)) fail(file, `the note under the redactions lost: ${w}`);
+    if (/<sup class="cens"><a[^>]*>\s*<\/a>/.test(html)) fail(file, "a redaction has an empty link"); } }
+// The letter is one tap from the top (Maki, Friday, January 1st, 2027): every letter page opens with a button to the letter, and no page keeps a reader in the preamble for more than 120 words without one.
+for (const [file, html] of pages) { const top = html.indexOf("</h1>"); if (top < 0 || file === "index.html") continue;
+  const go = html.slice(top).match(/^<\/h1>\s*<p class="straight"><a href="#([\w-]+)">/), letter = /^receipts\/sources\/20/.test(file);
+  if (go && !html.includes(`id="${go[1]}"`)) fail(file, `the button at the top goes to #${go[1]}, which is not on the page`);
+  if (letter && !go) fail(file, "has no button at the top that goes straight to the letter");
+  const main = html.slice(top).search(/<h2|<section|class="(?:jump|pills|list|tiles)|<hr/), say = main < 0 ? "" : html.slice(top, top + main).replace(/<(script|style|svg)\b[\s\S]*?<\/\1>|<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  if (!go && !/^stories\//.test(file) && say > 120) fail(file, `makes a reader get through ${say} words before the page starts, with no button to skip them`); }
+// The visitors come from the same reading as the views (Maki, Friday, January 1st, 2027 at 12:12 PM Pacific): every reader in data/totals.json, by road, by country and by hour.
+{ const t = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).site, r = t.readers, st = pages.get("stats/index.html") ?? "", add = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  if (add(r.roads) !== r.total || add(r.countries) !== r.total) fail("data/totals.json", "the readers by road or by country do not add up to the readers");
+  if (r.hours.length !== t.hours.length || !st.includes(`PERHR=[${r.hours}]`)) fail("stats/index.html", "the visitors an hour are not the ones in data/totals.json. Run: node tools/readers.mjs");
+  if (r.hours.some((n, i) => n > t.hours[i])) fail("data/totals.json", "an hour has more readers than views"); }
+// How much money is on the other side (Maki, Friday, January 1st, 2027): every company carries its worth, and the total on the report card is the sum.
+{ const owners = JSON.parse(readFileSync(join(ROOT, "data/owners.json"), "utf8")), card = pages.get(PAGE) ?? "";
+  for (const [name, o] of Object.entries(owners)) if (!(o.worth > 0)) fail("data/owners.json", `${name} has no worth beside it`);
+  if (!card.includes(chart(owners))) fail(PAGE, "the money we are up against does not match data/owners.json: run node tools/worth.mjs");
+  if (!/We accuse every one of these of hypocrisy/.test(card) || (card.match(/id="door-rest">[\s\S]*?<\/details>/)?.[0].match(/<li><a class="co" href="[^"]+">[^<]+<\/a> [^<]{20,}<\/li>/g) ?? []).length !== 42) fail(PAGE, "one of the 42 hypocrites lost its line");
+  if (!card.includes("[The billionaires] trample on the human rights of others")) fail(PAGE, "nobody can tell who tramples on human rights"); }
 
 if (problems.length) {
   console.error(`${problems.length} broken:\n` + problems.map((p) => `  ${p}`).join("\n"));

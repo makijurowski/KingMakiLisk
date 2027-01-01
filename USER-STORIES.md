@@ -407,3 +407,6 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As a reader, I want the parent company and the ticker in parentheses, so that I can see where the money goes and who controls it. Test: `tests/files.mjs`, "without saying who owns it".
   - Done when: footnotes run from one up as the page is read, and King County, Jail Journals and the Wrong List are in the bar on every page.
   - Test: file checks "turns up where footnote" and "the top bar does not have".
+- As somebody reading on a phone, I want names in a sentence to stay in the sentence and lists to have bullets, so that I can read it. Test: `tests/files.mjs`, "splits a sentence onto separate lines".
+- As somebody who came for the letter, I want a button at the top that goes straight to it. Test: `tests/files.mjs`, "has no button at the top".
+- As a shareholder, I want every company's worth beside its ticker and one total for all of them, so that I can see how much money one mother is up against. Test: `tests/files.mjs`, "the money we are up against".
