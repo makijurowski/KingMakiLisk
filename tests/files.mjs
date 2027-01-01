@@ -262,7 +262,49 @@ function checkNumbers() {
   const letters = [...pages.keys()].filter((f) => f.startsWith("receipts/sources/") && !f.endsWith("index.html")).length;
   const said = { 16: "sixteen", 17: "seventeen", 18: "eighteen", 19: "nineteen", 20: "twenty" }[letters];
   const mother = readFileSync(join(ROOT, "receipts/the-mother-on-paper.html"), "utf8");
-  if (!said || !mother.includes(`All ${said} source letters`)) fail("receipts/the-mother-on-paper.html", `does not say there are ${letters} source letters`);
+  if (!said || !mother.includes(`All ${letters} full-text source letters`)) fail("receipts/the-mother-on-paper.html", `does not say there are ${letters} source letters`);
+
+  // The Mother on Paper (#717). One thank-you count, no school sub-count anywhere, and the page keeps its house rules.
+  {
+    const count = "4,538";
+    for (const file of ["index.html", "email/index.html", "giving/index.html", "receipts/the-mother-on-paper.html"]) {
+      if (thanks.get(file) !== count) fail(file, `the thank-you count is ${thanks.get(file)}, and the one count is ${count}`);
+    }
+    for (const [file, source] of pages) if (/200 of the 202|200 of them with a thank/.test(source)) fail(file, "still carries the school thank-you sub-count, 200 of the 202");
+    const home = pages.get("index.html"), tile = readFileSync(join(ROOT, "email/index.html"), "utf8").match(/<div class="n">4,538<\/div><div class="l">([^<]*)/)?.[1] ?? "";
+    const sub = home.slice(home.indexOf('id="mother-story"'), home.indexOf('id="february-2025"'));
+    for (const [where, text] of [["receipts/the-mother-on-paper.html", mother], ["index.html", sub + home.match(/<li id="fn12">.*?<\/li>/s)?.[0]], ["email/index.html", tile]]) {
+      if (/4,291|number of separate threads is lower/.test(text)) fail(where, "still hedges the thank-you count with separate threads");
+    }
+    const main = mother.slice(mother.indexOf("<h1"), mother.indexOf('<form id="join-form"'));
+    if (/\u2014|&mdash;|&#8212;/.test(main)) fail("receipts/the-mother-on-paper.html", "has an em dash");
+    const notesAt = main.indexOf('<ol class="fnotes">');
+    if (notesAt < 0 || /<h2|<p[ >]|<table/.test(main.slice(main.indexOf("</ol>", notesAt)))) fail("receipts/the-mother-on-paper.html", "the notes are not the last thing before the sign-up form");
+    for (let i = 1; i <= 9; i++) {
+      if (!main.includes(`<li id="s${i}">`) || !main.includes(`id="sr${i}"`) || !main.includes(`href="#sr${i}"`)) fail("receipts/the-mother-on-paper.html", `note ${i} is missing, or has no mark above it, or no way back`);
+      if (main.indexOf(`id="sr${i}"`) > notesAt) fail("receipts/the-mother-on-paper.html", `the mark for note ${i} is not in the text above the notes`);
+    }
+    // Our own flow: everything but the letters we quote, the receipts table and the notes.
+    const flow = main.slice(0, notesAt).replace(/<blockquote>[\s\S]*?<\/blockquote>|<table>[\s\S]*?<\/table>/g, "");
+    const said = flow.replace(/<[^>]+>/g, " ");
+    for (const word of ["today", "tonight"]) if (new RegExp(`\\b${word}\\b`, "i").test(said)) fail("receipts/the-mother-on-paper.html", `dates itself with "${word}"`);
+    for (const [, , inner] of flow.matchAll(/<(p|li)[^>]*>([\s\S]*?)<\/\1>/g)) {
+      const text = inner.replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "'").trim();
+      if (text.length > 330) fail("receipts/the-mother-on-paper.html", `a paragraph runs ${text.length} characters; 330 is the wall: "${text.slice(0, 60)}..."`);
+    }
+    const heads = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)];
+    if (heads.length < 10) fail("receipts/the-mother-on-paper.html", `has ${heads.length} headings, expected the whole record`);
+    for (const [, inner] of heads) {
+      if (!/^<span class="h-lead">[^<]+<\/span> <span class="h-sub">[^<]+<\/span>$/.test(inner)) fail("receipts/the-mother-on-paper.html", `a heading is not two spans in two colors: "${inner.slice(0, 60)}"`);
+      else if (/\b[a-z]{5,}/.test(inner.replace(/<[^>]+>/g, " ").replace(/\b\d+(?:st|nd|rd|th)\b/g, ""))) fail("receipts/the-mother-on-paper.html", `a heading is not in title case: "${inner.replace(/<[^>]+>/g, " ")}"`);
+    }
+    for (const ghost of ["a woman in his family", "a man in her family", "our stepsons' mother", "our stepsons&#x27; mother", "Justice for us and for"]) if (mother.includes(ghost)) fail("receipts/the-mother-on-paper.html", `still says "${ghost}"`);
+    // Every full name in the table and the text wears the same bold: a name outside strong.who is a bug.
+    const bare = main.replace(/<strong class="who w[1-7]">[^<]*<\/strong>|<h2[\s\S]*?<\/h2>/g, "");
+    for (const name of ["Steven Roggers", "Dennis Roggers", "Nancy Roggers", "Sandon Jurowski", "Joanna Kinne", "Dominique Mathews-Bovee", "King Maki Lisk", "Dr. Joshua Bess", "Joyce McMillan", "Flood", "Pat\" Kinne"]) if (bare.includes(name)) fail("receipts/the-mother-on-paper.html", `${name} is named in plain weight, outside strong.who`);
+    if ((main.match(/<tbody>[\s\S]*?<\/tbody>/)?.[0].match(/class="who w/g) ?? []).length < 60) fail("receipts/the-mother-on-paper.html", "the receipts table has lost its bold colored names");
+    for (let i = 1; i <= 7; i++) if (!readFileSync(join(ROOT, "hall.css"), "utf8").includes(`strong.who.w${i}{color:`)) fail("hall.css", `the name color w${i} is gone`);
+  }
 
   // The Trickster spells out how many letters went after Frank. The dashboard keeps that count.
   const data = email.match(/^const DATA = (\{.*\});?$/m)?.[1];
@@ -494,7 +536,7 @@ function checkDrift() {
   const listed = (id) => { const i = home.indexOf(`id="${id}"`); const rest = home.slice(i + 10); return (rest.slice(0, Math.min(...["<h3", "<h2"].map((h) => rest.indexOf(h)).filter((n) => n > 0))).match(/<li><b>/g) ?? []).length; };
   {
     const i = home.indexOf('id="teachers"'), knobs = home.slice(i, home.indexOf("</ul>", i));
-    for (const who of ["Cash App</a>", "Civil Rights Division</a>", "FinCEN</a>", "Google</a>", "Blueground</a>", "feedback desk", "Law Enforcement Oversight</a>", "Human Rights Commission</a>"]) {
+    for (const who of ["Cash App</a>", "Civil Rights Division</a>", "FinCEN</a>", "Google</a>", "Blueground</a>", "feedback desk", "Law Enforcement Oversight</a>", "Human Rights Commission</a>", "Astroline."]) {
       const at = knobs.indexOf(who), li = at < 0 ? "" : knobs.slice(at, knobs.indexOf("</li>", at));
       if (!/<details class="reply"><summary>[^<]+<\/summary><blockquote>[^<]{40,}<\/blockquote><p class="gut">[^<]{120,}<\/p><\/details>/.test(li)) fail("index.html", `a Golden Doorknob has no reply to open: ${who}`);
     }

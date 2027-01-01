@@ -53,3 +53,10 @@ body.deadland hr{border-radius:0;height:2px;background:#d9a441}
 .shot4 img{display:block;max-width:min(100%,360px);height:auto;border-radius:14px;border:1px solid #6b5bd6}
 h1.two{color:var(--gold)}h1.two{font-size:clamp(2.9rem,13vw,4.6rem);line-height:1}h1.two>span{display:block;margin-top:.6rem;font-size:.46em;line-height:1.25;letter-spacing:0;color:var(--kelp)}
 b.k{color:var(--gold);font-weight:800}p.big{font-size:1.45rem;line-height:1.3}
+/* Two-tone headings on the record: the lead keeps the rainbow, the rest sits under it, smaller, in a second colour. */
+.record h2 .h-lead{display:block}
+.record h2 .h-sub{display:block;font-size:.74em;line-height:1.2;margin-top:.3rem;color:var(--gold)}
+.record h2:nth-of-type(5n+3) .h-sub{color:var(--kelp)}
+.record .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.record .tablewrap td,.record .tablewrap th{min-width:9rem}
+.record .tablewrap td:nth-child(4){min-width:16rem}

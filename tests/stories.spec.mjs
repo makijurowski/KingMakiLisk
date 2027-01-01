@@ -1136,7 +1136,19 @@ test("the trophies, the stats card, the three Instagrams, the receipt buttons an
   await expect(page.locator("#names p.big b")).toHaveText("$1,840.62");
   await page.goto("/receipts/the-mother-on-paper.html");
   await expect(page.locator("main")).not.toContainText("200 of the 202");
-  await expect(page.locator("main")).toContainText("And karma for everyone.");
+  await expect(page.locator("main")).toContainText("And we demand karma for everyone");
+  await expect(page.locator("main")).toContainText("4,538 sent threads carry a thank-you from us");
+  expect(await page.locator("main").innerText()).not.toMatch(/\u2014/);
+  // Every name in the receipts table is a strong.who with a color of its own, not the plain text color, and the table scrolls inside its own box.
+  const names = page.locator("#receipts ~ .tablewrap tbody strong.who");
+  expect(await names.count()).toBeGreaterThan(60);
+  const plain = await page.evaluate(() => getComputedStyle(document.querySelector("#receipts ~ .tablewrap tbody td")).color);
+  const looks = await names.evaluateAll((all) => all.map((el) => [getComputedStyle(el).color, Number(getComputedStyle(el).fontWeight)]));
+  expect(looks.every(([color, weight]) => color !== plain && weight >= 700)).toBe(true);
+  expect(new Set(looks.map(([color]) => color)).size).toBe(7);
+  await page.setViewportSize({ width: 390, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  for (const h of await page.locator("main h2").all()) await expect(h.locator("span.h-lead, span.h-sub")).toHaveCount(2);
 });
 
 test("audit 14: the sources chain reaches Seattle, the hall lights its own door, and the wrong-list tables match the charts", async ({ page }) => {
@@ -1242,13 +1254,13 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await page.locator("#reach-views > summary").click();
   await expect(page.locator("#reach-views ul.bars")).toBeVisible();
   const fame = page.locator("#fame + p + ul.tiles");
-  await expect(fame.locator("b").nth(1)).toHaveText("28");
+  await expect(fame.locator("b").nth(1)).toHaveText("37");
   await fame.getByRole("link", { name: "heroes" }).click();
   await expect(page).toHaveURL(/\/#heroes$/);
-  await expect(page.locator("#heroes + ul > li")).toHaveCount(28);
+  await expect(page.locator("#heroes + ul > li")).toHaveCount(37);
   await expect(page.locator("#heroes + ul")).toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
-  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(8);
+  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(9);
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,587");
   await expect(page.locator("#fn38")).toContainText("224,327");
