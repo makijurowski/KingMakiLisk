@@ -20,6 +20,7 @@
   "Alphabet Workers Union": "https://www.alphabetworkersunion.org",
   "Alst Specials": "https://alstspecials.com",
   "Amazon": "https://www.amazon.com",
+  "Amazon/AWS": "https://aws.amazon.com",
   "Amazon Web Services": "https://aws.amazon.com",
   "American Express": "https://www.americanexpress.com",
   "American Heart Association": "https://www.heart.org",
@@ -124,6 +125,7 @@
   "Facebook": "https://www.facebook.com",
   "Factor75": "https://www.factor75.com",
   "FDIC": "https://www.fdic.gov",
+  "FCC": "https://www.fcc.gov",
   "Federal Communications Commission": "https://www.fcc.gov",
   "Federal Reserve": "https://www.federalreserve.gov",
   "Federal Trade Commission": "https://www.ftc.gov",
@@ -216,6 +218,7 @@
   "Magnolia Pearl": "https://magnoliapearl.com",
   "Majority Action": "https://majorityaction.us",
   "Mark Zuckerberg": "https://www.facebook.com/zuck",
+  "Maryland AG": "https://www.marylandattorneygeneral.gov",
   "Maryland Attorney General": "https://www.marylandattorneygeneral.gov",
   "Maryland Office of the Attorney General": "https://www.marylandattorneygeneral.gov",
   "Matt Wolfe, AI YouTuber": "https://smoothmedia.co",
@@ -644,6 +647,7 @@
   "Oracle": "https://www.oracle.com"
  },
  "private": [
+  "Federal Enforcement Quadrangle",
   "Europe",
   "Africa",
   "Asia",
