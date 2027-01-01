@@ -560,8 +560,8 @@ test("the giving page runs total, categories, impact, proof", async ({ page }) =
 test("every box in the miracle log opens the part of the page behind it", async ({ page }) => {
   await page.goto("/giving/");
   const boxes = page.locator("#trophies ~ .trophies").first().locator("li");
-  expect(await boxes.count()).toBe(14);
-  for (let i = 0; i < 14; i++) {
+  expect(await boxes.count()).toBe(12);
+  for (let i = 0; i < 12; i++) {
     const href = await boxes.nth(i).locator("a").getAttribute("href");
     if (!href.startsWith("#")) { expect(href).toBe("/#math"); continue; }
     await boxes.nth(i).locator("a").click();
@@ -1168,7 +1168,7 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
   expect(list).toContain("<tr><td>December 30</td><td>43</td></tr>");
   expect(list).toContain("<tr><td>11 am</td><td>30</td></tr>");
   await page.goto("/giving/");
-  await expect(page.locator("#trophies ~ .trophies").first()).toContainText("Answered Seattle");
+  await expect(page.locator("#trophies ~ .trophies").first()).toContainText("$754,850");
 });
 
 test("the host's log is drawn as bars on the visitors page", async ({ page }) => {

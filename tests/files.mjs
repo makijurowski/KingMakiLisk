@@ -890,7 +890,9 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   if (/\$26,500|\$485,500/.test(giving)) fail("giving/index.html", "footnote still adds the writing up the old way, short of the $761,000 in the table");
   const card = giving.match(/174 \+ 30 \+ 49 = (\d+) hours[\s\S]*?= \$([\d,]+)\. This \$([\d,]+) and these (\d+) hours/);
   if (!card || Number(card[1]) !== 253 || card[2] !== "133,450" || card[3] !== card[2] || card[4] !== card[1] || 30 * 850 + 174 * 550 + 49 * 250 !== 133450) fail("giving/index.html", "the report card is not priced in footnote 29, or its hours and dollars do not add up");
-  for (const spot of ['id="w-report"', '"name":"The report card","value":133450', "<span>The report card</span><b>$133,450</b>"]) if (!giving.includes(spot)) fail("giving/index.html", `the report card's $133,450 is missing from ${spot}`);
+  if (/Legal work for our children<\/span>|Answered Seattle|Graded the Whole Class/.test(giving) || 488000 + 133400 + 133450 !== 754850 || 1148 + 248 + 253 !== 1649) fail("giving/index.html", "legal work is split into more than one line; it is one category, $754,850 and 1,649 hours");
+  if (!(pages.get("index.html") ?? "").includes("the legal work, about $754,850")) fail("index.html", "does not give the legal work as one figure, $754,850");
+  for (const spot of ['id="w-report"', '"name":"Legal work","value":754850', '"name":"The report card","value":133450', "<span>Legal work</span><b>$754,850</b>", "About 1,649 hours"]) if (!giving.includes(spot)) fail("giving/index.html", `the report card's $133,450 is missing from ${spot}`);
   const today = wrong.split("<h3>December 31 <small>")[1]?.split("</details>")[0] ?? "";
   if (!/12:32 PM Pacific: we switched away/.test(today)) fail("dick-ai/wrong-list.html", "the 12:32 PM deleted chat is at the top of the page and not in the count");
   if (/from 1:21 PM Pacific on/.test(wrong)) fail("dick-ai/wrong-list.html", "starts December 31st's count at 1:21 PM, after the chat was deleted");
