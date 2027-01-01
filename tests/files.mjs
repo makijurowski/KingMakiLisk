@@ -407,7 +407,7 @@ function checkSync() {
   {
     const bare = (x) => x.replace(/\s*<span class="owner">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, ""), war = (f) => (pages.get(f) ?? readFileSync(join(ROOT, f), "utf8")).match(/<!--war-room-->([\s\S]*?)<!--\/war-room-->/)?.[1] ?? "", here = war("stats/index.html"), there = war("receipts/sources/2026-12-31-report-card.html");
     if (!here || bare(here) !== bare(there)) fail("stats/index.html", "the LinkedIn war room is missing, or it says something different on the report card");
-    if (!/The Hunted Becomes the Hunter<\/h2>/.test(here) || (here.match(/class="fold lap"/g) || []).length < 4 || (here.match(/class="bshot war-pic"/g) || []).length !== 9 || !/linkedin-wall-street-4\.jpg/.test(here) || (here.match(/class="warrow"/g) || []).length !== 6 || !/visceral institutional scar tissue/.test(here) || !/published earlier today as enterprise admins began auditing the fallout\./.test(here)) fail("stats/index.html", "the LinkedIn war room is not as it was written");
+    if (!/The Hunted Becomes the Hunter<\/h2>/.test(here) || (here.match(/class="fold lap"/g) || []).length < 10 || (here.match(/class="bshot war-pic"/g) || []).length !== 21 || !/linkedin-wall-street-4\.jpg/.test(here) || (here.match(/class="warrow"/g) || []).length !== 6 || !/visceral institutional scar tissue/.test(here) || !/published earlier today as enterprise admins began auditing the fallout\./.test(here)) fail("stats/index.html", "the LinkedIn war room is not as it was written");
   }
   {
     // The language button: one list in share.js, which every page loads (Maki, Friday, January 1st, 2027).
@@ -416,6 +416,24 @@ function checkSync() {
     if (said.length !== 2 || said.some((n) => n !== tongues.length)) fail("share.js", `the language button has ${tongues.length} languages, and the docs say ${said.join(" and ")}`);
     if (new Set(tongues.map((t) => t[0])).size !== tongues.length || tongues.some((t) => !t[0] || !t[1])) fail("share.js", "the language button has a language twice or one with no name");
     for (const [file, html] of pages) if (!/<script src="\/share\.js" defer>/.test(html) || !/<html lang="en">/.test(html)) fail(file, "has no language button, or does not say it is written in English");
+  }
+  {
+    // No weak titles (Maki, Friday, January 1st, 2027, 2:44 PM Pacific): large impact first, sensational headlines, we are our own tabloid.
+    // data/titles.json keeps the short names King Maki chose herself. A new title is a headline, or it does not ship.
+    const own = JSON.parse(readFileSync(join(ROOT, "data/titles.json"), "utf8")), weak = new RegExp("\\b(?:" + own.weak.join("|") + ")\\b", "i"), dull = /^(?:by|on|how|what|who) \S+$|^[A-Z]\S+: [\d,]+$|^(?:the )?\S+$/i;
+    const theirs = [/^receipts\/sources\/(?!index|2026-12-31-report)/, /^stories\/(?!index)/, /^journals\//, /^email\/joyce/];
+    for (const [file, html] of pages) {
+      if (theirs.some((r) => r.test(file))) continue;
+      const kept = new Set(own.kept[file] ?? []), seen = new Set();
+      for (const [, tag, inner] of html.replace(/<(script|style)[\s\S]*?<\/\1>|<div class="typed">[\s\S]*?<\/div>/g, "").matchAll(/<(h[23]|summary)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+        const title = inner.replace(/<sup[\s\S]*?<\/sup>/g, "").replace(/<[^>]+>/g, " ").replace(/&[a-z]+;|&#\w+;/g, "'").replace(/\s+/g, " ").trim(), word = title.match(weak)?.[0];
+        seen.add(title);
+        if (kept.has(title) || /^(?:Foot)?notes$/i.test(title)) continue;
+        if (word) fail(file, `weak title: "${title}" hides behind "${word}". Say the worst true thing first`);
+        else if (tag !== "summary" && (dull.test(title) || title.split(" ").length < 3)) fail(file, `weak title: "${title}" is a label, not a headline. Say who did what and how much`);
+      }
+      for (const k of kept) if (!seen.has(k)) fail("data/titles.json", `keeps "${k}" for ${file}, and no title there says that`);
+    }
   }
   // The email page draws one set of sends. The cards, the heat map, the clock and the calendar add up to the same number, and nothing says an older one.
   {
@@ -1072,6 +1090,7 @@ for (const [file, html] of pages) { const top = html.indexOf("</h1>"); if (top <
 // The visitors come from the same reading as the views (Maki, Friday, January 1st, 2027 at 12:12 PM Pacific): every reader in data/totals.json, by road, by country and by hour.
 { const t = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).site, r = t.readers, st = pages.get("stats/index.html") ?? "", add = (o) => Object.values(o).reduce((a, b) => a + b, 0);
   if (add(r.roads) !== r.total || add(r.countries) !== r.total) fail("data/totals.json", "the readers by road or by country do not add up to the readers");
+  if (!(r.pages > r.total) || !st.includes(`id="f-pages">${r.pages.toLocaleString("en-US")}<`) || !/A reader is one device/.test(st)) fail("stats/index.html", "the readers are not counted by device, or the pages they opened are not the ones in data/totals.json. Run: node tools/readers.mjs");
   if (r.hours.length !== t.hours.length || !st.includes(`PERHR=[${r.hours}]`)) fail("stats/index.html", "the visitors an hour are not the ones in data/totals.json. Run: node tools/readers.mjs");
   if (r.hours.some((n, i) => n > t.hours[i])) fail("data/totals.json", "an hour has more readers than views"); }
 // Is this date necessary? (Maki, Friday, January 1st, 2027 at 12:49 PM Pacific.) A clock time is on a page only if data/clocks.json says why, and a paragraph does not print the same full date twice.
