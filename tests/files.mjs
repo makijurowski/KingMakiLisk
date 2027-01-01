@@ -421,7 +421,15 @@ function checkDrift() {
   // Only the latest LinkedIn reading is on the home page: no stack of "Read a third time" paragraphs, no paired bars of old readings, and the shares are pies.
   if (/Read a (second|third|fourth|fifth|sixth|seventh) time/.test(home)) fail("index.html", "an older LinkedIn reading is stacked on the home page; only the latest goes there");
   if (/<ul class="cmp"/.test(home)) fail("index.html", "the paired bars of two old LinkedIn readings are back; the shares are pies of the latest reading");
-  if ((home.match(/<ul class="pies"[\s\S]*?<\/ul>/)?.[0].match(/<li/g) || []).length < 4) fail("index.html", "the latest LinkedIn reading has lost its pies");
+  // A pie shows a whole dimension: every slice, a legend, and slices that add to 100. A ring that shows one number is not a pie.
+  const pies = [...home.matchAll(/<figure class="pie">[\s\S]*?<\/figure>/g)].map((m) => m[0]);
+  if (pies.length !== 4) fail("index.html", `the latest LinkedIn reading has ${pies.length} pies, not one for each of the four ways the readers are sorted`);
+  for (const p of pies) {
+    const vals = [...p.matchAll(/<b>(\d+)%<\/b><\/li>/g)].map((m) => Number(m[1]));
+    if (vals.length < 4) fail("index.html", "a pie shows fewer than four slices; one number in a ring is not a chart");
+    if (vals.reduce((n, v) => n + v, 0) !== 100) fail("index.html", `a pie's slices add to ${vals.reduce((n, v) => n + v, 0)}, not 100`);
+    if (!/<figcaption><b>[^<]+\.<\/b>/.test(p)) fail("index.html", "a pie has no line saying what it shows");
+  }
   if (/In the C-suite<|are in the C-suite/.test(home)) fail("index.html", "the C-suite is not spelled out");
   const top = (html) => Number(html.match(/LinkedIn, [^<]*<\/strong>[^<]*?<a[^>]*>[^<]*<\/a> went up: ([\d,]+) impressions/)?.[1]?.replace(/,/g, ""));
   const cards = [...home.matchAll(/<ul class="li2"[\s\S]*?<\/ul>/g)][0]?.[0].match(/<b>([\d,]+)<\/b>/g)?.map((b) => Number(b.replace(/\D/g, ""))) ?? [];
