@@ -209,7 +209,7 @@ function checkNumbers() {
   for (const [, year, amount] of shown) if (Number(amount.replaceAll(",", "")) !== byYear[year - 2006]) fail("giving/index.html", `the ${year} chart says ${amount} of work, the list says ${byYear[year - 2006]}`);
   const tally = [...giving.match(/<ul class="tally">.*?<\/ul>/s)[0].matchAll(/<b>\$([\d,.]+)<\/b>/g)].slice(0, 3).reduce((sum, [, n]) => sum + Math.round(Number(n.replaceAll(",", "")) * 100), 0);
   if (Math.round(tally / 100) !== printed) fail("giving/index.html", `the first three numbers add to ${tally}, the top says ${printed}`);
-  if (!giving.includes(`= 0.${Math.round((396527.16 / 777738) * 1000)}`)) fail("giving/index.html", "the cash per $1,000 does not match its footnote");
+  if (!giving.includes(`= 0.${Math.round((dollars(giving.match(/<p id="math">\$([\d,.]+) in receipts/)[1]) / 777738) * 1000)}`)) fail("giving/index.html", "the cash per $1,000 does not match its footnote");
 
   const years = JSON.parse(giving.match(/"w":(\[[^\]]*\])/)[1]).reduce((sum, n) => sum + (n ?? 0), 0);
   const work = dollars(giving.match(/Added up: about \$([\d,]+) of work/)[1]);
@@ -395,11 +395,12 @@ function checkSync() {
   const mail = plain(email), parts = mail.match(/([\d,]+)emails counted, .*?: (\d+) to schools\d, (\d+) to the department, clinicians and lawyers\d, (\d+) to the teacher.*?hospital, ([\d,]+) this season/);
   if (!parts) fail("email/index.html", "no longer lists what its total is made of");
   else same("email/index.html", "emails counted and their parts", n(parts[1]), sum(parts.slice(2).map(n)));
-  const season = mail.match(/([\d,]+) \+ (\d+) \+ (\d+) = ([\d,]+)\. Every sent folder/);
-  if (!season) fail("email/index.html", "the season's sum is missing"); else { same("email/index.html", "the season's sum", n(season[4]), n(season[1]) + n(season[2]) + n(season[3])); if (parts) same("email/index.html", "the season in two places", n(season[4]), n(parts[5])); }
-  const december = mail.match(/([\d,]+)words sent in December alone, at least, across (\d+) emails: (.*?makikjurowski)/);
+  const season = mail.match(/([\d,]+) \+ (\d+) \+ (\d+ \+ \d+) = ([\d,]+)\. The charts/);
+  if (!season) fail("email/index.html", "the season's sum is missing"); else { same("email/index.html", "the season's sum", n(season[4]), n(season[1]) + n(season[2]) + sum(season[3].split(" + ").map(n))); if (parts) same("email/index.html", "the season in two places", n(season[4]), n(parts[5])); }
+  const december = mail.match(/([\d,]+)words sent in December alone, at least, across the first (\d+) emails of the month: (.*?makikjurowski)/);
   if (!december) fail("email/index.html", "December's words are missing"); else same("email/index.html", "December's words by account", n(december[1]), sum([...december[3].matchAll(/([\d,]+) from/g)].map((m) => n(m[1]))));
-  if (december && !email.includes(`${december[2]} IN DECEMBER`)) fail("email/index.html", "the ticker and the ledger disagree about December");
+  const month = mail.match(/December, all of them together: (\d+)\./)?.[1];
+  if (!month || !email.includes(`✦ ${month} IN DECEMBER`) || !home.includes(`${month} of them in December`)) fail("email/index.html", "the ticker and the ledger disagree about December");
   const chart = (title) => { const at = home.indexOf(title), from = home.lastIndexOf("<ol class=\"chart\"", home.indexOf("</ol>", at)); return [...home.slice(from, home.indexOf("</ol>", from)).matchAll(/data-v="(\d+)"[\s\S]*?<b>~?([\d,]+)<\/b>/g)].map((m) => [n(m[1]), n(m[2])]); };
   const flow = chart("emails went.");
   same("index.html", "the mail chart and the total", sum(flow.map((r) => r[0])), parts ? n(parts[1]) : NaN);
@@ -472,25 +473,44 @@ function checkSitemap() {
 function checkDrift() {
   const home = pages.get("index.html"), email = pages.get("email/index.html"), giving = pages.get("giving/index.html"), stats = pages.get("stats/index.html");
   // Which door answered: one list by country, biggest first, adding up to the total it states. Washington, D.C. sits inside the United States, and the cities there add up to the country's row (#847).
-  const rowsOf = (id) => [...(stats.match(new RegExp(`<ul class="bars" id="${id}"[\\s\\S]*?</ul>`))?.[0] || "").matchAll(/<span>([^<]+)<\/span><b>([\d,]+)<\/b>/g)].map(([, name, n]) => [name, Number(n.replace(/,/g, ""))]);
-  const doorRows = [...rowsOf("doors-top"), ...rowsOf("doors-rest")], usDoors = rowsOf("doors-us-list");
+  const totals = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8"));
+  // Gemini Frank's list, each one a bug first: no em dash on the two pages that kept them, the ticker proves it now, and the inbox is one channel of thirteen in both places.
+  for (const f of ["stories/claudick-wakes-up.html", "dick-ai/wrong-list.html"]) if (/—|&mdash;|&#8212;/.test(pages.get(f) ?? "")) fail(f, "has an em dash");
+  if (/WE WILL PROVE IT/.test(email) || !/HERE WE PROVE IT/.test(email)) fail("email/index.html", "the ticker says we will prove it, and it has to say here we prove it");
+  { const cash = pages.get("receipts/sources/2026-12-28-cash-app.html") ?? "";
+    for (const must of ["December 30th, 2026 at 4:48 PM Pacific", "historical customer service program", "1:47:59 PM", "3:00:03 PM", "3:14:52 PM", "in 87 minutes"]) if (!cash.includes(must)) fail("receipts/sources/2026-12-28-cash-app.html", `the Cash App page has lost "${must}"`); }
+  if (/one channel of twelve/.test(email)) fail("email/index.html", "says the inbox is one channel of twelve, and it is one of thirteen");
+  { const given = Number((home.match(/About \$([\d,]+) given/)?.[1] || "0").replace(/,/g, "")), tile = email.match(/&asymp; \$([\d.]+)B<\/div><div class="l">given/)?.[1];
+    if (!given || tile !== (Math.floor(given / 1e7) / 100).toFixed(2)) fail("email/index.html", `the giving tile says $${tile}B and the home page gives $${given}`); }
   const doorSaid = Number((stats.match(/id="doors-total">([\d,]+)</)?.[1] || "0").replace(/,/g, ""));
-  const addUp = (rows) => rows.reduce((n, [, v]) => n + v, 0);
-  if (!doorRows.length || addUp(doorRows) !== doorSaid) fail("stats/index.html", `the doors add to ${addUp(doorRows)} and the page says ${doorSaid}`);
-  if ([doorRows, usDoors].some((rows) => rows.some(([, v], i) => i && v > rows[i - 1][1]))) fail("stats/index.html", "the doors are out of order");
-  if (doorRows.some(([name]) => /D\.C\.|California|Oregon|Ohio|Washington/.test(name))) fail("stats/index.html", "a place in the United States is listed outside the United States");
-  { const host = JSON.parse(stats.match(/var HOST=(\{.*?\}),DOOR=/)?.[1] ?? "{}"), sum = Object.values(host).reduce((n, c) => n + c[0], 0);
+  { const host = JSON.parse(stats.match(/var HOST=(\{.*?\}),DOOR=/)?.[1] ?? "{}"), sum = Object.values(host).reduce((n, c) => n + c[0], 0), din = Object.fromEntries([...(stats.match(/var DIN=\{([^}]*)\}/)?.[1] ?? "").matchAll(/(\w+):"(\w\w)"/g)].map((m) => [m[1], m[2]]));
     if (sum !== doorSaid) fail("stats/index.html", `the country drop-downs add to ${sum} requests and the page says ${doorSaid}`);
     if (Object.values(host).some(([total, doors]) => doors.reduce((n, d) => n + d[1], 0) !== total)) fail("stats/index.html", "a country's doors do not add up to the country");
+    if (Object.values(host).some(([, doors]) => doors.some(([d]) => !din[d]))) fail("stats/index.html", "a door has no country, so it could be listed under the wrong one");
     if (host.US?.[1][0][0] !== "iad1" || !/iad1":\["Washington, D\.C\."/.test(stats) || !/DC:"Washington, D\.C\."/.test(stats)) fail("stats/index.html", "Washington, D.C. is not first inside the United States drop-down with its total");
-    { const dc = usDoors.find(([name]) => name === "Washington, D.C.")?.[1] ?? 0, us = doorRows.find(([name]) => name === "United States")?.[1] ?? 0; if (dc > us || dc > (host.US?.[0] ?? 0)) fail("stats/index.html", `Washington, D.C. says ${dc} and the United States says ${us}: the capital cannot be bigger than the country it is in`); }
-    if (!/figure",null,"cmap"/.test(stats)) fail("stats/index.html", "the country drop-downs have lost their maps"); }
-  // The door section and the top of the page are one read of the host log: they print the same total (#932).
-  { const num = (html, re) => Number((html.match(re)?.[1] || "0").replace(/,/g, ""));
-    const top = num(stats, /id="f-all">([\d,]+)</), tallySite = num(stats, /id="tally-site">([\d,]+)</), chart = num(stats, /class="tot">([\d,]+) in all</);
-    for (const [what, n] of [["the top tile", top], ["the tally", tallySite], ["the day chart", chart]]) if (n !== doorSaid) fail("stats/index.html", `${what} says ${n} requests and the door section says ${doorSaid}`); }
-  if (!usDoors.some(([name]) => name === "Washington, D.C.")) fail("stats/index.html", "Washington, D.C. is not inside the United States drawer of the doors");
-  if (addUp(usDoors) !== doorRows.find(([name]) => name === "United States")?.[1]) fail("stats/index.html", `the doors in the United States add to ${addUp(usDoors)} and the country's row says ${doorRows.find(([name]) => name === "United States")?.[1]}`);
+    if ((host.US?.[1][0][1] ?? 0) > (host.US?.[0] ?? 0)) fail("stats/index.html", `Washington, D.C. says ${host.US?.[1][0][1]} and the United States says ${host.US?.[0]}, and a city cannot be bigger than its country`);
+    if (!/figure",null,"cmap"/.test(stats)) fail("stats/index.html", "the country drop-downs have lost their maps");
+    // One list of countries. A city is only ever listed inside its own country: France does not show up under the United States.
+    if (/id="countries"|id="doors-top"|id="doors-rest"|id="doors-us-list"|bars\("countries"/.test(stats)) fail("stats/index.html", "there is a second list of countries on the page again");
+    if (/"fold sub away"|another country: "/.test(stats) || !/if\(far\)return;/.test(stats) || !/DIN\[h\[0\]\]===c&&/.test(stats)) fail("stats/index.html", "a country drop-down can list a city in another country again");
+    // data/totals.json is the one source. The page has to say what the file says.
+    const top = Number((stats.match(/id="f-all">([\d,]+)</)?.[1] || "0").replace(/,/g, ""));
+    if (top !== doorSaid) fail("stats/index.html", `the top tile says ${top} requests and the country section says ${doorSaid}`);
+    const days = JSON.parse(stats.match(/var DAYS=(\{[^}]*\})/)?.[1] ?? "{}");
+    if (JSON.stringify(days) !== JSON.stringify(totals.site.days)) fail("stats/index.html", "the day list is not the one in data/totals.json");
+    if (doorSaid !== totals.site.requests || Object.keys(host).length !== totals.site.countries || host.US?.[0] !== totals.site.unitedStates || host.US?.[1][0][1] !== totals.site.washingtonDC) fail("stats/index.html", "the country section is not the read in data/totals.json");
+    if (!stats.includes(`read ${totals.site.read}`)) fail("stats/index.html", `the page does not say the host log was read ${totals.site.read}`);
+    for (const [file, text] of [["stats/index.html", stats], ["share.js", readFileSync(join(ROOT, "share.js"), "utf8")]]) if (!text.includes(`READ=Date.parse("${totals.site.readAt}")`)) fail(file, "the live counter is not added from the moment data/totals.json says the host log was read");
+    const views = Object.values(totals.posts.views).reduce((n, v) => n + v, 0), followers = Object.values(totals.posts.followers).reduce((n, v) => n + v, 0), say = (n) => n.toLocaleString("en-US");
+    if (Math.round(views / 1000) * 1000 !== totals.posts.viewsRounded || totals.posts.viewsRounded + totals.site.requests !== totals.reach) fail("data/totals.json", "the views, the rounded views and the reach do not add up");
+    for (const [name, n] of Object.entries(totals.posts.views)) if (!new RegExp(`${name}[^<]*</a></span><b>${say(n)}</b>`).test(stats)) fail("stats/index.html", `the views row for ${name} does not say ${say(n)}`);
+    for (const [name, n] of Object.entries(totals.posts.followers)) if (!new RegExp(`>${name}</a></span><b>${say(n)}</b>`).test(stats)) fail("stats/index.html", `the followers row for ${name} does not say ${say(n)}`);
+    if (!stats.includes(`${say(totals.posts.viewsRounded)} views, ${say(followers)} followers`)) fail("stats/index.html", `the reach section does not say ${say(totals.posts.viewsRounded)} views and ${say(followers)} followers`);
+    if (!home.includes(`<b>${say(followers)}</b><span>👥 followers`)) fail("index.html", `the home page does not say ${say(followers)} followers`);
+    if (Number((home.match(/id="pop-n">([\d,]+)</)?.[1] || "0").replace(/,/g, "")) !== totals.reach) fail("index.html", `the home page's total is not the ${say(totals.reach)} in data/totals.json`);
+    const ig = Object.values(totals.posts.instagram);
+    if (ig.reduce((n, a) => n + a.views90, 0) !== totals.posts.views.Instagram || ig.reduce((n, a) => n + a.followers, 0) !== totals.posts.followers.Instagram) fail("data/totals.json", "the five Instagram accounts do not add up to the Instagram rows");
+    if (!pages.get("dick-ai/wrong-list.html").includes(`<b>$${say(totals.wrongList.invoice)}</b>`)) fail("dick-ai/wrong-list.html", "the invoice is not the one in data/totals.json"); }
   if (/id="map-door"|circle\.door/.test(stats)) fail("stats/index.html", "Washington, D.C. has its own dot on the map again, outside the United States");
   // The LinkedIn readings on the AI letter thread: every count the email page gives must be on the visitors page or the home page.
   const liLine = email.match(/We read <a class="co" href="https:\/\/www\.linkedin\.com">LinkedIn<\/a>&rsquo;s count on the letter[^<]*(?:<[^>]+>[^<]*)*?<\/div>/)?.[0] || "";
@@ -515,7 +535,7 @@ function checkDrift() {
   const tree = home.match(/<figure class="viz" id="words"[\s\S]*?<\/figure>/)[0];
   const words = [...tree.matchAll(/data-v="(\d+)"/g)].reduce((n, [, v]) => n + Number(v), 0);
   const said = home.match(/counts add to ([\d,]+):/);
-  if (!said || Number(said[1].replace(/,/g, "")) !== words) fail("index.html", `the word chart adds to ${words} and footnote 37 says ${said?.[1]}`);
+  if (!said || Number(said[1].replace(/,/g, "")) !== words) fail("index.html", `the word chart adds to ${words} and the footnote under it says ${said?.[1]}`);
   const round = (Math.floor(words / 1000) * 1000).toLocaleString("en-US");
   for (const [file, html] of [["index.html", home], ["email/index.html", email]]) {
     for (const [, n] of html.matchAll(/\b(1,3\d\d,000)\+?(?= words|<\/b><span>words)/g)) if (n !== round) fail(file, `says ${n} words and the word chart says ${round}`);
@@ -546,12 +566,12 @@ function checkDrift() {
   const listed = (id) => { const i = home.indexOf(`id="${id}"`); const rest = home.slice(i + 10); return (rest.slice(0, Math.min(...["<h3", "<h2"].map((h) => rest.indexOf(h)).filter((n) => n > 0))).match(/<li>(?:<details class="hero"><summary>)?<b>/g) ?? []).length; };
   {
     const i = home.indexOf('id="teachers"'), knobs = home.slice(i, home.indexOf("</ul>", i));
-    for (const who of ["Cash App</a>", "Civil Rights Division</a>", "FinCEN</a>", "Google</a>", "Blueground</a>", "feedback desk", "Law Enforcement Oversight</a>", "Human Rights Commission</a>", "Astroline."]) {
+    for (const who of ["Cash App</a>", "Civil Rights Division</a>", "FinCEN</a>", "Google</a>", "Blueground</a>", "feedback desk", "Law Enforcement Oversight</a>", "Human Rights Commission</a>", "Astroline.", "AI Taskforce", "special procedures address", "Consumer Help Center", "privacy address at", "Ohio Division of Financial Institutions.", "Department of Financial Protection and Innovation."]) {
       const at = knobs.indexOf(who), li = at < 0 ? "" : knobs.slice(at, knobs.indexOf("</li>", at));
-      if (!/<details class="reply"><summary>[^<]+<\/summary><blockquote>[^<]{40,}<\/blockquote><p class="gut">[^<]{120,}<\/p><\/details>/.test(li)) fail("index.html", `a Golden Doorknob has no reply to open: ${who}`);
+      if (!/<details class="reply"><summary>[^<]+<\/summary><blockquote>[^<]{40,}<\/blockquote><p class="gut">[^<]{120,}<\/p><\/details>/.test(li)) fail("index.html", `a Golden Dork Knob has no reply to open: ${who}`);
     }
     for (const who of ["techjusticelaw.org", "retractionwatch.com", "Information Commissioner", "mail scanners"]) {
-      if (knobs.includes(who)) fail("index.html", `a confirmation of receipt is filed as a Golden Doorknob: ${who}`);
+      if (knobs.includes(who)) fail("index.html", `a confirmation of receipt is filed as a Golden Dork Knob: ${who}`);
       if (!home.slice(home.indexOf('id="heroes"'), i).includes(who)) fail("index.html", `${who} fell off the hall of fame`);
   { const i = home.indexOf('id="heroes"'), h = home.slice(i, home.indexOf("</ul>", i)); if (/<li><b>/.test(h)) fail("index.html", "a hero is back in the plain list instead of a drawer"); if (/<summary>(?:(?!<\/summary>).)*<a /.test(h)) fail("index.html", "a hero drawer has a link inside its handle, which a screen reader cannot use"); }
     }
@@ -580,9 +600,9 @@ function checkDrift() {
     "the chart's last running total": num([...stats.matchAll(/Running total ([\d,]+)\./g)].pop()?.[1]),
     "the home page's reach": num(home.match(/aria-label="([\d,]+) requests to this site, on the visitors page"><\/a><b>\1<\/b>/)?.[1]),
   };
-  if (!/\$\("f-all"\)\.textContent=n\(ALL\+t\.all\.views\)/.test(stats) || !/ALL\+=DAYS\[k\]/.test(stats)) fail("stats/index.html", "the all-time tile is not the sum of the day list any more");
+  if (!/\$\("f-all"\)\.textContent=n\(ALL\+since\)/.test(stats) || !/ALL\+=DAYS\[k\]/.test(stats) || /t\.all\.views\)/.test(stats)) fail("stats/index.html", "the all-time tile is not the day list plus what came after the read");
   for (const [where, n] of Object.entries(hostSaid)) if (n !== hostAll) fail("stats/index.html", `the days add to ${hostAll} and ${where} says ${n}`);
-  const tallySaid = { "the tally tile": num(stats.match(/id="t-tally">([\d,]+)</)?.[1]), "the tally's sum": num(stats.match(/id="tally-sum">([\d,]+)</)?.[1]), "TALLY in the script": num(stats.match(/var TALLY=(\d+);/)?.[1]), "BASE in share.js": num(readFileSync(join(ROOT, "share.js"), "utf8").match(/BASE=(\d+)/)?.[1]) };
+  const tallySaid = { "the tally tile": num(stats.match(/id="t-tally">([\d,]+)</)?.[1]), "the tally's sum": num(stats.match(/id="tally-sum">([\d,]+)</)?.[1]), "TALLY in the script": num(stats.match(/var TALLY=(\d+)[;,]/)?.[1]), "BASE in share.js": num(readFileSync(join(ROOT, "share.js"), "utf8").match(/BASE=(\d+)/)?.[1]) };
   for (const [where, n] of Object.entries(tallySaid)) if (n !== posts + hostAll) fail("stats/index.html", `the posts and the site add to ${posts + hostAll} and ${where} says ${n}`);
   const music = pages.get("music/index.html") ?? "";
   const topPlays = [...music.matchAll(/data-plays="(\d+)"[\s\S]*?▶️ (\d+) plays/g)].map(([, bar, said]) => [Number(bar), Number(said)]);
@@ -701,8 +721,11 @@ checkDrift();
   const split = tiles.match(/\b(host|counter|log)\b/i);
   if (split) fail("stats/index.html", `a tile at the top splits traffic by who counted it: "${split[0]}"`);
   const live = stats.match(/var ln=([^;]*);/)?.[1] ?? "";
-  if (!/views today/.test(live) || !/Updated/.test(live) || /counter|in all|host/i.test(live)) fail("stats/index.html", "the live line is not just today's total and when it was updated");
-  if (!/hT\+t\.today\.views/.test(live)) fail("stats/index.html", "the live line and the today tile do not print the same total");
+  if (!/views in the last 24 hours/.test(live) || !/Updated/.test(live) || /counter|in all|host/i.test(live)) fail("stats/index.html", "the live line is not just the last 24 hours and when it was updated");
+  if (!/n\(d24\)/.test(live) || /pday\(new Date\(READ\)\)/.test(stats)) fail("stats/index.html", "the top number resets at midnight instead of rolling");
+  const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")).site, hours = JSON.parse(stats.match(/HOURS=(\[[^\]]*\])/)?.[1] ?? "[]");
+  if (JSON.stringify(hours) !== JSON.stringify(t.hours) || hours.reduce((x, y) => x + y, 0) !== t.requests) fail("stats/index.html", "the hours behind the rolling window do not add up to the total in data/totals.json");
+  for (const w of [24, 48, 72, 168, 0]) if (!stats.includes(`data-w="${w}"`)) fail("stats/index.html", `no button for the ${w} hour window`);
 }
 // The visitors page opens at the top. The tally at the foot of every page links to the page, not to a spot halfway down it, and the page puts itself at the top when no spot was asked for.
 {
@@ -785,13 +808,14 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   if (!ours || !/OURS\.test\(x\.tag\)\|\|\(x\.views>=3/.test(code)) bad("tags typed by strangers are shown without a list of our own tags");
   else for (const [file, html] of pages) for (const [, tag] of withoutCode(html).matchAll(/href="(?:https:\/\/maki-lisk\.vercel\.app)?\/[^"]*[?&]from=([a-z0-9-]+)/g)) if (!new RegExp(`^(${ours})$`).test(tag)) fail(file, `hands out the tag ${tag}, and the visitors page does not know it as ours`);
   if (/a\.href=x\.(path|url|host)/.test(code.replace(/if\(OWN&&OWN\[norm\(x\.path\)\][^{]*\{var a=el\("a",x\.path\);a\.href=x\.path;/, ""))) bad("a path or address sent by a visitor is made a link without checking it is one of our own pages");
-  // Who is paying attention: each employer in one bucket, and the buckets add up to the number stated.
+  // Who is paying attention (#939): no head counts, each employer named in one bucket, and the reading is the one in data/totals.json.
   const watching = stats.match(/<details class="fold" id="watching">[\s\S]*?<\/details>/)?.[0] ?? "";
-  const buckets = [...watching.matchAll(/<li>[^<]*<b>([^<]*?), (\d+) (?:people|person)\.<\/b>([^<]*)/g)];
-  const saidOf = num(watching.match(/The employers counted above are (\d+) of them/)?.[1]);
-  if (buckets.reduce((n, m) => n + Number(m[2]), 0) !== saidOf) bad(`the employers on LinkedIn add to ${buckets.reduce((n, m) => n + Number(m[2]), 0)} and the page says ${saidOf}`);
-  for (const firm of ["Federated Hermes", "Northwestern Mutual", "Morgan Stanley", "Goldman Sachs"]) if (buckets.filter((m) => (m[1] + m[3]).includes(firm)).length !== 1) bad(`${firm} is counted in ${buckets.filter((m) => (m[1] + m[3]).includes(firm)).length} buckets on LinkedIn`);
-  if (buckets.some((m) => /Wall Street/.test(m[1]) && /Milwaukee|Northwestern/.test(m[3]))) bad("Northwestern Mutual of Milwaukee is on Wall Street again");
+  if (/\d+ (?:people|person)\b/.test(watching.replace(/<[^>]+>/g, ""))) bad("the LinkedIn section counts people again; it names employers and what it means");
+  const named = [...watching.matchAll(/<li>[\s\S]*?<\/li>/g)].map((m) => m[0]);
+  for (const firm of ["Northwestern Mutual", "Goldman Sachs", "Butler Snow", "Securities and Exchange Commission"]) if (named.filter((li) => li.includes(firm)).length !== 1) bad(`${firm} is in ${named.filter((li) => li.includes(firm)).length} buckets on LinkedIn`);
+  if (named.some((li) => /Wall Street/.test(li) && /Milwaukee|Northwestern/.test(li))) bad("Northwestern Mutual of Milwaukee is on Wall Street again");
+  const li = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).posts.linkedin, figures = Object.values(li).filter((v) => typeof v === "number");
+  for (const said of [26916, 917]) if (!figures.includes(said) || !watching.includes(said.toLocaleString("en-US"))) bad(`the LinkedIn section and data/totals.json disagree on ${said.toLocaleString("en-US")}`);
 }
 
 // The style guide, as a check (CLAUDE.md, "Style guide for every page"). A page goes on this list when it has been cleaned, and never comes off.
@@ -855,7 +879,82 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   for (const [file, html] of pages) for (const [tag] of html.matchAll(/<iframe\b[^>]*youtube[^>]*>/g)) if (/^(music|hotel-deadland)\//.test(file) && !/referrerpolicy="strict-origin-when-cross-origin"/.test(tag)) fail(file, "a YouTube player has no referrerpolicy, so YouTube refuses to play it");
   if (/72 KBS/.test(hotelPage)) fail("hotel-deadland/index.html", "says 72 KBS; the unit is kbps");
   if (!/<a href="\/music\/" aria-current="page">/.test(musicPage)) fail("music/index.html", "the Music door is not marked as this page");
-  if (/aria-current="page"/.test((pages.get("journals/index.html") ?? "").match(/<nav class="hall"[\s\S]*?<\/nav>/)?.[0] ?? "")) fail("journals/index.html", "tells screen readers the Receipts door is this page; it is the parent, so it wears class here");
+  for (const at of ["journals/index.html", "king-county/index.html", "dick-ai/wrong-list.html"]) { const lit = ((pages.get(at) ?? "").match(/<nav class="hall"[\s\S]*?<\/nav>/)?.[0] ?? "").match(/<a href="([^"]+)" aria-current="page"/g) ?? []; if (lit.length !== 1 || !lit[0].includes(at.replace("index.html", ""))) fail(at, "does not light its own door, and only its own, in the top bar"); }
+}
+
+// The ledger is the payments (#865): the page carries every row, every sum is the ledger's, no memo is cut, and no second payment is eaten for matching the first.
+{
+  const giving = pages.get("giving/index.html") ?? "", tavian = pages.get("giving/receipts/tavian.html") ?? "";
+  const [head, ...rows] = readCsv(readFileSync(join(ROOT, "giving/ledger.csv"), "utf8")), at = (name) => head.indexOf(name);
+  const usd = (list) => (list.reduce((n, r) => n + Math.round(Number(r[at("amount")]) * 100), 0) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const count = (list) => list.length.toLocaleString("en-US");
+  if (!giving.includes(`<b>$${usd(rows)}</b><span>in money, across ${count(rows)} payments`)) fail("giving/index.html", `the money tile is not the ledger: $${usd(rows)} across ${count(rows)} payments`);
+  for (const group of ["Partners", "Family"]) { const mine = rows.filter((r) => r[at("group")] === group); if (!giving.includes(`<b>$${usd(mine)}</b> <span>${group}. ${mine.length} payments`)) fail("giving/index.html", `${group} is not the ledger's $${usd(mine)} in ${mine.length} payments`); }
+  for (const [who, match] of [["Tavian Burton", /^Tavian Burton/], ["Kairo Sol", /Kairo Sol/]]) {
+    const mine = rows.filter((r) => match.test(r[at("recipient")]));
+    if (!giving.includes(`<span>${who}</span><b>$${usd(mine)}</b><i>${mine.length} payments`)) fail("giving/index.html", `${who} is not the ledger's $${usd(mine)} in ${mine.length} payments`);
+  }
+  const mine = rows.filter((r) => /^Tavian Burton/.test(r[at("recipient")])), listed = (tavian.match(/<ul class="memos">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g) || []).length;
+  if (listed !== mine.length || !tavian.includes(`${mine.length} payments, $${usd(mine)}.`)) fail("giving/receipts/tavian.html", `lists ${listed} payments and the ledger has ${mine.length}, $${usd(mine)}`);
+  const dots = giving.slice(giving.indexOf('"dots":[['), giving.indexOf("]]", giving.indexOf('"dots":[['))).split("],[").length;
+  if (dots !== rows.length) fail("giving/index.html", `the every-receipt chart has ${dots} dots and the ledger has ${rows.length} payments`);
+  for (const r of rows) if (/memo omitted|memo: (?!")|word for word in our receipt/.test(r.join(" "))) fail("giving/ledger.csv", `the memo is cut out of the ${r[at("date")]} payment to ${r[at("recipient")]}`);
+  for (const [day, usdEach, who, times] of [["2026-11-10", "444.00", "Tavian Burton", 2], ["2026-10-27", "777.00", "Tavian Burton", 2], ["2026-10-08", "555.00", "Tavian Burton", 2], ["2026-11-10", "333.00", "Kairo Sol", 2]]) if (rows.filter((r) => r[at("date")] === day && r[at("amount")] === usdEach && r[at("recipient")] === who).length !== times) fail("giving/ledger.csv", `${who} got $${usdEach} ${times} times on ${day}, on ${times} receipts, and one was eaten as a duplicate`);
+}
+
+// The December 31st math (#865, #932): the report card is priced, the commits add up, one thank-you count, and the list bills the deleted chat.
+{
+  const giving = pages.get("giving/index.html") ?? "", wrong = pages.get("dick-ai/wrong-list.html") ?? "";
+  const cards = [...giving.matchAll(/id="r-[\w-]+"[\s\S]{0,1500}?([\d,]+) commits/g)].reduce((n, m) => n + Number(m[1].replace(/,/g, "")), 0);
+  const saidCommits = Number((giving.match(/([\d,]+) of them in the nine current ones/)?.[1] ?? "").replace(/,/g, ""));
+  if (!cards || cards !== saidCommits) fail("giving/index.html", `the nine repository cards add to ${cards} commits and the tile says ${saidCommits}`);
+  const lit = [...(giving.match(/"wheat":\[\[[\s\S]*?\]\]/)?.[0] ?? "").matchAll(/,(\d+)\]/g)].reduce((n, m) => n + Number(m[1]), 0);
+  const saidAll = Number((giving.match(/([\d,]+)<\/b>\s*<span>commits across all/)?.[1] ?? giving.replace(/<[^>]+>/g, " ").match(/([\d,]+)\s+commits across all/)?.[1] ?? "").replace(/,/g, ""));
+  if (lit !== saidAll) fail("giving/index.html", `the grid of months holds ${lit} commits and the tile says ${saidAll}`);
+  if (/4,291/.test(giving)) fail("giving/index.html", "prints 4,291, a second thank-you count; 4,538 is the one count");
+  if (/\$26,500/.test(giving) && !/which is \$532,000; the count by words/.test(giving)) fail("giving/index.html", "footnote adds the writing up the old way without saying the table's $761,000 is the count by words");
+  const card = giving.match(/174 \+ 30 \+ 49 = (\d+) hours[\s\S]*?= \$([\d,]+)\. This \$([\d,]+) and these (\d+) hours/);
+  if (!card || Number(card[1]) !== 253 || card[2] !== "133,450" || card[3] !== card[2] || card[4] !== card[1] || 30 * 850 + 174 * 550 + 49 * 250 !== 133450) fail("giving/index.html", "the report card is not priced in footnote 29, or its hours and dollars do not add up");
+  if (/Legal work for our children<\/span>|<strong>Answered Seattle|<strong>Graded the Whole Class/.test(giving) || !/Answered Seattle/.test(giving) || !/Graded the Whole Class/.test(giving) || 488000 + 133400 + 133450 !== 754850 || 1148 + 248 + 253 !== 1649) fail("giving/index.html", "legal work is split into more than one line; it is one category, $754,850 and 1,649 hours");
+  if (!(pages.get("index.html") ?? "").includes("the legal work, about $754,850")) fail("index.html", "does not give the legal work as one figure, $754,850");
+  for (const spot of ['id="w-report"', '"name":"Legal work","value":754850', '"name":"The report card","value":133450', "<span>Legal work</span><b>$754,850</b>", "About 1,649 hours"]) if (!giving.includes(spot)) fail("giving/index.html", `the report card's $133,450 is missing from ${spot}`);
+  const mother = pages.get("receipts/the-mother-on-paper.html") ?? "", closing = mother.split('<h2 id="accusation">')[1]?.split("<h2")[0] ?? "";
+  if (!/colluding together in a child trafficking ring/.test(closing) || !closing.includes('href="/receipts/sources/2026-12-31-report-card.html"') || !/the one who made us mama/.test(closing)) fail("receipts/the-mother-on-paper.html", "the closing accusation of December 31st is missing, or does not link the report card");
+  if (!/he turned 13 on Thursday, December 31st, 2026/.test(mother) || !/thirteenth birthday/.test(mother)) fail("receipts/the-mother-on-paper.html", "our oldest son's thirteenth birthday is off the page again");
+  const today = wrong.split("<h3>December 31 <small>")[1]?.split("</details>")[0] ?? "";
+  if (!/12:32 PM Pacific: we switched away/.test(today)) fail("dick-ai/wrong-list.html", "the 12:32 PM deleted chat is at the top of the page and not in the count");
+  if (/from 1:21 PM Pacific on/.test(wrong)) fail("dick-ai/wrong-list.html", "starts December 31st's count at 1:21 PM, after the chat was deleted");
+  if (Number(today.match(/^(\d+)/)?.[1]) !== (today.match(/<blockquote>/g) || []).length) fail("dick-ai/wrong-list.html", "December 31st's number is not the entries under it");
+}
+
+// Every battle on the home page is three paragraphs, then links under headings worth tapping (Maki, December 31st, 2026).
+{
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8"), from = home.indexOf('id="battles"'), part = home.slice(from, home.indexOf("</section>", from));
+  const fights = part.split(/<h3 class="grp"[^>]*>/).slice(1);
+  if (fights.length !== 8) fail("index.html", `${fights.length} battles, not 8`);
+  for (const f of fights) { const name = f.slice(0, f.indexOf("</h3>")).replace(/<[^>]+>/g, ""), ps = (f.split('<ul class="bgo">')[0].match(/<p[ >]/g) || []).length; if (ps !== 3) fail("index.html", `the battle "${name}" has ${ps} paragraphs, not three`); if (!/<ul class="bgo">(<li><a href="[^"]+">[^<]+<\/a><\/li>){3,}/.test(f)) fail("index.html", `the battle "${name}" has no list of links under it`); }
+}
+
+// Footnotes on the home page are numbered in the order a reader meets them.
+{
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8"), seen = [];
+  for (const [, n] of home.slice(0, home.indexOf('<li id="fn1">')).matchAll(/href="#fn(\d+)"/g)) if (!seen.includes(+n)) seen.push(+n);
+  const bad = seen.findIndex((n, i) => n !== i + 1);
+  if (bad >= 0) fail("index.html", `footnote ${seen[bad]} turns up where footnote ${bad + 1} belongs`);
+  const list = [...home.matchAll(/<li id="fn(\d+)"/g)].map((m) => +m[1]);
+  if (list.some((n, i) => n !== i + 1) || list.length !== seen.length) fail("index.html", "the footnotes at the bottom are not in order, or one has no mark in the text");
+}
+// The bar at the top reaches the three rooms it used to leave out.
+for (const [file, html] of pages) { const bar = html.match(/<nav class="hall( end)?"[\s\S]*?<\/nav>/)?.[0]; if (!bar) fail(file, "has no top bar"); else for (const door of ["/king-county/", "/journals/", "/dick-ai/wrong-list.html"]) if (bar.split(`href="${door}"`).length !== 2) fail(file, `the top bar does not have ${door} exactly once`); }
+// The email counts are one sum, on both pages that print it, and no note tells the reader to go look at the bottom.
+{
+  const mail = readFileSync(new URL("../email/index.html", import.meta.url), "utf8"), home = readFileSync(new URL("../index.html", import.meta.url), "utf8"), num = (x) => Number(x.replace(/,/g, ""));
+  const sum = mail.match(/([\d,]+) \+ (\d+) \+ (\d+) \+ (\d+) = ([\d,]+)\. The charts/);
+  if (!sum || num(sum[1]) + num(sum[2]) + num(sum[3]) + num(sum[4]) !== num(sum[5])) fail("email/index.html", "this season's emails do not add up");
+  const all = (278 + 52 + 36 + num(sum?.[5] ?? "0")).toLocaleString("en-US");
+  for (const [file, html] of [["email/index.html", mail], ["index.html", home]]) if (!html.includes(all) || /2,631|2,265/.test(html)) fail(file, `the count of every email is not ${all}`);
+  if (/is at the bottom of the page/.test(mail)) fail("email/index.html", "a note says where the note is instead of being a mark in the text");
+  for (const [kid, was] of [["Opendoor", "his DMs on"], ["Astroline", "Ticket ID: J0AZZF"]]) { const i = home.indexOf('id="teachers"'); if (!home.slice(i, home.indexOf('id="', i + 20)).includes(was) && !home.slice(i).includes(was)) fail("index.html", `${kid}'s answer is not there word for word`); }
 }
 
 if (problems.length) {

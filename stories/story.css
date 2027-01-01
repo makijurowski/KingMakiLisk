@@ -60,3 +60,9 @@ b.k{color:var(--gold);font-weight:800}p.big{font-size:1.45rem;line-height:1.3}
 .record .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .record .tablewrap td,.record .tablewrap th{min-width:9rem}
 .record .tablewrap td:nth-child(4){min-width:16rem}
+.memos{list-style:none;margin:1rem 0;padding:0}
+.memos li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border:0}
+.memos li+li{margin-top:.15rem}
+.memos span{min-width:0;overflow-wrap:anywhere}
+.memos small{display:block;font-size:1rem;opacity:.85}
+.memos b{white-space:nowrap}

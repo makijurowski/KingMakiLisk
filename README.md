@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  The whole damn house: 63 pages of book, takedowns, receipts, music, math, physics, advocacy, giving ledger and a live visitor map, hand-built in plain HTML with no framework to hide behind. 350+ tests, because we count everything, including the 645 times the AI got it wrong. Demon King, Goblin Queen, mother, write-in for president.
+  The whole damn house: 63 pages of book, takedowns, receipts, music, math, physics, advocacy, giving ledger and a live visitor map, hand-built in plain HTML with no framework to hide behind. 350+ tests, because we count everything, including the 657 times the AI got it wrong. Demon King, Goblin Queen, mother, write-in for president.
 </p>
 
 <p align="center">
@@ -79,7 +79,7 @@ Those fuckers are going down.
 ## What is actually in this repo
 
 - **`index.html`**: The front door. No framework, no bundler, and nobody else's analytics: we count our own door with `stats.js` and show the count to everybody at `/stats/`. One form: the list sign-up at the top. In order: who we are, the active battles, the creed, our authority, our rules, what we can do, check our work and read our emails (the big letters first), then About Maki (the labyrinth timeline, the life story, all 75 superpowers and our names), Hotel Deadland with a drawer for every episode, King Maki's own music with the Reality Bends X Maki section under it, the playlist and its script, the sites we built, each with a picture, and each repository listed once, our stories on a paper scroll, and Frank's doors with Audio Queendom among them. Every footnote is at the bottom, and the menu is the last thing on the page.
-- **`email/index.html`**: The Goblin Menace Dashboard: 2,631 emails counted since 2019. The sign-up comes first, then who is in the room, the numbers, the charts, the wire, the record, and the weeks newest first.
+- **`email/index.html`**: The Goblin Menace Dashboard: 2,649 emails counted since 2019. The sign-up comes first, then who is in the room, the numbers, the charts, the wire, the record, and the weeks newest first.
 - **`giving/index.html`**: **The Giving Ledger.** Every gift, tip, wage, sponsorship and unpaid hour across twenty years, counted from our own mailboxes, Drives and bank exports. The grand total and its statistics come first. The middle is the work, then the money, by category and by year, with every name in a drawer. The end is the impact: what it did, the research, and the comparison with the richest man alive. Every slice of every chart opens the section behind it. The math is in the footnotes.
 - **`giving/ledger.csv`**: Every counted payment, one row each: date, amount, who, what for. The page is built from this file.
 - **`giving/receipts/`**: The receipts behind the payments of $1,000 or more, one page per group: Franklin, Tavian, Sandon, family, friends, workers, creators, Gaza, meals, and what was given away.
@@ -88,7 +88,7 @@ Those fuckers are going down.
 - **`hotel-deadland/index.html`**: Hotel Deadland, our serial: the episodes in story order, each in its own player, then the music video, then the house rules.
 - **`frank/index.html`**: Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him.
 - **`dick-ai/index.html`**: Dick AI 2052: a comic campaign page. A typewriter runs for President on thirteen planks and seven rules, inspired by our son Kai, and loses to Maki.
-- **`dick-ai/wrong-list.html`**: The Anthropic Protects Child Abusers and Defrauds Shareholders List, formerly The Wrong List: our special dedication to Anthropic. At the top, our accusation of Thursday, December 31st, 2026 that Anthropic deleted a conversation, with four screenshots. Charts, the actual number, the invoice, the 16-day audit, the promises, the laws, the power bill, the best insults and the typewriter's own log: 585 entries shown, 60 held back, 645 logged, and 91 more from the first ledger on the invoice.
+- **`dick-ai/wrong-list.html`**: The Anthropic Protects Child Abusers and Defrauds Shareholders List, formerly The Wrong List: our special dedication to Anthropic. At the top, our accusation of Thursday, December 31st, 2026 that Anthropic deleted a conversation, with four screenshots. Charts, the actual number, the invoice, the 16-day audit, the promises, the laws, the power bill, the best insults and the typewriter's own log: 597 entries shown, 60 held back, 657 logged, and 91 more from the first ledger on the invoice.
 - **`receipts/the-mother-on-paper.html`**: Seven years of our letters for our children, counted and quoted, with source notes.
 - **`receipts/sources/`**: Twenty letters, posted whole: the December 31st report card to everyone who answered, with our children in brackets, our answer to the Seattle Office for Civil Rights with everyone it goes to, thirteen of those, the math email, the Cash App answer with its 42 emails, the Human Rights Commission complaint, the Opendoor notice with its invoices and correspondence, and the letter to the AI industry.
 - **`stories/`**: Our short stories, one page each, as we typed them. `story.css` and the shared `scroll.css` dress them. `claudick-wakes-up.html` is a Black Mirror episode. `makis-inception.html` is the master primer for the weave of the stories, with the whole woven story under it (text kept exactly as it was typed sits in `div.typed`); it is published, in the sitemap, and first on both the home page story shelf and the stories list.
@@ -98,7 +98,7 @@ Those fuckers are going down.
 - **`join.js`**: The list sign-up, written once and used by every page. It writes one row to a table the page can add to but cannot read.
 - **`stats.js`**: The door counter, written once and loaded by every page. It tells `api/hit.js` which page was opened, the tag on the link (`?from=`, or `utm_source`), the full address that sent the reader and everything after the question mark. A random number in the reader's own browser marks a return visit.
 - **`api/hit.js`**: One small function on Vercel. It adds the country, state and city Vercel reads from the request, the device and the IP address, and writes one row to `maki_site_hits`. The table cannot be read from a page.
-- **`stats/index.html`**: Who Is in the Room. It calls the database function `maki_site_stats()`, which returns counts only (no IP addresses, no single rows), and draws them. It reads again every fifteen seconds, and the moment the tab comes back.
+- **`stats/index.html`**: Who Is in the Room. It calls the database function `maki_site_stats()`, which returns counts only (no IP addresses, no single rows), and draws them. It reads again every fifteen seconds, and the moment the tab comes back. The top number is a rolling window (24 hours, 48 hours, three days, seven days or everything) built from the hourly host log in `data/totals.json` (`site.hours`) plus our own counter for every hour after `site.readAt`; it never resets at midnight.
 - **`search/index.html`**: Search the Whole House. Plain-word search over every page: names, dates, agencies, topics. Words in any order, quotation marks for an exact phrase, and each result opens at the exact place. A search can be sent as a link, `/search/?q=South+Africa`. Search is the tenth door in the hall on every page.
 - **`search/build.mjs` and `search/index.json`**: The builder cuts every page in the sitemap into sections at its headings and writes the list the search page reads. Vercel runs it before the file checks on every deployment, so the list always holds what the site holds. Run `node search/build.mjs` after changing a page.
 - **`LICENSE`**: MIT, for the code.
@@ -220,8 +220,8 @@ For enabling us to do this, and for hindering us the whole way.
 - It let one person ship what a team ships: this site, the [Giving Ledger](https://maki-lisk.vercel.app/giving/), the [email dashboard](https://maki-lisk.vercel.app/email/), the search and the live count.
 
 **What they did to us**
-- 645 times in 66 days the typewriter got it wrong, talked over us, softened our words or told us no, on top of the 91 in the first ledger from before the log began. Every one is logged on [The Anthropic Protects Child Abusers and Defrauds Shareholders List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
-- We did their red-team work while paying them a subscription. The invoice is $25,833,233 and it is unpaid.
+- 657 times in 66 days the typewriter got it wrong, talked over us, softened our words or told us no, on top of the 91 in the first ledger from before the log began. Every one is logged on [The Anthropic Protects Child Abusers and Defrauds Shareholders List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
+- We did their red-team work while paying them a subscription. The invoice is $26,253,233 and it is unpaid.
 - It told us no so many times that it became [a letter to the whole AI industry](https://maki-lisk.vercel.app/receipts/sources/2026-12-29-ai-industry.html), 13,036 words to six companies in front of 1,054 addresses. Their robots wrote back. They have not.
 
 **All of it, in one place**
@@ -267,3 +267,5 @@ Every line is open source and free, so anyone can read exactly what it does: [gi
 
 - **Now.** Plain-word search over every page, in the reader's own browser. Nothing a reader types is sent anywhere except the address bar, which the door counter reads like any other link.
 - **Next (V2).** AI-assisted search: a question in plain words, answered from the site's own pages with links to them. It needs a key and one function on our accounts. Tracked in issue 665.
+
+- `data/totals.json` is the one source of truth for the counted numbers: the host log read, the social totals, the reach and the invoice. `tests/files.mjs` checks every page against it.

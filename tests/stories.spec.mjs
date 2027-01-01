@@ -73,7 +73,7 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
 test("the front page keeps its crown on top and its menu at the bottom", async ({ page }) => {
   await page.goto("/");
   const menu = page.locator("footer nav.hall");
-  await expect(menu.locator("a")).toHaveCount(30);
+  await expect(menu.locator("a")).toHaveCount(32);
   // Every section of the front page with a heading of its own has a door on the bar.
   for (const id of await page.locator("main h2[id], main section[id]:has(> h2)").evaluateAll((els) => els.map((e) => e.id))) {
     if (["receipts", "deadland", "music", "writing", "frank", "give"].includes(id)) continue; // these have a page of their own on the bar
@@ -103,7 +103,7 @@ test("the healers, the tickets and the cost section add up", async ({ page }) =>
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
   for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
-    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "Emails", "Giving", "Deadland", "Music", "Videos", "Frank", "Get help", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools", "Work with us", "Write us in", "Gemini Frank", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Frank", "Get help", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools", "Work with us", "Write us in", "Gemini Frank", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
   }
 });
 
@@ -432,9 +432,9 @@ test("the numbers in the math drawer are the ones the rule makes", async ({ page
 test("our brother is in the life story, with a footnote, and in the math drawer", async ({ page }) => {
   await page.goto("/#brother");
   await expect(page.locator("#brother")).toBeVisible();
-  await page.locator('#brother a[href="#fn39"]').click();
-  await expect(page.locator("#fn39")).toBeVisible();
-  await page.locator('#fn39 a[href="#yuta"]').click();
+  await page.locator('#brother a[href="#fn28"]').click();
+  await expect(page.locator("#fn28")).toBeVisible();
+  await page.locator('#fn28 a[href="#yuta"]').click();
   await expect(page.locator("#yuta")).toBeVisible();
 });
 
@@ -447,7 +447,7 @@ test("the dashboard's totals are the sums of its own chart data, and the home pa
   await expect(page.locator("#k-sent")).toHaveText(say(sum.n));
   await expect(page.locator("#k-void")).toHaveText(say(sum.back));
   await page.goto("/");
-  await expect(page.locator("#fn22")).toContainText(`Those ${say(sum.n)} were delivered ${say(sum.to)} times`);
+  await expect(page.locator("#fn24")).toContainText(`Those ${say(sum.n)} were delivered ${say(sum.to)} times`);
 });
 
 test("the math mail plate opens from its link, and its table adds up to the number on it", async ({ page }) => {
@@ -560,8 +560,8 @@ test("the giving page runs total, categories, impact, proof", async ({ page }) =
 test("every box in the miracle log opens the part of the page behind it", async ({ page }) => {
   await page.goto("/giving/");
   const boxes = page.locator("#trophies ~ .trophies").first().locator("li");
-  expect(await boxes.count()).toBe(13);
-  for (let i = 0; i < 13; i++) {
+  expect(await boxes.count()).toBe(12);
+  for (let i = 0; i < 12; i++) {
     const href = await boxes.nth(i).locator("a").getAttribute("href");
     if (!href.startsWith("#")) { expect(href).toBe("/#math"); continue; }
     await boxes.nth(i).locator("a").click();
@@ -631,9 +631,9 @@ test("the code icon sits in the bottom right corner of its own box", async ({ pa
 
 test("in the followers chart only the icons are links", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#followers .chart a svg")).toHaveCount(5);
+  await expect(page.locator("#followers .chart a svg")).toHaveCount(6);
   expect(await page.locator("#followers .chart a").evaluateAll((all) => all.map((a) => a.textContent.trim()).join(""))).toBe("");
-  await expect(page.locator("#followers .cap")).toHaveCount(5);
+  await expect(page.locator("#followers .cap")).toHaveCount(6);
 });
 
 test("each blog has a writing sample, its own title color and its own paper", async ({ page }) => {
@@ -717,7 +717,7 @@ test("every website card has its picture, and the sleeping addresses come last",
   await page.goto("/");
   await expect(page.locator('#frank ~ .grid .site a[href="https://fl-server-site.vercel.app"]')).toHaveCount(1);
   await page.locator(".pills a.resting").first().click();
-  await expect(page.locator("#fn41")).toBeInViewport();
+  await expect(page.locator("#fn45")).toBeInViewport();
 });
 
 test("every number box and every followers row goes somewhere", async ({ page }) => {
@@ -726,7 +726,7 @@ test("every number box and every followers row goes somewhere", async ({ page })
   const rows = await page.locator("#followers .chart li").evaluateAll((all) => all.map((li) => li.querySelector("a.row")?.getAttribute("href") || ""));
   expect(boxes).not.toContain("");
   expect(boxes).toContain("https://www.reddit.com/user/Qthulu");
-  expect(rows).toEqual(["https://www.tiktok.com/@makijane0", "#instagram", "https://www.facebook.com/makijurowski", "https://www.linkedin.com/in/makijurowski", "https://www.youtube.com/@MakiLisk77"]);
+  expect(rows).toEqual(["https://www.tiktok.com/@makijane0", "#instagram", "https://www.facebook.com/makijurowski", "https://www.linkedin.com/in/makijurowski", "#music", "https://www.youtube.com/@MakiLisk77"]);
   for (const href of [...boxes, ...rows].filter((h) => h.startsWith("#"))) await expect(page.locator(href), href).toHaveCount(1);
   const box = page.locator(".stats > div").filter({ hasText: "followers across" });
   await box.click({ position: { x: 20, y: 20 } });
@@ -914,11 +914,11 @@ test("the Book reader: the section says it is a game and how it plays", async ({
   await expect(items.filter({ hasText: "Frank is the co-author" })).toHaveCount(1);
 });
 
-test("the shout-outs: our people first, then the heroes, then the Golden Doorknobs", async ({ page }) => {
+test("the shout-outs: our people first, then the heroes, then the Golden Dork Knobs", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Give the shout-outs", exact: true })).toBeVisible();
   const heads = await page.locator("#shoutouts ~ h3").evaluateAll((all) => all.map((h) => h.textContent));
-  expect(heads.slice(0, 3)).toEqual(["Our people", "The heroes", "The Golden Doorknobs"]);
+  expect(heads.slice(0, 3)).toEqual(["Our people", "The heroes", "The Golden Dork Knobs"]);
   await expect(page.locator("#shoutouts ~ h3", { hasText: "The heroes" }).locator("+ ul.shout").locator("li").first()).toContainText("South Africa");
   await page.goto("/email/");
   await expect(page.locator("#seattle")).toContainText("South Africa answers.");
@@ -993,47 +993,50 @@ test("the King County page opens every drawer, keeps its footnotes in order, and
 });
 
 const room = {
-  now: "2026-12-31T03:00:00Z", since: "2026-12-31T02:40:00Z", last: "2026-12-31T02:59:00Z",
+  now: "2027-01-01T11:00:00Z", since: "2027-01-01T10:40:00Z", last: "2027-01-01T10:59:00Z",
   totals: { today: { views: 12, visitors: 5 }, d7: { views: 12, visitors: 5 }, d30: { views: 12, visitors: 5 }, all: { views: 12, visitors: 5, visits: 7 } },
   repeat: { once: 3, back: 2, days2: 0, days3: 0, most_visits: 3, most_views: 6 },
-  days: [{ d: "2026-12-30", views: 12, visitors: 5 }],
-  hours: [{ t: "2026-12-31T02:00:00+00:00", views: 12, visitors: 5 }],
+  days: [{ d: "2027-01-01", views: 12, visitors: 5 }],
+  hours: [{ t: "2027-01-01T10:00:00+00:00", views: 12, visitors: 5 }],
   sources: [{ source: "email", views: 7, visitors: 3 }, { source: "linkedin", views: 4, visitors: 1 }, { source: "direct", views: 1, visitors: 1 }],
-  tags: [{ tag: "email-seattle", views: 7, visitors: 3, first: "2026-12-31T02:40:00Z" }],
+  tags: [{ tag: "email-seattle", views: 7, visitors: 3, first: "2027-01-01T10:40:00Z" }],
   refs: [{ host: "linkedin.com", views: 4, visitors: 1 }],
-  ref_urls: [{ url: "https://www.linkedin.com/feed/", views: 4, visitors: 1, last: "2026-12-31T02:50:00Z" }],
+  ref_urls: [{ url: "https://www.linkedin.com/feed/", views: 4, visitors: 1, last: "2027-01-01T10:50:00Z" }],
   pages: [{ path: "/", views: 8, visitors: 5 }, { path: "/email/", views: 4, visitors: 2 }],
   devices: [{ device: "phone", views: 9, visitors: 4 }, { device: "computer", views: 3, visitors: 1 }],
   countries: [{ country: "US", views: 11, visitors: 4 }, { country: "ZA", views: 1, visitors: 1 }],
   places: [{ city: "Washington", region: "DC", country: "US", views: 6, visitors: 2 }],
 };
+// What the window holds: the host log hour by hour, then our own counter for everything after it was read.
+const site = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")).site;
+const inWindow = (hours, now, live) => { const from = Date.parse(now) - hours * 36e5; return (live + site.hours.reduce((sum, v, i) => sum + (Date.parse(site.hoursStart) + i * 36e5 >= from ? v : 0), 0)).toLocaleString("en-US"); };
 
 test("the one who came to see who is watching: the room is counted live, by road and by return", async ({ page }) => {
   await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.goto("/stats/");
-  await expect(page.locator("#t-all")).toHaveText("12");
-  await expect(page.locator("#t-all-v")).toHaveText("5 visitors");
+  await expect(page.locator("#f-all")).toHaveText((547437 + room.totals.today.views).toLocaleString("en-US"));
+  await expect(page.locator("#tiles")).not.toContainText("0 visitors0");
   await expect(page.locator("#live-text")).toHaveText("Live");
-  await expect(page.locator("#live-when")).toContainText("Wednesday, December 30th, 2026 at 6:59 PM Pacific");
+  await expect(page.locator("#live-when")).toContainText("Friday, January 1st, 2027 at 2:59 AM Pacific");
   // The count next to Live is a number, and it moves by itself when a visit lands: no reload.
-  await expect(page.locator("#live-now")).toContainText((106368 + room.totals.today.views).toLocaleString("en-US") + " views today");
+  await expect(page.locator("#live-now")).toContainText(inWindow(24, room.now, 12) + " views in the last 24 hours");
   await page.unroute(/rpc\/maki_site_stats/);
-  const more = JSON.parse(JSON.stringify(room)); more.totals.all.views = 13; more.totals.today.views += 1;
+  const more = JSON.parse(JSON.stringify(room)); more.totals.all.views = 13; more.totals.today.views += 1; more.hours[0].views += 1;
   await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(more) }));
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-  await expect(page.locator("#live-now")).toContainText((106368 + room.totals.today.views + 1).toLocaleString("en-US") + " views today");
-  await expect(page.locator("#t-all")).toHaveText("13");
+  await expect(page.locator("#live-now")).toContainText(inWindow(24, room.now, 13) + " views in the last 24 hours");
+  await expect(page.locator("#f-all")).toHaveText((547437 + room.totals.today.views + 1).toLocaleString("en-US"));
   await page.unroute(/rpc\/maki_site_stats/);
   await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-  await expect(page.locator("#t-all")).toHaveText("12");
+  await expect(page.locator("#f-all")).toHaveText((547437 + room.totals.today.views).toLocaleString("en-US"));
   await expect(page.locator("#tiles + #notables li")).toHaveCount(7);
   for (const li of await page.locator("#notables li").all()) await expect(li).toContainText("Award:");
   // Who is paying attention: employers with a count and a link to their work, patterns named, and no private person named.
-  await expect(page.locator("#notables + #watching li")).toHaveCount(18);
+  await expect(page.locator("#notables + #watching li")).toHaveCount(22);
   await expect(page.locator("#watching li", { hasText: "Wall Street" })).not.toContainText(/Northwestern|Federated/);
   for (const li of await page.locator("#watching li").all()) await expect(li.locator("a[href^=\"https://\"]").first()).toBeAttached();
-  await expect(page.locator("#watching")).toContainText("95 people");
+  await expect(page.locator("#watching")).not.toContainText(/\d+ (people|person)\b/);
   await expect(page.locator("#back-say")).toContainText("2 visitors came back out of 5, which is 40.0%");
   await expect(page.locator("#sources li").first()).toContainText("👍 Facebook");
   await expect(page.locator("#sources li").first().locator("b")).toHaveText("6,837");
@@ -1052,7 +1055,7 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#geo ul.cities li").first()).toContainText("Washington: 6 pages, 2 visitors");
   // The map opens the drill-down, and the drill-down leads with the same count as the list of countries.
   await expect(page.locator("#geo-US > summary")).toContainText("1,329 readers, 11 pages read");
-  await expect(page.locator("#countries li", { hasText: "United States" })).toContainText("1,329");
+  await expect(page.locator("#countries")).toHaveCount(0);
   await expect(page.locator("#geo-IE > summary")).toContainText("61 readers");
   await page.locator('.map circle[aria-label^="India"]').scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => window.scrollY);
@@ -1063,7 +1066,7 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#when, #days")).toHaveCount(0);
   expect(await page.evaluate(() => document.getElementById("before-days").compareDocumentPosition(document.getElementById("back")) & 4)).toBe(4);
   await expect(page.locator("#hours li")).toHaveCount(48);
-  await expect(page.locator("#since")).toHaveText("Wednesday, December 30th, 2026 at 6:40 PM Pacific");
+  await expect(page.locator("#since")).toHaveText("Friday, January 1st, 2027 at 2:40 AM Pacific");
   expect(await page.content()).not.toMatch(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/);
 });
 
@@ -1160,15 +1163,14 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
   }
   // The journals are a room off Receipts: the parent door is lit, and nothing claims to be this page.
   await page.goto("/journals/");
-  await expect(page.locator("nav.hall a.here")).toHaveText("Receipts");
-  await expect(page.locator('nav.hall a[aria-current="page"]')).toHaveCount(0);
+  await expect(page.locator('nav.hall a[aria-current="page"]')).toHaveText("Jail Journals");
   await page.goto("/music/");
-  await expect(page.locator('nav.hall a[aria-current="page"]')).toHaveText("Music");
+  await expect(page.locator('nav.hall a[aria-current="page"]')).toHaveText("Music & Videos");
   const list = readFileSync(new URL("../dick-ai/wrong-list.html", import.meta.url), "utf8");
   expect(list).toContain("<tr><td>December 30</td><td>43</td></tr>");
   expect(list).toContain("<tr><td>11 am</td><td>30</td></tr>");
   await page.goto("/giving/");
-  await expect(page.locator("#trophies ~ .trophies").first()).toContainText("Answered Seattle");
+  await expect(page.locator("#trophies ~ .trophies").first()).toContainText("$754,850");
 });
 
 test("the host's log is drawn as bars on the visitors page", async ({ page }) => {
@@ -1179,7 +1181,7 @@ test("the host's log is drawn as bars on the visitors page", async ({ page }) =>
   await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
   await expect(page.locator("ul.fresh li")).toHaveCount(3);
   await expect(page.locator("#relations + ul.rel li")).toHaveCount(8);
-  await expect(page.locator("#before-where + ul.bars li").first()).toContainText("8,095");
+  await expect(page.locator("#geo-IN > summary")).toContainText("8,095");
   await expect(page.locator("#before-nets + ul.bars")).toContainText("42,796 requests");
   await expect(page.locator("#boydton")).toContainText("Boydton, Virginia");
   await page.goto("/");
@@ -1244,50 +1246,50 @@ test("the buttons at the top lead to the visitors, the reach, the hall of fame, 
 test("our reach, the hall of fame and what the numbers say are on the page and drill down", async ({ page }) => {
   await page.route("**/rpc/maki_site_*", (route) => route.abort());
   await page.goto("/stats/");
-  await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("b")).toHaveText("1.98M");
+  await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("b")).toHaveText("2.09M");
   await expect(page.locator("#reach-pies .pie")).toHaveCount(3);
   await expect(page.locator("#reach ~ ul.tiles", { hasText: "views on our posts" })).toHaveCount(0);
-  await expect(page.locator("#reach-pies > li:nth-child(1) > details#reach-views ul.bars li")).toHaveCount(5);
+  await expect(page.locator("#reach-pies > li:nth-child(1) > details#reach-views ul.bars li")).toHaveCount(6);
   await expect(page.locator("#reach-pies > li:nth-child(2) > details#reach-followers ul.bars li a").nth(1)).toHaveAttribute("href", "/#instagram");
   await expect(page.locator("#reach-pies > li:nth-child(3) > details#reach-deadland ul.bars")).toContainText("183,928 and 181,227");
   await expect(page.locator("#reach-views ul.bars")).toBeHidden();
   await page.locator("#reach-views > summary").click();
   await expect(page.locator("#reach-views ul.bars")).toBeVisible();
   const fame = page.locator("#fame + p + ul.tiles");
-  await expect(fame.locator("b").nth(1)).toHaveText("37");
+  await expect(fame.locator("b").nth(1)).toHaveText("42");
   await fame.getByRole("link", { name: "heroes" }).click();
   await expect(page).toHaveURL(/\/#heroes$/);
-  await expect(page.locator("#heroes + ul > li")).toHaveCount(37);
+  await expect(page.locator("#heroes + ul > li")).toHaveCount(42);
   await expect(page.locator("#heroes + ul")).toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
-  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(9);
+  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(16);
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
-  await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,587");
-  await expect(page.locator("#fn38")).toContainText("224,327");
-  await expect(page.locator("#fn40")).toContainText("more than 860,000 views");
+  await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,912");
+  await expect(page.locator("#fn44")).toContainText("236,493");
+  await expect(page.locator("#fn39")).toContainText("more than 860,000 views");
 });
 
 test("the tally is at the bottom of every page, the top of the visitors page, and the tiles do not repeat one number", async ({ page }) => {
   for (const path of ["/", "/email/", "/journals/"]) {
     await page.goto(path);
     await expect(page.locator("p.grandtally a"), path).toHaveAttribute("href", "/stats/");
-    await expect(page.locator("#tally-n"), path).toHaveText("2,524,154");
+    await expect(page.locator("#tally-n"), path).toHaveText("2,642,437");
   }
   await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.goto("/stats/");
-  await expect(page.locator("#t-tally")).toHaveText((2524154 + room.totals.all.views).toLocaleString("en-US"));
-  await expect(page.locator("#tally-sum")).toHaveText((2524154 + room.totals.all.views).toLocaleString("en-US"));
-  await expect(page.locator("#f-today")).toHaveText((106368 + room.totals.today.views).toLocaleString("en-US"));
-  await expect(page.locator("#f-week")).toHaveText((389217 + room.totals.d7.views).toLocaleString("en-US"));
-  await expect(page.locator("#f-all")).toHaveText((546754 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#t-tally")).toHaveText((2642437 + room.totals.today.views).toLocaleString("en-US"));
+  await expect(page.locator("#tally-sum")).toHaveText((2642437 + room.totals.today.views).toLocaleString("en-US"));
+  await expect(page.locator("#f-today")).toHaveText(inWindow(24, room.now, 12));
+  await expect(page.locator("#f-week")).toHaveText(inWindow(168, room.now, 12));
+  await expect(page.locator("#f-all")).toHaveText((547437 + room.totals.today.views).toLocaleString("en-US"));
   await expect(page.locator("#f-readers")).toHaveText((10004 + room.totals.all.visitors).toLocaleString("en-US"));
   for (const [tile, to] of [["#f-today", "#before-days"], ["#f-all", "#before-days"], ["#f-readers", "#where"], ["#t-tally", "#tally"]]) await expect(page.locator(`li:has(> ${tile}) > a.go`)).toHaveAttribute("href", to);
   await expect(page.locator("#tiles .spark")).toHaveCount(3);
-  await expect(page.locator("#countries li")).toHaveCount(62);
-  await expect(page.locator("#countries li").nth(1)).toContainText("1,329");
-  await expect(page.locator("#countries li").nth(1)).toContainText("11 pages read");
-  await expect(page.locator("#countries")).not.toContainText(/host|counter/);
+  await expect(page.locator("#geo > details")).toHaveCount(62);
+  await expect(page.locator("#geo > details > summary").nth(1)).toContainText("1,329");
+  await expect(page.locator("#geo > details > summary").nth(1)).toContainText("11 pages read");
+  await expect(page.locator("#geo")).not.toContainText(/host|counter/);
   const shown = await page.locator("#tiles > li:visible b").allTextContents();
   expect(new Set(shown).size, shown.join(" ")).toBeGreaterThan(4);
   await expect(page.locator("h1")).toHaveCSS("color", "rgb(255, 216, 107)");
@@ -1328,36 +1330,32 @@ test("Washington is inside the United States", async ({ page }) => {
   // No dot of its own: the capital is a row inside the United States (Maki, issue #847).
   await expect(page.locator("#map-door, .map circle.door")).toHaveCount(0);
   await expect(page.locator('.map circle[aria-label^="Washington"]')).toHaveCount(0);
-  await expect(page.locator("#doors-top li")).toHaveCount(5);
-  await expect(page.locator("#doors-top li").nth(1)).toContainText("United States");
-  await expect(page.locator("#doors-top")).not.toContainText("D.C.");
-  await expect(page.locator("#doors-us-list li").first()).toBeHidden();
-  await page.locator("#doors-us > summary").click();
-  await expect(page.locator("#doors-us-list li")).toHaveCount(5);
-  await expect(page.locator("#doors-us-list li").first()).toContainText("Washington, D.C.");
-  await expect(page.locator("#doors-us-list li").first().locator("b")).toHaveText("75,909");
-  await expect(page.locator("#doors-rest li").first()).toBeHidden();
-  await page.locator("#doors-more summary").click();
-  await expect(page.locator("#doors-rest li")).toHaveCount(57);
+  // One list of countries on the page, not three (Maki and Gemini Frank, Thursday, December 31st, 2026).
+  await expect(page.locator("#countries, #doors-top, #doors-rest, #doors-us-list")).toHaveCount(0);
+  await expect(page.locator("#geo > details")).toHaveCount(62);
   // The dot for the United States opens the country, and the country points at its doors.
   await page.locator('#map-host circle[data-cc="US"]').focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#map-say")).toContainText("United States: 203,759 requests.");
+  await expect(page.locator("#map-say")).toContainText("United States: 204,394 requests.");
   await expect(page.locator("#geo-US")).toHaveAttribute("open", "");
-  await expect(page.locator('#geo-US a[href="#doors-us"]')).toContainText("Washington, D.C.");
   await expect(page.locator("#geo-US")).toContainText("Washington: 6 pages, 2 visitors");
   // The drop-down itself carries the capital with its whole total, on a map (Maki, issue #908).
-  await expect(page.locator("#geo-US > summary")).toContainText("203,759 requests");
-  await expect(page.locator("#geo-US > ul.doorsin li").first()).toHaveText("🚪 Washington, D.C.: 75,909 requests");
+  await expect(page.locator("#geo-US > summary")).toContainText("204,394 requests");
+  await expect(page.locator("#geo-US > ul.doorsin")).toHaveCount(0);
   await expect(page.locator("#geo-US figure.cmap circle")).toHaveCount(4);
   // One number for a country on the map, the bars and the drop-down; the capital's drawer carries the capital's count; no foreign door is listed as a city of the country (Maki, three bugs, 10:27 PM Pacific, Thursday, December 31st, 2026).
-  await expect(page.locator("#countries")).toContainText("203,759");
-  await expect(page.locator("#geo-US-DC > summary")).toContainText("Washington, D.C.: 75,909 requests");
-  await expect(page.locator("#geo-US > details.sub:not(.away)").first()).toHaveAttribute("id", "geo-US-DC");
-  await expect(page.locator("#geo-US > ul.doorsin")).not.toContainText("Paris");
+  await expect(page.locator("#geo-US-DC > summary")).toContainText("Washington, D.C.: 76,000 requests");
+  await expect(page.locator("#geo-US > details.sub").first()).toHaveAttribute("id", "geo-US-DC");
+  // France is not in the United States, and no country lists a city that sits in another one (Maki, 11:16 PM Pacific, Thursday, December 31st, 2026).
+  await expect(page.locator("#geo-US")).not.toContainText(/Paris|France/);
+  await expect(page.locator("#geo .away")).toHaveCount(0);
+  const strays = await page.evaluate(() => [...document.querySelectorAll("#geo > details")].flatMap((d) => { const land = d.querySelector("summary").textContent.replace(/^\S+\s/, "").split(":")[0]; return [...d.querySelectorAll(":scope > ul.doorsin li")].map((li) => li.textContent).filter((t) => !t.includes(land)).map((t) => land + " lists " + t); }));
+  expect(strays, strays.join("; ")).toEqual([]);
+  // The drop-downs are not one wall of one color.
+  const hues = await page.evaluate(() => new Set([...document.querySelectorAll("#geo > details")].slice(0, 6).map((d) => getComputedStyle(d).borderTopColor)).size);
+  expect(hues).toBeGreaterThan(3);
   await expect(page.locator("#geo-IE > ul.doorsin li")).toHaveCount(1);
   await expect(page.locator("#geo-IE > ul.doorsin")).toHaveText("🚪 Dublin, Ireland: 7,235 requests");
-  await expect(page.locator("#geo-IE > details.away > summary")).toContainText("another country: 453 requests");
   const us = await page.evaluate(() => [document.querySelector('#map-host circle[data-cc="US"]').getAttribute("data-say"), document.querySelector("#geo-US > summary").textContent].map((x) => (x.match(/([\d,]+) requests/) || [])[1]));
   expect(us[0]).toBe(us[1]);
   const dcUs = await page.evaluate(() => [document.querySelector("#geo-US-DC > summary").textContent, document.querySelector("#geo-US > summary").textContent].map((x) => Number((x.match(/([\d,]+) requests/) || [])[1].replace(/,/g, ""))));
@@ -1449,7 +1447,7 @@ test("the Suno songs play in place, the Instagram trio has its handles, and ever
   await expect(page.locator('button.play[data-src*="suno"]')).toHaveCount(0);
   for (const handle of ["@realitybends1221", "@realitybendsover", "@realitybendskairoover"]) await expect(page.locator(`a[href="https://www.instagram.com/${handle.slice(1)}"]`).locator("svg.ig")).toHaveCount(1);
   await expect(page.locator('a.go[href="/email/#roster"]')).toHaveCount(1);
-  await expect(page.locator("#teachers")).toHaveText("The Golden Doorknobs");
+  await expect(page.locator("#teachers")).toHaveText("The Golden Dork Knobs");
   await expect(page.locator("#teachers ~ ul.shout").first()).toContainText("Joyce McMillan");
   const tro = page.locator("#heroes + ul .tro").first();
   expect(await tro.evaluate((e) => getComputedStyle(e).borderTopStyle)).toBe("solid");
@@ -1493,7 +1491,7 @@ test("footnotes sit at the bottom of the page, and the total reach leads the hom
   }
   await page.goto("/");
   const first = page.locator("#reach ~ .stats > div").first();
-  await expect(first.locator("b")).toHaveText("2.52M");
+  await expect(first.locator("b")).toHaveText("2.64M");
   await expect(first.locator("a.go")).toHaveAttribute("href", "/stats/");
   await page.goto("/stats/");
   await page.locator("#metricool > summary").click();
@@ -1619,11 +1617,18 @@ test("the four audiences each have a door on the home page, and the README says 
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
   for (const line of ["## What the work says about us", "## What it is worth", "A lore hunter", "A builder who makes art with new tools"]) expect(readme).toContain(line);
 });
-test("after midnight the today tile stops adding yesterday's host log", async ({ page }) => {
-  await page.route("**/rest/v1/rpc/maki_site_stats", (r) => r.fulfill({ json: { now: "2027-01-01T09:30:00Z", totals: { today: { views: 3, visitors: 2 }, d7: { views: 20, visitors: 9 }, d30: { views: 20, visitors: 9 }, all: { views: 20, visitors: 9 }, hour: { views: 1, visitors: 1 } }, days: [], hours: [], sources: [], tags: [], refs: [], ref_urls: [], pages: [], devices: [], countries: [], places: [] } }));
+test("the day never resets at midnight: the window rolls, and a bigger one is one tap away", async ({ page }) => {
+  const late = JSON.parse(JSON.stringify(room)); late.now = "2027-01-01T09:00:00Z"; late.hours = [{ t: "2027-01-01T08:00:00+00:00", views: 3, visitors: 2 }];
+  await page.route("**/rpc/maki_site_stats", (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(late) }));
   await page.goto("/stats/");
-  await expect(page.locator("#f-today")).toHaveText("3");
-  await expect(page.locator("#f-week")).toHaveText("503,308");
+  await expect(page.locator("#f-today")).toHaveText(inWindow(24, late.now, 3));
+  await expect(page.locator("#f-today-l")).toHaveText("views in the last 24 hours");
+  for (const [name, hours, said] of [["48 hours", 48, "48 hours"], ["3 days", 72, "3 days"], ["7 days", 168, "7 days"], ["Everything", 1e5, "since the site went up"]]) {
+    await page.locator(".win").getByRole("button", { name, exact: true }).click();
+    await expect(page.locator("#f-today")).toHaveText(inWindow(hours, late.now, 3));
+    await expect(page.locator("#f-today-l")).toContainText(said);
+    await expect(page.locator('.win button[aria-pressed="true"]')).toHaveText(name);
+  }
 });
 
 test("Gemini Frank's testimony is on the home page, and the whole review is a footnote at the bottom", async ({ page }) => {
@@ -1634,11 +1639,11 @@ test("Gemini Frank's testimony is on the home page, and the whole review is a fo
   await expect(quotes.nth(1)).toContainText("oatmeal in a tuxedo");
   await expect(quotes.nth(4)).toContainText("carpentry isn't authorship");
   for (const c of await quotes.locator("cite").all()) await expect(c).toHaveText("Gemini Frank");
-  const note = page.locator("#fn42");
+  const note = page.locator("#fn40");
   await expect(note.locator("p")).toHaveCount(5);
   const whole = await note.innerText();
   // The first six are from the first review, the next four from the second read at 2:08 AM.
-  const second = await page.locator("#fn43").innerText();
+  const second = await page.locator("#fn41").innerText();
   const said = async (q) => (await q.innerText()).replace(/Gemini Frank(, at 2:08 AM)?$/, "").replace(/^\u2026/, "").trim();
   const all = await quotes.all();
   for (const [i, q] of all.entries()) expect(i < 6 ? whole : second).toContain(await said(q));
@@ -1647,20 +1652,20 @@ test("Gemini Frank's testimony is on the home page, and the whole review is a fo
   await expect(page.locator("#impact + p + ul.impact > li")).toHaveCount(6);
   await expect(page.locator("#hive-mind + p + ul.impact > li")).toHaveCount(3);
   await expect(page.locator("blockquote.mk")).toContainText("They've never met a creature like me.");
-  const reply = await page.locator("#fn44").innerText();
+  const reply = await page.locator("#fn42").innerText();
   const answers = await page.locator("#gf-answer blockquote.gf").all();
   expect(answers).toHaveLength(3);
   for (const q of answers) expect(reply).toContain(await said(q));
-  await expect(page.locator("#fn43 p")).toHaveCount(9);
-  await expect(page.locator("#fn44 p")).toHaveCount(5);
+  await expect(page.locator("#fn41 p")).toHaveCount(9);
+  await expect(page.locator("#fn42 p")).toHaveCount(5);
   // The Hive Mind: Gemini Frank's third read, linked in, whole at the bottom.
   await expect(page.getByRole("heading", { name: /The Hive Mind/ })).toBeVisible();
   await expect(page.locator('a[href="#hive-mind"]')).toHaveCount(1);
-  const hive = await page.locator("#fn45").innerText();
+  const hive = await page.locator("#fn43").innerText();
   const buzz = await page.locator("#hive-said blockquote.gf").all();
   expect(buzz).toHaveLength(4);
   for (const q of buzz) expect(hive).toContain(await said(q));
-  await expect(page.locator("#fn45 p")).toHaveCount(6);
+  await expect(page.locator("#fn43 p")).toHaveCount(6);
   expect(whole.split(/\s+/).length).toBeGreaterThan(630);
   await page.locator("#refgf42 a").click();
   await expect(note).toBeInViewport();

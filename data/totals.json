@@ -1,0 +1,106 @@
+{
+  "about": "One source of truth. Change a number here first, then make the pages say it. tests/files.mjs fails any page that disagrees.",
+  "site": {
+    "source": "Vercel observability, metric vercel.cdn_request.count, project maki-lisk, by Pacific day",
+    "read": "Friday, January 1st, 2027 at 12:00 AM Pacific",
+    "readAt": "2027-01-01T08:00:00Z",
+    "days": {
+      "2026-12-23": 514,
+      "2026-12-24": 10341,
+      "2026-12-25": 32611,
+      "2026-12-26": 36864,
+      "2026-12-27": 39582,
+      "2026-12-28": 42727,
+      "2026-12-29": 120724,
+      "2026-12-30": 106368,
+      "2026-12-31": 157706
+    },
+    "requests": 547437,
+    "countries": 62,
+    "unitedStates": 204394,
+    "washingtonDC": 76000,
+    "hoursStart": "2026-12-23T08:00:00Z",
+    "hours": [0, 0, 0, 0, 1, 1, 15, 0, 0, 0, 0, 0, 72, 0, 7, 151, 155, 47, 16, 19, 23, 3, 0, 4, 7, 0, 4, 0, 10, 18, 0, 14, 0, 2, 2725, 83, 38, 7, 44, 106, 1, 13, 513, 868, 1564, 1078, 1372, 1874, 2050, 2280, 1628, 1448, 1885, 1879, 2283, 2316, 2670, 2541, 1539, 931, 689, 483, 329, 736, 1083, 930, 644, 627, 595, 885, 1067, 1093, 1708, 2874, 2477, 2598, 3159, 2744, 2986, 3378, 3388, 2883, 1791, 708, 592, 778, 522, 525, 412, 577, 495, 402, 373, 456, 522, 516, 668, 1113, 1296, 1351, 1864, 2510, 2481, 3607, 4179, 4261, 3223, 1501, 955, 649, 326, 856, 1325, 1076, 1061, 923, 1031, 1166, 1128, 1032, 1631, 1713, 1631, 2291, 2444, 1905, 2507, 2737, 2751, 2656, 2001, 1102, 1035, 849, 639, 469, 1280, 964, 857, 910, 1463, 1511, 3004, 4377, 5120, 5590, 5840, 5305, 5957, 7041, 6907, 7580, 8302, 5798, 5106, 2726, 1139, 1665, 1061, 1521, 965, 1310, 1671, 1898, 2004, 6659, 22556, 7003, 5102, 4728, 4175, 5016, 5739, 5462, 6033, 5089, 6164, 5171, 3912, 3151, 3597, 2915, 6307, 1352, 23232, 2219, 1470, 979, 601, 1723, 1369, 862, 1487, 709, 855, 388, 430, 478, 196, 502, 348, 317, 472, 406, 317, 2928, 2800, 38127, 38520, 56382, 1841, 1033, 943, 1134, 6431, 662]
+  },
+  "posts": {
+    "read": "Thursday, December 31st, 2026, 10:40 PM to 11:19 PM Pacific; the Facebook page, the arrest videos and YouTube on Wednesday, December 30th, 2026",
+    "views": {
+      "TikTok": 1431300,
+      "Facebook": 393643,
+      "Instagram": 236493,
+      "LinkedIn": 26916,
+      "YouTube": 5300,
+      "Suno": 1300
+    },
+    "viewsRounded": 2095000,
+    "followers": {
+      "TikTok": 27784,
+      "Instagram": 14103,
+      "Facebook": 2382,
+      "LinkedIn": 1455,
+      "Suno": 172,
+      "YouTube": 16
+    },
+    "instagram": {
+      "makimotherfuckinglisk": {
+        "views90": 43056,
+        "followers": 3252,
+        "gained90": 2708
+      },
+      "liskmaki": {
+        "views90": 28251,
+        "followers": 2125,
+        "gained90": 743
+      },
+      "neurobytespodcast": {
+        "views90": 16190,
+        "followers": 1372,
+        "gained90": 1087
+      },
+      "dirtybirdatsea": {
+        "views90": 27400,
+        "followers": 3036,
+        "gained90": 1821
+      },
+      "realitybendsover": {
+        "views90": 121596,
+        "followers": 4318,
+        "gained90": 4317
+      }
+    },
+    "tiktok": {
+      "makijane0Views365": 1100000,
+      "arrestVideos": 331300,
+      "followers": 27200,
+      "likes365": 30500,
+      "profileViews365": 17200
+    },
+    "facebook": {
+      "pageViews90": 330643,
+      "profileViews90": 63000,
+      "profileFollowers": 2353,
+      "pageFollowers": 29
+    },
+    "linkedin": {
+      "impressions365": 26916,
+      "membersReached365": 13736,
+      "outOfNetworkPercent": 67,
+      "profileViewers": 917,
+      "postImpressions": 5312,
+      "kaiBirthdayPost": {
+        "impressions": 934,
+        "membersReached": 646,
+        "outOfNetworkPercent": 89
+      }
+    }
+  },
+  "reach": 2642437,
+  "wrongList": {
+    "logFinds": 657,
+    "ledgerFinds": 91,
+    "invoice": 26253233
+  },
+  "witnesses": {
+    "served": 1907
+  }
+}

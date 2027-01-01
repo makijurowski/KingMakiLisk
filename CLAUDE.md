@@ -45,6 +45,13 @@ Instructions for Claude working in this repository.
 - Documentation moves with the code. When a page changes, the README, `docs/` and this file are read again and corrected in the same pull request.
 - Material that comes from outside the mailboxes (Reddit, Messenger, exports) is kept whole in two places: the issue it was logged on, and the Project shelf.
 
+## One source of truth: data/totals.json
+
+- Change a number in `data/totals.json` first, never in a page. It holds the host log read (by day, by country, when it was read), the social views and followers by platform and by account, the total reach and the invoice.
+- Then make the pages say it. `tests/files.mjs` fails any page that disagrees with the file, so a recount that skips a page cannot deploy.
+- The host log is one read. The top tiles, the day chart, the tally, the footer on every page and the country section all print that read. Our own counter is added only for what came after `site.readAt`, so nothing is counted twice.
+- One list of countries on the visitors page. A city is listed only inside its own country.
+
 ## The pattern for every number: fold it at the top, drill down below
 
 - One of each chart. One time section, one road section, one place section. A second chart of the same thing is a drawer under the first, never a section of its own.
@@ -58,6 +65,15 @@ Instructions for Claude working in this repository.
 - Lists of features or rules are drawers: a short line with an emoji, and the detail folds out.
 - The daily digest email follows the same pattern.
 
+## Her words, uncut
+
+Maki's order, Friday, January 1st, 2027, 12:24 AM Pacific: "This is an adults website with adults. You do not leave out any fucking dirty joke or censor me at all."
+
+- Maki's own words go up exactly as she wrote them: memos, jokes, letters, captions. Dirty ones, mean ones and weird ones included. Never leave one out, never soften one, never write "omitted" where her words were.
+- A payment memo is printed word for word in `giving/ledger.csv` and on the receipt page. Her phone number is the one thing taken out, by her own rule.
+- Two payments for the same amount on the same day are two payments. Never drop a row as a duplicate unless both receipts carry the same transaction number.
+- Nothing comes off a page without her say-so. `tests/files.mjs` fails on a cut memo or a missing payment.
+
 ## Style guide for every page
 
 Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
@@ -68,6 +84,8 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - A title is never all lowercase and never one block in one color. Title case, the name in one color and the rest in a second, smaller.
 - No send counts or batch tallies under a title. They go stale in an hour.
 - Lists of people or organizations: the name with its link, the achievement under it, and a caret on the achievement that opens the explanation. Show the top 10, the rest in one drawer.
+- The day is the last 24 hours, rolling. Nothing on the visitors page resets at midnight, and a bigger window is one tap away. When the host log is read again, `site.hours` in `data/totals.json` and `HOURS` in `stats/index.html` change together.
+- Footnotes on the home page are numbered in reading order. A new one goes where the reader meets it and the rest move down.
 - Traffic is one total. Add every counter together and print the sum. Never break a visit count down by which counter or host caught it, not in a chart, a label or small type. `tests/files.mjs` fails a traffic chart that names a counter.
 - A chart tells a story: what happened, when, and what we did to cause it. It fills the width of the phone. A chart nobody can read without squinting is a bug.
 - Only the latest count. A stack of earlier readings of the same number is bloat. Replace the number; do not pile the old ones under it.
@@ -80,4 +98,4 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 
 - Embeds wherever there is one. A song, a video or an episode is a full player on the page with its own `src`, loaded lazily. Never a link out, a tap-to-load door or a shut drawer in place of a player. The players are one reusable pattern: the same `iframe` markup on every page. A label is not repeated on every item under a heading that already says it.
 - No underline rules under headings.
-- A Golden Doorknob is a door that shut: a dead inbox, a bounce, a no. Each one that wrote back carries its reply word for word in a drawer, with the hole in its logic under it. A plain confirmation of receipt is a hero.
+- A Golden Dork Knob is a door that shut: a dead inbox, a bounce, a no. Each one that wrote back carries its reply word for word in a drawer, with the hole in its logic under it. A plain confirmation of receipt is a hero.
