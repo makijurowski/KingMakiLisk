@@ -1209,7 +1209,13 @@ test("the report card is the one spot: charts first, then a name opens its whole
   await expect(page.locator("#li-more > ul > li")).toHaveCount(5);
   expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
   const chart = await page.locator("#relations").evaluate((e) => e.getBoundingClientRect().top + scrollY);
-  expect(chart, "the chart starts more than a screen and a half down").toBeLessThan(1.5 * page.viewportSize().height);
+  // Maki ordered the cinematic opening and the poster above the chart on Friday, January 1st, 2027: the picture is one screen, and the chart is within a screen and a half after it.
+  const cine = page.locator(".cine"), film = await cine.boundingBox();
+  await expect(cine.locator("img")).toHaveAttribute("alt", /King Maki in a crown/);
+  expect(film.width).toBeGreaterThanOrEqual(page.viewportSize().width - 1);
+  expect(film.height).toBeLessThanOrEqual(0.9 * page.viewportSize().height);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  expect(chart - film.height, "the chart starts more than a screen and a half after the picture").toBeLessThan(1.5 * page.viewportSize().height);
   const bars = await page.locator(".ppl li").evaluateAll((all) => all.map((li) => [getComputedStyle(li.querySelector(":scope > b")).color, getComputedStyle(li.querySelector(":scope > i")).backgroundColor]));
   for (const [number, bar] of bars) expect(bar, "a bar is not the color of its number").toBe(number);
   expect(new Set(bars.map((b) => b[1])).size, "the bars are all one color").toBeGreaterThan(5);
