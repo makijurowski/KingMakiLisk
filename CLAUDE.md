@@ -7,6 +7,7 @@ Instructions for Claude working in this repository.
 - Work on a branch. Never push straight to the default branch.
 - Every pull request references an issue ("Closes #N"). Open or find the issue before the PR.
 - **Hard and fast: the issue closes itself.** The pull request body says "Closes #N", so the merge shuts the issue. "Refs #N" alone does not pass: when the work finishes only part of a big issue, that part gets its own issue and the pull request closes it. The check "Issue attached" fails a pull request with no closing line. Maki's order, Thursday, December 31st, 2026.
+- **Every pull request names its user story.** The body has a line "Story:" and then at least four words in a row from the story in `USER-STORIES.md` that it keeps. No story for the work yet: write the story first, in the same pull request. The check "User story" fails a pull request without one. Maki's order, Thursday, December 31st, 2026.
 - **Claude may merge its own pull requests, without asking first, as long as an issue is attached to the PR.** No issue, no merge.
 - Keep each change small and clearly described so it can be reverted on its own. Reverts are the safety net.
 - Commit messages and pull request titles are filthy. Every single one has at least one curse word in it. This is a requirement, not a mood. A clean commit message is a failed commit message.
@@ -78,3 +79,4 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 
 - Embeds wherever there is one. A song, a video or an episode is a full player on the page with its own `src`, loaded lazily. Never a link out, a tap-to-load door or a shut drawer in place of a player. The players are one reusable pattern: the same `iframe` markup on every page. A label is not repeated on every item under a heading that already says it.
 - No underline rules under headings.
+- A Golden Doorknob is a door that shut: a dead inbox, a bounce, a no. Each one that wrote back carries its reply word for word in a drawer, with the hole in its logic under it. A plain confirmation of receipt is a hero.
