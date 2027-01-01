@@ -1348,7 +1348,7 @@ test("Washington is inside the United States", async ({ page }) => {
   await expect(page.locator("#geo-US")).toContainText("Washington: 6 pages, 2 visitors");
   // The drop-down itself carries the capital with its whole total, on a map (Maki, issue #908).
   await expect(page.locator("#geo-US > summary")).toContainText("197,831 requests");
-  await expect(page.locator("#geo-US > ul.cities li").first()).toHaveText("🚪 Washington, D.C.: 73,383 requests");
+  await expect(page.locator("#geo-US > ul.doorsin li").first()).toHaveText("🚪 Washington, D.C.: 73,383 requests");
   await expect(page.locator("#geo-US figure.cmap circle")).toHaveCount(5);
   await expect(page.locator("#geo > details").first()).toHaveAttribute("id", "geo-IN");
   expect(await page.locator("#geo > details figure.cmap svg").count()).toBe(62);
