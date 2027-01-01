@@ -537,7 +537,15 @@
   "DCYF Oversight Board": "https://oversightboard.dcyf.wa.gov",
   "WA Human Rights Commission": "https://www.hum.wa.gov",
   "United Kingdom's Information Commissioner's Office": "https://ico.org.uk",
-  "DCYF Constituent Relations": "https://dcyf.wa.gov"
+  "DCYF Constituent Relations": "https://dcyf.wa.gov",
+  "Polaris": "https://polarisproject.org",
+  "API Chaya": "https://www.apichaya.org",
+  "Mein Grundeinkommen": "https://www.mein-grundeinkommen.de",
+  "UK Information Commissioner's Office": "https://ico.org.uk",
+  "Jack Dorsey": "https://x.com/jack",
+  "Oracle": "https://www.oracle.com",
+  "Silver Lake": "https://www.silverlake.com",
+  "law firm Ogletree Deakins": "https://ogletree.com"
  },
  "plain": [
   "Alexa",
@@ -627,7 +635,8 @@
   "Intercept": "https://theintercept.com",
   "Working Group on Arbitrary Detention": "https://www.ohchr.org/en/special-procedures/wg-arbitrary-detention",
   "Embassy of Japan": "https://www.us.emb-japan.go.jp",
-  "Guardian": "https://www.theguardian.com"
+  "Guardian": "https://www.theguardian.com",
+  "MGX": "https://www.mgx.ae"
  },
  "private": [
   "Europe",

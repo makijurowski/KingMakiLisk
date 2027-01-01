@@ -118,3 +118,12 @@
     });
   }catch(e){}
 })();
+
+// A link to a drawer opens it, and every drawer it sits in.
+(function(){
+  try{
+    function show(){var e=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!e)return;for(var d=e;d;d=d.parentElement)if(d.tagName==="DETAILS")d.open=true;if(e.closest("details"))e.scrollIntoView()}
+    addEventListener("hashchange",show);show();
+    document.addEventListener("click",function(x){var a=x.target.closest&&x.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash)show()});
+  }catch(e){}
+})();

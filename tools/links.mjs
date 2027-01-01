@@ -108,8 +108,19 @@ export function mark(html) {
   const form = html.lastIndexOf('<form id="join'), at = form > html.length * 0.4 ? form : html.lastIndexOf("</main>");
   return html.slice(0, at) + note + html.slice(at);
 }
+// Who owns whom, in parentheses after the first mention on the page: the parent, the exchange and the ticker, each linked, so the money can be followed up.
+const say = (o) => { const bits = []; if (o.parent) bits.push(o.url ? `<a class="co desk" href="${o.url}">${o.parent}</a>` : o.parent); if (o.ticker) bits.push(`${o.exchange}: <a class="co desk" href="${o.quote}">${o.ticker}</a>`); if (o.note) bits.push(o.note); return ` <span class="owner">(${bits.join(", ")})</span>`; };
+export function owned(html, owners) {
+  const stop = html.indexOf('id="letter"') > 0 ? html.indexOf('id="letter"') : html.length, put = [];
+  const shut = [...html.matchAll(/<(script|style|h[1-4]|summary|q|blockquote|nav|svg|figcaption)\b[\s\S]*?<\/\1>|<p class="cens-note"[\s\S]*?<\/p>|id="my-words">[\s\S]*?<\/details>|<span class="co-rows">(?:<span>[\s\S]*?<\/span>|<a\b[\s\S]*?<\/a>)+<\/span>/g)].map((m) => [m.index, m.index + m[0].length]);
+  for (const [name, o] of Object.entries(owners)) {
+    if (new RegExp(`>${name.replace(".", "\\.")}</a></?[^>]*>?\\s*<span class="owner">|>${name.replace(".", "\\.")}</a> <span class="owner">`).test(html)) continue;
+    for (const m of html.matchAll(new RegExp(`<a class="co" href="[^"]*">${name.replace(".", "\\.")}</a>(?=[ ,.;:])(?! (?:Shop|Ads|Analytics|Garage|Live))`, "g"))) { const e = m.index + m[0].length; if (e > stop || shut.some(([a, b]) => m.index >= a && e <= b)) continue; put.push([e, say(o), name]); break; }
+  }
+  return put;
+}
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const dir = JSON.parse(readFileSync("data/links.json", "utf8"));
+  const dir = JSON.parse(readFileSync("data/links.json", "utf8")), owners = JSON.parse(readFileSync("data/owners.json", "utf8"));
   for (const f of readdirSync(".", { recursive: true })) {
     if (!f.endsWith(".html") || /node_modules|^\./.test(f)) continue;
     const was = readFileSync(f, "utf8"); let html = was;
@@ -117,6 +128,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     put(missing(html, dir.links));
     if (!QUOTED.test(f)) { put(lists(html, dir).filter((n, i, all) => all.findIndex((m) => m.at[0] === n.at[0]) === i)); html = stack(html, LETTERS.test(f)); }
     html = mark(desks(html, dir));
+    if (!LETTERS.test(f) || f.endsWith("2026-12-31-report-card.html")) if (!QUOTED.test(f)) for (const [e, t] of owned(html, owners).sort((x, y) => y[0] - x[0])) html = html.slice(0, e) + t + html.slice(e);
     if (html !== was) { writeFileSync(f, html); console.log(`${f}: linked and stacked.`); }
   }
 }

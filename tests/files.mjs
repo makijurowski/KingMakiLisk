@@ -1,6 +1,6 @@
 // Reads every page as a file and fails on anything broken. No dependencies, because
 // Vercel runs this before each deployment: if it fails, the last good site stays up.
-import { missing, wrong, lists, runs, desks, mark, censored, QUOTED } from "../tools/links.mjs";
+import { missing, wrong, lists, runs, desks, mark, censored, owned, QUOTED } from "../tools/links.mjs";
 import { draw, drawn } from "../tools/mute-chart.mjs";
 import { readFileSync as readRaw, readdirSync, existsSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -522,10 +522,10 @@ function checkDrift() {
   if (!liLine) fail("email/index.html", "the AI letter thread has lost its LinkedIn readings");
   for (const n of liLine.match(/\b\d,\d{3}\b|\b\d\d%/g) || []) if (!stats.includes(n) && !home.includes(n)) fail("email/index.html", `the AI letter thread says ${n} and neither the visitors page nor the home page does`);
   // The newest LinkedIn count leads the visitors page and is carried by the home page, the email page and the letter's own page. The pie of jobs adds to 100.
-  const liNow = stats.match(/<p class="fed"><strong>LinkedIn,[^<]*<\/strong>[^<]*<a[^>]*>[^<]*<\/a> went up: ([\d,]+) impressions and ([\d,]+) members reached/);
-  if (!liNow) fail("stats/index.html", "the LinkedIn reading has lost its count");
+  const liCard = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "", liNow = liCard.match(/our letter to the whole AI industry<\/a>: ([\d,]+) impressions and ([\d,]+) members reached/);
+  if (!liNow) fail("receipts/sources/2026-12-31-report-card.html", "the LinkedIn reading has lost its count");
   else for (const [file, html] of [["index.html", home], ["email/index.html", email], ["receipts/sources/2026-12-29-ai-industry.html", pages.get("receipts/sources/2026-12-29-ai-industry.html")]]) for (const n of [liNow[1], liNow[2]]) if (!html.includes(n)) fail(file, `LinkedIn now says ${n} on the visitors page and this page does not`);
-  const jobPie = (stats.match(/aria-label="By job: ([^"]+)"/)?.[1].match(/\d+(?=%)/g) || []).reduce((n, v) => n + Number(v), 0);
+  const jobPie = ((pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").match(/aria-label="By job: ([^"]+)"/)?.[1].match(/\d+(?=%)/g) || []).reduce((n, v) => n + Number(v), 0);
   if (jobPie !== 100) fail("stats/index.html", `the pie of jobs adds to ${jobPie}`);
   // Kudos points: one point for each time LinkedIn named the employer, and the shout-outs and the visitors page carry the latest naming too.
   for (const [, n, line] of home.matchAll(/<li><b>(\d+) points?:<\/b> the <a class="co"[^>]*>[^<]+<\/a>\. (LinkedIn named it[^<]*)<\/li>/g)) {
@@ -533,7 +533,7 @@ function checkDrift() {
     if (Number(n) !== times) fail("index.html", `a kudos line says ${n} points and names ${times} readings`);
   }
   const ftc = home.match(/Federal Trade Commission<\/a>\. LinkedIn named it[^<]*/)?.[0].match(/\d{1,2}:\d\d [AP]M/g) || [];
-  for (const [file, html] of [["index.html", home.slice(home.indexOf('id="shoutouts"'))], ["stats/index.html", stats]]) {
+  for (const [file, html] of [["index.html", home.slice(home.indexOf('id="shoutouts"'))]]) {
     const near = html.match(/Federal Trade Commission(?:<\/a>\.(?:<\/b>)?| was named)[^<]*/)?.[0] || "";
     for (const t of ftc) if (!near.includes(t)) fail(file, `the Federal Trade Commission was named at ${t} and this page does not say so`);
   }
@@ -564,9 +564,9 @@ function checkDrift() {
     if (!/<figcaption><b>[^<]+\.<\/b>/.test(p)) fail("index.html", "a pie has no line saying what it shows");
   }
   if (/In the C-suite<|are in the C-suite/.test(home)) fail("index.html", "the C-suite is not spelled out");
-  const top = (html) => Number(html.match(/LinkedIn, [^<]*<\/strong>[^<]*?<a[^>]*>[^<]*<\/a> went up: ([\d,]+) impressions/)?.[1]?.replace(/,/g, ""));
+  const top = (html) => Number(html.match(/our letter to the whole AI industry<\/a>: ([\d,]+) impressions/)?.[1]?.replace(/,/g, ""));
   const cards = [...home.matchAll(/<ul class="li2"[\s\S]*?<\/ul>/g)][0]?.[0].match(/<b>([\d,]+)<\/b>/g)?.map((b) => Number(b.replace(/\D/g, ""))) ?? [];
-  if (top(stats) !== Math.max(...cards)) fail("stats/index.html", `the LinkedIn reading says ${top(stats)} impressions and the home page's latest card says ${Math.max(...cards)}`);
+  if (top(liCard) !== Math.max(...cards)) fail("receipts/sources/2026-12-31-report-card.html", `the LinkedIn reading says ${top(liCard)} impressions and the home page's latest card says ${Math.max(...cards)}`);
   const fameOf = (label) => Number(stats.match(new RegExp(`<b>(\\d+)</b><span><a href="/#${label}">`))?.[1]);
   const listed = (id) => { const i = home.indexOf(`id="${id}"`); const rest = home.slice(i + 10); return (rest.slice(0, Math.min(...["<h3", "<h2"].map((h) => rest.indexOf(h)).filter((n) => n > 0))).match(/<li>(?:<details class="hero"><summary>)?<b>/g) ?? []).length; };
   {
@@ -584,20 +584,31 @@ function checkDrift() {
   if (/👁/.test(stats)) fail("stats/index.html", "the names on the LinkedIn list all wear the same eye again");
   if ((stats.match(/class="bars tens"/g) ?? []).length !== 2 || [...stats.matchAll(/<!--n:(?:views|followers)\.\w+-->/g)].length) fail("stats/index.html", "the platform bars do not go by tens, so the small platforms cannot be seen");
   for (const [f, text] of [["index.html", home], ["stats/index.html", stats]]) if (/43 songs/.test(text)) fail(f, "says 43 songs on Suno, and it is 39");
-  { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>\S+ <a class="co" href="https:[^>]*>[^<]+<\/a> [^<]{60,}/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed, linked and given a shout-out: the line says ${n} and the list has ${li}`); }
+  { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>\S+ <a class="co" href="https:[^>]*>[^<]+<\/a> (?:[^<]|<(?!\/li)[^>]*>){60,}/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed, linked and given a shout-out: the line says ${n} and the list has ${li}`); }
   if (!/summary,b,strong,main a\[href\]"/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/a\.ln\{[^}]*font-weight:700/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the links to companies and people are not bold and rainbow");
   if (!/rb"\+\(n\[k\]\+\+%7\)/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/\.rb6\.ink/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the headings and bold words have lost their rainbow");
-  { const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")); if (drawn(stats).trim() !== draw(t).trim()) fail("stats/index.html", "the graph of who tried to shut us up does not match data/totals.json: run node tools/mute-chart.mjs"); }
-if ((stats.match(/<p class="so"><em>/g) || []).length !== 5) fail("stats/index.html", "a chart has lost its italic caption saying what the data shows");
-if ((stats.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/figcaption>/g) || []).length !== 1) fail("stats/index.html", "the keys of the graph are run together on one line again");
-  for (const [f, h] of [["index.html", home], ["stats/index.html", stats], ["email/index.html", email]]) if (!h.includes('<span class="co-rows"><a class="co" href="https://www.forthepeople.com">')) fail(f, "the employers LinkedIn named are not on their own lines");
+  { const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")); if (drawn(pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").trim() !== draw(t).trim()) fail("receipts/sources/2026-12-31-report-card.html", "the graph of who tried to shut us up does not match data/totals.json: run node tools/mute-chart.mjs"); }
+const oneSpot = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "";
+  if ((stats.match(/<p class="so"><em>/g) || []).length !== 2) fail("stats/index.html", "a chart has lost its italic caption saying what the data shows");
+  if ((oneSpot.match(/<p class="so"><em>/g) || []).length !== 3) fail("receipts/sources/2026-12-31-report-card.html", "a chart has lost its italic caption saying what the data shows");
+if ((oneSpot.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/figcaption>/g) || []).length !== 1) fail("receipts/sources/2026-12-31-report-card.html", "the keys of the graph are run together on one line again");
+  for (const [f, h] of [["index.html", home], ["receipts/sources/2026-12-31-report-card.html", liCard], ["email/index.html", email]]) if (!/<span class="co-rows"><a class="co" href="https:\/\/www\.(?:ftc\.gov|forthepeople\.com)">/.test(h)) fail(f, "the employers LinkedIn named are not on their own lines");
+// Everything about one party in one spot (Maki, Friday, January 1st, 2027): the report card opens with the charts, then the names, then what they did, what they answered and the letter.
+{ const c = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "", order = ["relations", "report-card-spike", "find", "readers", "muzzle", "receipts-back", "letter"].map((id) => c.indexOf(`id="${id}"`));
+  if (order.some((n, i) => n < 0 || (i && n < order[i - 1]))) fail("receipts/sources/2026-12-31-report-card.html", "the charts, the names, the accusations, the answers and the letter are not in that order");
+  const list = c.slice(c.indexOf('id="find"'), c.indexOf('id="muzzle"')), to = [...list.matchAll(/href="#([\w-]+)"/g)].map((m) => m[1]);
+  if (to.length < 20) fail("receipts/sources/2026-12-31-report-card.html", "Find Your Name lost a name");
+  for (const id of to) if (!c.includes(`id="${id}"`)) fail("receipts/sources/2026-12-31-report-card.html", `Find Your Name points at #${id}, which is not on the page`);
+  for (const id of ["relations-more", "muzzle", "door-money"]) if ((pages.get("stats/index.html") ?? "").includes(`id="${id}"`)) fail("stats/index.html", `#${id} belongs on the report card, not here`); }
 // Direct links (Maki, Friday, January 1st, 2027): every company and every public person in data/links.json is linked on every page that names them, straight to their own site or profile.
-{ const dir = JSON.parse(readFileSync(join(ROOT, "data/links.json"), "utf8"));
+{ const dir = JSON.parse(readFileSync(join(ROOT, "data/links.json"), "utf8")), owners = JSON.parse(readFileSync(join(ROOT, "data/owners.json"), "utf8"));
+  for (const [name, o] of Object.entries(owners)) if ((o.ticker && (!o.exchange || !o.quote)) || (!o.ticker && !o.note)) fail("data/owners.json", `${name} needs a ticker with its exchange and link, or a note saying it is private`);
   for (const [name, url] of Object.entries(dir.links)) if (!/^https?:\/\/[^/]+\.[a-z]+/.test(url) || /google\.[a-z.]+\/(search|maps)|linkedin\.com\/search/.test(url)) fail("data/links.json", `${name} does not have a direct link`);
   for (const [file, html] of pages) {
     for (const l of missing(html, dir.links)) fail(file, `names ${l.name} without a direct link to ${l.url}. Run: node tools/links.mjs`);
     if (desks(html, dir) !== html) fail(file, "has a desk or an address with no link on it. Run: node tools/links.mjs");
     if (mark(html) !== html) fail(file, `has ${censored(html)} censored places, and one is missing its mark or the footnote has the wrong count. Run: node tools/links.mjs`);
+    if (!QUOTED.test(file) && (!/^receipts\/sources\/20/.test(file) || file.endsWith("2026-12-31-report-card.html"))) for (const [, , name] of owned(html, owners)) fail(file, `names ${name} without saying who owns it. Run: node tools/links.mjs`);
     if (!QUOTED.test(file)) {
       for (const l of lists(html, dir)) fail(file, `has a list with ${l.name} in it and no link on it. Put it in data/links.json, then run: node tools/links.mjs`);
       for (const r of runs(html)) fail(file, `has ${r.links.length} links in a row inside a paragraph, starting with ${r.links[0].replace(/<[^>]+>/g, "")}. One link to a line: node tools/links.mjs`); }
@@ -605,20 +616,26 @@ if ((stats.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/fi
 // Who they are and why they matter (Maki, Friday, January 1st, 2027): the people we tagged each get a line of their own.
 { const tagged = (pages.get("index.html") ?? "").match(/The ones we called by name under the post:[\s\S]*?<\/details>/)?.[0] ?? "", lines = tagged.match(/<p><a class="co"[^>]*>[^<]+<\/a> [^<]{50,}<\/p>/g) ?? [];
   if (lines.length !== 5) fail("index.html", `the people we tagged are missing who they are and why they matter: ${lines.length} of 5 have a line`); }
+// Every picture has a caption that explains it (Maki, Friday, January 1st, 2027): what it shows and why it matters, never just a date or a time.
+for (const [file, html] of pages) for (const [, fig] of html.matchAll(/<figure class="(?:shot4|bshot)[^"]*">([\s\S]*?)<\/figure>/g)) { const t = (fig.match(/<figcaption>([\s\S]*?)<\/figcaption>/)?.[1] ?? "").replace(/<[^>]+>/g, "").trim();
+  if (t.length < 50) fail(file, `a screenshot's caption does not explain it: "${t}"`); if (!/<a href="\/img\//.test(fig)) fail(file, "a screenshot does not open full size"); }
+// A sentence is said once on a page.
+for (const [file, html] of pages) if (/^(index|stats\/index|receipts\/sources\/2026-12-31-report-card)\.html$/.test(file)) { const seen = new Set(), body = html.replace(/<(script|style|blockquote|q|svg|nav)\b[\s\S]*?<\/\1>/g, "").replace(/<\/?(?:p|li|h\d|summary|td|figcaption|div|dt|dd)\b[^>]*>/g, "\n").replace(/<[^>]+>/g, "");
+  for (const s of body.split(/\n|(?<=[.!?]) /).map((t) => t.trim()).filter((t) => t.length > 60)) if (seen.has(s)) fail(file, `says this twice: "${s.slice(0, 90)}"`); else seen.add(s); }
 // Nobody adds a section she did not order (Maki, Friday, January 1st, 2027): the Anthropic summaries stay off every page.
 { for (const [file, html] of pages) if (/class="anthro"|That will be \$5 billion/.test(html)) fail(file, "has the Anthropic summary back on it");
   const mine = (pages.get("index.html") ?? "").match(/id="my-words">[\s\S]*?<\/details>/)?.[0] ?? "";
   for (const line of ["My impact that matters, not your intentions.", "threatened with abandonment", "Anthropic is prohibiting our free speech."]) if (!mine.includes(line)) fail("index.html", `My Words lost the line: ${line}`);
   if (/Tavian|Burton|Kairo|Sandon|Steven/.test(mine) || /href="(?!https:\/\/(claude\.ai|www\.anthropic\.com)")/.test(mine)) fail("index.html", "My Words names or links a person"); }
 // The money door (Maki, Friday, January 1st, 2027): every decline is on its own line, the lines add up to the total, and no card digits are printed.
-{ const door = (pages.get("stats/index.html") ?? "").match(/id="door-money">[\s\S]*?(?=<details class="fold door" id="door-accounts">)/)?.[0] ?? "";
+{ const door = (pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").match(/id="door-money">[\s\S]*?(?=<details class="fold door" id="door-accounts">)/)?.[0] ?? "";
   const rows = [...door.matchAll(/data-decline="([\d.]+)"/g)].map((m) => Number(m[1]));
   const said = door.match(/declined us (\d+) times, for \$([\d,.]+\d)/);
-  if (!said || Number(said[1]) !== rows.length || Number(said[2].replace(/,/g, "")) !== Number(rows.reduce((a, b) => a + b, 0).toFixed(2))) fail("stats/index.html", "the money door's lines do not add up to its total");
-  for (const w of ["American Express", "Chase", "Citi", "Venmo", "Sezzle", "Cash App"]) if (!door.includes(w)) fail("stats/index.html", `the money door lost ${w}`);
-  if ((door.match(/id="money-laws"[\s\S]*$/)?.[0].match(/<span><a href="https:/g) ?? []).length !== 10) fail("stats/index.html", "the money door lost one of its laws");
-  if (/ending in|\b(?:card|account) \d{4}\b/i.test(door)) fail("stats/index.html", "the money door prints card digits"); }
-for (const w of ["2:39 AM Pacific", "refused our $5 a day ad", "deliberately hindering the collection of evidence", "part of this conspiracy", "refused 26 times", "4:50 PM Pacific", "custom mail flow rule", "called it sexual", "in three minutes flat", "violating the First Amendment", "violating international human rights law", "stops them, January 1st, 2027 at 9:57 AM Pacific", "{CG_link}"]) if (!stats.slice(stats.indexOf('id="muzzle"'), stats.indexOf('id="how"')).includes(w)) fail("stats/index.html", `the list of doors they slammed has lost: ${w}`);
+  if (!said || Number(said[1]) !== rows.length || Number(said[2].replace(/,/g, "")) !== Number(rows.reduce((a, b) => a + b, 0).toFixed(2))) fail("receipts/sources/2026-12-31-report-card.html", "the money door's lines do not add up to its total");
+  for (const w of ["American Express", "Chase", "Citi", "Venmo", "Sezzle", "Cash App"]) if (!door.includes(w)) fail("receipts/sources/2026-12-31-report-card.html", `the money door lost ${w}`);
+  if ((door.match(/id="money-laws"[\s\S]*$/)?.[0].match(/<span><a href="https:/g) ?? []).length !== 10) fail("receipts/sources/2026-12-31-report-card.html", "the money door lost one of its laws");
+  if (/ending in|\b(?:card|account) \d{4}\b/i.test(door)) fail("receipts/sources/2026-12-31-report-card.html", "the money door prints card digits"); }
+for (const w of ["2:39 AM Pacific", "refused our $5 a day ad", "deliberately hindering the collection of evidence", "part of this conspiracy", "refused 26 times", "4:50 PM Pacific", "custom mail flow rule", "called it sexual", "in three minutes flat", "violating the First Amendment", "violating international human rights law", "stops them, January 1st, 2027 at 9:57 AM Pacific", "{CG_link}"]) if (!pages.get("receipts/sources/2026-12-31-report-card.html").split('id="muzzle"')[1].split('id="letter"')[0].includes(w)) fail("receipts/sources/2026-12-31-report-card.html", `the list of doors they slammed has lost: ${w}`);
   for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
   if (/\)<36e5\}\)\[0\]/.test(stats)) fail("stats/index.html", "the last hour takes the oldest hour again");
   // The scaredy cats: one list by organization, biggest first, adding up to the total it states, and the number on the drawer is the number of rows.
@@ -804,7 +821,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
 // Traffic is one total (CLAUDE.md). A traffic chart never says which counter caught the visit.
 {
   const stats = readFileSync(new URL("../stats/index.html", import.meta.url), "utf8");
-  for (const [, id, body] of stats.matchAll(/<details class="fold" id="(report-card-spike)"[\s\S]*?>([\s\S]*?)<\/details>/g)) {
+  for (const [, id, body] of (pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").matchAll(/<h2 id="(report-card-spike)">([\s\S]*?)(?=<h2)/g)) {
     const said = body.replace(/<[^>]+>/g, " ").match(/\b(host|Vercel|door counter|own counter|counter\b)/i);
     if (said) fail("stats/index.html", `the chart #${id} breaks traffic down by counter: "${said[0]}"`);
     if (!/<svg viewBox="0 0 360 /.test(body)) fail("stats/index.html", `the chart #${id} is not drawn at full phone width`);
@@ -826,7 +843,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   if (/\.combo[^\n]*min-width/.test(stats)) bad("the day chart scrolls sideways again");
   for (const [, size] of (stats.match(/\.combo\{[^\n]*/)?.[0] ?? "").matchAll(/font-size:([\d.]+)px/g)) if (Number(size) < 12) bad(`the day chart has type at ${size}px, too small to read on a phone`);
   // The report card: words times people is the number of words delivered.
-  const rc = stats.match(/([\d,]+) words, to ([\d,]+) people\. ([\d.]+) million words delivered\./);
+  const rc = (pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").match(/([\d,]+) words, to ([\d,]+) people\. ([\d.]+) million words delivered\./);
   if (!rc || ((num(rc[1]) * num(rc[2])) / 1e6).toFixed(1) !== rc[3]) bad(`the report card says ${rc?.[1]} words to ${rc?.[2]} people is ${rc?.[3]} million, and it multiplies out to ${rc ? ((num(rc[1]) * num(rc[2])) / 1e6).toFixed(1) : "nothing"}`);
   // Reach: each list of bars is a drawer under its pie.
   for (const id of ["reach-views", "reach-followers", "reach-deadland"]) if (!new RegExp(`<details class="fold" id="${id}"><summary>[^<]+</summary>\\s*<ul class="bars(?: tens)?"`).test(stats)) bad(`the bars of #${id} are not folded in a drawer under their pie`);
@@ -875,7 +892,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
 // The style guide, as a check (CLAUDE.md, "Style guide for every page"). A page goes on this list when it has been cleaned, and never comes off.
 // The part we wrote ourselves, above the quoted source, has short paragraphs, numbers the way English writes them (one through nine spelled out, 10 and up in digits), and no footnote text in the flow.
 {
-  const cleaned = [["receipts/sources/2026-12-31-report-card.html", "<h2>"]];
+  const cleaned = [["receipts/sources/2026-12-31-report-card.html", "<h2"]];
   const words = /\b(ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b/i;
   const digit = /(?<![\d,.:$#\/-])\b[1-9]\b(?![\d,.:%\/-]| ?(?:[AP]M|percent))/;
   for (const [file, until] of cleaned) {
