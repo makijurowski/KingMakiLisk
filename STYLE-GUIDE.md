@@ -42,7 +42,7 @@ These are ours. Match the energy, never copy them.
 
 - "That's not patience, Cleveland. That's Stockholm Syndrome with extra steps."
 - "Boring is the feature. Boring is what you get when nobody is trying to harvest you on the way in."
-- "A queen does not leave her coordinates in a JPEG."
+- "A king does not leave our coordinates in a JPEG."
 
 ## The test
 
