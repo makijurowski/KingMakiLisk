@@ -1576,7 +1576,7 @@ test("the report card is posted whole, with our children in brackets and the lis
   await expect(page.locator("#top50 li")).toHaveCount(51);
   await expect(page.locator("#pictures img")).toHaveCount(7);
   await expect(main).toContainText("I believe that this is an international child sex trafficking ring");
-  await expect(page.locator("#served li")).toHaveCount(1141);
+  await expect(page.locator("#served li")).toHaveCount(1226);
   expect(await page.locator("#named").innerText()).not.toMatch(/gmail\.com|yahoo\.com|hotmail\.com|icloud\.com/);
   await expect(main).toContainText("[son\u2019s name redacted]");
   const text = await main.innerText();
