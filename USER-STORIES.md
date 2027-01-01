@@ -204,7 +204,7 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - The list under the name is 50 words at most, commas only, no periods, no duplicates, in the full rainbow, built from our own identifiers.
 - Bold text and drawer headings cycle through the same rainbow. Body text is one size from top to bottom, and every heading is bigger than the text under it.
 - The Jesus section is as specific about Maki now as it is about him then, and it never calls a miracle small.
-- Three emoji on the whole front page, each where it hits: the mic, the receipt, the skull. No more.
+- Emoji and icons go on drawer, chart and list labels, as `CLAUDE.md` says. The old limit of three on the front page is retired.
 - Yellow is one color of seven, never the default.
 - The Jesus section is short paragraphs. Every mic-drop line stands alone as its own paragraph, in the heading face.
 - The candidate line at the top links straight to the platform. The miracles are the big ones, each linked to its own section, and the resurrection leads.

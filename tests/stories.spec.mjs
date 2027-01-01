@@ -1107,7 +1107,7 @@ test("the one who wants to do this too: the template is offered and the code is 
   await expect(page.locator('a[href="https://github.com/makijurowski/KingMakiLisk"]').first()).toBeAttached();
   expect(readFileSync(new URL("../LICENSE", import.meta.url), "utf8")).toContain("MIT License");
   await expect(page.locator("ul.li2 li")).toHaveCount(1);
-  await expect(page.locator("ul.cmp li")).toHaveCount(9);
+  await expect(page.locator("ul.pies li")).toHaveCount(6);
   await expect(page.locator("ul.kudos li").first()).toContainText("Colorado Attorney General");
   await page.goto("/giving/");
   await page.locator("#jesus details.fold > summary").click();
@@ -1477,12 +1477,13 @@ test("the KARMA blast is on the email page with our words and the robot that ans
   await expect(k).toContainText("35 notices on this one letter");
   await expect(k.locator("li")).toHaveCount(11);
 });
-test("the LinkedIn comparison bars sit one over the other, close together", async ({ page }) => {
+test("the latest LinkedIn reading is pies, two across on a phone, with the chiefs spelled out", async ({ page }) => {
   await page.goto("/");
-  const pair = page.locator("ul.cmp .pair").first();
-  const st = await pair.evaluate((e) => { const c = getComputedStyle(e); return [c.marginTop, c.gridTemplateColumns.split(" ").length]; });
-  expect(st[0]).toBe("0px");
-  expect(st[1]).toBe(1);
+  const pie = page.locator("ul.pies li b").first();
+  const box = await pie.boundingBox();
+  expect(Math.abs(box.width - box.height)).toBeLessThan(2);
+  await expect(page.locator("ul.pies")).toContainText("chief executives");
+  await expect(page.locator("#battles")).not.toContainText("Read a third time");
 });
 test("a link into a shut drawer opens it on pages that had no opener, and Bob keeps his own eyes", async ({ page }) => {
   await page.goto("/music/");

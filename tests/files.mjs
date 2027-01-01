@@ -418,9 +418,11 @@ function checkDrift() {
     for (let i = 1; i < order.length; i++) if (order[i] > order[i - 1]) fail("giving/index.html", `the list of what was given is out of order at $${order[i].toLocaleString("en-US")}`);
   }
   if (/\)\*2\+7\)/.test(stats)) fail("stats/index.html", "the live map dots are shifted off the countries again");
-  const readings = ["first", "second", "third", "fourth", "fifth", "sixth"].filter((w) => w === "first" || w === "second" || home.includes(`Read a ${w} time`)).length;
-  const saidTimes = { twice: 2, "three times": 3, "four times": 4, "five times": 5, "six times": 6 }[home.match(/read our own analytics (twice|\w+ times)/)?.[1]];
-  if (saidTimes !== readings) fail("index.html", `says we read LinkedIn ${saidTimes} times and reports ${readings} readings`);
+  // Only the latest LinkedIn reading is on the home page: no stack of "Read a third time" paragraphs, no paired bars of old readings, and the shares are pies.
+  if (/Read a (second|third|fourth|fifth|sixth|seventh) time/.test(home)) fail("index.html", "an older LinkedIn reading is stacked on the home page; only the latest goes there");
+  if (/<ul class="cmp"/.test(home)) fail("index.html", "the paired bars of two old LinkedIn readings are back; the shares are pies of the latest reading");
+  if ((home.match(/<ul class="pies"[\s\S]*?<\/ul>/)?.[0].match(/<li/g) || []).length < 4) fail("index.html", "the latest LinkedIn reading has lost its pies");
+  if (/In the C-suite<|are in the C-suite/.test(home)) fail("index.html", "the C-suite is not spelled out");
   const top = (html) => Number(html.match(/LinkedIn, [^<]*<\/strong>[^<]*?<a[^>]*>[^<]*<\/a> went up: ([\d,]+) impressions/)?.[1]?.replace(/,/g, ""));
   const cards = [...home.matchAll(/<ul class="li2"[\s\S]*?<\/ul>/g)][0]?.[0].match(/<b>([\d,]+)<\/b>/g)?.map((b) => Number(b.replace(/\D/g, ""))) ?? [];
   if (top(stats) !== Math.max(...cards)) fail("stats/index.html", `the LinkedIn reading says ${top(stats)} impressions and the home page's latest card says ${Math.max(...cards)}`);

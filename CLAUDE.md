@@ -6,6 +6,7 @@ Instructions for Claude working in this repository.
 
 - Work on a branch. Never push straight to the default branch.
 - Every pull request references an issue ("Closes #N"). Open or find the issue before the PR.
+- **Hard and fast: the issue closes itself.** The pull request body says "Closes #N", so the merge shuts the issue. "Refs #N" alone does not pass: when the work finishes only part of a big issue, that part gets its own issue and the pull request closes it. The check "Issue attached" fails a pull request with no closing line. Maki's order, Thursday, December 31st, 2026.
 - **Claude may merge its own pull requests, without asking first, as long as an issue is attached to the PR.** No issue, no merge.
 - Keep each change small and clearly described so it can be reverted on its own. Reverts are the safety net.
 - Commit messages and pull request titles are filthy. Every single one has at least one curse word in it. This is a requirement, not a mood. A clean commit message is a failed commit message.
@@ -48,7 +49,6 @@ Instructions for Claude working in this repository.
 - Every counter is folded into one. The host's log, our own counter, the social dashboards and the mail are added together wherever they measure the same thing. Never two lists or two sets of tiles for the same thing.
 - The full picture goes at the top of the page: the totals, with a small chart on each, and the big charts. Each one links to its section.
 - Below that, every section is a drill-down with more grain than the one above it: country, then state, then city; road, then tag, then site, then exact address. Detail tables are drawers that fold out.
-- Small type under a folded number says which counter each part came from and when it was last read.
 - Location data gets a map. Shares of a whole get a pie. Days get columns with the running total. Use emojis and icons on labels.
 - Notes about method are numbered footnotes at the bottom, with a mark in the text above. A paragraph of explanation in the middle of a page is a bug: it becomes a footnote with a link. The test "the visitors page has a map to tap..." fails on any loose paragraph over 330 characters.
 - Footnotes go at the bottom of the page, always. Nothing but the sign-up form and the footer comes after them. No footnote text inline, no boxed explanation under a list: a mark in the text and the words at the bottom. The test "footnotes sit at the bottom of the page..." checks the home, visitors and email pages.
