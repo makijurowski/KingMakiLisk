@@ -28,7 +28,7 @@ swap(/<b id="f-today">[\d,]+</, `<b id="f-today">${say(back(24))}<`); swap(/<b i
 
 // Readers: the tile, the roads and the countries.
 const hourly = Math.round(R.hours.slice(-24).reduce((a, b) => a + b, 0) / 24);
-swap(/<b id="f-readers">[\d,]+</, `<b id="f-readers">${say(R.total)}<`); swap(/(?<=id="t-hour-v">)[^<]*/, `${say(hourly)} visitors an hour`);
+swap(/<b id="f-readers">[\d,]+</, `<b id="f-readers">${say(R.total)}<`); swap(/<b id="f-pages">[\d,]+</, `<b id="f-pages">${say(R.pages)}<`); swap(/(?<=id="t-hour-v">)[^<]*/, `${say(hourly)} visitors an hour`);
 swap(/var ROADS=\{[^}]*\},LANDS=\{[^}]*\}/, `var ROADS=${JSON.stringify(R.roads).replace(/"/g, "")},LANDS=${JSON.stringify(R.countries).replace(/"/g, "")}`);
 swap(/PERHR=\[[^\]]*\]/, `PERHR=[${R.hours}]`);
 const A = s.indexOf('<details class="fold" id="before-from">'), B = s.indexOf("</ul>", A), box = s.slice(A, B), old = Object.fromEntries([...box.matchAll(/<svg class="ic"[\s\S]*?<\/svg><a href="[^"]*">([^<]*)<\/a>/g)].map((m) => [m[1], m[0]]));

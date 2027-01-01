@@ -400,6 +400,12 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
   - Done when: no request goes to Google Translate until a language is picked, and a page that cannot reach it says so and stays in English.
   - Test: browser tests "nothing loads from Google until a language is picked" and "a translator that does not answer says so".
 
+## The one who only reads the headlines
+
+- As somebody who only reads the headlines, I want every title to hit first and hit hardest, with who did it and how much, so that I know how fucked they are before I read a word of the story.
+  - Done when: no title is a label or a hedge. The short names King Maki chose herself are the only exceptions, and they are listed in one file.
+  - Test: file check "weak title".
+
 ## Maki, looking at the map
 
 - As Maki, every page reads its numbers from data/totals.json, so one change in one file changes them all and no two pages can disagree.
@@ -437,5 +443,6 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody who reads a number, I want the mail counted through the last day of the year on every page that prints it, so that the charts, the cards and the footnotes never disagree.
 - As somebody who heard that Instagram called a picture of dressed children sexual, I want to see the post, the caption, the poll and the shares, so that I can judge it with my own eyes.
 - As somebody who wants to know who Frank is, I want to play the song about how they met right where he is introduced, so that I hear it in mostly his own quotes.
-- As somebody who wants to know who is reading King Maki on LinkedIn, I want a section called The Hunted Becomes the Hunter with the nine charts and the whole read of it, word for word, on the visitors page and the report card, so that nobody can say they were not in the room.
-- As somebody who thinks nobody is paying attention to King Maki, I want to read what the visitors did while they kept quiet, in four short drawers under The Hunted Becomes the Hunter, so that I can stop saying it.
+- As somebody who wants to know who is reading King Maki on LinkedIn, I want a section called The Hunted Becomes the Hunter with the charts and the whole read of it, word for word, on the visitors page and the report card, so that nobody can say they were not in the room.
+- As somebody who thinks nobody is paying attention to King Maki, I want to read what the visitors did while they kept quiet, in short drawers under The Hunted Becomes the Hunter, so that I can stop saying it.
+- As somebody who was told to get a hundred thousand followers and a lawyer first, I want to see the four moves that put 46 institutions in the room with one phone, so that I can do it too.
