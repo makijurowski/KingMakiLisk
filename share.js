@@ -1,10 +1,10 @@
-// The rainbow: every heading and every bold word gets the next color in line. Dark text on paper gets the deep set, and dark text on a tile that already has a color is left alone.
+// The rainbow: every heading, every bold word and every link to a company or a person gets the next color in line. Dark text on paper gets the deep set, and dark text on a tile that already has a color is left alone.
 (function(){
   try{
     var n={h:1,b:4};
-    document.querySelectorAll("h2,h3,h4,summary,b,strong").forEach(function(e){
-      var bold=/^(B|STRONG)$/.test(e.tagName);
-      if(e.closest("nav,button,svg,h1,.bars")||(bold&&e.closest("h2,h3,h4,summary,a.co"))||!e.textContent.trim())return;
+    document.querySelectorAll("h2,h3,h4,summary,b,strong,a.co").forEach(function(e){
+      var bold=/^(A|B|STRONG)$/.test(e.tagName);
+      if(e.closest("nav,button,svg,h1,.bars")||(bold&&(e.closest("h2,h3,h4,summary")||(e.tagName!=="A"&&e.closest("a.co"))))||!e.textContent.trim())return;
       if(e.id==="writing"||e.id==="deadland")return;
       var c=(getComputedStyle(e).color.match(/[\d.]+/g)||[255,255,255]).map(Number),k=bold?"b":"h";
       var dark=.299*c[0]+.587*c[1]+.114*c[2]<110;
