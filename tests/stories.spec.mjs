@@ -1211,7 +1211,7 @@ test("the share bar is at the bottom of every page and sends this page or the wh
   await expect(bar.locator('a[data-p="reddit"]')).toHaveAttribute("href", /maki-lisk\.vercel\.app%2F%3Ffrom%3Dshare-reddit/);
   await expect(bar.locator(".share-out")).toHaveText("The links now send the whole house.");
   await page.goto("/stats/");
-  await expect(page.getByRole("heading", { name: "Who passed it on" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Who Had the Guts to Pass It On" })).toBeVisible();
 });
 
 test("Whistleblower is one of our titles and leads to the battles", async ({ page }) => {
