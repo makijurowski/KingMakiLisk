@@ -1019,12 +1019,13 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#live-text")).toHaveText("Live");
   await expect(page.locator("#live-when")).toContainText("Friday, January 1st, 2027 at 2:59 AM Pacific");
   // The count next to Live is a number, and it moves by itself when a visit lands: no reload.
-  await expect(page.locator("#live-now")).toContainText(inWindow(24, room.now, 12) + " views in the last 24 hours");
+  expect(await page.locator("#live").evaluate((e) => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().height < 40), "the live line is not on one line").toBe(true);
+  await expect(page.locator("#live-now")).toContainText(inWindow(24, room.now, 12) + " views. Updated ");
   await page.unroute(/rpc\/maki_site_stats/);
   const more = JSON.parse(JSON.stringify(room)); more.totals.all.views = 13; more.totals.today.views += 1; more.hours[0].views += 1;
   await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(more) }));
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-  await expect(page.locator("#live-now")).toContainText(inWindow(24, room.now, 13) + " views in the last 24 hours");
+  await expect(page.locator("#live-now")).toContainText(inWindow(24, room.now, 13) + " views. Updated ");
   await expect(page.locator("#f-all")).toHaveText((547437 + room.totals.today.views + 1).toLocaleString("en-US"));
   await page.unroute(/rpc\/maki_site_stats/);
   await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));

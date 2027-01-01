@@ -780,7 +780,7 @@ checkDrift();
   const split = tiles.match(/\b(host|counter|log)\b/i);
   if (split) fail("stats/index.html", `a tile at the top splits traffic by who counted it: "${split[0]}"`);
   const live = stats.match(/var ln=([^;]*);/)?.[1] ?? "";
-  if (!/views in the last 24 hours/.test(live) || !/Updated/.test(live) || /counter|in all|host/i.test(live)) fail("stats/index.html", "the live line is not just the last 24 hours and when it was updated");
+  if (!/ views\. /.test(live) || !/Updated/.test(live) || /counter|in all|host/i.test(live)) fail("stats/index.html", "the live line is not just the last 24 hours and when it was updated");
   if (!/n\(d24\)/.test(live) || /pday\(new Date\(READ\)\)/.test(stats)) fail("stats/index.html", "the top number resets at midnight instead of rolling");
   const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")).site, hours = JSON.parse(stats.match(/HOURS=(\[[^\]]*\])/)?.[1] ?? "[]");
   if (JSON.stringify(hours) !== JSON.stringify(t.hours) || hours.reduce((x, y) => x + y, 0) !== t.requests) fail("stats/index.html", "the hours behind the rolling window do not add up to the total in data/totals.json");
