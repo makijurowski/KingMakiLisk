@@ -594,12 +594,22 @@ test("Hotel Deadland: one player on the front page, every episode on its own pag
   await page.locator(".hotel a.bell").click();
   await expect(page).toHaveURL(/\/hotel-deadland\/$/);
   await expect(page.locator(".room:not(.video)")).toHaveCount(16);
-  await expect(page.locator(".room.video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/TuhZizX8yKY/);
+  // Only episode 1 loads with the page. Every other room is a brass door that becomes its player on a tap.
+  await expect(page.locator(".rooms iframe")).toHaveCount(1);
+  await expect(page.locator(".room.video a.door")).toHaveAttribute("data-embed", /youtube-nocookie\.com\/embed\/TuhZizX8yKY/);
   await expect(page.locator(".room.video .tt")).toHaveAttribute("href", "https://youtu.be/TuhZizX8yKY");
-  const videos = await page.locator(".room:not(.video) iframe").evaluateAll((all) => all.map((f) => f.src));
+  const videos = [await page.locator(".room:not(.video) iframe").getAttribute("src"), ...(await page.locator(".room:not(.video) a.door").evaluateAll((all) => all.map((a) => a.dataset.embed)))];
   expect(new Set(videos).size).toBe(videos.length);
-  expect(videos.length).toBeGreaterThanOrEqual(15);
+  expect(videos.length).toBe(16);
   for (const src of videos) expect(src).toMatch(/^https:\/\/www\.tiktok\.com\/player\/v1\/\d{19}/);
+  const door = page.locator(".room:not(.video) a.door").first(), wanted = await door.getAttribute("data-embed");
+  await door.click();
+  await expect(page).toHaveURL(/\/hotel-deadland\/$/);
+  await expect(page.locator(".rooms iframe")).toHaveCount(2);
+  expect(await page.locator(".rooms iframe").nth(1).getAttribute("src")).toContain(wanted);
+  await page.locator(".room.video a.door").click();
+  await expect(page.locator(".room.video iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/TuhZizX8yKY/);
+  await expect(page.locator(".room.video iframe")).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
   expect(await page.locator(".room:not(.video) .tt").count()).toBe(16);
 });
 
@@ -1135,10 +1145,16 @@ test("the trophies, the stats card, the three Instagrams, the receipt buttons an
 test("audit 14: the sources chain reaches Seattle, the hall lights its own door, and the wrong-list tables match the charts", async ({ page }) => {
   await page.goto("/receipts/who-gets-the-letter.html");
   await expect(page.locator("p.pn a").last()).toHaveAttribute("href", "/receipts/sources/2026-12-30-seattle-civil-rights.html");
-  for (const [path, door] of [["/search/", "Search"], ["/stats/", "Visitors"], ["/book/", "The Book"], ["/journals/", "Receipts"]]) {
+  for (const [path, door] of [["/search/", "Search"], ["/stats/", "Visitors"], ["/book/", "The Book"]]) {
     await page.goto(path);
     await expect(page.locator('nav.hall a[aria-current="page"]'), path).toHaveText(door);
   }
+  // The journals are a room off Receipts: the parent door is lit, and nothing claims to be this page.
+  await page.goto("/journals/");
+  await expect(page.locator("nav.hall a.here")).toHaveText("Receipts");
+  await expect(page.locator('nav.hall a[aria-current="page"]')).toHaveCount(0);
+  await page.goto("/music/");
+  await expect(page.locator('nav.hall a[aria-current="page"]')).toHaveText("Music");
   const list = readFileSync(new URL("../dick-ai/wrong-list.html", import.meta.url), "utf8");
   expect(list).toContain("<tr><td>December 30</td><td>43</td></tr>");
   expect(list).toContain("<tr><td>11 am</td><td>30</td></tr>");
@@ -1430,15 +1446,35 @@ test("the music page has every song behind a player and folds after five", async
   await expect(page.locator("details.song iframe.sunoplay")).toHaveCount(39);
   await expect(page.locator("#videos + ul details.song iframe.tube")).toHaveCount(5);
   for (const ul of await page.locator("h3 + ul.songs").all()) expect(await ul.locator("> li").count()).toBeLessThanOrEqual(5);
-  await page.locator("details.song summary").first().click();
-  await expect(page.locator("details.song").first().locator("a")).toBeVisible();
+  // No player in a shut drawer asks its host for anything. Opening the drawer wakes that one player and no other.
+  expect(await page.locator("details iframe[src]").count()).toBe(0);
+  await expect(page.locator("iframe[src]")).toHaveCount(1);
+  const firstVideo = page.locator("#videos + ul details.song").first();
+  await firstVideo.locator("summary").click();
+  await expect(firstVideo.locator("a")).toBeVisible();
+  await expect(firstVideo.locator("iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/oMr5n3aCo9Y/);
+  await expect(firstVideo.locator("iframe")).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  const more = page.locator("details.shelf.more").first();
+  await more.locator("> summary").click();
+  expect(await more.locator("iframe[src]").count()).toBe(0);
+  await more.locator("details.song summary").first().click();
+  await expect(more.locator("details.song").first().locator("iframe")).toHaveAttribute("src", /^https:\/\/suno\.com\/embed\/[0-9a-f-]{36}$/);
+  await expect(page.locator("iframe[src]")).toHaveCount(3);
 });
 
 test("the music page opens with our top five on Suno and their plays", async ({ page }) => {
   await page.goto("/music/");
   await expect(page.locator("ol.topfive > li")).toHaveCount(5);
   await expect(page.locator("ol.topfive > li").first()).toContainText("115 plays");
-  await expect(page.locator("ol.topfive > li").first().locator("iframe.sunoplay")).toHaveCount(1);
+  await expect(page.locator("ol.topfive > li").first().locator("iframe.sunoplay")).toHaveAttribute("src", /suno\.com\/embed\/e845aaf3/);
+  // Songs two to five each have a real player of their own, waiting in a drawer, never a link to the profile.
+  await expect(page.locator("ol.topfive a[href*=\"suno.com/@\"]")).toHaveCount(0);
+  await expect(page.locator("ol.topfive details.play")).toHaveCount(4);
+  const second = page.locator("ol.topfive > li").nth(1).locator("details.play");
+  await expect(second.locator("iframe")).not.toHaveAttribute("src", /./);
+  await second.locator("summary").click();
+  await expect(second.locator("iframe")).toHaveAttribute("src", "https://suno.com/embed/cf192f9b-652b-4519-9b34-dd4d8b6620d8");
+  await expect(second.locator("a")).toHaveAttribute("href", "https://suno.com/song/cf192f9b-652b-4519-9b34-dd4d8b6620d8");
   await expect(page.locator(".sunonum li")).toHaveCount(4);
   const order = await page.evaluate(() => ["top", "videos", "songs", "notes"].map((id) => document.getElementById(id).getBoundingClientRect().top));
   expect([...order].sort((a, b) => a - b)).toEqual(order);
