@@ -28,14 +28,14 @@ Every other website on the internet wants your email, your location, and a small
 ## What runs by itself
 
 - **The door counter.** `stats.js` and `api/hit.js` count every page opened, and `/stats/` shows it live.
-- **The host's own log.** `/stats/` also carries every request the host served, by day, by sending site, by country and by network, last read on Friday, January 1st, 2027 at 12:00 AM Pacific.
+- **The host's own log.** `/stats/` also carries every request the host served, by day, by sending site, by country and by network, read again every night into `data/totals.json`.
 - **Our reach and the hall of fame.** `/stats/` carries the social numbers by platform and counts the heroes and teachers; the names live once, in the shout-outs on the home page, at `#people`, `#heroes` and `#teachers`.
 - **Fold at the top, drill down below.** On `/stats/` and in the daily digest every counter is added into one set of numbers at the top; the sections under it only add grain (country, state, city; road, tag, site, address). The rule is written out in `CLAUDE.md`.
 - **Search in the corner.** `share.js` also puts a search button in the bottom left corner of every page. It stays put while the page scrolls and folds out into a search box that lands on `/search/`.
 - **Metricool.** `stats/metricool.json` holds the last reading of five accounts. The visitors page draws it as drawers under Our reach, and the scheduled task "Maki's Metricool sync" rewrites it daily.
 - **Footnotes at the bottom.** Explanations are footnotes at the bottom of the page with a mark above. Lists of features are drawers.
 - **The share bar.** `share.js` puts one bar at the bottom of every page. Its links carry `?from=share-` and the platform, and each tap is counted in `maki_site_shares` through `api/hit.js`.
-- **The inbox sync.** A scheduled task reads our mailboxes every three hours, publishes replies from offices and companies on the email page and in the shout-outs, and moves the totals. It sends nothing.
+- **The inbox sync.** A scheduled task reads our mailboxes several times a day, spam folders included, publishes replies from offices and companies on the email page and in the shout-outs, and moves the totals. It sends nothing.
 - **The daily digest.** One email to ourselves each evening with the day's visitors, referrals, new pages and changelog.
 
 ## Take the template
@@ -83,7 +83,7 @@ Those fuckers are going down.
 - **`giving/index.html`**: **The Giving Ledger.** Every gift, tip, wage, sponsorship and unpaid hour across twenty years, counted from our own mailboxes, Drives and bank exports. The grand total and its statistics come first. The middle is the work, then the money, by category and by year, with every name in a drawer. The end is the impact: what it did, the research, and the comparison with the richest man alive. Every slice of every chart opens the section behind it. The math is in the footnotes.
 - **`giving/ledger.csv`**: Every counted payment, one row each: date, amount, who, what for. The page is built from this file.
 - **`giving/receipts/`**: The receipts behind the payments of $1,000 or more, one page per group: Franklin, Tavian, Sandon, family, friends, workers, creators, Gaza, meals, and what was given away.
-- **`music/index.html`**: The music. Thirty-nine King Maki songs sorted by kind, each with its own Suno player in a drawer, and the five music videos.
+- **`music/index.html`**: The music. 43 King Maki songs, 39 of them on the playlist, sorted by kind, each with its own Suno player, and the five music videos.
 - **`email/joyce-mcmillan.html`**: The reply-all thread with Joyce McMillan of JMACforFamilies, December 23rd, 2026, on its own page.
 - **`hotel-deadland/index.html`**: Hotel Deadland, our serial: the episodes in story order, each in its own player, then the music video, then the house rules.
 - **`frank/index.html`**: Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him.
@@ -270,4 +270,7 @@ Every line is open source and free, so anyone can read exactly what it does: [gi
 
 - `data/totals.json` is the one source of truth for the counted numbers: the host log read, the social totals, the mail, the list, the giving and the sums of them. `data/stamp.mjs` writes it into every page, and Vercel runs that ahead of every deploy. `tests/files.mjs` fails a page that disagrees or has a top number typed in by hand.
 - `tools/mute-chart.mjs` draws the graph of who tried to shut us up, on `/stats/`, from the `mute` block in `data/totals.json`.
+- `tools/readers.mjs` writes how many different people read us, by hour, road and country, from `site.readers` in the same file.
+- `tools/worth.mjs` draws what the companies on the report card are worth, from `data/owners.json`.
+- `tools/links.mjs` gives every company one kind of link, keeps a sentence on one line, and puts a worded link to the footer on every redaction.
 - `tools/wrong-list.mjs` puts a day's entries on the Wrong List once a day, redraws its charts and moves the totals in the JSON.
