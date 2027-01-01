@@ -18,7 +18,7 @@ export function draw(t) {
   const n = numbers(t), m = t.mute, L = 6, W = 348, top = 118, base = 372, step = W / n.hours.length, x = (i) => L + i * step, peak = Math.max(...n.hours);
   const bar = (v) => (v / peak) * 150, line = (v) => base - (v / n.total) * (base - top), p = [];
   let run = n.before; const sums = [run]; for (const v of n.hours) sums.push((run += v));
-  const upto = (i) => { const f = Math.floor(i); return sums[f] + (sums[Math.min(f + 1, sums.length - 1)] - sums[f]) * (i - f); };
+  const upto = (at) => { const i = Math.min(at, sums.length - 1); const f = Math.floor(i); return sums[f] + (sums[Math.min(f + 1, sums.length - 1)] - sums[f]) * (i - f); };
   for (let d = 0; d * 24 < n.hours.length; d++) {
     const day = new Date(Date.parse(m.from) + d * 24 * H), name = day.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" }), date = day.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Los_Angeles" });
     p.push(`<line x1="${x(d * 24).toFixed(1)}" x2="${x(d * 24).toFixed(1)}" y1="${top - 8}" y2="${base}" stroke="rgba(207,195,245,.22)"/><text x="${(x(d * 24) + 3).toFixed(1)}" y="${base + 17}" class="ax">${name}</text><text x="${(x(d * 24) + 3).toFixed(1)}" y="${base + 32}" class="ax">${date}</text>`);
