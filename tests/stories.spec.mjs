@@ -1459,7 +1459,7 @@ test("the visitors page has a map to tap, pies, icons on the roads, and its note
 test("the Suno songs play in place, the Instagram trio has its handles, and every trophy is a badge", async ({ page }) => {
   await page.goto("/");
   const players = page.locator("#suno ~ * iframe.sunoplay, #suno iframe.sunoplay, iframe.sunoplay");
-  await expect(players).toHaveCount(4);
+  await expect(players).toHaveCount(5);
   for (const src of await players.evaluateAll((all) => all.map((f) => f.getAttribute("src")))) expect(src).toMatch(/^https:\/\/suno\.com\/embed\/[0-9a-f-]{36}$/);
   await expect(page.locator('button.play[data-src*="suno"]')).toHaveCount(0);
   for (const handle of ["@realitybends1221", "@realitybendsover", "@realitybendskairoover"]) await expect(page.locator(`a[href="https://www.instagram.com/${handle.slice(1)}"]`).locator("svg.ig")).toHaveCount(1);
@@ -1481,7 +1481,7 @@ test("the game is a list of drawers, the Suno players carry their own titles, an
   await first.locator("summary").click();
   await expect(first.locator("p")).toContainText("Dictionary of Numbers");
   await expect(page.locator(".ep > p > a > b")).toHaveCount(0);
-  await expect(page.locator("p.sunolink a")).toHaveCount(4);
+  await expect(page.locator("p.sunolink a")).toHaveCount(5);
   await expect(page.locator("details.sunocat a")).toHaveCount(5);
   await expect(page.locator("details.sunocat a[href=\"/music/\"]")).toHaveCount(1);
   const [icon, name] = await page.locator('a[href="https://www.instagram.com/realitybends1221"]').evaluate((a) => [a.querySelector("svg").getBoundingClientRect(), a.querySelector("b").getBoundingClientRect()].map((r) => [r.top, r.bottom]));
