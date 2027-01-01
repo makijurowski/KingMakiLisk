@@ -169,7 +169,8 @@ function checkNumbers() {
   const wheel = JSON.parse(giving.slice(start, giving.indexOf(',"wheat"', start)));
   const total = wheel.reduce((sum, slice) => sum + slice.value, 0);
   const printed = Number(giving.match(/<p class="hero"><b>[^$]*\$([\d,]+)/)[1].replaceAll(",", ""));
-  if (total !== printed) fail("giving/index.html", `the wheel adds to ${total}, the headline says ${printed}`);
+  // Money is kept to the cent and the total is rounded once, so adding rounded parts can never make it a dollar high again.
+  if (Math.round(total) !== printed) fail("giving/index.html", `the wheel adds to ${total}, the headline says ${printed}`);
   for (const [name, found] of [["counting headline", giving.match(/\bT=(\d+);/)], ["ripple seed", giving.match(/"seedusd": (\d+)/)]]) {
     if (Number(found?.[1]) !== printed) fail("giving/index.html", `the ${name} says ${found?.[1]}, the headline says ${printed}`);
   }
@@ -206,8 +207,8 @@ function checkNumbers() {
   const shown = [...giving.matchAll(/data-work="(\d{4})">\$([\d,]+)</g)];
   if (shown.length !== 5) fail("giving/index.html", `${shown.length} yearly charts show the work, expected 5`);
   for (const [, year, amount] of shown) if (Number(amount.replaceAll(",", "")) !== byYear[year - 2006]) fail("giving/index.html", `the ${year} chart says ${amount} of work, the list says ${byYear[year - 2006]}`);
-  const tally = [...giving.match(/<ul class="tally">.*?<\/ul>/s)[0].matchAll(/<b>\$([\d,.]+)<\/b>/g)].slice(0, 3).reduce((sum, [, n]) => sum + Math.round(Number(n.replaceAll(",", ""))), 0);
-  if (tally !== printed) fail("giving/index.html", `the first three numbers add to ${tally}, the top says ${printed}`);
+  const tally = [...giving.match(/<ul class="tally">.*?<\/ul>/s)[0].matchAll(/<b>\$([\d,.]+)<\/b>/g)].slice(0, 3).reduce((sum, [, n]) => sum + Math.round(Number(n.replaceAll(",", "")) * 100), 0);
+  if (Math.round(tally / 100) !== printed) fail("giving/index.html", `the first three numbers add to ${tally}, the top says ${printed}`);
   if (!giving.includes(`= 0.${Math.round((396527.16 / 777738) * 1000)}`)) fail("giving/index.html", "the cash per $1,000 does not match its footnote");
 
   const years = JSON.parse(giving.match(/"w":(\[[^\]]*\])/)[1]).reduce((sum, n) => sum + (n ?? 0), 0);
@@ -289,8 +290,52 @@ function checkNumbers() {
   const early = Number(wrong.match(/(\d+) of them comes? from before/)?.[1]);
   const daily = [...wrong.matchAll(/<title>\w+ \d+: (\d+) entries<\/title>/g)].reduce((n, m) => n + Number(m[1]), 0);
   if (!shown || shown !== said) fail(file, `shows ${shown} entries and says ${said}`);
-  const bill = [...(wrong.match(/<ol class="bill">.*?<\/ol>/s)?.[0] || "").matchAll(/<b>\$([\d,]+)<\/b>/g)].map((m) => Number(m[1].replaceAll(",", "")));
-  if (bill.length !== 3 || bill[0] + bill[1] !== bill[2] || bill[1] !== total * 35000) fail(file, `the invoice does not add up: ${bill.join(", ")}`);
+  // The invoice: the days from October 27th to the last day on the daily chart at the posted salary, the log and the first ledger at $35,000 a find.
+  const num = (text) => Number(String(text).replaceAll(",", "")), add = (list) => list.reduce((n, r) => n + r[1], 0);
+  const ledger = Number(wrong.match(/The first ledger, (\d+) more/)?.[1]);
+  const last = [...wrong.matchAll(/<title>(\w+) (\d+): \d+ entries<\/title>/g)].pop() || [];
+  const days = Math.round((Date.UTC(2026, ["October", "November", "December"].indexOf(last[1]) + 9, Number(last[2])) - Date.UTC(2026, 9, 27)) / 864e5) + 1;
+  const bill = [...(wrong.match(/<ol class="bill">.*?<\/ol>/s)?.[0] || "").matchAll(/<li><span>(.*?)<\/span><b>\$([\d,]+)<\/b>/g)].map((m) => [m[1].replace(/<[^>]+>/g, ""), num(m[2])]);
+  const owed = [[`${days} days of a Red Team Engineer`, Math.round((405000 * days) / 365)], [`${total} finds in the log`, total * 35000], [`${ledger} finds in the first ledger`, ledger * 35000]];
+  if (bill.length !== 4 || owed.some(([name, usd], i) => !bill[i][0].startsWith(name) || bill[i][1] !== usd) || bill[3][1] !== add(owed)) fail(file, `the invoice should be ${owed.map((o) => `${o[0]} $${o[1]}`).join(", ")} and their sum, and it says ${bill.map((b) => `${b[0]} $${b[1]}`).join(", ")}`);
+  const invoice = `$${add(owed).toLocaleString("en-US")}`, readme = readFileSync(join(ROOT, "README.md"), "utf8");
+  // Every page outside the sent letters that prints the invoice prints this one.
+  for (const [name, text] of [...pages, ["README.md", readme]]) {
+    if (/^receipts\/sources\//.test(name)) continue;
+    for (const m of text.replace(/<[^>]+>/g, "").matchAll(/(?:typewriter|invoice|owes us)[^$.]{0,80}\$(\d{1,3}(?:,\d{3}){2})(?![,\d])/gi)) if (`$${m[1]}` !== invoice) fail(name, `prints the Anthropic invoice as $${m[1]}, and the list says ${invoice}`);
+  }
+  for (const name of ["giving/index.html", "index.html"]) if (!pages.get(name).includes(invoice)) fail(name, `does not carry the Anthropic invoice, ${invoice}`);
+  if (!readme.includes(invoice)) fail("README.md", `does not carry the Anthropic invoice, ${invoice}`);
+  if (!readme.includes(`${said} entries shown, ${held} held back, ${total} logged`)) fail("README.md", `should say ${said} entries shown, ${held} held back, ${total} logged`);
+  if (!readme.includes(`${total} times in ${days} days`)) fail("README.md", `should say ${total} times in ${days} days`);
+
+  // Every chart on the list adds to the same total, and each table under the charts is the chart above it.
+  const rows = (head) => [...(wrong.match(new RegExp(`<th>${head}</th>.*?</table>`, "s"))?.[0] || "").matchAll(/<tr><td>([^<]+)<\/td><td>(\d+)<\/td>/g)].map((m) => [m[1], Number(m[2])]);
+  const drawn = (label) => [...(wrong.match(new RegExp(`aria-label="Column chart of ${label}.*?</svg>`, "s"))?.[0] || "").matchAll(/<title>([^<:]+): ([^<]+)<\/title>/g)].map((m) => [m[1], m[2]]);
+  const dayRows = rows("Day</th><th>Entries"), hourRows = rows("Hour</th><th>Entries");
+  if (dayRows.map((r) => `${r[0]}: ${r[1]} entries`).join() !== drawn("entries a day").map((r) => r.join(": ")).join()) fail(file, "the table of days is not the daily chart");
+  if (add(hourRows) !== total) fail(file, `the hour table adds to ${add(hourRows)}, with the entries that carry no hour, and the list holds ${total}`);
+  if (hourRows.slice(0, 24).map((r) => `${r[0]}: ${r[1]} entries`).join() !== drawn("entries by hour").map((r) => r.join(": ")).join()) fail(file, "the table of hours is not the hour chart");
+  if (!wrong.includes(`the ${add(hourRows.slice(0, 24))} that carry one. The other ${hourRows[24]?.[1]} have no hour`)) fail(file, "the hour chart's caption does not give its own count");
+  const piles = [...(wrong.match(/<table class="heat">.*?<\/table>/s)?.[0] || "").matchAll(/<span>(\d+)<\/span><\/th><\/tr><tr>(.*?)<\/tr>/g)].map((m) => [Number(m[1]), [...m[2].matchAll(/<small>(\d+)<\/small>/g)].reduce((n, c) => n + Number(c[1]), 0)]);
+  const second = wrong.match(/(\d+) of its (\d+) entries have an hour/) || [];
+  if (piles.length !== 7 || piles.some(([saidPile, cells]) => saidPile !== cells)) fail(file, "a row of the heat map does not add to the number on it");
+  if (add(piles) !== Number(second[1]) || Number(second[2]) !== total + ledger) fail(file, `the heat map adds to ${add(piles)}; its note says ${second[1]} of ${second[2]}, and the log with the first ledger is ${total + ledger}`);
+  if (!wrong.includes(`all ${total + ledger} entries with the first ledger in`)) fail(file, `the second count should be ${total + ledger} entries`);
+  // The 16 days: both charts and the table run to the last day of the daily chart, and the bill under them is their sum.
+  const spent = [...(wrong.match(/<th>Separate wrongs<\/th>.*?<\/table>/s)?.[0] || "").matchAll(/<tr><td>(\w+ \d+)<\/td><td>(\d+)<\/td><td>([\d.]+)<\/td><td>\$(\d+) to \$(\d+)<\/td>/g)].map((m) => [m[1], Number(m[2]), Number(m[3]), Number(m[4]), Number(m[5])]);
+  if (spent.at(-1)?.[0] !== `${last[1]} ${last[2]}`) fail(file, `the day-by-day cost stops on ${spent.at(-1)?.[0]}, and the daily chart runs to ${last[1]} ${last[2]}`);
+  if (spent.map((r) => `${r[0]}: $${r[3]} to $${r[4]}`).join() !== drawn("money wasted").map((r) => r.join(": ")).join()) fail(file, "the money chart is not the table under it");
+  if (spent.map((r) => `${r[0]}: ${r[2].toFixed(1)} hours`).join() !== drawn("hours wasted").map((r) => r.join(": ")).join()) fail(file, "the hours chart is not the table under it");
+  const cost = [...(wrong.match(/<ol class="bill own"><li><span>Usage.*?<\/ol>/s)?.[0] || "").matchAll(/<b>\$([\d,]+)<\/b>/g)].map((m) => num(m[1]));
+  const hoursSpent = Math.round(spent.reduce((n, r) => n + r[2], 0) * 10) / 10, usage = Math.floor(spent.reduce((n, r) => n + r[3] + r[4], 0) / 2 + 0.5);
+  if (cost[0] !== usage || cost[1] !== Math.floor(hoursSpent * 175 + 0.5) || cost[2] !== cost[0] + cost[1] || !wrong.includes(`${hoursSpent} hours of our time`)) fail(file, `the cost of the ${spent.length} days does not add up: ${cost.join(", ")}`);
+  if (!wrong.includes(`it fucked up ${add(spent)} times`)) fail(file, `the ${spent.length} days hold ${add(spent)} separate wrongs, and the page says otherwise`);
+  // The orders to multiply, counted out of the log for each day the page names.
+  for (const [day, when] of [["December 30", "Wednesday, December 30th, 2026"], ["December 31", "Thursday, December 31st, 2026"]]) {
+    const orders = (wrong.split(`<h3>${day} <small>`)[1]?.split("</details>")[0].match(/<blockquote>.*?<\/blockquote>/gs) || []).filter((b) => /multipl/i.test(b)).length;
+    if (!wrong.includes(`${inWords(orders)} more times on ${when}`)) fail(file, `the log holds ${orders} orders to multiply on ${day}, and the top of the page says otherwise`);
+  }
   const walk = [...(wrong.match(/<div class="mq".*?<\/div>/s)?.[0] || "").matchAll(/<span>([\d,]+)<\/span>/g)].map((m) => m[1].replaceAll(",", ""));
   if (walk.length !== 2 || walk[0] !== walk[1] || walk[0].length !== 759) fail(file, "the scrolling number is not the 759-digit count");
   if (said + held !== total) fail(file, `${said} shown and ${held} held back do not make ${total}`);
@@ -322,12 +367,19 @@ function checkSync() {
 
   // The wrong list. One count, everywhere it is billed, and every bar drawn to its number.
   const total = n(wrong.match(/(\d+) in all/)?.[1]), invoice = n(plain(wrong).match(/owes us\$([\d,]+)/)?.[1]);
-  for (const [, said] of wrong.matchAll(/(\d+) (?:entries, [\d,]+ of our own words|finds, at)/g)) same("dick-ai/wrong-list.html", "the count of wrongs", n(said), total);
-  for (const [, said] of giving.matchAll(/\b(\d+) (?:finds|things it got wrong)|caught it (\d+) times/g)) if (said) same("giving/index.html", "the count of wrongs", n(said), total);
-  same("giving/index.html", "times we caught it", n(giving.match(/caught it (\d+) times/)?.[1]), total);
+  for (const [, said] of wrong.matchAll(/(\d+) (?:entries, [\d,]+ of our own words|finds in the log, at)/g)) same("dick-ai/wrong-list.html", "the count of wrongs", n(said), total);
+  // A find is in the log or in the first ledger. A count with neither name on it is both.
+  const ledger = n(wrong.match(/The first ledger, (\d+) more/)?.[1]);
+  for (const [, said, where] of giving.matchAll(/\b(\d+) finds( in the log| in the first ledger)?/g)) same("giving/index.html", `the count of finds${where || ""}`, n(said), where === " in the log" ? total : where ? ledger : total + ledger);
+  for (const [, said] of giving.matchAll(/\b(\d+) things it got wrong/g)) same("giving/index.html", "the count of wrongs", n(said), total + ledger);
+  same("giving/index.html", "times we caught it", n(giving.match(/caught it (\d+) times/)?.[1]), total + ledger);
+  for (const [, said] of home.matchAll(/(\d+) AI fuckups counted/g)) same("index.html", "the count of wrongs", n(said), total);
+  same("index.html", "the finds on the list's door", n(home.match(/Defrauds Shareholders List, (\d+) finds/)?.[1]), total + ledger);
   same("giving/index.html", "the invoice in the wheel", n(giving.match(/typewriter","value":(\d+)/)?.[1]), invoice);
   if (!home.includes(`$${invoice.toLocaleString("en-US")}`)) fail("index.html", "does not carry the invoice on the Anthropic list");
-  if (!pages.get("receipts/sources/2026-12-29-ai-industry.html").includes(`says ${total}`)) fail("receipts/sources/2026-12-29-ai-industry.html", `the note about the list should say ${total}`);
+  // The note on the sent letter is a copy of the night it was written, so it stays. It can only be at or under today's count.
+  const thatNight = n(pages.get("receipts/sources/2026-12-29-ai-industry.html").match(/the live list<\/a> says (\d+)/)?.[1]);
+  if (!(thatNight <= total)) fail("receipts/sources/2026-12-29-ai-industry.html", `the note about the list says ${thatNight}, and the list holds ${total}`);
   for (const [figure] of wrong.matchAll(/<figure class="ch">[\s\S]*?<\/figure>/g)) {
     const bars = [...figure.matchAll(/ 205V([\d.]+)q0 -([\d.]+)[^"]*z"><title>([^<]*?): (\d+) entries/g)].map((m) => ({ tall: 205 - m[1] + Number(m[2]), name: m[3], count: Number(m[4]) }));
     if (!bars.length) continue;
@@ -377,13 +429,17 @@ function checkSitemap() {
 // Numbers that have drifted apart before. Each check names the pages that have to agree.
 function checkDrift() {
   const home = pages.get("index.html"), email = pages.get("email/index.html"), giving = pages.get("giving/index.html"), stats = pages.get("stats/index.html");
-  // The host's doors: one list, biggest first, adding up to the total it states, and the Washington dot says the Washington row.
-  const doorRows = [...(stats.match(/<h3 id="doors">[\s\S]*?<\/details>/)?.[0] || "").matchAll(/<span>([^<]+)<\/span><b>([\d,]+)<\/b>/g)].map(([, name, n]) => [name, Number(n.replace(/,/g, ""))]);
+  // Which door answered: one list by country, biggest first, adding up to the total it states. Washington, D.C. sits inside the United States, and the cities there add up to the country's row (#847).
+  const rowsOf = (id) => [...(stats.match(new RegExp(`<ul class="bars" id="${id}"[\\s\\S]*?</ul>`))?.[0] || "").matchAll(/<span>([^<]+)<\/span><b>([\d,]+)<\/b>/g)].map(([, name, n]) => [name, Number(n.replace(/,/g, ""))]);
+  const doorRows = [...rowsOf("doors-top"), ...rowsOf("doors-rest")], usDoors = rowsOf("doors-us-list");
   const doorSaid = Number((stats.match(/id="doors-total">([\d,]+)</)?.[1] || "0").replace(/,/g, ""));
-  if (!doorRows.length || doorRows.reduce((n, [, v]) => n + v, 0) !== doorSaid) fail("stats/index.html", `the host's doors add to ${doorRows.reduce((n, [, v]) => n + v, 0)} and the page says ${doorSaid}`);
-  if (doorRows.some(([, v], i) => i && v > doorRows[i - 1][1])) fail("stats/index.html", "the host's doors are out of order");
-  const dcRow = doorRows.find(([name]) => name === "Washington, D.C.")?.[1], dcDot = Number((stats.match(/aria-label="Washington, D\.C\.: ([\d,]+) requests/)?.[1] || "0").replace(/,/g, ""));
-  if (!dcRow || dcRow !== dcDot) fail("stats/index.html", `the Washington dot says ${dcDot} and the doors list says ${dcRow}`);
+  const addUp = (rows) => rows.reduce((n, [, v]) => n + v, 0);
+  if (!doorRows.length || addUp(doorRows) !== doorSaid) fail("stats/index.html", `the doors add to ${addUp(doorRows)} and the page says ${doorSaid}`);
+  if ([doorRows, usDoors].some((rows) => rows.some(([, v], i) => i && v > rows[i - 1][1]))) fail("stats/index.html", "the doors are out of order");
+  if (doorRows.some(([name]) => /D\.C\.|California|Oregon|Ohio|Washington/.test(name))) fail("stats/index.html", "a place in the United States is listed outside the United States");
+  if (!usDoors.some(([name]) => name === "Washington, D.C.")) fail("stats/index.html", "Washington, D.C. is not inside the United States drawer of the doors");
+  if (addUp(usDoors) !== doorRows.find(([name]) => name === "United States")?.[1]) fail("stats/index.html", `the doors in the United States add to ${addUp(usDoors)} and the country's row says ${doorRows.find(([name]) => name === "United States")?.[1]}`);
+  if (/id="map-door"|circle\.door/.test(stats)) fail("stats/index.html", "Washington, D.C. has its own dot on the map again, outside the United States");
   // The LinkedIn readings on the AI letter thread: every count the email page gives must be on the visitors page or the home page.
   const liLine = email.match(/We read <a class="co" href="https:\/\/www\.linkedin\.com">LinkedIn<\/a>&rsquo;s count on the letter[^<]*(?:<[^>]+>[^<]*)*?<\/div>/)?.[0] || "";
   if (!liLine) fail("email/index.html", "the AI letter thread has lost its LinkedIn readings");
@@ -444,23 +500,24 @@ function checkDrift() {
   if (!cats.length || Number(catFold) !== cats.length) fail("email/index.html", `the scaredy cats drawer says ${catFold} and lists ${cats.length}`);
   if (cats.reduce((n, v) => n + v, 0) !== Number(catSaid)) fail("email/index.html", `the scaredy cats add to ${cats.reduce((n, v) => n + v, 0)} and the page says ${catSaid}`);
   if (cats.some((v, i) => i && v > cats[i - 1])) fail("email/index.html", "the scaredy cats are out of order");
-  // The host's log: one reading, and every place that prints it agrees. The two day lists in the script, the tiles, the chart, the tally, the footer and the home page.
+  // This site's days: one list in the script, and every place that prints the total agrees with its sum. The tiles, the chart, the tally, the line that says when it was read, and the home page.
   const num = (t) => Number(String(t ?? "").replace(/\D/g, ""));
-  const logs = [...stats.matchAll(/var (?:HLOG|HOSTD)=(\{[^}]*\})/g)].map((m) => m[1]);
-  if (logs.length !== 2 || logs[0] !== logs[1]) fail("stats/index.html", "the two copies of the host's day list in the script disagree");
+  const logs = [...stats.matchAll(/var (?:HLOG|HOSTD|DAYS)=(\{[^}]*\})/g)].map((m) => m[1]);
+  if (logs.length !== 1) fail("stats/index.html", `the day list is written ${logs.length} times in the script, and it has to be written once`);
   const hostAll = Object.values(JSON.parse(logs[0] || "{}")).reduce((n, v) => n + v, 0);
   const posts = num(stats.match(/Views on our posts, everywhere else<\/a><\/span><b>([\d,]+)</)?.[1]);
   const hostSaid = {
     "the all-time tile": num(stats.match(/id="f-all">([\d,]+)</)?.[1]),
-    "the line that says when it was read": num(stats.match(/The host&rsquo;s log, ([\d,]+) requests:/)?.[1]),
-    "the script's all-time sum": num(stats.match(/n\((\d+)\+t\.all\.views\)/)?.[1]),
-    "the tally's bar": num(stats.match(/Requests the host served[^<]*<\/a><\/span><b>([\d,]+)</)?.[1]),
+    "the line that says when it was read": num(stats.match(/This site, <span id="fresh-all">([\d,]+)<\/span> views:/)?.[1]),
+    "the chart's total": num(stats.match(/class="tot">([\d,]+) in all</)?.[1]),
+    "the tally's bar": num(stats.match(/id="tally-site">([\d,]+)</)?.[1]),
     "the chart's last running total": num([...stats.matchAll(/Running total ([\d,]+)\./g)].pop()?.[1]),
     "the home page's reach": num(home.match(/aria-label="([\d,]+) requests to this site, on the visitors page"><\/a><b>\1<\/b>/)?.[1]),
   };
-  for (const [where, n] of Object.entries(hostSaid)) if (n !== hostAll) fail("stats/index.html", `the host's days add to ${hostAll} and ${where} says ${n}`);
+  if (!/\$\("f-all"\)\.textContent=n\(ALL\+t\.all\.views\)/.test(stats) || !/ALL\+=DAYS\[k\]/.test(stats)) fail("stats/index.html", "the all-time tile is not the sum of the day list any more");
+  for (const [where, n] of Object.entries(hostSaid)) if (n !== hostAll) fail("stats/index.html", `the days add to ${hostAll} and ${where} says ${n}`);
   const tallySaid = { "the tally tile": num(stats.match(/id="t-tally">([\d,]+)</)?.[1]), "the tally's sum": num(stats.match(/id="tally-sum">([\d,]+)</)?.[1]), "TALLY in the script": num(stats.match(/var TALLY=(\d+);/)?.[1]), "BASE in share.js": num(readFileSync(join(ROOT, "share.js"), "utf8").match(/BASE=(\d+)/)?.[1]) };
-  for (const [where, n] of Object.entries(tallySaid)) if (n !== posts + hostAll) fail("stats/index.html", `the posts and the host add to ${posts + hostAll} and ${where} says ${n}`);
+  for (const [where, n] of Object.entries(tallySaid)) if (n !== posts + hostAll) fail("stats/index.html", `the posts and the site add to ${posts + hostAll} and ${where} says ${n}`);
   const music = pages.get("music/index.html") ?? "";
   const topPlays = [...music.matchAll(/data-plays="(\d+)"[\s\S]*?▶️ (\d+) plays/g)].map(([, bar, said]) => [Number(bar), Number(said)]);
   if (topPlays.length !== 5) fail("music/index.html", `the top five on Suno has ${topPlays.length} songs`);
@@ -579,6 +636,23 @@ checkDrift();
   if (!/views today/.test(live) || !/Updated/.test(live) || /counter|in all|host/i.test(live)) fail("stats/index.html", "the live line is not just today's total and when it was updated");
   if (!/hT\+t\.today\.views/.test(live)) fail("stats/index.html", "the live line and the today tile do not print the same total");
 }
+// The visitors page opens at the top. The tally at the foot of every page links to the page, not to a spot halfway down it, and the page puts itself at the top when no spot was asked for.
+{
+  if (/href="\/stats\/#tally"/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8"))) fail("share.js", "the tally at the foot of every page drops the reader halfway down the visitors page");
+  if (!/if\(!location\.hash\)\{history\.scrollRestoration="manual";window\.scrollTo\(0,0\)/.test(readFileSync(new URL("../stats/index.html", import.meta.url), "utf8"))) fail("stats/index.html", "the visitors page does not put itself at the top when it opens");
+}
+// How popular the place is shows right away: one card with the grand total under our titles, where a redundant line about GitHub used to sit.
+{
+  const h = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const card = h.match(/<a class="popcard"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? "";
+  const base = readFileSync(new URL("../share.js", import.meta.url), "utf8").match(/BASE=(\d+)/)?.[1];
+  if (!card) fail("index.html", "the visitor total card is missing from the top of the home page");
+  else if (card.match(/id="pop-n">([\d,]+)</)?.[1].replace(/,/g, "") !== base) fail("index.html", "the visitor total card and the tally at the bottom of every page disagree");
+  if (h.indexOf('class="popcard"') > h.indexOf('id="join"') && h.indexOf('id="join"') > 0) fail("index.html", "the visitor total card is below the sign-up, not right at the top");
+  if (/All our code is on/.test(h)) fail("index.html", "the redundant line about GitHub is back at the top");
+  const short = (Math.floor(Number(base) / 10000) / 100).toFixed(2) + "M";
+  if (!h.includes(`<b>${short}</b><span>🌈 our total reach`)) fail("index.html", `the reach tile does not say ${short}, the tally rounded down`);
+}
 // Traffic is one total (CLAUDE.md). A traffic chart never says which counter caught the visit.
 {
   const stats = readFileSync(new URL("../stats/index.html", import.meta.url), "utf8");
@@ -587,6 +661,66 @@ checkDrift();
     if (said) fail("stats/index.html", `the chart #${id} breaks traffic down by counter: "${said[0]}"`);
     if (!/<svg viewBox="0 0 360 /.test(body)) fail("stats/index.html", `the chart #${id} is not drawn at full phone width`);
   }
+}
+
+// The visitors page sweep (Maki, Thursday, December 31st, 2026). Each of these was a bug first.
+{
+  const stats = readFileSync(new URL("../stats/index.html", import.meta.url), "utf8");
+  const bad = (message) => fail("stats/index.html", message);
+  const num = (t) => Number(String(t ?? "").replace(/\D/g, ""));
+  const plain = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  // The byline is one short sentence.
+  const by = plain(stats.match(/<p class="by">[\s\S]*?<\/p>/)?.[0] ?? "");
+  if (!by || by.length >= 80) bad(`the byline is ${by.length} characters, and it has to be under 80`);
+  // One day chart, drawn at phone width, with no sideways scroll.
+  if (/id="when"|id="days"/.test(stats)) bad("a second day chart is back under the first");
+  if (!/<figure class="combo"><svg viewBox="0 0 360 /.test(stats)) bad("the day chart is not drawn at full phone width");
+  if (/\.combo[^\n]*min-width/.test(stats)) bad("the day chart scrolls sideways again");
+  for (const [, size] of (stats.match(/\.combo\{[^\n]*/)?.[0] ?? "").matchAll(/font-size:([\d.]+)px/g)) if (Number(size) < 12) bad(`the day chart has type at ${size}px, too small to read on a phone`);
+  // The report card: words times people is the number of words delivered.
+  const rc = stats.match(/([\d,]+) words, to ([\d,]+) people\. ([\d.]+) million words delivered\./);
+  if (!rc || ((num(rc[1]) * num(rc[2])) / 1e6).toFixed(1) !== rc[3]) bad(`the report card says ${rc?.[1]} words to ${rc?.[2]} people is ${rc?.[3]} million, and it multiplies out to ${rc ? ((num(rc[1]) * num(rc[2])) / 1e6).toFixed(1) : "nothing"}`);
+  // Reach: each list of bars is a drawer under its pie.
+  for (const id of ["reach-views", "reach-followers", "reach-deadland"]) if (!new RegExp(`<details class="fold" id="${id}"><summary>[^<]+</summary>\\s*<ul class="bars"`).test(stats)) bad(`the bars of #${id} are not folded in a drawer under their pie`);
+  // Traffic is one total: nothing outside the footnotes says which counter caught a visit.
+  const body = stats.replace(/<ol class="notes">[\s\S]*?<\/ol>/, "");
+  const shown = body.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, "");
+  const words = plain(shown) + " " + [...shown.matchAll(/(?:aria-label|data-say)="([^"]*)"/g)].map((m) => m[1]).join(" ");
+  const split = words.match(/.{0,40}\b(hosts?|counters?|logs?|Vercel)\b.{0,20}/i);
+  if (split) bad(`the page splits traffic by who counted it: "${split[0].trim()}"`);
+  const code = [...body.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n");
+  const told = [...code.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map((m) => m[1]).find((t) => / /.test(t) && !/^[#.]/.test(t) && /\b(hosts?|counters?|logs?)\b/i.test(t));
+  if (told) bad(`the script prints a split by who counted it: "${told.slice(0, 80)}"`);
+  // The readers tile is the sum of the roads, in the page and in the script.
+  const roads = [...(stats.match(/<details class="fold" id="before-from">[\s\S]*?<\/details>/)?.[0] ?? "").matchAll(/<b>([\d,]+)<\/b>/g)].reduce((n, m) => n + num(m[1]), 0);
+  const inScript = Object.values(JSON.parse((code.match(/var ROADS=(\{[^}]*\})/)?.[1] ?? "{}").replace(/(\w+):/g, '"$1":'))).reduce((n, v) => n + v, 0);
+  const tile = num(stats.match(/id="f-readers">([\d,]+)</)?.[1]);
+  if (!roads || roads !== tile || roads !== inScript) bad(`the road bars add to ${roads}, the script's roads add to ${inScript} and the readers tile says ${tile}`);
+  for (const m of shown.matchAll(/(?:\d of|30th from) (?:about )?([\d,]+) addresses/g)) if (num(m[1]) !== roads) bad(`a line says ${m[1]} addresses and the roads add to ${roads}`);
+  // Roads and countries are ranked by the same measure: readers.
+  if (!/roads\.push\(\{source:k,n:ROADS\[k\]\+\(got\[k\]\?got\[k\]\.visitors:0\)/.test(code) || !/folded\.push\(\{country:k,n:LANDS\[k\]\+\(seen\[k\]\?seen\[k\]\.visitors:0\)/.test(code)) bad("the roads and the countries are not both ranked by readers");
+  // The map: every country drawn in the page has a place in the script's table, on the same flat projection.
+  const LL = code.match(/var LL=\{([^}]*)\}/)?.[1] ?? "";
+  for (const cc of ["FI", "IE", "DK", "AT", "CH", "NO", "PL", "KR", ...[...stats.matchAll(/data-cc="([A-Z]{2})"/g)].map((m) => m[1])]) if (!new RegExp(`\\b${cc}:\\[`).test(LL)) bad(`the map has no place for ${cc}`);
+  for (const [, cc, x, y] of stats.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"[^>]*data-cc="([A-Z]{2})"/g).map((m) => [0, m[3], Number(m[1]), Number(m[2])])) {
+    const at = LL.match(new RegExp(`\\b${cc}:\\[(-?[\\d.]+),(-?[\\d.]+)\\]`));
+    if (at && (Math.abs((Number(at[1]) + 180) * 2 - x) > 12 || Math.abs((90 - Number(at[2])) * 2 - y) > 12)) bad(`the live dot for ${cc} would land away from the dot drawn in the page`);
+  }
+  if (!/setAttribute\("cx",\(p\[0\]\+180\)\*2\);o\.setAttribute\("cy",\(90-p\[1\]\)\*2\)/.test(code)) bad("the live dots are not on the same projection as the dots drawn in the page");
+  if (/aria-label",c\.country\+|say=c\.country\+/.test(code)) bad("a dot on the map is named by a two-letter code instead of the country's name");
+  if (/function mapSay[^\n]*scrollIntoView/.test(code)) bad("a tap on a dot yanks the page");
+  // What a visitor sends is never trusted: a tag shows only if it is ours or has three visits, and a path is a link only if it is our own page.
+  const ours = code.match(/var OURS=\/\^\(([^\n]*?)\)\$\/;/)?.[1];
+  if (!ours || !/OURS\.test\(x\.tag\)\|\|\(x\.views>=3/.test(code)) bad("tags typed by strangers are shown without a list of our own tags");
+  else for (const [file, html] of pages) for (const [, tag] of withoutCode(html).matchAll(/href="(?:https:\/\/maki-lisk\.vercel\.app)?\/[^"]*[?&]from=([a-z0-9-]+)/g)) if (!new RegExp(`^(${ours})$`).test(tag)) fail(file, `hands out the tag ${tag}, and the visitors page does not know it as ours`);
+  if (/a\.href=x\.(path|url|host)/.test(code.replace(/if\(OWN&&OWN\[norm\(x\.path\)\][^{]*\{var a=el\("a",x\.path\);a\.href=x\.path;/, ""))) bad("a path or address sent by a visitor is made a link without checking it is one of our own pages");
+  // Who is paying attention: each employer in one bucket, and the buckets add up to the number stated.
+  const watching = stats.match(/<details class="fold" id="watching">[\s\S]*?<\/details>/)?.[0] ?? "";
+  const buckets = [...watching.matchAll(/<li>[^<]*<b>([^<]*?), (\d+) (?:people|person)\.<\/b>([^<]*)/g)];
+  const saidOf = num(watching.match(/The employers counted above are (\d+) of them/)?.[1]);
+  if (buckets.reduce((n, m) => n + Number(m[2]), 0) !== saidOf) bad(`the employers on LinkedIn add to ${buckets.reduce((n, m) => n + Number(m[2]), 0)} and the page says ${saidOf}`);
+  for (const firm of ["Federated Hermes", "Northwestern Mutual", "Morgan Stanley", "Goldman Sachs"]) if (buckets.filter((m) => (m[1] + m[3]).includes(firm)).length !== 1) bad(`${firm} is counted in ${buckets.filter((m) => (m[1] + m[3]).includes(firm)).length} buckets on LinkedIn`);
+  if (buckets.some((m) => /Wall Street/.test(m[1]) && /Milwaukee|Northwestern/.test(m[3]))) bad("Northwestern Mutual of Milwaukee is on Wall Street again");
 }
 
 // The style guide, as a check (CLAUDE.md, "Style guide for every page"). A page goes on this list when it has been cleaned, and never comes off.

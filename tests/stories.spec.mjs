@@ -1036,13 +1036,16 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#tiles + #notables li")).toHaveCount(7);
   for (const li of await page.locator("#notables li").all()) await expect(li).toContainText("Award:");
   // Who is paying attention: employers with a count and a link to their work, patterns named, and no private person named.
-  await expect(page.locator("#notables + #watching li")).toHaveCount(17);
+  await expect(page.locator("#notables + #watching li")).toHaveCount(18);
+  await expect(page.locator("#watching li", { hasText: "Wall Street" })).not.toContainText(/Northwestern|Federated/);
   for (const li of await page.locator("#watching li").all()) await expect(li.locator("a[href^=\"https://\"]").first()).toBeAttached();
   await expect(page.locator("#watching")).toContainText("95 people");
   await expect(page.locator("#back-say")).toContainText("2 visitors came back out of 5, which is 40.0%");
   await expect(page.locator("#sources li").first()).toContainText("👍 Facebook");
   await expect(page.locator("#sources li").first().locator("b")).toHaveText("6,837");
-  await expect(page.locator("#sources li", { hasText: "Email" }).locator("b")).toHaveText("22");
+  // Roads are ranked by readers: 15 addresses before we counted browsers, and 3 browsers since.
+  await expect(page.locator("#sources li", { hasText: "Email" }).locator("b")).toHaveText("18");
+  await expect(page.locator("#sources")).not.toContainText(/host|counter/);
   await expect(page.locator("#from ~ details.fold:has(table)")).toHaveCount(4);
   await expect(page.locator("#from ~ #before-from")).toHaveCount(1);
   await expect(page.locator("#pages li").first()).toContainText("🚪");
@@ -1053,17 +1056,17 @@ test("the one who came to see who is watching: the room is counted live, by road
   await page.locator("#geo-US details.sub > summary").first().click();
   await expect(page.locator("#geo > details").first()).toHaveAttribute("id", "geo-IN");
   await expect(page.locator("#geo ul.cities li").first()).toContainText("Washington: 6 pages, 2 visitors");
-  // The map opens the drill-down, and the drill-down leads with the host's count.
-  await expect(page.locator("#geo-US > summary")).toContainText("1,325 addresses in the host");
-  await expect(page.locator("#geo-IE > summary")).toContainText("61 addresses in the host");
+  // The map opens the drill-down, and the drill-down leads with the same count as the list of countries.
+  await expect(page.locator("#geo-US > summary")).toContainText("1,329 readers, 11 pages read");
+  await expect(page.locator("#countries li", { hasText: "United States" })).toContainText("1,329");
+  await expect(page.locator("#geo-IE > summary")).toContainText("61 readers");
   await page.locator('.map circle[aria-label^="India"]').scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => window.scrollY);
   await page.locator('.map circle[aria-label^="India"]').click();
   await expect(page.locator("#geo-IN")).toHaveAttribute("open", "");
   expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(200);
   await expect(page.locator("#map-say a")).toHaveAttribute("href", "#geo-IN");
-  await expect(page.locator("#days li.mark")).toHaveCount(3);
-  await expect(page.locator("#days li").last()).toHaveAttribute("aria-label", /106,380 requests, 106,368 in the host/);
+  await expect(page.locator("#when, #days")).toHaveCount(0);
   expect(await page.evaluate(() => document.getElementById("before-days").compareDocumentPosition(document.getElementById("back")) & 4)).toBe(4);
   await expect(page.locator("#hours li")).toHaveCount(48);
   await expect(page.locator("#since")).toHaveText("Wednesday, December 30th, 2026 at 6:40 PM Pacific");
@@ -1168,7 +1171,7 @@ test("the host's log is drawn as bars on the visitors page", async ({ page }) =>
   await expect(page.locator("#before-days + figure.combo rect.day")).toHaveCount(9);
   await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(6);
   await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
-  await expect(page.locator("ul.fresh li")).toHaveCount(4);
+  await expect(page.locator("ul.fresh li")).toHaveCount(3);
   await expect(page.locator("#relations + ul.rel li")).toHaveCount(8);
   await expect(page.locator("#before-where + ul.bars li").first()).toContainText("8,095");
   await expect(page.locator("#before-nets + ul.bars")).toContainText("42,796 requests");
@@ -1238,9 +1241,12 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("b")).toHaveText("1.98M");
   await expect(page.locator("#reach-pies .pie")).toHaveCount(3);
   await expect(page.locator("#reach ~ ul.tiles", { hasText: "views on our posts" })).toHaveCount(0);
-  await expect(page.locator("#reach-views + ul.bars li")).toHaveCount(5);
-  await expect(page.locator("#reach-followers + ul.bars li a").nth(1)).toHaveAttribute("href", "/#instagram");
-  await expect(page.locator("#reach-deadland + ul.bars")).toContainText("183,928 and 181,227");
+  await expect(page.locator("#reach-pies > li:nth-child(1) > details#reach-views ul.bars li")).toHaveCount(5);
+  await expect(page.locator("#reach-pies > li:nth-child(2) > details#reach-followers ul.bars li a").nth(1)).toHaveAttribute("href", "/#instagram");
+  await expect(page.locator("#reach-pies > li:nth-child(3) > details#reach-deadland ul.bars")).toContainText("183,928 and 181,227");
+  await expect(page.locator("#reach-views ul.bars")).toBeHidden();
+  await page.locator("#reach-views > summary").click();
+  await expect(page.locator("#reach-views ul.bars")).toBeVisible();
   const fame = page.locator("#fame + p + ul.tiles");
   await expect(fame.locator("b").nth(1)).toHaveText("24");
   await fame.getByRole("link", { name: "heroes" }).click();
@@ -1256,7 +1262,7 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
 test("the tally is at the bottom of every page, the top of the visitors page, and the tiles do not repeat one number", async ({ page }) => {
   for (const path of ["/", "/email/", "/journals/"]) {
     await page.goto(path);
-    await expect(page.locator("p.grandtally a"), path).toHaveAttribute("href", "/stats/#tally");
+    await expect(page.locator("p.grandtally a"), path).toHaveAttribute("href", "/stats/");
     await expect(page.locator("#tally-n"), path).toHaveText("2,513,150");
   }
   await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
@@ -1267,12 +1273,13 @@ test("the tally is at the bottom of every page, the top of the visitors page, an
   await expect(page.locator("#f-today")).toHaveText((106368 + room.totals.today.views).toLocaleString("en-US"));
   await expect(page.locator("#f-week")).toHaveText((389217 + room.totals.d7.views).toLocaleString("en-US"));
   await expect(page.locator("#f-all")).toHaveText((535750 + room.totals.all.views).toLocaleString("en-US"));
-  await expect(page.locator("#f-readers")).toHaveText((9700 + room.totals.all.visitors).toLocaleString("en-US"));
-  for (const [tile, to] of [["#f-today", "#before-days"], ["#f-all", "#before"], ["#f-readers", "#where"], ["#t-tally", "#tally"]]) await expect(page.locator(`li:has(> ${tile}) > a.go`)).toHaveAttribute("href", to);
+  await expect(page.locator("#f-readers")).toHaveText((10004 + room.totals.all.visitors).toLocaleString("en-US"));
+  for (const [tile, to] of [["#f-today", "#before-days"], ["#f-all", "#before-days"], ["#f-readers", "#where"], ["#t-tally", "#tally"]]) await expect(page.locator(`li:has(> ${tile}) > a.go`)).toHaveAttribute("href", to);
   await expect(page.locator("#tiles .spark")).toHaveCount(3);
   await expect(page.locator("#countries li")).toHaveCount(11);
   await expect(page.locator("#countries li").nth(1)).toContainText("1,329");
-  await expect(page.locator("#countries li").nth(1)).toContainText("1,325 addresses in the host");
+  await expect(page.locator("#countries li").nth(1)).toContainText("11 pages read");
+  await expect(page.locator("#countries")).not.toContainText(/host|counter/);
   const shown = await page.locator("#tiles > li:visible b").allTextContents();
   expect(new Set(shown).size, shown.join(" ")).toBeGreaterThan(4);
   await expect(page.locator("h1")).toHaveCSS("color", "rgb(255, 216, 107)");
@@ -1306,22 +1313,80 @@ test("Gemini Frank says why this crowd came", async ({ page }) => {
   await expect(page.locator('#ai-letter a[href="/stats/#why"]')).toBeAttached();
 });
 
-test("Washington lights up on the map", async ({ page }) => {
+test("Washington is inside the United States", async ({ page }) => {
   await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.goto("/stats/");
-  const dot = page.locator("#map-door circle.door");
-  await expect(dot).toHaveCount(1);
-  expect(await dot.evaluate((e) => getComputedStyle(e).fill)).not.toBe(await page.locator("#map-host circle").first().evaluate((e) => getComputedStyle(e).fill));
-  await dot.focus();
-  await page.keyboard.press("Enter");
-  await expect(page.locator("#map-say")).toContainText("Washington, D.C.: 25,709 requests");
+  // No dot of its own: the capital is a row inside the United States (Maki, issue #847).
+  await expect(page.locator("#map-door, .map circle.door")).toHaveCount(0);
+  await expect(page.locator('.map circle[aria-label^="Washington"]')).toHaveCount(0);
   await expect(page.locator("#doors-top li")).toHaveCount(5);
-  await expect(page.locator("#doors-top li").nth(1)).toContainText("Washington, D.C.");
+  await expect(page.locator("#doors-top li").nth(1)).toContainText("United States");
+  await expect(page.locator("#doors-top")).not.toContainText("D.C.");
+  await expect(page.locator("#doors-us-list li").first()).toBeHidden();
+  await page.locator("#doors-us > summary").click();
+  await expect(page.locator("#doors-us-list li")).toHaveCount(4);
+  await expect(page.locator("#doors-us-list li").first()).toContainText("Washington, D.C.");
+  await expect(page.locator("#doors-us-list li").first().locator("b")).toHaveText("25,709");
   await expect(page.locator("#doors-rest li").first()).toBeHidden();
   await page.locator("#doors-more summary").click();
-  await expect(page.locator("#doors-rest li")).toHaveCount(14);
+  await expect(page.locator("#doors-rest li")).toHaveCount(10);
+  // The dot for the United States opens the country, and the country points at its doors.
+  await page.locator('#map-host circle[data-cc="US"]').focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#map-say")).toContainText("United States: 1,329 readers.");
+  await expect(page.locator("#geo-US")).toHaveAttribute("open", "");
+  await expect(page.locator('#geo-US a[href="#doors-us"]')).toContainText("Washington, D.C.");
+  await expect(page.locator("#geo-US")).toContainText("Washington: 6 pages, 2 visitors");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+test("the visitors page folds every count into one, trusts only our own tags and paths, and fits its day chart on a phone", async ({ page }) => {
+  const crowd = JSON.parse(JSON.stringify(room));
+  crowd.tags.push({ tag: "maki-is-a-liar", views: 1, visitors: 1, first: "2026-12-31T02:41:00Z" }, { tag: "newsletter-friend", views: 3, visitors: 2, first: "2026-12-31T02:42:00Z" }, { tag: "share-bluesky", views: 1, visitors: 1, first: "2026-12-31T02:43:00Z" });
+  crowd.pages.push({ path: "//evil.example/free-money", views: 2, visitors: 1 }, { path: "/no-such-page-of-ours/", views: 1, visitors: 1 });
+  crowd.countries.push({ country: "FI", views: 2, visitors: 1 });
+  await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
+  await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(crowd) }));
+  await page.goto("/stats/");
+  await expect(page.locator("#live-text")).toHaveText("Live");
+  // The byline is one short sentence.
+  expect((await page.locator("h1 + p.by").innerText()).length).toBeLessThan(80);
+  // One day chart, all nine days on the screen, type big enough to read, and no sideways scroll inside it.
+  const chart = page.locator("#before-days + figure.combo");
+  expect(await chart.evaluate((f) => f.scrollWidth <= f.clientWidth && f.getBoundingClientRect().right <= innerWidth)).toBe(true);
+  await expect(chart.locator("rect.day")).toHaveCount(9);
+  const sizes = await chart.locator("svg text").evaluateAll((all) => all.map((t) => parseFloat(getComputedStyle(t).fontSize) * (t.ownerSVGElement.getBoundingClientRect().width / t.ownerSVGElement.viewBox.baseVal.width)));
+  expect(Math.min(...sizes)).toBeGreaterThanOrEqual(11);
+  // A tag shows when it is ours or has three visits. The rest are one line with no words from a stranger in it.
+  const tags = page.locator("#tags-t tbody");
+  await expect(tags).toContainText("email-seattle");
+  await expect(tags).toContainText("share-bluesky");
+  await expect(tags).toContainText("newsletter-friend");
+  await expect(tags).not.toContainText("maki-is-a-liar");
+  await expect(tags.locator("tr", { hasText: "Other tags, under three visits each" }).locator("td").nth(1)).toHaveText("1");
+  // A path is a link only when it is one of our own pages.
+  await expect(page.locator('#pages li a[href="/email/"]')).toHaveCount(1);
+  await expect(page.locator("#pages li", { hasText: "evil.example" }).locator("a")).toHaveCount(0);
+  await expect(page.locator("#pages li", { hasText: "no-such-page-of-ours" }).locator("a")).toHaveCount(0);
+  expect(await page.locator("#refs-t a, #urls-t a, #tags-t a, #share-pg a").count()).toBe(0);
+  // One dot for a country, named in full, where the country is, and a tap does not move the page.
+  await expect(page.locator("#map-live circle")).toHaveCount(2);
+  const fi = page.locator('#map-live circle[data-cc="FI"]');
+  await expect(fi).toHaveAttribute("aria-label", "Finland: 1 reader.");
+  expect([Number(await fi.getAttribute("cx")), Number(await fi.getAttribute("cy"))]).toEqual([(26 + 180) * 2, (90 - 64) * 2]);
+  await fi.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => window.scrollY);
+  await fi.click({ force: true });
+  await expect(page.locator("#map-say")).toContainText("Finland: 1 reader.");
+  expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(200);
+  // Nothing on the page outside the footnotes says which counter caught a visit.
+  const said = await page.evaluate(() => { const c = document.querySelector("main").cloneNode(true); c.querySelectorAll("ol.notes, script, style, [hidden]").forEach((e) => e.remove()); return c.textContent; });
+  expect(said.match(/.{0,30}\b(hosts?|counters?|logs?)\b.{0,20}/i)?.[0] ?? "").toBe("");
+  // The tally is two parts now, and they add up.
+  await expect(page.locator("#tally + p + ul.bars li")).toHaveCount(2);
+  const parts = await page.locator("#tally + p + ul.bars li b").allInnerTexts();
+  expect(parts.reduce((n, t) => n + Number(t.replace(/,/g, "")), 0).toLocaleString("en-US")).toBe(await page.locator("#tally-sum").innerText());
 });
 
 test("the visitors page has a map to tap, pies, icons on the roads, and its notes as footnotes", async ({ page }) => {
@@ -1329,19 +1394,20 @@ test("the visitors page has a map to tap, pies, icons on the roads, and its note
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.goto("/stats/");
   await expect(page.locator("#map-host circle")).toHaveCount(10);
-  await expect(page.locator("#map-live circle")).toHaveCount(2);
+  await expect(page.locator("#map-live circle")).toHaveCount(1);
+  await expect(page.locator("#map-live circle")).toHaveAttribute("aria-label", "South Africa: 1 reader.");
   await page.locator('#map-host circle[aria-label^="India"]').focus();
-  await expect(page.locator("#map-say")).toContainText("India: 8,095 addresses");
+  await expect(page.locator("#map-say")).toContainText("India: 8,095 readers.");
   await expect(page.locator("#li-pies .pie")).toHaveCount(5);
   for (const dl of await page.locator("#li-pies dl").all()) expect(await dl.locator("dd.n").count()).toBeGreaterThanOrEqual(6);
   await expect(page.locator("#li-more li")).toHaveCount(5);
   expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
   await expect(page.locator("#before-from ul.bars").first().locator("svg.ic")).toHaveCount(8);
   await expect(page.locator("#before-from ul.bars").first().locator("a")).toHaveCount(8);
-  await expect(page.locator("ol.notes li")).toHaveCount(13);
+  await expect(page.locator("ol.notes li")).toHaveCount(14);
   const long = await page.locator("main p").evaluateAll((all) => all.filter((p) => !p.closest("ol.notes, .fed, figure, details") && p.textContent.trim().length > 330).map((p) => p.textContent.trim().slice(0, 50)));
   expect(long, "an explanation this long belongs in a footnote").toEqual([]);
-  for (let k = 1; k <= 13; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
+  for (let k = 1; k <= 14; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
   await expect(page.locator("main")).toContainText("We have spent a minimum on advertising out of our own pocket");
   await expect(page.locator("main")).not.toContainText("We have bought no ads");
   const h3 = await page.locator("#before-where").evaluate((e) => getComputedStyle(e).color);
@@ -1401,8 +1467,8 @@ test("footnotes sit at the bottom of the page, and the total reach leads the hom
   }
   await page.goto("/");
   const first = page.locator("#reach ~ .stats > div").first();
-  await expect(first.locator("b")).toHaveText("2.37M");
-  await expect(first.locator("a.go")).toHaveAttribute("href", "/stats/#tally");
+  await expect(first.locator("b")).toHaveText("2.51M");
+  await expect(first.locator("a.go")).toHaveAttribute("href", "/stats/");
   await page.goto("/stats/");
   await page.locator("#metricool > summary").click();
   await expect(page.locator("#mc details")).toHaveCount(5);
@@ -1431,8 +1497,9 @@ test("there is one time section on the visitors page, and the shout-outs have ro
   await page.goto("/stats/");
   const heads = await page.locator("main h2, main h3").allInnerTexts();
   expect(heads.filter((h) => /when they came|hour by hour|day by day/i.test(h))).toEqual(["Day by day, everything folded"]);
-  await expect(page.locator("#before-days ~ figure.combo ~ details#when ~ details#hourly")).toHaveCount(1);
-  await expect(page.locator("#days")).toBeHidden();
+  await expect(page.locator("#before-days + figure.combo + details#hourly")).toHaveCount(1);
+  await expect(page.locator("#when, #days, ol.cols#days")).toHaveCount(0);
+  await expect(page.locator("main figure.combo")).toHaveCount(1);
   await page.locator('#tiles a[href="#hourly"]').click();
   await expect(page.locator("#hours")).toBeVisible();
   await page.goto("/");
