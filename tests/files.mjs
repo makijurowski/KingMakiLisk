@@ -442,7 +442,6 @@ function checkDrift() {
   const posts = num(stats.match(/Views on our posts, everywhere else<\/a><\/span><b>([\d,]+)</)?.[1]);
   const hostSaid = {
     "the all-time tile": num(stats.match(/id="f-all">([\d,]+)</)?.[1]),
-    "the all-time tile's small print": num(stats.match(/<small>([\d,]+) in the host&rsquo;s log, plus/)?.[1]),
     "the line that says when it was read": num(stats.match(/The host&rsquo;s log, ([\d,]+) requests:/)?.[1]),
     "the script's all-time sum": num(stats.match(/n\((\d+)\+t\.all\.views\)/)?.[1]),
     "the tally's bar": num(stats.match(/Requests the host served[^<]*<\/a><\/span><b>([\d,]+)</)?.[1]),
@@ -502,6 +501,17 @@ checkDrift();
   if (/class="by">[^<]*\b(batches|addresses at)\b/.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "a send tally is sitting under the title again");
 }
 
+// The top of the visitors page is one number for today and when it was updated. No tile and no live line
+// says which counter caught what (Maki, Thursday, December 31st, 2026, 6:14 PM Pacific).
+{
+  const stats = readFileSync(new URL("../stats/index.html", import.meta.url), "utf8");
+  const tiles = (stats.match(/<ul class="tiles" id="tiles"[\s\S]*?<\/ul>/)?.[0] ?? "").replace(/<span hidden>[\s\S]*?<\/span><\/span>/g, "").replace(/<[^>]+>/g, " ");
+  const split = tiles.match(/\b(host|counter|log)\b/i);
+  if (split) fail("stats/index.html", `a tile at the top splits traffic by who counted it: "${split[0]}"`);
+  const live = stats.match(/var ln=([^;]*);/)?.[1] ?? "";
+  if (!/views today/.test(live) || !/Updated/.test(live) || /counter|in all|host/i.test(live)) fail("stats/index.html", "the live line is not just today's total and when it was updated");
+  if (!/hT\+t\.today\.views/.test(live)) fail("stats/index.html", "the live line and the today tile do not print the same total");
+}
 // Traffic is one total (CLAUDE.md). A traffic chart never says which counter caught the visit.
 {
   const stats = readFileSync(new URL("../stats/index.html", import.meta.url), "utf8");

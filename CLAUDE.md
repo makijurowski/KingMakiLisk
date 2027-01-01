@@ -69,3 +69,9 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - Traffic is one total. Add every counter together and print the sum. Never break a visit count down by which counter or host caught it, not in a chart, a label or small type. `tests/files.mjs` fails a traffic chart that names a counter.
 - A chart tells a story: what happened, when, and what we did to cause it. It fills the width of the phone. A chart nobody can read without squinting is a bug.
 - Only the latest count. A stack of earlier readings of the same number is bloat. Replace the number; do not pile the old ones under it.
+- The latest number, or one chart over time. A reader cares about the newest reading. If the history matters it is one chart over time. Never a row of readings down the page, never several small charts where one would do.
+- The top of the visitors page is today's views as one number and when it was updated. Nothing else goes by the Live dot.
+- Each battle is three paragraphs, then links to everything relevant to it under sensational headings.
+- Percentages of a whole are pies with the latest numbers only. Job titles are spelled out: Chief Executive Officer, not C-suite.
+- Every bug Maki reports gets a check in `tests/files.mjs` in the same pull request, so it cannot come back.
+
