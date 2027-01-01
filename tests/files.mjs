@@ -1,5 +1,6 @@
 // Reads every page as a file and fails on anything broken. No dependencies, because
 // Vercel runs this before each deployment: if it fails, the last good site stays up.
+import { missing, wrong } from "../tools/links.mjs";
 import { draw, drawn } from "../tools/mute-chart.mjs";
 import { readFileSync as readRaw, readdirSync, existsSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -304,7 +305,7 @@ function checkNumbers() {
     }
     for (const ghost of ["a woman in his family", "a man in her family", "our stepsons' mother", "our stepsons&#x27; mother", "Justice for us and for"]) if (mother.includes(ghost)) fail("receipts/the-mother-on-paper.html", `still says "${ghost}"`);
     // Every full name in the table and the text wears the same bold: a name outside strong.who is a bug.
-    const bare = main.replace(/<strong class="who w[1-7]">[^<]*<\/strong>|<h2[\s\S]*?<\/h2>/g, "");
+    const bare = main.replace(/<strong class="who w[1-7]">(?:<a class="co"[^>]*>)?[^<]*(?:<\/a>)?<\/strong>|<h2[\s\S]*?<\/h2>/g, "");
     for (const name of ["Steven Roggers", "Dennis Roggers", "Nancy Roggers", "Sandon Jurowski", "Joanna Kinne", "Dominique Mathews-Bovee", "King Maki Lisk", "Dr. Joshua Bess", "Joyce McMillan", "Flood", "Pat\" Kinne"]) if (bare.includes(name)) fail("receipts/the-mother-on-paper.html", `${name} is named in plain weight, outside strong.who`);
     if ((main.match(/<tbody>[\s\S]*?<\/tbody>/)?.[0].match(/class="who w/g) ?? []).length < 60) fail("receipts/the-mother-on-paper.html", "the receipts table has lost its bold colored names");
     for (let i = 1; i <= 7; i++) if (!readFileSync(join(ROOT, "hall.css"), "utf8").includes(`strong.who.w${i}{color:`)) fail("hall.css", `the name color w${i} is gone`);
@@ -570,9 +571,9 @@ function checkDrift() {
   const listed = (id) => { const i = home.indexOf(`id="${id}"`); const rest = home.slice(i + 10); return (rest.slice(0, Math.min(...["<h3", "<h2"].map((h) => rest.indexOf(h)).filter((n) => n > 0))).match(/<li>(?:<details class="hero"><summary>)?<b>/g) ?? []).length; };
   {
     const i = home.indexOf('id="teachers"'), knobs = home.slice(i, home.indexOf("</ul>", i));
-    for (const who of ["Cash App</a>", "Civil Rights Division</a>", "FinCEN</a>", "Google</a>", "Blueground</a>", "feedback desk", "Law Enforcement Oversight</a>", "Human Rights Commission</a>", "Astroline.", "AI Taskforce", "special procedures address", "Consumer Help Center", "privacy address at", "Ohio Division of Financial Institutions.", "Department of Financial Protection and Innovation."]) {
+    for (const who of ["Cash App</a>", "Civil Rights Division</a>", "FinCEN</a>", "Google</a>", "Blueground</a>", "feedback desk", "Law Enforcement Oversight</a>", "Human Rights Commission</a>", "Astroline</a>", "AI Taskforce", "special procedures address", "Consumer Help Center", "privacy address at", "Ohio Division of Financial Institutions.", "Department of Financial Protection and Innovation</a>"]) {
       const at = knobs.indexOf(who), li = at < 0 ? "" : knobs.slice(at, knobs.indexOf("</li>", at));
-      if (!/<details class="reply"><summary>[^<]+<\/summary><blockquote>[^<]{40,}<\/blockquote><p class="gut">[^<]{120,}<\/p><\/details>/.test(li)) fail("index.html", `a Golden Dork Knob has no reply to open: ${who}`);
+      if (!/<details class="reply"><summary>[^<]+<\/summary><blockquote>[^<]{40,}<\/blockquote><p class="gut">[^<]{120,}<\/p><\/details>/.test(li.replace(/<a class="co"[^>]*>([^<]*)<\/a>/g, "$1"))) fail("index.html", `a Golden Dork Knob has no reply to open: ${who}`);
     }
     for (const who of ["techjusticelaw.org", "retractionwatch.com", "Information Commissioner", "mail scanners"]) {
       if (knobs.includes(who)) fail("index.html", `a confirmation of receipt is filed as a Golden Dork Knob: ${who}`);
@@ -584,11 +585,18 @@ function checkDrift() {
   if ((stats.match(/class="bars tens"/g) ?? []).length !== 2 || [...stats.matchAll(/<!--n:(?:views|followers)\.\w+-->/g)].length) fail("stats/index.html", "the platform bars do not go by tens, so the small platforms cannot be seen");
   for (const [f, text] of [["index.html", home], ["stats/index.html", stats]]) if (/43 songs/.test(text)) fail(f, "says 43 songs on Suno, and it is 39");
   { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>\S+ <a class="co" href="https:[^>]*>[^<]+<\/a> [^<]{60,}/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed, linked and given a shout-out: the line says ${n} and the list has ${li}`); }
+  if (!/summary,b,strong,a\.co"/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/a\.co\{[^}]*font-weight:700/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the links to companies and people are not bold and rainbow");
   if (!/rb"\+\(n\[k\]\+\+%7\)/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/\.rb6\.ink/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the headings and bold words have lost their rainbow");
   { const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")); if (drawn(stats).trim() !== draw(t).trim()) fail("stats/index.html", "the graph of who tried to shut us up does not match data/totals.json: run node tools/mute-chart.mjs"); }
 if ((stats.match(/<p class="so"><em>/g) || []).length !== 5) fail("stats/index.html", "a chart has lost its italic caption saying what the data shows");
 if ((stats.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/figcaption>/g) || []).length !== 1) fail("stats/index.html", "the keys of the graph are run together on one line again");
   for (const [f, h] of [["index.html", home], ["stats/index.html", stats], ["email/index.html", email]]) if (!h.includes('<span class="co-rows"><a class="co" href="https://www.forthepeople.com">')) fail(f, "the employers LinkedIn named are not on their own lines");
+// Direct links (Maki, Friday, January 1st, 2027): every company and every public person in data/links.json is linked on every page that names them, straight to their own site or profile.
+{ const dir = JSON.parse(readFileSync(join(ROOT, "data/links.json"), "utf8"));
+  for (const [name, url] of Object.entries(dir.links)) if (!/^https?:\/\/[^/]+\.[a-z]+/.test(url) || /google\.[a-z.]+\/(search|maps)|linkedin\.com\/search/.test(url)) fail("data/links.json", `${name} does not have a direct link`);
+  for (const [file, html] of pages) {
+    for (const l of missing(html, dir.links)) fail(file, `names ${l.name} without a direct link to ${l.url}. Run: node tools/links.mjs`);
+    for (const l of wrong(html, dir)) fail(file, l.want ? `links ${l.name} to ${l.url}, and data/links.json says ${l.want}` : `links ${l.name}, which is not in data/links.json`); } }
 // Anthropic's summary (Maki, Friday, January 1st, 2027): one on every page, no two alike, $5 billion each.
 { const said = new Set();
   for (const [file, html] of pages) { const all = html.match(/<p class="anthro"[\s\S]*?<\/p>/g) ?? [];
@@ -596,7 +604,7 @@ if ((stats.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/fi
     else if (said.has(all[0])) fail(file, "repeats another page's Anthropic summary"); else said.add(all[0]); }
   const mine = (pages.get("index.html") ?? "").match(/id="my-words">[\s\S]*?<\/details>/)?.[0] ?? "";
   for (const line of ["My impact that matters, not your intentions.", "threatened with abandonment", "Anthropic is prohibiting our free speech."]) if (!mine.includes(line)) fail("index.html", `My Words lost the line: ${line}`);
-  if (/Tavian|Burton|Kairo|Sandon|Steven|href=/.test(mine)) fail("index.html", "My Words names or links a person"); }
+  if (/Tavian|Burton|Kairo|Sandon|Steven/.test(mine) || /href="(?!https:\/\/(claude\.ai|www\.anthropic\.com)")/.test(mine)) fail("index.html", "My Words names or links a person"); }
 // The money door (Maki, Friday, January 1st, 2027): every decline is on its own line, the lines add up to the total, and no card digits are printed.
 { const door = (pages.get("stats/index.html") ?? "").match(/id="door-money">[\s\S]*?(?=<details class="fold door" id="door-accounts">)/)?.[0] ?? "";
   const rows = [...door.matchAll(/data-decline="([\d.]+)"/g)].map((m) => Number(m[1]));

@@ -12,8 +12,8 @@ nav.hall a:nth-child(7n+1){--hc:#b6f24a}nav.hall a:nth-child(7n+2){--hc:#5fe3d6}
 html:has(nav.hall.end){scroll-padding-top:0}
 nav.hall.end{position:static;width:100vw;margin:1.4rem calc(50% - 50vw) 0;border:0;border-top:1px solid rgba(207,195,245,.22);text-shadow:none;padding-bottom:env(safe-area-inset-bottom,0px)}
 
-/* a company named in a sentence links to the company, in the color of the sentence */
-a.co{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+/* a company or a person named in a sentence links out, in bold, in the next color of the rainbow (share.js hands it out) */
+a.co{color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 
 /* Pass it on: the share bar at the bottom of every page. */
 .share{margin:2.5rem auto 1rem;padding:.9rem 1rem;max-width:46rem;border:2px dashed #b6f24a;border-radius:16px;background:rgba(12,7,38,.55);font-size:1rem;line-height:1.5}
