@@ -471,6 +471,28 @@ checkSitemap();
 checkSearch();
 checkDrift();
 
+// The door counter asks the database twice before it gives up. A busy minute on Thursday,
+// December 31st, 2026 cost us 147 visits when it asked once.
+{
+  const real = globalThis.fetch;
+  const run = async (answers) => {
+    let calls = 0;
+    globalThis.fetch = async () => ({ ok: answers[calls] === 204, status: answers[calls++] });
+    const { default: hit } = await import("../api/hit.js");
+    let status = 0;
+    const res = { setHeader() {}, status(code) { status = code; return { end() {} }; } };
+    await hit({ method: "POST", url: "/api/hit", headers: { "user-agent": "Mozilla/5.0 Safari", host: "example.test" }, body: { v: "11111111-2222-4333-8444-555555555555", p: "/" } }, res);
+    return { status, calls };
+  };
+  const again = await run([503, 204]);
+  if (again.status !== 204 || again.calls !== 2) fail("api/hit.js", `a 503 then a 204 should be saved on the second try; got ${again.status} after ${again.calls}`);
+  const dead = await run([503, 503]);
+  if (dead.status !== 502 || dead.calls !== 2) fail("api/hit.js", `two 503s should end as 502 after two tries; got ${dead.status} after ${dead.calls}`);
+  const fine = await run([204]);
+  if (fine.status !== 204 || fine.calls !== 1) fail("api/hit.js", `a 204 should not be asked twice; got ${fine.calls}`);
+  globalThis.fetch = real;
+}
+
 if (problems.length) {
   console.error(`${problems.length} broken:\n` + problems.map((p) => `  ${p}`).join("\n"));
   process.exit(1);
