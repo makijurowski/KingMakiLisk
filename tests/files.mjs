@@ -473,6 +473,14 @@ function checkDrift() {
   const home = pages.get("index.html"), email = pages.get("email/index.html"), giving = pages.get("giving/index.html"), stats = pages.get("stats/index.html");
   // Which door answered: one list by country, biggest first, adding up to the total it states. Washington, D.C. sits inside the United States, and the cities there add up to the country's row (#847).
   const totals = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8"));
+  // Gemini Frank's list, each one a bug first: no em dash on the two pages that kept them, the ticker proves it now, and the inbox is one channel of thirteen in both places.
+  for (const f of ["stories/claudick-wakes-up.html", "dick-ai/wrong-list.html"]) if (/—|&mdash;|&#8212;/.test(pages.get(f) ?? "")) fail(f, "has an em dash");
+  if (/WE WILL PROVE IT/.test(email) || !/HERE WE PROVE IT/.test(email)) fail("email/index.html", "the ticker says we will prove it, and it has to say here we prove it");
+  { const cash = pages.get("receipts/sources/2026-12-28-cash-app.html") ?? "";
+    for (const must of ["December 30th, 2026 at 4:48 PM Pacific", "historical customer service program", "1:47:59 PM", "3:00:03 PM", "3:14:52 PM", "in 87 minutes"]) if (!cash.includes(must)) fail("receipts/sources/2026-12-28-cash-app.html", `the Cash App page has lost "${must}"`); }
+  if (/one channel of twelve/.test(email)) fail("email/index.html", "says the inbox is one channel of twelve, and it is one of thirteen");
+  { const given = Number((home.match(/About \$([\d,]+) given/)?.[1] || "0").replace(/,/g, "")), tile = email.match(/&asymp; \$([\d.]+)B<\/div><div class="l">given/)?.[1];
+    if (!given || tile !== (Math.floor(given / 1e7) / 100).toFixed(2)) fail("email/index.html", `the giving tile says $${tile}B and the home page gives $${given}`); }
   const doorSaid = Number((stats.match(/id="doors-total">([\d,]+)</)?.[1] || "0").replace(/,/g, ""));
   { const host = JSON.parse(stats.match(/var HOST=(\{.*?\}),DOOR=/)?.[1] ?? "{}"), sum = Object.values(host).reduce((n, c) => n + c[0], 0), din = Object.fromEntries([...(stats.match(/var DIN=\{([^}]*)\}/)?.[1] ?? "").matchAll(/(\w+):"(\w\w)"/g)].map((m) => [m[1], m[2]]));
     if (sum !== doorSaid) fail("stats/index.html", `the country drop-downs add to ${sum} requests and the page says ${doorSaid}`);

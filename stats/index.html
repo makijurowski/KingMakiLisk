@@ -333,7 +333,7 @@ h1{color:var(--gold);text-shadow:0 3px 0 #5a1f6e}
   // The tags we hand out ourselves. Anything else on a link was typed by a stranger.
   var OURS=/^(email-seattle|linkedin-ai-letter|tiktok-bio|share-(x|bluesky|threads|reddit|whatsapp|email|facebook|linkedin|copy|phone))$/;
   // Our own pages, from the sitemap. A path a visitor sent is only a link when it is one of these.
-  var OWN=null,LAST=null;function norm(p){return String(p).replace(/index\.html$/,"").replace(/\.html$/,"").replace(/\/+$/,"")||"/"}
+  var OWN=null,LAST=null,OFF=false;function norm(p){return String(p).replace(/index\.html$/,"").replace(/\.html$/,"").replace(/\/+$/,"")||"/"}
   var NAMES={email:"Email",linkedin:"LinkedIn",tiktok:"TikTok",youtube:"YouTube",instagram:"Instagram",reddit:"Reddit",facebook:"Facebook",x:"X",substack:"Substack",github:"GitHub",search:"Search engines",ai:"AI chat apps",qr:"A QR code",print:"Something printed",other:"Other sites",direct:"Typed in, or it would not say"};
   var HUES=["lime","kelp","sequin","lip","gold","copper"];
   function mapSay(e){var c=e.target.closest&&e.target.closest(".map circle");if(!c||(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" "))return;if(e.type==="keydown")e.preventDefault();[].forEach.call(document.querySelectorAll(".map circle.on"),function(o){o.classList.remove("on")});c.classList.add("on");var ms=$("map-say");ms.textContent=c.getAttribute("data-say")+" ";var cc=c.getAttribute("data-cc");if(cc){var go=document.createElement("a");go.href="#geo-"+cc;go.textContent="Open its states and cities ↓";ms.appendChild(go);var d=document.getElementById("geo-"+cc);if(d&&e.type!=="focusin")d.open=true;}}
@@ -353,7 +353,7 @@ h1{color:var(--gold);text-shadow:0 3px 0 #5a1f6e}
   function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
   function bars(id,rows,label,value,sub,empty){
     var box=$(id);box.textContent="";
-    if(!rows.length){box.appendChild(el("li",empty,"none"));return}
+    if(!rows.length){if(!OFF)box.appendChild(el("li",empty,"none"));return}
     var top=Math.max.apply(null,rows.map(value));
     rows.forEach(function(r,i){
       var li=el("li"),lab=el("span",null,"lab"),name=el("span");
@@ -366,7 +366,7 @@ h1{color:var(--gold);text-shadow:0 3px 0 #5a1f6e}
   }
   function table(id,rows,cells,empty,width){
     var body=$(id).tBodies[0];body.textContent="";
-    if(!rows.length){var tr=el("tr"),td=el("td",empty,"none");td.colSpan=width;tr.appendChild(td);body.appendChild(tr);return}
+    if(!rows.length){if(OFF)return;var tr=el("tr"),td=el("td",empty,"none");td.colSpan=width;tr.appendChild(td);body.appendChild(tr);return}
     rows.forEach(function(r){var tr=el("tr");cells(r).forEach(function(c,i){tr.appendChild(el("td",c,i&&typeof c==="string"&&/^[\d,]+$/.test(c)?"n":""))});body.appendChild(tr)});
   }
   function cols(id,rows,name,marked,a,b){
@@ -461,7 +461,7 @@ h1{color:var(--gold);text-shadow:0 3px 0 #5a1f6e}
     fetch(URL_,{method:"POST",cache:"no-store",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},body:"{}"})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
     .then(draw)
-    .catch(function(){if(!LAST)try{var z={views:0,visitors:0};draw({now:new Date().toISOString(),totals:{today:z,d7:z,d30:z,all:z,hour:z},days:[],hours:[],sources:[],tags:[],refs:[],ref_urls:[],pages:[],devices:[],countries:[],places:[],repeat:{once:0,back:0,days2:0,days3:0,most_visits:0,most_views:0}})}catch(e){console.error("fallback draw",e)}LAST=null;$("live").className="off";$("live-now").textContent="";$("live-text").textContent="The count could not be reached just now, so these numbers are not live. The visits are still being written down. Try again in a minute."});
+    .catch(function(){if(!LAST)try{OFF=true;var z={views:0,visitors:0};draw({now:new Date().toISOString(),totals:{today:z,d7:z,d30:z,all:z,hour:z},days:[],hours:[],sources:[],tags:[],refs:[],ref_urls:[],pages:[],devices:[],countries:[],places:[],repeat:{once:0,back:0,days2:0,days3:0,most_visits:0,most_views:0}})}catch(e){console.error("fallback draw",e)}OFF=false;LAST=null;$("sources").textContent="";$("live").className="off";$("live-now").textContent="";$("live-text").textContent="The count could not be reached just now, so these numbers are not live. The visits are still being written down. Try again in a minute."});
   }
   function shares(){
     fetch(URL_.replace("maki_site_stats","maki_site_share_stats"),{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"},body:"{}"})

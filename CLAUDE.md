@@ -45,6 +45,13 @@ Instructions for Claude working in this repository.
 - Documentation moves with the code. When a page changes, the README, `docs/` and this file are read again and corrected in the same pull request.
 - Material that comes from outside the mailboxes (Reddit, Messenger, exports) is kept whole in two places: the issue it was logged on, and the Project shelf.
 
+## One source of truth: data/totals.json
+
+- Change a number in `data/totals.json` first, never in a page. It holds the host log read (by day, by country, when it was read), the social views and followers by platform and by account, the total reach and the invoice.
+- Then make the pages say it. `tests/files.mjs` fails any page that disagrees with the file, so a recount that skips a page cannot deploy.
+- The host log is one read. The top tiles, the day chart, the tally, the footer on every page and the country section all print that read. Our own counter is added only for what came after `site.readAt`, so nothing is counted twice.
+- One list of countries on the visitors page. A city is listed only inside its own country.
+
 ## The pattern for every number: fold it at the top, drill down below
 
 - One of each chart. One time section, one road section, one place section. A second chart of the same thing is a drawer under the first, never a section of its own.

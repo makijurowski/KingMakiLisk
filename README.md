@@ -267,3 +267,5 @@ Every line is open source and free, so anyone can read exactly what it does: [gi
 
 - **Now.** Plain-word search over every page, in the reader's own browser. Nothing a reader types is sent anywhere except the address bar, which the door counter reads like any other link.
 - **Next (V2).** AI-assisted search: a question in plain words, answered from the site's own pages with links to them. It needs a key and one function on our accounts. Tracked in issue 665.
+
+- `data/totals.json` is the one source of truth for the counted numbers: the host log read, the social totals, the reach and the invoice. `tests/files.mjs` checks every page against it.
