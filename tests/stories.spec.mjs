@@ -1466,7 +1466,7 @@ test("footnotes sit at the bottom of the page, and the total reach leads the hom
   await page.goto("/stats/");
   await page.locator("#metricool > summary").click();
   await expect(page.locator("#mc details")).toHaveCount(5);
-  await expect(page.locator("#mc details").first().locator("summary")).toContainText("TikTok @makijane0: 27,226 followers");
+  await expect(page.locator("#mc details").first().locator("summary")).toContainText("TikTok @makijane0: 27,208 followers");
 });
 
 test("search is in the corner of every page, folds out, and finds things", async ({ page }) => {

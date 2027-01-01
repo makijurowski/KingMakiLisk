@@ -1,12 +1,12 @@
 {
- "read": "Wednesday, December 30th, 2026, 8:45 PM Pacific",
- "window": "December 23rd to 29th, 2026",
+ "read": "Thursday, December 31st, 2026, 8:25 PM Pacific",
+ "window": "December 24th to 30th, 2026",
  "accounts": [
   {
    "icon": "🎵",
    "name": "TikTok",
    "handle": "@makijane0",
-   "followers": 27226,
+   "followers": 27208,
    "facts": [
     [
      "🎬 Videos posted in the week",
@@ -15,10 +15,6 @@
    ],
    "dayLabel": "followers",
    "days": [
-    [
-     "December 23rd",
-     27211
-    ],
     [
      "December 24th",
      27277
@@ -42,6 +38,10 @@
     [
      "December 29th",
      27226
+    ],
+    [
+     "December 30th",
+     27208
     ]
    ]
   },
@@ -49,27 +49,23 @@
    "icon": "📸",
    "name": "Instagram",
    "handle": "@realitybendsover",
-   "followers": 4327,
+   "followers": 4321,
    "facts": [
     [
      "👀 Views in the week",
-     47715
+     52577
     ],
     [
      "🧩 Posts, reels and stories in the week",
-     15
+     16
     ],
     [
      "💬 Likes, comments, saves and shares",
-     3458
+     3459
     ]
    ],
    "dayLabel": "views",
    "days": [
-    [
-     "December 23rd",
-     5457
-    ],
     [
      "December 24th",
      6580
@@ -84,11 +80,15 @@
     ],
     [
      "December 27th",
-     9478
+     9479
     ],
     [
      "December 28th",
-     13591
+     13619
+    ],
+    [
+     "December 29th",
+     10290
     ]
    ]
   },
@@ -100,23 +100,19 @@
    "facts": [
     [
      "👀 Views in the week",
-     330049
+     365338
     ],
     [
      "🧩 Posts, reels and stories in the week",
-     9
+     10
     ],
     [
      "💬 Interactions",
-     23
+     25
     ]
    ],
    "dayLabel": "views",
    "days": [
-    [
-     "December 23rd",
-     0
-    ],
     [
      "December 24th",
      11232
@@ -139,7 +135,11 @@
     ],
     [
      "December 29th",
-     48113
+     48607
+    ],
+    [
+     "December 30th",
+     34795
     ]
    ]
   },
@@ -147,19 +147,15 @@
    "icon": "💼",
    "name": "LinkedIn",
    "handle": "profile",
-   "followers": 1468,
+   "followers": 1610,
    "facts": [
     [
      "👀 Impressions in the week",
-     282
+     1982
     ]
    ],
    "dayLabel": "impressions",
    "days": [
-    [
-     "December 23rd",
-     98
-    ],
     [
      "December 24th",
      39
@@ -183,6 +179,10 @@
     [
      "December 29th",
      12
+    ],
+    [
+     "December 30th",
+     1798
     ]
    ]
   },
@@ -190,7 +190,7 @@
    "icon": "📺",
    "name": "YouTube",
    "handle": "channel",
-   "followers": 16,
+   "followers": 15,
    "facts": [
     [
      "👀 Views, all time",
@@ -198,7 +198,7 @@
     ],
     [
      "👀 Views in the last seven days",
-     245
+     207
     ],
     [
      "👍 Likes",
@@ -214,15 +214,11 @@
     ],
     [
      "🎬 Videos posted in the week",
-     5
+     8
     ]
    ],
    "dayLabel": "views",
    "days": [
-    [
-     "December 23rd",
-     6
-    ],
     [
      "December 24th",
      51
@@ -237,6 +233,10 @@
     ],
     [
      "December 27th",
+     10
+    ],
+    [
+     "December 28th",
      10
     ]
    ]
