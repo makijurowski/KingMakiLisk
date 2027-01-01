@@ -35,3 +35,8 @@ a.co{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-
 @keyframes tally-slide{to{background-position:0 0,300% 0}}
 @media (prefers-reduced-motion:reduce){.grandtally a,.grandtally b{animation:none}}
 @media (forced-colors:active){.grandtally b{background:none;color:CanvasText}}
+/* Every named adult: one weight, and a jewel-box colour that stays with the person. */
+strong.who{font-weight:800}
+strong.who.w1{color:var(--lime,#b6f24a)}strong.who.w2{color:var(--kelp,#5fe3d6)}strong.who.w3{color:var(--tiara,#ffc2d9)}strong.who.w4{color:var(--lip,#ff6fb5)}strong.who.w5{color:var(--sequin,#a78bfa)}strong.who.w6{color:var(--gold,#ffd86b)}strong.who.w7{color:var(--copper,#ff9e6b)}
+a strong.who{text-decoration:underline;text-underline-offset:.15em}
+@media (forced-colors:active){strong.who{color:CanvasText}}
