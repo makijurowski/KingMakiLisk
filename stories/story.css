@@ -51,3 +51,4 @@ body.deadland hr{border-radius:0;height:2px;background:#d9a441}
 /* A screenshot or photograph inside a receipt. */
 .shot4{margin:1rem 0}
 .shot4 img{display:block;max-width:min(100%,360px);height:auto;border-radius:14px;border:1px solid #6b5bd6}
+h1.two{color:var(--gold)}h1.two>span{display:block;margin-top:.5rem;font-size:.42em;line-height:1.25;letter-spacing:0;color:var(--kelp)}
