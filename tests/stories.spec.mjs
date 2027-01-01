@@ -1106,7 +1106,7 @@ test("the one who wants to do this too: the template is offered and the code is 
   await expect(page.locator("#template ~ p").first()).toContainText("refuses to be shamed or put into boxes");
   await expect(page.locator('a[href="https://github.com/makijurowski/KingMakiLisk"]').first()).toBeAttached();
   expect(readFileSync(new URL("../LICENSE", import.meta.url), "utf8")).toContain("MIT License");
-  await expect(page.locator("ul.li2 li")).toHaveCount(5);
+  await expect(page.locator("ul.li2 li")).toHaveCount(1);
   await expect(page.locator("ul.cmp li")).toHaveCount(9);
   await expect(page.locator("ul.kudos li").first()).toContainText("Colorado Attorney General");
   await page.goto("/giving/");
@@ -1226,10 +1226,10 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#reach-followers + ul.bars li a").nth(1)).toHaveAttribute("href", "/#instagram");
   await expect(page.locator("#reach-deadland + ul.bars")).toContainText("183,928 and 181,227");
   const fame = page.locator("#fame + p + ul.tiles");
-  await expect(fame.locator("b").nth(1)).toHaveText("22");
+  await expect(fame.locator("b").nth(1)).toHaveText("24");
   await fame.getByRole("link", { name: "heroes" }).click();
   await expect(page).toHaveURL(/\/#heroes$/);
-  await expect(page.locator("#heroes + ul > li")).toHaveCount(22);
+  await expect(page.locator("#heroes + ul > li")).toHaveCount(24);
   await expect(page.locator("#teachers ~ ul").first()).toContainText("Retraction Watch");
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,587");
@@ -1572,7 +1572,8 @@ test("the report card is posted whole, with our children in brackets and the lis
   await expect(page.locator("#people li")).toHaveCount(31);
   await expect(page.locator("#people")).toContainText("13 inboxes in our children");
   expect(await page.locator("#people").innerText()).not.toMatch(/@/);
-  await expect(main).toContainText("At least 1,742 served");
+  await expect(main).toContainText("1,907 served.");
+  await expect(page.locator("#receipts-back li")).toHaveCount(46);
   await expect(page.locator("#top50 li")).toHaveCount(51);
   await expect(page.locator("#pictures img")).toHaveCount(7);
   await expect(main).toContainText("I believe that this is an international child sex trafficking ring");

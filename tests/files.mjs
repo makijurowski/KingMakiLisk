@@ -471,6 +471,71 @@ checkSitemap();
 checkSearch();
 checkDrift();
 
+// The report card count is the true count. 1,742 was the subject line; it is a footnote now and nowhere else in our own copy.
+{
+  const SERVED = "1,907";
+  const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+  for (const f of ["index.html", "giving/index.html", "stats/index.html"]) {
+    const own = read(f).replace(/<div class="mq"[\s\S]*?<\/div>\s*<\/div>/g, "");
+    if (/\b1,742\b/.test(own)) fail(f, "still prints 1,742 as the count; the true count goes there");
+    if (!own.includes(SERVED)) fail(f, `does not print the true count, ${SERVED}`);
+  }
+  const card = read("receipts/sources/2026-12-31-report-card.html");
+  const top = card.slice(card.indexOf("<h1"), card.indexOf("<h2>"));
+  if (/\b1,742\b/.test(top)) fail("receipts/sources/2026-12-31-report-card.html", "1,742 is in the text above the letter; it belongs in the footnote");
+  if (!/id="n2">The subject line says 1,742\. That was just the beginning\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the footnote on 1,742 is missing");
+}
+
+// Bugs of Thursday, December 31st, 2026, each with a check so it cannot come back.
+{
+  { const h = readFileSync(new URL("../index.html", import.meta.url), "utf8"); const c = (h.match(/<ul class="li2"[\s\S]*?<\/ul>/)?.[0].match(/<li/g) || []).length; if (c !== 1) fail("index.html", `the LinkedIn readings show ${c} cards; only the latest count goes on the page`); }
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const head = home.slice(home.indexOf("<header>"), home.indexOf("</header>"));
+  if (!(head.indexOf("</h1>") < head.indexOf('class="me"') && head.indexOf('class="me"') < head.indexOf('class="jobs'))) fail("index.html", "our picture is not between our name and our titles");
+  const hall = readFileSync(new URL("../hall.css", import.meta.url), "utf8");
+  if ((hall.match(/nav\.hall a:nth-child\(7n\+\d\)\{--hc:#[0-9a-f]{6}\}/g) || []).length !== 7) fail("hall.css", "the top bar does not color every link; the colors have to repeat to the end");
+  const card = readFileSync(new URL("../receipts/sources/2026-12-31-report-card.html", import.meta.url), "utf8");
+  const h1 = card.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || "";
+  if (!/<span>/.test(h1)) fail("receipts/sources/2026-12-31-report-card.html", "the title is one block in one color");
+  const words = h1.replace(/<[^>]+>/g, " ").split(/\s+/).filter((w) => w.length > 4);
+  if (words.some((w) => w[0] !== w[0].toUpperCase())) fail("receipts/sources/2026-12-31-report-card.html", "the title has lowercase words in it");
+  if (/class="by">[^<]*\b(batches|addresses at)\b/.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "a send tally is sitting under the title again");
+}
+
+// Traffic is one total (CLAUDE.md). A traffic chart never says which counter caught the visit.
+{
+  const stats = readFileSync(new URL("../stats/index.html", import.meta.url), "utf8");
+  for (const [, id, body] of stats.matchAll(/<details class="fold" id="(report-card-spike)"[\s\S]*?>([\s\S]*?)<\/details>/g)) {
+    const said = body.replace(/<[^>]+>/g, " ").match(/\b(host|Vercel|door counter|own counter|counter\b)/i);
+    if (said) fail("stats/index.html", `the chart #${id} breaks traffic down by counter: "${said[0]}"`);
+    if (!/<svg viewBox="0 0 360 /.test(body)) fail("stats/index.html", `the chart #${id} is not drawn at full phone width`);
+  }
+}
+
+// The style guide, as a check (CLAUDE.md, "Style guide for every page"). A page goes on this list when it has been cleaned, and never comes off.
+// The part we wrote ourselves, above the quoted source, has short paragraphs, numbers the way English writes them (one through nine spelled out, 10 and up in digits), and no footnote text in the flow.
+{
+  const cleaned = [["receipts/sources/2026-12-31-report-card.html", "<h2>"]];
+  const words = /\b(ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b/i;
+  const digit = /(?<![\d,.:$#\/-])\b[1-9]\b(?![\d,.:%\/-]| ?(?:[AP]M|percent))/;
+  for (const [file, until] of cleaned) {
+    const html = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+    const top = html.slice(html.indexOf("<h1"), html.indexOf(until, html.indexOf("</h1>")));
+    for (const [, p] of top.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)) {
+      const text = p.replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "'").trim();
+      if (text.length > 240) fail(file, `a paragraph above the letter runs ${text.length} characters; 240 is the wall: "${text.slice(0, 60)}..."`);
+      if (words.test(text)) fail(file, `a number of 10 or more is spelled out above the letter: "${text.match(words)[0]}" in "${text.slice(0, 60)}..."`);
+      const bare = text.replace(/\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d+(?:st|nd|rd|th)?/g, "").replace(/\d+$/, "");
+      if (digit.test(bare)) fail(file, `a number under 10 is a lone digit above the letter, and it is spelled out in a sentence: "${bare.match(digit)[0]}" in "${text.slice(0, 60)}..."`);
+      if (/\bBack<\/a>/.test(p)) fail(file, "footnote text is sitting in the flow above the letter");
+    }
+    const notes = html.indexOf('class="fnotes"');
+    if (notes < 0) fail(file, "the notes are not in a list at the bottom");
+    else if (/<h2|<details/.test(html.slice(html.indexOf("</ol>", notes)))) fail(file, "something comes after the footnotes besides the way out and the sign-up form");
+  }
+}
+
+
 // The door counter asks the database twice before it gives up. A busy minute on Thursday,
 // December 31st, 2026 cost us 147 visits when it asked once.
 {

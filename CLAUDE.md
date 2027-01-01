@@ -60,9 +60,12 @@ Instructions for Claude working in this repository.
 
 Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 
-- Numbers are digits. 7, not seven. 2 pictures, not two pictures.
+- Numbers follow standard English practice. One through nine are spelled out in a sentence. 10 and up are digits. Times, dates, money, percentages and anything in a chart or table are always digits. Never spell out a big number and never put a lone digit in a sentence.
 - Real paragraphs. A paragraph makes 1 point and stops. A wall of text is a bug.
 - Exposition goes in the footnotes at the bottom: how something was counted, why something is missing, who was on which list. The page says the thing; the note explains it.
 - A title is never all lowercase and never one block in one color. Title case, the name in one color and the rest in a second, smaller.
 - No send counts or batch tallies under a title. They go stale in an hour.
 - Lists of people or organizations: the name with its link, the achievement under it, and a caret on the achievement that opens the explanation. Show the top 10, the rest in one drawer.
+- Traffic is one total. Add every counter together and print the sum. Never break a visit count down by which counter or host caught it, not in a chart, a label or small type. `tests/files.mjs` fails a traffic chart that names a counter.
+- A chart tells a story: what happened, when, and what we did to cause it. It fills the width of the phone. A chart nobody can read without squinting is a bug.
+- Only the latest count. A stack of earlier readings of the same number is bloat. Replace the number; do not pile the old ones under it.
