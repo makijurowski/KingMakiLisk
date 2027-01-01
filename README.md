@@ -269,4 +269,5 @@ Every line is open source and free, so anyone can read exactly what it does: [gi
 - **Next (V2).** AI-assisted search: a question in plain words, answered from the site's own pages with links to them. It needs a key and one function on our accounts. Tracked in issue 665.
 
 - `data/totals.json` is the one source of truth for the counted numbers: the host log read, the social totals, the mail, the list, the giving and the sums of them. `data/stamp.mjs` writes it into every page, and Vercel runs that ahead of every deploy. `tests/files.mjs` fails a page that disagrees or has a top number typed in by hand.
+- `tools/mute-chart.mjs` draws the graph of who tried to shut us up, on `/stats/`, from the `mute` block in `data/totals.json`.
 - `tools/wrong-list.mjs` puts a day's entries on the Wrong List once a day, redraws its charts and moves the totals in the JSON.

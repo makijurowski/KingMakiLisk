@@ -1183,7 +1183,13 @@ test("the host's log is drawn as bars on the visitors page", async ({ page }) =>
   await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(6);
   await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
   await expect(page.locator("ul.fresh li")).toHaveCount(3);
-  await expect(page.locator("#relations + ul.rel li")).toHaveCount(8);
+  await expect(page.locator("#relations + figure.mute .hit")).toHaveCount(7);
+  await expect(page.locator("#relations ~ ol.hits li")).toHaveCount(7);
+  await expect(page.locator("details.door")).toHaveCount(10);
+  for (const d of await page.locator("details.door").all()) expect(await d.locator("a.co").count()).toBeGreaterThan(0);
+  await expect(page.locator("#door-washington li")).toHaveCount(8);
+  await expect(page.locator("#relations-more ul.rel li")).toHaveCount(8);
+  for (const li of await page.locator("#watching ul.cities li").all()) expect(await li.locator("a").count()).toBeGreaterThan(0);
   await expect(page.locator("#geo-IN > summary")).toContainText("8,095");
   await expect(page.locator("#before-nets + ul.bars")).toContainText("42,796 requests");
   await expect(page.locator("#boydton")).toContainText("Boydton, Virginia");
@@ -1421,10 +1427,10 @@ test("the visitors page has a map to tap, pies, icons on the roads, and its note
   expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
   await expect(page.locator("#before-from ul.bars").first().locator("svg.ic")).toHaveCount(8);
   await expect(page.locator("#before-from ul.bars").first().locator("a")).toHaveCount(8);
-  await expect(page.locator("ol.notes li")).toHaveCount(13);
+  await expect(page.locator("ol.notes li")).toHaveCount(14);
   const long = await page.locator("main p").evaluateAll((all) => all.filter((p) => !p.closest("ol.notes, .fed, figure, details") && p.textContent.trim().length > 330).map((p) => p.textContent.trim().slice(0, 50)));
   expect(long, "an explanation this long belongs in a footnote").toEqual([]);
-  for (let k = 1; k <= 13; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
+  for (let k = 1; k <= 14; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
   await expect(page.locator("main")).toContainText("We have spent a minimum on advertising out of our own pocket");
   await expect(page.locator("main")).not.toContainText("We have bought no ads");
   const h3 = await page.locator("#before-where").evaluate((e) => getComputedStyle(e).color);
