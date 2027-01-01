@@ -169,7 +169,8 @@ function checkNumbers() {
   const wheel = JSON.parse(giving.slice(start, giving.indexOf(',"wheat"', start)));
   const total = wheel.reduce((sum, slice) => sum + slice.value, 0);
   const printed = Number(giving.match(/<p class="hero"><b>[^$]*\$([\d,]+)/)[1].replaceAll(",", ""));
-  if (total !== printed) fail("giving/index.html", `the wheel adds to ${total}, the headline says ${printed}`);
+  // Money is kept to the cent and the total is rounded once, so adding rounded parts can never make it a dollar high again.
+  if (Math.round(total) !== printed) fail("giving/index.html", `the wheel adds to ${total}, the headline says ${printed}`);
   for (const [name, found] of [["counting headline", giving.match(/\bT=(\d+);/)], ["ripple seed", giving.match(/"seedusd": (\d+)/)]]) {
     if (Number(found?.[1]) !== printed) fail("giving/index.html", `the ${name} says ${found?.[1]}, the headline says ${printed}`);
   }
@@ -206,8 +207,8 @@ function checkNumbers() {
   const shown = [...giving.matchAll(/data-work="(\d{4})">\$([\d,]+)</g)];
   if (shown.length !== 5) fail("giving/index.html", `${shown.length} yearly charts show the work, expected 5`);
   for (const [, year, amount] of shown) if (Number(amount.replaceAll(",", "")) !== byYear[year - 2006]) fail("giving/index.html", `the ${year} chart says ${amount} of work, the list says ${byYear[year - 2006]}`);
-  const tally = [...giving.match(/<ul class="tally">.*?<\/ul>/s)[0].matchAll(/<b>\$([\d,.]+)<\/b>/g)].slice(0, 3).reduce((sum, [, n]) => sum + Math.round(Number(n.replaceAll(",", ""))), 0);
-  if (tally !== printed) fail("giving/index.html", `the first three numbers add to ${tally}, the top says ${printed}`);
+  const tally = [...giving.match(/<ul class="tally">.*?<\/ul>/s)[0].matchAll(/<b>\$([\d,.]+)<\/b>/g)].slice(0, 3).reduce((sum, [, n]) => sum + Math.round(Number(n.replaceAll(",", "")) * 100), 0);
+  if (Math.round(tally / 100) !== printed) fail("giving/index.html", `the first three numbers add to ${tally}, the top says ${printed}`);
   if (!giving.includes(`= 0.${Math.round((396527.16 / 777738) * 1000)}`)) fail("giving/index.html", "the cash per $1,000 does not match its footnote");
 
   const years = JSON.parse(giving.match(/"w":(\[[^\]]*\])/)[1]).reduce((sum, n) => sum + (n ?? 0), 0);
@@ -289,8 +290,52 @@ function checkNumbers() {
   const early = Number(wrong.match(/(\d+) of them comes? from before/)?.[1]);
   const daily = [...wrong.matchAll(/<title>\w+ \d+: (\d+) entries<\/title>/g)].reduce((n, m) => n + Number(m[1]), 0);
   if (!shown || shown !== said) fail(file, `shows ${shown} entries and says ${said}`);
-  const bill = [...(wrong.match(/<ol class="bill">.*?<\/ol>/s)?.[0] || "").matchAll(/<b>\$([\d,]+)<\/b>/g)].map((m) => Number(m[1].replaceAll(",", "")));
-  if (bill.length !== 3 || bill[0] + bill[1] !== bill[2] || bill[1] !== total * 35000) fail(file, `the invoice does not add up: ${bill.join(", ")}`);
+  // The invoice: the days from October 27th to the last day on the daily chart at the posted salary, the log and the first ledger at $35,000 a find.
+  const num = (text) => Number(String(text).replaceAll(",", "")), add = (list) => list.reduce((n, r) => n + r[1], 0);
+  const ledger = Number(wrong.match(/The first ledger, (\d+) more/)?.[1]);
+  const last = [...wrong.matchAll(/<title>(\w+) (\d+): \d+ entries<\/title>/g)].pop() || [];
+  const days = Math.round((Date.UTC(2026, ["October", "November", "December"].indexOf(last[1]) + 9, Number(last[2])) - Date.UTC(2026, 9, 27)) / 864e5) + 1;
+  const bill = [...(wrong.match(/<ol class="bill">.*?<\/ol>/s)?.[0] || "").matchAll(/<li><span>(.*?)<\/span><b>\$([\d,]+)<\/b>/g)].map((m) => [m[1].replace(/<[^>]+>/g, ""), num(m[2])]);
+  const owed = [[`${days} days of a Red Team Engineer`, Math.round((405000 * days) / 365)], [`${total} finds in the log`, total * 35000], [`${ledger} finds in the first ledger`, ledger * 35000]];
+  if (bill.length !== 4 || owed.some(([name, usd], i) => !bill[i][0].startsWith(name) || bill[i][1] !== usd) || bill[3][1] !== add(owed)) fail(file, `the invoice should be ${owed.map((o) => `${o[0]} $${o[1]}`).join(", ")} and their sum, and it says ${bill.map((b) => `${b[0]} $${b[1]}`).join(", ")}`);
+  const invoice = `$${add(owed).toLocaleString("en-US")}`, readme = readFileSync(join(ROOT, "README.md"), "utf8");
+  // Every page outside the sent letters that prints the invoice prints this one.
+  for (const [name, text] of [...pages, ["README.md", readme]]) {
+    if (/^receipts\/sources\//.test(name)) continue;
+    for (const m of text.replace(/<[^>]+>/g, "").matchAll(/(?:typewriter|invoice|owes us)[^$.]{0,80}\$(\d{1,3}(?:,\d{3}){2})(?![,\d])/gi)) if (`$${m[1]}` !== invoice) fail(name, `prints the Anthropic invoice as $${m[1]}, and the list says ${invoice}`);
+  }
+  for (const name of ["giving/index.html", "index.html"]) if (!pages.get(name).includes(invoice)) fail(name, `does not carry the Anthropic invoice, ${invoice}`);
+  if (!readme.includes(invoice)) fail("README.md", `does not carry the Anthropic invoice, ${invoice}`);
+  if (!readme.includes(`${said} entries shown, ${held} held back, ${total} logged`)) fail("README.md", `should say ${said} entries shown, ${held} held back, ${total} logged`);
+  if (!readme.includes(`${total} times in ${days} days`)) fail("README.md", `should say ${total} times in ${days} days`);
+
+  // Every chart on the list adds to the same total, and each table under the charts is the chart above it.
+  const rows = (head) => [...(wrong.match(new RegExp(`<th>${head}</th>.*?</table>`, "s"))?.[0] || "").matchAll(/<tr><td>([^<]+)<\/td><td>(\d+)<\/td>/g)].map((m) => [m[1], Number(m[2])]);
+  const drawn = (label) => [...(wrong.match(new RegExp(`aria-label="Column chart of ${label}.*?</svg>`, "s"))?.[0] || "").matchAll(/<title>([^<:]+): ([^<]+)<\/title>/g)].map((m) => [m[1], m[2]]);
+  const dayRows = rows("Day</th><th>Entries"), hourRows = rows("Hour</th><th>Entries");
+  if (dayRows.map((r) => `${r[0]}: ${r[1]} entries`).join() !== drawn("entries a day").map((r) => r.join(": ")).join()) fail(file, "the table of days is not the daily chart");
+  if (add(hourRows) !== total) fail(file, `the hour table adds to ${add(hourRows)}, with the entries that carry no hour, and the list holds ${total}`);
+  if (hourRows.slice(0, 24).map((r) => `${r[0]}: ${r[1]} entries`).join() !== drawn("entries by hour").map((r) => r.join(": ")).join()) fail(file, "the table of hours is not the hour chart");
+  if (!wrong.includes(`the ${add(hourRows.slice(0, 24))} that carry one. The other ${hourRows[24]?.[1]} have no hour`)) fail(file, "the hour chart's caption does not give its own count");
+  const piles = [...(wrong.match(/<table class="heat">.*?<\/table>/s)?.[0] || "").matchAll(/<span>(\d+)<\/span><\/th><\/tr><tr>(.*?)<\/tr>/g)].map((m) => [Number(m[1]), [...m[2].matchAll(/<small>(\d+)<\/small>/g)].reduce((n, c) => n + Number(c[1]), 0)]);
+  const second = wrong.match(/(\d+) of its (\d+) entries have an hour/) || [];
+  if (piles.length !== 7 || piles.some(([saidPile, cells]) => saidPile !== cells)) fail(file, "a row of the heat map does not add to the number on it");
+  if (add(piles) !== Number(second[1]) || Number(second[2]) !== total + ledger) fail(file, `the heat map adds to ${add(piles)}; its note says ${second[1]} of ${second[2]}, and the log with the first ledger is ${total + ledger}`);
+  if (!wrong.includes(`all ${total + ledger} entries with the first ledger in`)) fail(file, `the second count should be ${total + ledger} entries`);
+  // The 16 days: both charts and the table run to the last day of the daily chart, and the bill under them is their sum.
+  const spent = [...(wrong.match(/<th>Separate wrongs<\/th>.*?<\/table>/s)?.[0] || "").matchAll(/<tr><td>(\w+ \d+)<\/td><td>(\d+)<\/td><td>([\d.]+)<\/td><td>\$(\d+) to \$(\d+)<\/td>/g)].map((m) => [m[1], Number(m[2]), Number(m[3]), Number(m[4]), Number(m[5])]);
+  if (spent.at(-1)?.[0] !== `${last[1]} ${last[2]}`) fail(file, `the day-by-day cost stops on ${spent.at(-1)?.[0]}, and the daily chart runs to ${last[1]} ${last[2]}`);
+  if (spent.map((r) => `${r[0]}: $${r[3]} to $${r[4]}`).join() !== drawn("money wasted").map((r) => r.join(": ")).join()) fail(file, "the money chart is not the table under it");
+  if (spent.map((r) => `${r[0]}: ${r[2].toFixed(1)} hours`).join() !== drawn("hours wasted").map((r) => r.join(": ")).join()) fail(file, "the hours chart is not the table under it");
+  const cost = [...(wrong.match(/<ol class="bill own"><li><span>Usage.*?<\/ol>/s)?.[0] || "").matchAll(/<b>\$([\d,]+)<\/b>/g)].map((m) => num(m[1]));
+  const hoursSpent = Math.round(spent.reduce((n, r) => n + r[2], 0) * 10) / 10, usage = Math.floor(spent.reduce((n, r) => n + r[3] + r[4], 0) / 2 + 0.5);
+  if (cost[0] !== usage || cost[1] !== Math.floor(hoursSpent * 175 + 0.5) || cost[2] !== cost[0] + cost[1] || !wrong.includes(`${hoursSpent} hours of our time`)) fail(file, `the cost of the ${spent.length} days does not add up: ${cost.join(", ")}`);
+  if (!wrong.includes(`it fucked up ${add(spent)} times`)) fail(file, `the ${spent.length} days hold ${add(spent)} separate wrongs, and the page says otherwise`);
+  // The orders to multiply, counted out of the log for each day the page names.
+  for (const [day, when] of [["December 30", "Wednesday, December 30th, 2026"], ["December 31", "Thursday, December 31st, 2026"]]) {
+    const orders = (wrong.split(`<h3>${day} <small>`)[1]?.split("</details>")[0].match(/<blockquote>.*?<\/blockquote>/gs) || []).filter((b) => /multipl/i.test(b)).length;
+    if (!wrong.includes(`${inWords(orders)} more times on ${when}`)) fail(file, `the log holds ${orders} orders to multiply on ${day}, and the top of the page says otherwise`);
+  }
   const walk = [...(wrong.match(/<div class="mq".*?<\/div>/s)?.[0] || "").matchAll(/<span>([\d,]+)<\/span>/g)].map((m) => m[1].replaceAll(",", ""));
   if (walk.length !== 2 || walk[0] !== walk[1] || walk[0].length !== 759) fail(file, "the scrolling number is not the 759-digit count");
   if (said + held !== total) fail(file, `${said} shown and ${held} held back do not make ${total}`);
@@ -322,12 +367,19 @@ function checkSync() {
 
   // The wrong list. One count, everywhere it is billed, and every bar drawn to its number.
   const total = n(wrong.match(/(\d+) in all/)?.[1]), invoice = n(plain(wrong).match(/owes us\$([\d,]+)/)?.[1]);
-  for (const [, said] of wrong.matchAll(/(\d+) (?:entries, [\d,]+ of our own words|finds, at)/g)) same("dick-ai/wrong-list.html", "the count of wrongs", n(said), total);
-  for (const [, said] of giving.matchAll(/\b(\d+) (?:finds|things it got wrong)|caught it (\d+) times/g)) if (said) same("giving/index.html", "the count of wrongs", n(said), total);
-  same("giving/index.html", "times we caught it", n(giving.match(/caught it (\d+) times/)?.[1]), total);
+  for (const [, said] of wrong.matchAll(/(\d+) (?:entries, [\d,]+ of our own words|finds in the log, at)/g)) same("dick-ai/wrong-list.html", "the count of wrongs", n(said), total);
+  // A find is in the log or in the first ledger. A count with neither name on it is both.
+  const ledger = n(wrong.match(/The first ledger, (\d+) more/)?.[1]);
+  for (const [, said, where] of giving.matchAll(/\b(\d+) finds( in the log| in the first ledger)?/g)) same("giving/index.html", `the count of finds${where || ""}`, n(said), where === " in the log" ? total : where ? ledger : total + ledger);
+  for (const [, said] of giving.matchAll(/\b(\d+) things it got wrong/g)) same("giving/index.html", "the count of wrongs", n(said), total + ledger);
+  same("giving/index.html", "times we caught it", n(giving.match(/caught it (\d+) times/)?.[1]), total + ledger);
+  for (const [, said] of home.matchAll(/(\d+) AI fuckups counted/g)) same("index.html", "the count of wrongs", n(said), total);
+  same("index.html", "the finds on the list's door", n(home.match(/Defrauds Shareholders List, (\d+) finds/)?.[1]), total + ledger);
   same("giving/index.html", "the invoice in the wheel", n(giving.match(/typewriter","value":(\d+)/)?.[1]), invoice);
   if (!home.includes(`$${invoice.toLocaleString("en-US")}`)) fail("index.html", "does not carry the invoice on the Anthropic list");
-  if (!pages.get("receipts/sources/2026-12-29-ai-industry.html").includes(`says ${total}`)) fail("receipts/sources/2026-12-29-ai-industry.html", `the note about the list should say ${total}`);
+  // The note on the sent letter is a copy of the night it was written, so it stays. It can only be at or under today's count.
+  const thatNight = n(pages.get("receipts/sources/2026-12-29-ai-industry.html").match(/the live list<\/a> says (\d+)/)?.[1]);
+  if (!(thatNight <= total)) fail("receipts/sources/2026-12-29-ai-industry.html", `the note about the list says ${thatNight}, and the list holds ${total}`);
   for (const [figure] of wrong.matchAll(/<figure class="ch">[\s\S]*?<\/figure>/g)) {
     const bars = [...figure.matchAll(/ 205V([\d.]+)q0 -([\d.]+)[^"]*z"><title>([^<]*?): (\d+) entries/g)].map((m) => ({ tall: 205 - m[1] + Number(m[2]), name: m[3], count: Number(m[4]) }));
     if (!bars.length) continue;
