@@ -477,12 +477,12 @@ test("the front page and the Frank page agree with the dashboard's own count", a
   await expect(heads.locator(".fnum").first()).toHaveText(String(await heads.locator(".foldin > ul > li").count()));
 });
 
-test("the titles box, the code line and the sign-up have the same air between them", async ({ page }) => {
+test("the titles box and the sign-up have air between them, now that the code line is gone", async ({ page }) => {
   await page.goto("/");
   const box = (sel) => page.locator(sel).first().boundingBox();
-  const jobs = await box(".jobs"), code = await box("header > .jobs + p"), join = await box("#join-form");
-  expect(code.y - jobs.y - jobs.height).toBeGreaterThanOrEqual(14);
-  expect(Math.abs((join.y - code.y - code.height) - (code.y - jobs.y - jobs.height))).toBeLessThanOrEqual(4);
+  const jobs = await box(".jobs"), join = await box("#join-form");
+  await expect(page.locator("header > .jobs + p")).toHaveCount(0);
+  expect(join.y - jobs.y - jobs.height).toBeGreaterThanOrEqual(14);
 });
 
 test("the letter to the AI industry: every section is there, first line to signature", async ({ page }) => {
