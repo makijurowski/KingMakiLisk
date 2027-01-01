@@ -479,6 +479,11 @@ function checkDrift() {
   if (!doorRows.length || addUp(doorRows) !== doorSaid) fail("stats/index.html", `the doors add to ${addUp(doorRows)} and the page says ${doorSaid}`);
   if ([doorRows, usDoors].some((rows) => rows.some(([, v], i) => i && v > rows[i - 1][1]))) fail("stats/index.html", "the doors are out of order");
   if (doorRows.some(([name]) => /D\.C\.|California|Oregon|Ohio|Washington/.test(name))) fail("stats/index.html", "a place in the United States is listed outside the United States");
+  { const host = JSON.parse(stats.match(/var HOST=(\{.*?\}),DOOR=/)?.[1] ?? "{}"), sum = Object.values(host).reduce((n, c) => n + c[0], 0);
+    if (sum !== doorSaid) fail("stats/index.html", `the country drop-downs add to ${sum} requests and the page says ${doorSaid}`);
+    if (Object.values(host).some(([total, doors]) => doors.reduce((n, d) => n + d[1], 0) !== total)) fail("stats/index.html", "a country's doors do not add up to the country");
+    if (host.US?.[1][0][0] !== "iad1" || !/iad1":\["Washington, D\.C\."/.test(stats) || !/DC:"Washington, D\.C\."/.test(stats)) fail("stats/index.html", "Washington, D.C. is not first inside the United States drop-down with its total");
+    if (!/figure",null,"cmap"/.test(stats)) fail("stats/index.html", "the country drop-downs have lost their maps"); }
   if (!usDoors.some(([name]) => name === "Washington, D.C.")) fail("stats/index.html", "Washington, D.C. is not inside the United States drawer of the doors");
   if (addUp(usDoors) !== doorRows.find(([name]) => name === "United States")?.[1]) fail("stats/index.html", `the doors in the United States add to ${addUp(usDoors)} and the country's row says ${doorRows.find(([name]) => name === "United States")?.[1]}`);
   if (/id="map-door"|circle\.door/.test(stats)) fail("stats/index.html", "Washington, D.C. has its own dot on the map again, outside the United States");
