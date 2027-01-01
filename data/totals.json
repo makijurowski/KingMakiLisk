@@ -1,0 +1,32 @@
+{
+  "about": "One source of truth. Change a number here first, then make the pages say it. tests/files.mjs fails any page that disagrees.",
+  "site": {
+    "source": "Vercel observability, metric vercel.cdn_request.count, project maki-lisk, by Pacific day",
+    "read": "Thursday, December 31st, 2026 at 10:50 PM Pacific",
+    "readAt": "2027-01-01T06:50:00Z",
+    "days": { "2026-12-23": 514, "2026-12-24": 10341, "2026-12-25": 32611, "2026-12-26": 36864, "2026-12-27": 39582, "2026-12-28": 42727, "2026-12-29": 120724, "2026-12-30": 106368, "2026-12-31": 157023 },
+    "requests": 546754,
+    "countries": 62,
+    "unitedStates": 203759,
+    "washingtonDC": 75909
+  },
+  "posts": {
+    "read": "Thursday, December 31st, 2026, 10:40 PM to 11:19 PM Pacific; the Facebook page, the arrest videos and YouTube on Wednesday, December 30th, 2026",
+    "views": { "TikTok": 1431300, "Facebook": 393643, "Instagram": 236493, "LinkedIn": 26916, "YouTube": 5300, "Suno": 1300 },
+    "viewsRounded": 2095000,
+    "followers": { "TikTok": 27784, "Instagram": 14103, "Facebook": 2382, "LinkedIn": 1455, "Suno": 172, "YouTube": 16 },
+    "instagram": {
+      "makimotherfuckinglisk": { "views90": 43056, "followers": 3252, "gained90": 2708 },
+      "liskmaki": { "views90": 28251, "followers": 2125, "gained90": 743 },
+      "neurobytespodcast": { "views90": 16190, "followers": 1372, "gained90": 1087 },
+      "dirtybirdatsea": { "views90": 27400, "followers": 3036, "gained90": 1821 },
+      "realitybendsover": { "views90": 121596, "followers": 4318, "gained90": 4317 }
+    },
+    "tiktok": { "makijane0Views365": 1100000, "arrestVideos": 331300, "followers": 27200, "likes365": 30500, "profileViews365": 17200 },
+    "facebook": { "pageViews90": 330643, "profileViews90": 63000, "profileFollowers": 2353, "pageFollowers": 29 },
+    "linkedin": { "impressions365": 26916, "membersReached365": 13736, "outOfNetworkPercent": 67, "profileViewers": 917, "postImpressions": 5312, "kaiBirthdayPost": { "impressions": 934, "membersReached": 646, "outOfNetworkPercent": 89 } }
+  },
+  "reach": 2641754,
+  "wrongList": { "logFinds": 645, "ledgerFinds": 91, "invoice": 25833233 },
+  "witnesses": { "served": 1907 }
+}

@@ -472,25 +472,36 @@ function checkSitemap() {
 function checkDrift() {
   const home = pages.get("index.html"), email = pages.get("email/index.html"), giving = pages.get("giving/index.html"), stats = pages.get("stats/index.html");
   // Which door answered: one list by country, biggest first, adding up to the total it states. Washington, D.C. sits inside the United States, and the cities there add up to the country's row (#847).
-  const rowsOf = (id) => [...(stats.match(new RegExp(`<ul class="bars" id="${id}"[\\s\\S]*?</ul>`))?.[0] || "").matchAll(/<span>([^<]+)<\/span><b>([\d,]+)<\/b>/g)].map(([, name, n]) => [name, Number(n.replace(/,/g, ""))]);
-  const doorRows = [...rowsOf("doors-top"), ...rowsOf("doors-rest")], usDoors = rowsOf("doors-us-list");
+  const totals = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8"));
   const doorSaid = Number((stats.match(/id="doors-total">([\d,]+)</)?.[1] || "0").replace(/,/g, ""));
-  const addUp = (rows) => rows.reduce((n, [, v]) => n + v, 0);
-  if (!doorRows.length || addUp(doorRows) !== doorSaid) fail("stats/index.html", `the doors add to ${addUp(doorRows)} and the page says ${doorSaid}`);
-  if ([doorRows, usDoors].some((rows) => rows.some(([, v], i) => i && v > rows[i - 1][1]))) fail("stats/index.html", "the doors are out of order");
-  if (doorRows.some(([name]) => /D\.C\.|California|Oregon|Ohio|Washington/.test(name))) fail("stats/index.html", "a place in the United States is listed outside the United States");
-  { const host = JSON.parse(stats.match(/var HOST=(\{.*?\}),DOOR=/)?.[1] ?? "{}"), sum = Object.values(host).reduce((n, c) => n + c[0], 0);
+  { const host = JSON.parse(stats.match(/var HOST=(\{.*?\}),DOOR=/)?.[1] ?? "{}"), sum = Object.values(host).reduce((n, c) => n + c[0], 0), din = Object.fromEntries([...(stats.match(/var DIN=\{([^}]*)\}/)?.[1] ?? "").matchAll(/(\w+):"(\w\w)"/g)].map((m) => [m[1], m[2]]));
     if (sum !== doorSaid) fail("stats/index.html", `the country drop-downs add to ${sum} requests and the page says ${doorSaid}`);
     if (Object.values(host).some(([total, doors]) => doors.reduce((n, d) => n + d[1], 0) !== total)) fail("stats/index.html", "a country's doors do not add up to the country");
+    if (Object.values(host).some(([, doors]) => doors.some(([d]) => !din[d]))) fail("stats/index.html", "a door has no country, so it could be listed under the wrong one");
     if (host.US?.[1][0][0] !== "iad1" || !/iad1":\["Washington, D\.C\."/.test(stats) || !/DC:"Washington, D\.C\."/.test(stats)) fail("stats/index.html", "Washington, D.C. is not first inside the United States drop-down with its total");
-    { const dc = usDoors.find(([name]) => name === "Washington, D.C.")?.[1] ?? 0, us = doorRows.find(([name]) => name === "United States")?.[1] ?? 0; if (dc > us || dc > (host.US?.[0] ?? 0)) fail("stats/index.html", `Washington, D.C. says ${dc} and the United States says ${us}: the capital cannot be bigger than the country it is in`); }
-    if (!/figure",null,"cmap"/.test(stats)) fail("stats/index.html", "the country drop-downs have lost their maps"); }
-  // The door section and the top of the page are one read of the host log: they print the same total (#932).
-  { const num = (html, re) => Number((html.match(re)?.[1] || "0").replace(/,/g, ""));
-    const top = num(stats, /id="f-all">([\d,]+)</), tallySite = num(stats, /id="tally-site">([\d,]+)</), chart = num(stats, /class="tot">([\d,]+) in all</);
-    for (const [what, n] of [["the top tile", top], ["the tally", tallySite], ["the day chart", chart]]) if (n !== doorSaid) fail("stats/index.html", `${what} says ${n} requests and the door section says ${doorSaid}`); }
-  if (!usDoors.some(([name]) => name === "Washington, D.C.")) fail("stats/index.html", "Washington, D.C. is not inside the United States drawer of the doors");
-  if (addUp(usDoors) !== doorRows.find(([name]) => name === "United States")?.[1]) fail("stats/index.html", `the doors in the United States add to ${addUp(usDoors)} and the country's row says ${doorRows.find(([name]) => name === "United States")?.[1]}`);
+    if ((host.US?.[1][0][1] ?? 0) > (host.US?.[0] ?? 0)) fail("stats/index.html", `Washington, D.C. says ${host.US?.[1][0][1]} and the United States says ${host.US?.[0]}, and a city cannot be bigger than its country`);
+    if (!/figure",null,"cmap"/.test(stats)) fail("stats/index.html", "the country drop-downs have lost their maps");
+    // One list of countries. A city is only ever listed inside its own country: France does not show up under the United States.
+    if (/id="countries"|id="doors-top"|id="doors-rest"|id="doors-us-list"|bars\("countries"/.test(stats)) fail("stats/index.html", "there is a second list of countries on the page again");
+    if (/"fold sub away"|another country: "/.test(stats) || !/if\(far\)return;/.test(stats) || !/DIN\[h\[0\]\]===c&&/.test(stats)) fail("stats/index.html", "a country drop-down can list a city in another country again");
+    // data/totals.json is the one source. The page has to say what the file says.
+    const top = Number((stats.match(/id="f-all">([\d,]+)</)?.[1] || "0").replace(/,/g, ""));
+    if (top !== doorSaid) fail("stats/index.html", `the top tile says ${top} requests and the country section says ${doorSaid}`);
+    const days = JSON.parse(stats.match(/var DAYS=(\{[^}]*\})/)?.[1] ?? "{}");
+    if (JSON.stringify(days) !== JSON.stringify(totals.site.days)) fail("stats/index.html", "the day list is not the one in data/totals.json");
+    if (doorSaid !== totals.site.requests || Object.keys(host).length !== totals.site.countries || host.US?.[0] !== totals.site.unitedStates || host.US?.[1][0][1] !== totals.site.washingtonDC) fail("stats/index.html", "the country section is not the read in data/totals.json");
+    if (!stats.includes(`read ${totals.site.read}`)) fail("stats/index.html", `the page does not say the host log was read ${totals.site.read}`);
+    for (const [file, text] of [["stats/index.html", stats], ["share.js", readFileSync(join(ROOT, "share.js"), "utf8")]]) if (!text.includes(`READ=Date.parse("${totals.site.readAt}")`)) fail(file, "the live counter is not added from the moment data/totals.json says the host log was read");
+    const views = Object.values(totals.posts.views).reduce((n, v) => n + v, 0), followers = Object.values(totals.posts.followers).reduce((n, v) => n + v, 0), say = (n) => n.toLocaleString("en-US");
+    if (Math.round(views / 1000) * 1000 !== totals.posts.viewsRounded || totals.posts.viewsRounded + totals.site.requests !== totals.reach) fail("data/totals.json", "the views, the rounded views and the reach do not add up");
+    for (const [name, n] of Object.entries(totals.posts.views)) if (!new RegExp(`${name}[^<]*</a></span><b>${say(n)}</b>`).test(stats)) fail("stats/index.html", `the views row for ${name} does not say ${say(n)}`);
+    for (const [name, n] of Object.entries(totals.posts.followers)) if (!new RegExp(`>${name}</a></span><b>${say(n)}</b>`).test(stats)) fail("stats/index.html", `the followers row for ${name} does not say ${say(n)}`);
+    if (!stats.includes(`${say(totals.posts.viewsRounded)} views, ${say(followers)} followers`)) fail("stats/index.html", `the reach section does not say ${say(totals.posts.viewsRounded)} views and ${say(followers)} followers`);
+    if (!home.includes(`<b>${say(followers)}</b><span>👥 followers`)) fail("index.html", `the home page does not say ${say(followers)} followers`);
+    if (Number((home.match(/id="pop-n">([\d,]+)</)?.[1] || "0").replace(/,/g, "")) !== totals.reach) fail("index.html", `the home page's total is not the ${say(totals.reach)} in data/totals.json`);
+    const ig = Object.values(totals.posts.instagram);
+    if (ig.reduce((n, a) => n + a.views90, 0) !== totals.posts.views.Instagram || ig.reduce((n, a) => n + a.followers, 0) !== totals.posts.followers.Instagram) fail("data/totals.json", "the five Instagram accounts do not add up to the Instagram rows");
+    if (!pages.get("dick-ai/wrong-list.html").includes(`<b>$${say(totals.wrongList.invoice)}</b>`)) fail("dick-ai/wrong-list.html", "the invoice is not the one in data/totals.json"); }
   if (/id="map-door"|circle\.door/.test(stats)) fail("stats/index.html", "Washington, D.C. has its own dot on the map again, outside the United States");
   // The LinkedIn readings on the AI letter thread: every count the email page gives must be on the visitors page or the home page.
   const liLine = email.match(/We read <a class="co" href="https:\/\/www\.linkedin\.com">LinkedIn<\/a>&rsquo;s count on the letter[^<]*(?:<[^>]+>[^<]*)*?<\/div>/)?.[0] || "";
@@ -580,9 +591,9 @@ function checkDrift() {
     "the chart's last running total": num([...stats.matchAll(/Running total ([\d,]+)\./g)].pop()?.[1]),
     "the home page's reach": num(home.match(/aria-label="([\d,]+) requests to this site, on the visitors page"><\/a><b>\1<\/b>/)?.[1]),
   };
-  if (!/\$\("f-all"\)\.textContent=n\(ALL\+t\.all\.views\)/.test(stats) || !/ALL\+=DAYS\[k\]/.test(stats)) fail("stats/index.html", "the all-time tile is not the sum of the day list any more");
+  if (!/\$\("f-all"\)\.textContent=n\(ALL\+since\)/.test(stats) || !/ALL\+=DAYS\[k\]/.test(stats) || /t\.all\.views\)/.test(stats)) fail("stats/index.html", "the all-time tile is not the day list plus what came after the read");
   for (const [where, n] of Object.entries(hostSaid)) if (n !== hostAll) fail("stats/index.html", `the days add to ${hostAll} and ${where} says ${n}`);
-  const tallySaid = { "the tally tile": num(stats.match(/id="t-tally">([\d,]+)</)?.[1]), "the tally's sum": num(stats.match(/id="tally-sum">([\d,]+)</)?.[1]), "TALLY in the script": num(stats.match(/var TALLY=(\d+);/)?.[1]), "BASE in share.js": num(readFileSync(join(ROOT, "share.js"), "utf8").match(/BASE=(\d+)/)?.[1]) };
+  const tallySaid = { "the tally tile": num(stats.match(/id="t-tally">([\d,]+)</)?.[1]), "the tally's sum": num(stats.match(/id="tally-sum">([\d,]+)</)?.[1]), "TALLY in the script": num(stats.match(/var TALLY=(\d+)[;,]/)?.[1]), "BASE in share.js": num(readFileSync(join(ROOT, "share.js"), "utf8").match(/BASE=(\d+)/)?.[1]) };
   for (const [where, n] of Object.entries(tallySaid)) if (n !== posts + hostAll) fail("stats/index.html", `the posts and the site add to ${posts + hostAll} and ${where} says ${n}`);
   const music = pages.get("music/index.html") ?? "";
   const topPlays = [...music.matchAll(/data-plays="(\d+)"[\s\S]*?▶️ (\d+) plays/g)].map(([, bar, said]) => [Number(bar), Number(said)]);
@@ -702,7 +713,7 @@ checkDrift();
   if (split) fail("stats/index.html", `a tile at the top splits traffic by who counted it: "${split[0]}"`);
   const live = stats.match(/var ln=([^;]*);/)?.[1] ?? "";
   if (!/views today/.test(live) || !/Updated/.test(live) || /counter|in all|host/i.test(live)) fail("stats/index.html", "the live line is not just today's total and when it was updated");
-  if (!/hT\+t\.today\.views/.test(live)) fail("stats/index.html", "the live line and the today tile do not print the same total");
+  if (!/hT\+sinceT/.test(live)) fail("stats/index.html", "the live line and the today tile do not print the same total");
 }
 // The visitors page opens at the top. The tally at the foot of every page links to the page, not to a spot halfway down it, and the page puts itself at the top when no spot was asked for.
 {
