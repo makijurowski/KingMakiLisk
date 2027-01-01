@@ -558,6 +558,24 @@ checkDrift();
   globalThis.fetch = real;
 }
 
+// The music sweep (#817): the host stops logging 404s for the icon, and no player asks its host for anything before a tap.
+{
+  for (const icon of ["favicon.ico", "favicon.svg"]) if (!existsSync(join(ROOT, icon)) || statSync(join(ROOT, icon)).size < 200) fail(icon, "the icon every browser asks for is missing from the root");
+  const musicPage = pages.get("music/index.html") ?? "", hotelPage = pages.get("hotel-deadland/index.html") ?? "";
+  const live = (html) => (html.match(/<iframe\b[^>]*\ssrc="/g) || []).length;
+  if (live(musicPage) !== 1) fail("music/index.html", `${live(musicPage)} players load with the page; only the most played song may, the rest wait in data-src for their drawer`);
+  for (const [drawer] of musicPage.matchAll(/<details class="(?:song|play)">[\s\S]*?<\/details>/g)) if (/<iframe\b[^>]*\ssrc="/.test(drawer) || !/<iframe\b[^>]*\sdata-src="https:\/\/(?:suno\.com\/embed|www\.youtube-nocookie\.com\/embed)\//.test(drawer)) fail("music/index.html", `a shut drawer's player is not waiting in data-src: ${drawer.slice(0, 90)}`);
+  const topFive = musicPage.match(/<ol class="topfive">[\s\S]*?<\/ol>/)?.[0] ?? "";
+  if (/suno\.com\/@/.test(topFive) || (topFive.match(/<iframe\b/g) || []).length !== 5) fail("music/index.html", "a top five song sends people to the profile instead of having its own player");
+  for (const [, id] of topFive.matchAll(/suno\.com\/embed\/([0-9a-f-]{36})/g)) if (musicPage.split(id).length < 4) fail("music/index.html", `top five player ${id} is not a song on the playlist below`);
+  if (live(hotelPage) !== 1 || (hotelPage.match(/<a class="door" href="[^"]+" data-embed="https:\/\/(?:www\.tiktok\.com\/player\/v1\/\d{19}|www\.youtube-nocookie\.com\/embed\/)[^"]*" data-title="[^"]+"/g) || []).length !== 16) fail("hotel-deadland/index.html", "only episode 1 may load with the page; the other 15 episodes and the music video are doors that load on a tap");
+  for (const [file, html] of pages) for (const [tag] of html.matchAll(/<iframe\b[^>]*youtube[^>]*>/g)) if (/^(music|hotel-deadland)\//.test(file) && !/referrerpolicy="strict-origin-when-cross-origin"/.test(tag)) fail(file, "a YouTube player has no referrerpolicy, so YouTube refuses to play it");
+  if (/72 KBS/.test(hotelPage)) fail("hotel-deadland/index.html", "says 72 KBS; the unit is kbps");
+  if (!/iframe\[data-src\]/.test(readFileSync(join(ROOT, "share.js"), "utf8"))) fail("share.js", "nothing wakes the players that wait in data-src");
+  if (!/<a href="\/music\/" aria-current="page">/.test(musicPage)) fail("music/index.html", "the Music door is not marked as this page");
+  if (/aria-current="page"/.test((pages.get("journals/index.html") ?? "").match(/<nav class="hall"[\s\S]*?<\/nav>/)?.[0] ?? "")) fail("journals/index.html", "tells screen readers the Receipts door is this page; it is the parent, so it wears class here");
+}
+
 if (problems.length) {
   console.error(`${problems.length} broken:\n` + problems.map((p) => `  ${p}`).join("\n"));
   process.exit(1);
