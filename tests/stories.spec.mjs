@@ -103,7 +103,7 @@ test("the healers, the tickets and the cost section add up", async ({ page }) =>
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
   for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
-    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Frank", "Get help", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools", "Work with us", "Write us in", "Gemini Frank", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Frank", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools & help", "Work with us", "Write us in", "Gemini Frank", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
   }
 });
 
@@ -1183,8 +1183,8 @@ test("the host's log is drawn as bars on the visitors page", async ({ page }) =>
   await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(6);
   await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
   await expect(page.locator("ul.fresh li")).toHaveCount(3);
-  await expect(page.locator("#relations + figure.mute .hit")).toHaveCount(8);
-  await expect(page.locator("#relations ~ ol.hits li")).toHaveCount(8);
+  await expect(page.locator("#relations + figure.mute .hit")).toHaveCount(9);
+  await expect(page.locator("#relations ~ ol.hits li")).toHaveCount(9);
   await expect(page.locator("details.door")).toHaveCount(10);
   for (const d of await page.locator("details.door").all()) expect(await d.locator("a.co").count()).toBeGreaterThan(0);
   await expect(page.locator("#door-washington li")).toHaveCount(8);

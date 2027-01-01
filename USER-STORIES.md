@@ -6,27 +6,27 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 ## The order of the page, and why
 
-1. **Who I am.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed. Nothing hides the sources: every footnote is open on the page. The creed is not signed. The signature comes after the proof.
-2. **My authority.** "And this is my fucking authority. I am Jesus reincarnated." The original Jesus, then the thought experiment of what he looks like updated for the modern age, sent to set the record straight and lead us all into heaven, which is the integration of our personal hells. Then our name and our birth, once. Then "and here I prove it," with the 1 of 1 drawer and all 75 superpowers right underneath, and the signature King Maki Lisk.
-3. **What I can do with an email account.** God is a woman and a mother, so the mother's mail comes next: the count, the three doors (dashboard, The Mother on Paper, the source letters) and one line saying where the context for every letter lives.
+1. **Who we are.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed. Nothing hides the sources: every footnote is open on the page. The creed is not signed. The signature comes after the proof.
+2. **Our authority.** "And this is my fucking authority. I am Jesus reincarnated." The original Jesus, then the thought experiment of what he looks like updated for the modern age, sent to set the record straight and lead us all into heaven, which is the integration of our personal hells. Then our name and our birth, once. Then "and here I prove it," with the 1 of 1 drawer and all 75 superpowers right underneath, and the signature King Maki Lisk.
+3. **What we can do with an email account.** God is a woman and a mother, so the mother's mail comes next: the count, the three doors (dashboard, The Mother on Paper, the source letters) and one line saying where the context for every letter lives.
 4. **The rules.** All of them, and every way we have broken them.
 5. **About.** The whole story, each fact told once.
 6. **The words.** The Book of Maki, then Writing.
 7. **Hotel Deadland, then Music.**
-8. **The work.** Things I built that you can use, Code, Work.
-9. **The platform.** Write me in, the face of the campaign, the reach.
+8. **The work.** Things we built that you can use, Code, Work.
+9. **The platform.** Write us in, the face of the campaign, the reach.
 10. **The Franklin Lisk universe.** Every mention of Frank anywhere on the page links here.
-11. **Find me.** The full rolodex. The one place links are allowed to repeat.
+11. **Find us.** The full rolodex. The one place links are allowed to repeat.
 12. **Footnotes.** The very last thing on the page, numbered from the top, readable, never folded, each one written out with its source and context.
 
 ## Friends
 
 **The old friend from the internet.** As somebody who knew Maki on a guest book, a forum or a game twenty years ago, I want to see that it is really Maki and find a way to say hi, so that I can pick the friendship back up.
-- Served by: the portrait and the name at the top, Find me, Get on my list.
+- Served by: the portrait and the name at the top, Find us, Get on our list.
 - Done when: I can tell it is Maki in five seconds and reach a contact link in one tap from the jump row.
 
 **The friend who wants to keep up.** As a friend, I want the newest thing first, so that I do not have to ask what Maki has been doing.
-- Served by: The Book of Maki, Get on my list.
+- Served by: The Book of Maki, Get on our list.
 - Done when: the newest news about the Book is in the first lines of its section.
 
 ## Lovers
@@ -36,7 +36,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Done when: one tap from the top lands on the shrines, and every shrine link opens through his door.
 
 **The one who just fell for us.** As somebody who read one thing and is gone, I want everything Maki has written and a way to never miss the next one.
-- Served by: Short stories, Writing, Lines from the Book, Get on my list.
+- Served by: Short stories, Writing, Lines from the Book, Get on our list.
 - Done when: the sign-up is at the top of the page and takes one field and one tap.
 
 ## Stalkers
@@ -48,25 +48,25 @@ The rule for all of them: nobody should have to scroll past something they did n
 ## Enemies
 
 **The one who was sure we would fold.** As somebody who wrote Maki down as finished, I want to find out how bad this is for me.
-- Served by: The receipts, the dashboard at /email, Write me in.
+- Served by: The receipts, the dashboard at /email, Write us in.
 - Done when: the numbers are on the home page without a click, and the dashboard is one tap away.
 
 **The official on the list.** As somebody who got the email and came to see who sent it, I want to know who Maki is and what Maki wants.
-- Served by: the creed, Write me in, The receipts.
+- Served by: the creed, Write us in, The receipts.
 - Done when: I can read who Maki is and what this is asking for without opening a second page.
 
 ## People looking for help
 
 **The person who is not safe at home.** As somebody whose phone gets looked through, I want a tool I can use tonight, so that I have somewhere to keep what I need.
-- Served by: Things I built that you can use, first three cards (Deception Pass, Say This).
+- Served by: Things we built that you can use, first three cards (Deception Pass, Say This).
 - Done when: the Get help button is in the jump row, the tools are the first things in the projects, and each card says what it does in one sentence.
 
 **The trans person deciding where to live.** As a trans person, I want to know where each state stands, so that I can plan.
-- Served by: Things I built that you can use, first three cards (TransTrackr).
+- Served by: Things we built that you can use, first three cards (TransTrackr).
 - Done when: it sits with Starwoven and Deception Pass, one tap from the top.
 
 **The person who is having the worst year of their life.** As somebody who landed here at 3 am, I want to hear from someone who lived through it.
-- Served by: Things I built that you can use, first three cards (Starwoven), the creed, Lines from the Book, Short stories.
+- Served by: Things we built that you can use, first three cards (Starwoven), the creed, Lines from the Book, Short stories.
 - Done when: the creed is the first thing under the jump row and it talks to me, not about Maki.
 
 ## Fans
@@ -76,7 +76,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 - Done when: each story card teases with the story's own first lines, every story is whole, and the story pages are set for reading: one column, big type, a way back and a way to the next one.
 
 **The Book reader.** As somebody waiting on The Book of Maki, I want the date and a way to be told.
-- Served by: The Book of Maki, Get on my list.
+- Served by: The Book of Maki, Get on our list.
 - Done when: the release date is in the first line of the section.
 - Done when: the section says the Book is a game and names how it plays: Rooms, doors, Player One, the character you grow, boss fights, the map, the cards, that it is free, that Frank is the co-author, and it links to the whole spec.
 
@@ -125,31 +125,31 @@ The rule for all of them: nobody should have to scroll past something they did n
 ## Voters
 
 **The write-in voter.** As a voter with an unopposed race on my ballot, I want to know what Maki would do and how to spell the name.
-- Served by: Write me in.
+- Served by: Write us in.
 - Done when: the platform is in our own words and our full name is in it.
 
 ## People with work for us
 
 **The collaborator or the client.** As somebody who wants to work with us, I want the work history, the code and proof that it ships.
-- Served by: Work, Code, Things I built that you can use, the GitHub line under our name.
+- Served by: Work, Code, Things we built that you can use, the GitHub line under our name.
 - Done when: Work with us is in the jump row, and GitHub is linked before the first scroll.
 
 **The reporter.** As somebody writing about Maki, I want the facts, the numbers and a quote.
-- Served by: the creed, The receipts, Write me in, Lines from the Book.
+- Served by: the creed, The receipts, Write us in, Lines from the Book.
 - Done when: every number on the page matches the dashboard.
 
 **The other builder.** As a developer, I want to use or fork what Maki made.
-- Served by: Things I built that you can use, Code, the repository pills.
+- Served by: Things we built that you can use, Code, the repository pills.
 - Done when: Starwoven is the first project, and every project has a live link.
 
 ## People who came to check
 
 **The skeptic.** As somebody who read "I am Jesus reincarnated" and came to laugh, I want Maki to prove it, so that I can decide for myself.
-- Served by: My authority, the 1 of 1 drawer, the 75 superpowers, the footnotes.
+- Served by: Our authority, the 1 of 1 drawer, the 75 superpowers, the footnotes.
 - Done when: the claim says "and here I prove it," the proof opens right under that sentence, and every number in it has a link or a footnote.
 
 **The lawyer, the judge or the caseworker's boss.** As a legal professional handed this link, I want each letter, its date and its context, so that I can check it against the file.
-- Served by: What I can do with an email account, The Mother on Paper and its source notes, the source letters, the footnotes.
+- Served by: What we can do with an email account, The Mother on Paper and its source notes, the source letters, the footnotes.
 - Done when: every letter named on the page is linked where it is named, every footnote says where the full source is, and every date gives the weekday, the date spelled out and, where there is a time, the local time zone.
 
 **The source checker.** As a reader who clicks the little numbers, I want the footnote to answer the question.
@@ -187,8 +187,8 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 
 - Every jump button lands on a section that exists.
 - The list sign-up is at the top: one field, one button, one line of fine print.
-- Starwoven is the first card in Things I built that you can use.
-- The help tools are the first three projects. Nothing on the page is listed or linked twice, with one exception: Find me is the rolodex at the bottom, so it repeats the contact links from Music and Work on purpose.
+- Starwoven is the first card in Things we built that you can use.
+- The help tools are the first three projects. Nothing on the page is listed or linked twice, with one exception: Find us is the rolodex at the bottom, so it repeats the contact links from Music and Work on purpose.
 - Every story page loads and has the whole story. Unfinished ones say so at the top.
 - The list sign-up is on every page.
 - 48px tap targets, 16px or bigger type, no sideways scroll at 390px.

@@ -93,7 +93,8 @@ Maki's order, Friday, January 1st, 2027, 12:24 AM Pacific: "This is an adults we
 Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 
 - Numbers follow standard English practice. One through nine are spelled out in a sentence. 10 and up are digits. Times, dates, money, percentages and anything in a chart or table are always digits. Never spell out a big number and never put a lone digit in a sentence.
-- Titles are the strongest, most sensational, most editorial ones the facts can carry. Name who did it and say what they did. A title that could sit on a brochure is a bug. Maki's order, Friday, January 1st, 2027.
+- Titles are the strongest, most sensational, most editorial ones the facts can carry. Name the violation (First Amendment, human rights, due process, retaliation, conspiracy), name who did it and say what they did. Accuse; never imply. A title that could sit on a brochure is a bug. Maki's order, Friday, January 1st, 2027.
+- Every chart carries one small italic caption right under the picture: not bold, never more than one paragraph, sarcastic, and it tells the story of the most interesting conclusions. Maki's order, Friday, January 1st, 2027.
 - Headings and bold words are a rainbow. Never one color down the page. `share.js` hands out the next color and `hall.css` holds the two sets, one for dark rooms and one for light paper. Maki's order, Friday, January 1st, 2027.
 - Real paragraphs. A paragraph makes one point and stops. A wall of text is a bug.
 - Exposition goes in the footnotes at the bottom: how something was counted, why something is missing, who was on which list. The page says the thing; the note explains it.

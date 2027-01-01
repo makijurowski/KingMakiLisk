@@ -28,7 +28,7 @@ Every other website on the internet wants your email, your location, and a small
 ## What runs by itself
 
 - **The door counter.** `stats.js` and `api/hit.js` count every page opened, and `/stats/` shows it live.
-- **The host's own log.** `/stats/` also carries every request the host served, by day, by sending site, by country and by network, last read on Thursday, December 31st, 2026 at 6:18 PM Pacific.
+- **The host's own log.** `/stats/` also carries every request the host served, by day, by sending site, by country and by network, last read on Friday, January 1st, 2027 at 12:00 AM Pacific.
 - **Our reach and the hall of fame.** `/stats/` carries the social numbers by platform and counts the heroes and teachers; the names live once, in the shout-outs on the home page, at `#people`, `#heroes` and `#teachers`.
 - **Fold at the top, drill down below.** On `/stats/` and in the daily digest every counter is added into one set of numbers at the top; the sections under it only add grain (country, state, city; road, tag, site, address). The rule is written out in `CLAUDE.md`.
 - **Search in the corner.** `share.js` also puts a search button in the bottom left corner of every page. It stays put while the page scrolls and folds out into a search box that lands on `/search/`.

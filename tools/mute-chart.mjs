@@ -15,32 +15,36 @@ export function numbers(t) {
 }
 
 export function draw(t) {
-  const n = numbers(t), m = t.mute, L = 6, W = 348, top = 118, base = 372, step = W / n.hours.length, x = (i) => L + i * step, peak = Math.max(...n.hours);
-  const bar = (v) => (v / peak) * 150, line = (v) => base - (v / n.total) * (base - top), p = [];
+  // Two panels on one clock. The line starts at the first total, so every climb shows. The bars start at zero.
+  const n = numbers(t), m = t.mute, L = 6, W = 348, plot = 270, top = 132, low = 322, base = 500, tall = 130, step = plot / n.hours.length, x = (i) => L + i * step, peak = Math.max(...n.hours), p = [];
+  const line = (v) => low - ((v - n.before) / (n.total - n.before)) * (low - top), bar = (v) => (v / peak) * tall;
+  const mailed = new Set(m.letters.flatMap((l) => l.hours.map((h) => n.at(h))));
   let run = n.before; const sums = [run]; for (const v of n.hours) sums.push((run += v));
-  const upto = (at) => { const i = Math.min(at, sums.length - 1); const f = Math.floor(i); return sums[f] + (sums[Math.min(f + 1, sums.length - 1)] - sums[f]) * (i - f); };
+  const upto = (at) => { const i = Math.min(at, sums.length - 1), f = Math.floor(i); return sums[f] + (sums[Math.min(f + 1, sums.length - 1)] - sums[f]) * (i - f); };
   for (let d = 0; d * 24 < n.hours.length; d++) {
-    const day = new Date(Date.parse(m.from) + d * 24 * H), name = day.toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Los_Angeles" }), date = day.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Los_Angeles" });
-    p.push(`<line x1="${x(d * 24).toFixed(1)}" x2="${x(d * 24).toFixed(1)}" y1="${top - 8}" y2="${base}" stroke="rgba(207,195,245,.22)"/><text x="${(x(d * 24) + 3).toFixed(1)}" y="${base + 17}" class="ax">${name}</text><text x="${(x(d * 24) + 3).toFixed(1)}" y="${base + 32}" class="ax">${date}</text>`);
+    const day = new Date(Date.parse(m.from) + d * 24 * H), opt = { timeZone: "America/Los_Angeles" }, X = x(d * 24).toFixed(1), T = (x(d * 24) + 3).toFixed(1);
+    p.push(`<line x1="${X}" x2="${X}" y1="${top - 8}" y2="${base}" stroke="rgba(207,195,245,.22)"/><text x="${T}" y="${base + 17}" class="ax">${day.toLocaleDateString("en-US", { ...opt, weekday: "short" })}</text><text x="${T}" y="${base + 32}" class="ax">${day.toLocaleDateString("en-US", { ...opt, month: "short", day: "numeric" })}</text>`);
   }
-  n.hours.forEach((v, i) => p.push(`<rect class="hr" x="${x(i).toFixed(1)}" y="${(base - bar(v)).toFixed(1)}" width="${(step - 0.6).toFixed(1)}" height="${bar(v).toFixed(1)}"/>`));
-  p.push(`<polyline class="run" points="${sums.map((v, i) => `${x(i).toFixed(1)},${line(v).toFixed(1)}`).join(" ")}"/>`);
+  const pts = sums.map((v, i) => `${x(i).toFixed(1)},${line(v).toFixed(1)}`).join(" ");
+  n.hours.forEach((v, i) => p.push(`<rect class="hr${mailed.has(i) ? " ours" : ""}" x="${x(i).toFixed(1)}" y="${(base - bar(v)).toFixed(1)}" width="${(step - 0.5).toFixed(1)}" height="${bar(v).toFixed(1)}"/>`));
   for (const l of m.letters) {
-    const c = x(l.hours.reduce((a, h) => a + n.at(h), 0) / l.hours.length + 0.5), r = Math.sqrt(l.people) * 0.46;
-    p.push(`<line x1="${c.toFixed(1)}" x2="${c.toFixed(1)}" y1="${(40 + r).toFixed(1)}" y2="${base}" class="drop"/><circle cx="${c.toFixed(1)}" cy="40" r="${r.toFixed(1)}" class="mailed"/><text x="${c.toFixed(1)}" y="45" text-anchor="middle" class="in">${say(l.people)}</text><text x="${c.toFixed(1)}" y="80" text-anchor="middle" class="ax">mailed</text>`);
+    const at = l.hours.map((h) => n.at(h)), c = x(at.reduce((a, b) => a + b, 0) / at.length + 0.5), r = Math.sqrt(l.people) * 0.5, big = Math.max(...at.map((i) => n.hours[i])), where = x(at.find((i) => n.hours[i] === big) + 0.5);
+    p.push(`<line x1="${c.toFixed(1)}" x2="${c.toFixed(1)}" y1="${(40 + r).toFixed(1)}" y2="${base}" class="drop"/><circle cx="${c.toFixed(1)}" cy="40" r="${r.toFixed(1)}" class="mailed"/><text x="${c.toFixed(1)}" y="45" text-anchor="middle" class="in">${say(l.people)}</text><text x="${c.toFixed(1)}" y="81" text-anchor="middle" class="ax bg">mailed</text><text x="${where.toFixed(1)}" y="${(base - bar(big) - 6).toFixed(1)}" text-anchor="middle" class="pk">${say(big)}</text>`);
   }
-  // Two hits can land within minutes of each other, so a flag moves up until it has room.
-  const placed = [];
-  n.hits.forEach((h, i) => { const cx = Math.min(x(n.at(h.at)), L + W - 9); let cy = line(upto(n.at(h.at))); while (placed.some(([a, b]) => Math.hypot(a - cx, b - cy) < 21)) cy += 21; placed.push([cx, cy]);
-    p.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="10" class="hit"/><text x="${cx.toFixed(1)}" y="${(cy + 5).toFixed(1)}" text-anchor="middle" class="no">${i + 1}</text>`); });
-  p.push(`<text x="8" y="${(line(n.before) + 24).toFixed(1)}" class="val">${say(n.before)}</text>`);
-  const end = `<text x="354" y="${top - 14}" text-anchor="end" class="tot">${say(n.total)}</text>`;
-  const a = m.answered, full = W, y2 = 440;
-  p.push(end, `<text x="6" y="${y2}" class="key">Got our letter: ${say(a.served)}</text><rect x="6" y="${y2 + 8}" width="${full}" height="20" rx="4" class="got"/><text x="6" y="${y2 + 52}" class="key">Wrote back: ${a.desks}</text><rect x="6" y="${y2 + 60}" width="${((a.desks / a.served) * full).toFixed(1)}" height="20" rx="2" class="back"/>`);
-  const label = `From Monday, December 28th, 2026 to 9:00 AM Pacific on Friday, January 1st, 2027. The running total of loads climbs from ${say(n.before)} to ${say(n.total)} through ${n.hits.length} attempts to shut us up: ${n.hits.map((h) => h.who).join(", ")}. The tallest hours are the ones when our letters went out. ${say(a.served)} people got the last letter and ${a.desks} wrote back.`;
+  p.push(`<polygon class="under" points="${x(0)},${low} ${pts} ${x(n.hours.length).toFixed(1)},${low}"/>`);
+  // Hits that land together stand in a row, left to right, at the height the line had reached.
+  const placed = [], flags = [];
+  n.hits.forEach((h, i) => { let cx = x(n.at(h.at)); const cy = line(upto(n.at(h.at))); while (placed.some(([a, b]) => Math.hypot(a - cx, b - cy) < 21)) cx += 1; placed.push([cx, cy]);
+    flags.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="10" class="hit"/><text x="${cx.toFixed(1)}" y="${(cy + 5).toFixed(1)}" text-anchor="middle" class="no">${i + 1}</text>`); });
+  p.push(`<line class="on" x1="${x(n.hours.length).toFixed(1)}" x2="354" y1="${top}" y2="${top}"/><polyline class="run" points="${pts}"/>`, ...flags);
+  p.push(`<text x="8" y="${low + 18}" class="val">${say(n.before)}</text><text x="354" y="${top - 18}" text-anchor="end" class="tot">${say(n.total)}</text><text x="8" y="${base - tall - 8}" class="key">Loads every hour</text>`);
+  const a = m.answered, full = W, y2 = 572;
+  p.push(`<text x="6" y="${y2}" class="key">Got our letter: ${say(a.served)}</text><rect x="6" y="${y2 + 8}" width="${full}" height="26" rx="4" class="got"/><text x="6" y="${y2 + 58}" class="key">Had the guts to write back: ${a.desks}</text><rect x="6" y="${y2 + 66}" width="${((a.desks / a.served) * full).toFixed(1)}" height="26" rx="2" class="back"/>`);
+  const label = `From Monday, December 28th, 2026 to 10:00 AM Pacific on Friday, January 1st, 2027. The running total of loads climbs from ${say(n.before)} to ${say(n.total)} through ${n.hits.length} attempts to shut us up: ${n.hits.map((h) => h.who).join(", ")}. The tallest hours are the ones when our letters went out. ${say(a.served)} people got the last letter and ${a.desks} wrote back.`;
   const list = n.hits.map((h) => `<li><b><a class="co" href="${h.href}">${h.who}</a></b> ${h.did} <b>${h.since < 1000 ? "That was January 1st, and the line is still going up." : `${say(h.since)} loads since.`}</b></li>`).join("\n");
-  return `<figure class="mute"><svg viewBox="0 0 360 530" role="img" aria-label="${label}">${p.join("")}</svg>
-<figcaption><i class="k w"></i>Everybody who ever loaded this site, added up. <i class="k l"></i>Loads each hour. <i class="k g"></i>A letter of ours going out. <i class="k r"></i>Somebody trying to shut us up.</figcaption></figure>
+  return `<figure class="mute"><svg viewBox="0 0 360 672" role="img" aria-label="${label}">${p.join("")}</svg>
+<p class="so"><em>Cash App shut our complaint in 27 seconds, so we mailed ${say(m.letters[0].people)} people. Then ${say(m.letters[1].people)}. Then ${say(m.letters[2].people)}, and the site took ${say(peak)} loads in a single hour, which is a lot of rubbernecking for people who swear there is nothing to see. ${a.desks} offices wrote back. The rest are very busy, we are sure, deleting absolutely nothing.</em></p>
+<figcaption><i class="k w"></i>Everybody who ever loaded this site, added up. <i class="k l"></i>Loads each hour. <i class="k g"></i>The hours our letters were going out. <i class="k r"></i>Somebody trying to shut us up.</figcaption></figure>
 <ol class="hits">
 ${list}
 </ol>
