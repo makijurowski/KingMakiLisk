@@ -1751,3 +1751,79 @@ test("the headings and the bold words are a rainbow, and no two in a row match",
     expect(new Set(c).size, path).toBeGreaterThanOrEqual(Math.min(c.length, 5));
   }
 });
+
+// The language button (Maki, Friday, January 1st, 2027). Google is played by a stand-in here: it marks the page the way the real one does.
+const google = async (page, asked = []) => page.route(/translate\.google\.com/, (route) => {
+  asked.push(route.request().url());
+  return route.fulfill({ contentType: "text/javascript", body: `window.google={translate:{TranslateElement:function(){var v=(document.cookie.match(/googtrans=\\/en\\/([^;]+)/)||[])[1];if(v)document.documentElement.classList.add(/^(ar|iw|fa|ur)$/.test(v)?"translated-rtl":"translated-ltr")}}};googleTranslateElementInit();` });
+});
+const wide = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+
+test("every page can be read in another language", async ({ page }) => {
+  await google(page);
+  for (const path of ["/", "/stats/", "/email/", "/giving/", "/search/", "/receipts/the-mother-on-paper.html"]) {
+    await page.goto(path);
+    const list = page.getByRole("combobox", { name: /another language/ });
+    await expect(list).toBeInViewport();
+    const box = await page.locator(".tongue").boundingBox();
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(48);
+    await expect(list.locator("option").first()).toHaveText("English, the original");
+    expect(await list.locator("option").count()).toBe(131);
+    await expect(list.locator('option[value="ja"]')).toHaveText("日本語");
+  }
+  await page.getByRole("combobox", { name: /another language/ }).focus();
+  expect(await page.evaluate(() => document.activeElement.tagName)).toBe("SELECT");
+});
+
+test("nothing loads from Google until a language is picked", async ({ page }) => {
+  const asked = [];
+  await google(page, asked);
+  await page.goto("/");
+  await page.waitForTimeout(500);
+  expect(asked).toEqual([]);
+  expect(await page.evaluate(() => document.cookie)).not.toContain("googtrans");
+});
+
+test("a picked language follows the reader, and English brings the original back", async ({ page }) => {
+  await google(page);
+  await page.goto("/giving/");
+  const list = page.getByRole("combobox", { name: /another language/ });
+  await list.selectOption("es");
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.locator(".tongue")).toContainText("Español");
+  await page.goto("/email/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(list).toHaveValue("es");
+  await list.selectOption("");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("html")).not.toHaveClass(/translated/);
+  await page.goto("/giving/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("a right to left language turns the page around", async ({ page }) => {
+  await google(page);
+  for (const path of ["/", "/stats/", "/email/", "/giving/"]) {
+    await page.goto(path + "?lang=ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+    expect(await wide(page), path).toBeLessThanOrEqual(1);
+  }
+  await page.goto("/?lang=he");
+  await expect(page.locator("html")).toHaveAttribute("lang", "he");
+});
+
+test("a link can carry its own language", async ({ page }) => {
+  await google(page);
+  await page.goto("/?lang=pt");
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt");
+  await page.goto("/music/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt");
+});
+
+test("a translator that does not answer says so", async ({ page }) => {
+  await page.route(/translate\.google\.com/, (route) => route.abort());
+  await page.goto("/giving/?lang=fr");
+  await expect(page.locator(".tongue-out")).toContainText("still in English");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});

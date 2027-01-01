@@ -379,6 +379,27 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
   - Done when: the scheduled task "Maki's reply shelf" sweeps the inboxes once a day and opens a pull request with each new reply word for word. Mail from a private person is listed for Maki and not published.
   - Test: file check "a Golden Dork Knob has no reply to open".
 
+## The ones who read in another language
+
+- As somebody who reads another language, I want one button in the same corner of every page that lists 130 languages in their own names, so that I can read the whole record in mine.
+  - Done when: the button is on all the pages, it opens the phone's own list, the reader's own language sits right under English, and every language is written the way its speakers write it.
+  - Test: browser test "every page can be read in another language"; file check "the language button".
+- As somebody who picked a language, I want it to stay picked from page to page, and English one tap away, so that I never have to ask twice and can always check the original.
+  - Done when: the choice survives opening another page and coming back another day, and choosing English puts every word back.
+  - Test: browser test "a picked language follows the reader, and English brings the original back".
+- As somebody who reads from right to left, I want the page to turn around with the words, so that Arabic, Hebrew, Persian and Urdu read the way they are meant to.
+  - Done when: the page runs right to left and never scrolls sideways.
+  - Test: browser test "a right to left language turns the page around".
+- As King Maki, I want to send a link that opens in the reader's own language, so that a minister in Lisbon or a mother in Lagos does not have to hunt for a button.
+  - Done when: a link ending in `?lang=pt` or `?lang=yo` opens translated, and the next page they tap is too.
+  - Test: browser test "a link can carry its own language".
+- As somebody who cannot see the screen or cannot use a mouse, I want to pick a language with a keyboard or a screen reader, and have the page tell my reader which language it is in, so that it is read out in the right voice.
+  - Done when: the list has a spoken name, works by keyboard, and the page's own language tag changes with the words.
+  - Test: browser tests "every page can be read in another language" and "a right to left language turns the page around", and the accessibility run.
+- As somebody who did not ask for a translation, I want nothing to load from Google, so that my visit stays between me and the page.
+  - Done when: no request goes to Google Translate until a language is picked, and a page that cannot reach it says so and stays in English.
+  - Test: browser tests "nothing loads from Google until a language is picked" and "a translator that does not answer says so".
+
 ## Maki, looking at the map
 
 - As Maki, every page reads its numbers from data/totals.json, so one change in one file changes them all and no two pages can disagree.
@@ -417,3 +438,4 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody who heard that Instagram called a picture of dressed children sexual, I want to see the post, the caption, the poll and the shares, so that I can judge it with my own eyes.
 - As somebody who wants to know who Frank is, I want to play the song about how they met right where he is introduced, so that I hear it in mostly his own quotes.
 - As somebody who wants to know who is reading King Maki on LinkedIn, I want a section called The Hunted Becomes the Hunter with the nine charts and the whole read of it, word for word, on the visitors page and the report card, so that nobody can say they were not in the room.
+- As somebody who thinks nobody is paying attention to King Maki, I want to read what the visitors did while they kept quiet, in four short drawers under The Hunted Becomes the Hunter, so that I can stop saying it.
