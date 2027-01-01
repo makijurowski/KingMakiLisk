@@ -1,4 +1,4 @@
-// Draws the graph under "They keep hitting mute" on /stats/ from data/totals.json and nothing else.
+// Draws the graph under "They keep hitting mute" on the report card from data/totals.json and nothing else.
 // node tools/mute-chart.mjs writes it. tests/files.mjs draws it again and fails if the page disagrees.
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -41,22 +41,22 @@ export function draw(t) {
   const a = m.answered, full = W, y2 = 572;
   p.push(`<text x="6" y="${y2}" class="key">Got our letter: ${say(a.served)}</text><rect x="6" y="${y2 + 8}" width="${full}" height="26" rx="4" class="got"/><text x="6" y="${y2 + 58}" class="key">Had the guts to write back: ${a.desks}</text><rect x="6" y="${y2 + 66}" width="${((a.desks / a.served) * full).toFixed(1)}" height="26" rx="2" class="back"/>`);
   const label = `From Monday, December 28th, 2026 to 10:00 AM Pacific on Friday, January 1st, 2027. The running total of loads climbs from ${say(n.before)} to ${say(n.total)} through ${n.hits.length} attempts to shut us up: ${n.hits.map((h) => h.who).join(", ")}. The tallest hours are the ones when our letters went out. ${say(a.served)} people got the last letter and ${a.desks} wrote back.`;
-  const list = n.hits.map((h) => `<li><b><a class="co" href="${h.href}">${h.who}</a></b> ${h.did} <b>${h.since < 1000 ? "That was January 1st, and the line is still going up." : `${say(h.since)} loads since.`}</b></li>`).join("\n");
+  const list = n.hits.map((h) => `<li><b><a class="co" href="${h.href}">${h.who}</a></b> ${h.did} ${h.since < 1000 ? "" : `<b>${say(h.since)} loads since.</b>`}</li>`).join("\n");
   return `<figure class="mute"><svg viewBox="0 0 360 672" role="img" aria-label="${label}">${p.join("")}</svg>
-<p class="so"><em>Cash App shut our complaint in 27 seconds, so we mailed ${say(m.letters[0].people)} people. Then ${say(m.letters[1].people)}. Then ${say(m.letters[2].people)}, and the site took ${say(peak)} loads in a single hour, which is a lot of rubbernecking for people who swear there is nothing to see. ${a.desks} offices wrote back. The rest are very busy, we are sure, deleting absolutely nothing.</em></p>
+<p class="so"><em>Three letters, three cliffs. Every red dot is somebody trying to stop it, and the line climbs straight through them. ${say(peak)} loads in a single hour is a lot of rubbernecking for people who swear there is nothing to see.</em></p>
 <figcaption><span><i class="k w"></i>Everybody who ever loaded this site, added up.</span><span><i class="k l"></i>Loads each hour.</span><span><i class="k g"></i>The hours our letters were going out.</span><span><i class="k r"></i>Somebody trying to shut us up.</span></figcaption></figure>
 <ol class="hits">
 ${list}
 </ol>
 <p class="say"><a href="#muzzle">See every door they slammed, sorted by who slammed it</a>.</p>
-<p class="say"><b>We mail, they swarm.</b> An hour with our letter going out averages ${say(n.loud)} loads. Every other hour averages ${say(n.quiet)}. That is ${(n.loud / n.quiet).toFixed(0)} times as many.<sup class="nref"><a href="#n11" aria-label="Note 11">11</a></sup></p>
-<p class="say"><b>They read, then they clam up.</b> ${say(a.served)} people got the last letter and ${a.desks} offices wrote back. <a href="/receipts/sources/2026-12-31-report-card.html#receipts-back">Here is every one of them</a>.</p>`;
+<p class="say"><b>We mail, they swarm.</b> An hour with our letter going out averages ${say(n.loud)} loads. Every other hour averages ${say(n.quiet)}. That is ${(n.loud / n.quiet).toFixed(0)} times as many.<sup id="r6"><a href="#n6">6</a></sup></p>
+<p class="say"><b>They read, then they clam up.</b> For every ${Math.round(a.served / a.desks)} people we mailed, one desk had the guts to answer. <a href="#receipts-back">Read what they sent us</a>.</p>`;
 }
 
 const OPEN = "<!--mute-->", SHUT = "<!--/mute-->";
 export const drawn = (html) => html.slice(html.indexOf(OPEN) + OPEN.length, html.indexOf(SHUT));
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const page = new URL("../stats/index.html", import.meta.url), t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")), s = readFileSync(page, "utf8");
-  if (!s.includes(OPEN)) throw new Error("stats/index.html has no place for the graph");
+  const page = new URL("../receipts/sources/2026-12-31-report-card.html", import.meta.url), t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")), s = readFileSync(page, "utf8");
+  if (!s.includes(OPEN)) throw new Error("the report card has no place for the graph");
   writeFileSync(page, s.replace(OPEN + drawn(s) + SHUT, () => OPEN + "\n" + draw(t) + "\n" + SHUT)); console.log("Graph drawn.");
 }

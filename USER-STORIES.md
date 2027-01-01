@@ -401,7 +401,9 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
   - Done when: every battle is three paragraphs and a list of links with headings worth tapping.
   - Test: file check "paragraphs, not three".
 - As a reader, I want the footnotes numbered in the order I meet them and every room in the top bar once.
-- As a reader, I want a sarcastic Anthropic summary on every page, $5 billion each, and our own words about the refusal in the story on the home page. Test: `tests/files.mjs`, "one on every page, no two alike".
+- As the owner, I want nothing new on a page that I did not order. Test: `tests/files.mjs`, "nobody adds a section she did not order".
 - As a reader, I want every company and public person named on a page linked straight to their own site or profile. Test: `tests/files.mjs`, "names ... without a direct link".
+- As somebody named on this site, or the lawyer or representative of a company named on it, I want the whole condemning pile my company or my person made for me in one spot, so I tap the name on the report card and read all of it. Test: `tests/stories.spec.mjs`, "the report card is the one spot".
+- As a reader, I want the parent company and the ticker in parentheses, so that I can see where the money goes and who controls it. Test: `tests/files.mjs`, "without saying who owns it".
   - Done when: footnotes run from one up as the page is read, and King County, Jail Journals and the Wrong List are in the bar on every page.
   - Test: file checks "turns up where footnote" and "the top bar does not have".

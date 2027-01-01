@@ -788,7 +788,7 @@ test("the giving page has one footnote list, numbered in the order you meet the 
   await page.goto("/giving/");
   const { first, notes, stray } = await page.evaluate(() => {
     const first = [];
-    document.querySelectorAll("sup a").forEach((a) => { const id = a.getAttribute("href").slice(1); if (!first.some(([i]) => i === id)) first.push([id, a.textContent]); });
+    document.querySelectorAll("sup:not(.cens) a").forEach((a) => { const id = a.getAttribute("href").slice(1); if (!first.some(([i]) => i === id)) first.push([id, a.textContent]); });
     return { first, notes: [...document.querySelectorAll("#footnotes > li")].map((li) => li.id),
       stray: [...document.querySelectorAll("#main .fine")].filter((p) => !p.closest("form, .rip") && p.textContent.length > 130).length };
   });
@@ -1183,18 +1183,32 @@ test("the host's log is drawn as bars on the visitors page", async ({ page }) =>
   await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(6);
   await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
   await expect(page.locator("ul.fresh li")).toHaveCount(3);
-  await expect(page.locator("#relations + figure.mute .hit")).toHaveCount(9);
-  await expect(page.locator("#relations ~ ol.hits li")).toHaveCount(9);
-  await expect(page.locator("details.door")).toHaveCount(10);
-  for (const d of await page.locator("details.door").all()) expect(await d.locator("a.co").count()).toBeGreaterThan(0);
-  await expect(page.locator("#door-washington li")).toHaveCount(8);
-  await expect(page.locator("#relations-more ul.rel li")).toHaveCount(8);
   for (const li of await page.locator("#watching ul.cities li").all()) expect(await li.locator("a").count()).toBeGreaterThan(0);
   await expect(page.locator("#geo-IN > summary")).toContainText("8,095");
   await expect(page.locator("#before-nets + ul.bars")).toContainText("42,796 requests");
   await expect(page.locator("#boydton")).toContainText("Boydton, Virginia");
   await page.goto("/");
   await expect(page.locator("#shoutouts ~ ul, #shoutouts ~ * ul").filter({ hasText: "Federal Trade Commission" }).first()).toBeVisible();
+});
+
+test("the report card is the one spot: charts first, then a name opens its whole pile", async ({ page }) => {
+  await page.goto("/receipts/sources/2026-12-31-report-card.html");
+  await expect(page.locator("#relations + figure.mute .hit")).toHaveCount(9);
+  await expect(page.locator("#relations ~ ol.hits li")).toHaveCount(9);
+  await expect(page.locator("details.door")).toHaveCount(10);
+  for (const d of await page.locator("details.door").all()) expect(await d.locator("a.co").count()).toBeGreaterThan(0);
+  await expect(page.locator("#door-washington li")).toHaveCount(8);
+  await expect(page.locator("#relations-more ul.rel li")).toHaveCount(8);
+  await expect(page.locator("#li-pies .pie")).toHaveCount(5);
+  for (const dl of await page.locator("#li-pies dl").all()) expect(await dl.locator("dd.n").count()).toBeGreaterThanOrEqual(6);
+  await expect(page.locator("#li-more li")).toHaveCount(5);
+  expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
+  const chart = await page.locator("#relations").evaluate((e) => e.getBoundingClientRect().top + scrollY);
+  expect(chart, "the chart starts more than a screen and a half down").toBeLessThan(1.5 * page.viewportSize().height);
+  await page.locator('#find ~ p a[href="#door-money"]').first().click();
+  await expect(page.locator("#door-money")).toHaveAttribute("open", "");
+  await expect(page.locator("#door-money > summary")).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test("the share bar is at the bottom of every page and sends this page or the whole house", async ({ page }) => {
@@ -1421,16 +1435,12 @@ test("the visitors page has a map to tap, pies, icons on the roads, and its note
   await expect(page.locator('#map-live circle[data-cc="ZA"]')).toHaveAttribute("aria-label", "South Africa: 265 requests.");
   await page.locator('#map-host circle[aria-label^="India"]').focus();
   await expect(page.locator("#map-say")).toContainText("India: 310,456 requests.");
-  await expect(page.locator("#li-pies .pie")).toHaveCount(5);
-  for (const dl of await page.locator("#li-pies dl").all()) expect(await dl.locator("dd.n").count()).toBeGreaterThanOrEqual(6);
-  await expect(page.locator("#li-more li")).toHaveCount(5);
-  expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
   await expect(page.locator("#before-from ul.bars").first().locator("svg.ic")).toHaveCount(8);
   await expect(page.locator("#before-from ul.bars").first().locator("a")).toHaveCount(8);
-  await expect(page.locator("ol.notes li")).toHaveCount(14);
+  await expect(page.locator("ol.notes li")).toHaveCount(13);
   const long = await page.locator("main p").evaluateAll((all) => all.filter((p) => !p.closest("ol.notes, .fed, figure, details") && p.textContent.trim().length > 330).map((p) => p.textContent.trim().slice(0, 50)));
   expect(long, "an explanation this long belongs in a footnote").toEqual([]);
-  for (let k = 1; k <= 14; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
+  for (let k = 1; k <= 13; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
   await expect(page.locator("main")).toContainText("We have spent a minimum on advertising out of our own pocket");
   await expect(page.locator("main")).not.toContainText("We have bought no ads");
   const h3 = await page.locator("#before-where").evaluate((e) => getComputedStyle(e).color);
@@ -1716,6 +1726,14 @@ test("the report card is posted whole, with our children in brackets and the lis
   const how = page.locator("#battles > p", { hasText: "Read how it connects" });
   await expect(how.locator('a[href="/receipts/sources/2026-12-31-report-card.html"]')).toHaveCount(1);
   await expect(how.locator('a[href="/receipts/sources/2026-12-30-seattle-civil-rights.html#how-it-connects"]')).toHaveCount(1);
+});
+
+test("every link in the body text is bold and rainbow, on every kind of page", async ({ page }) => {
+  for (const path of ["/", "/stats/", "/email/", "/giving/", "/receipts/the-mother-on-paper.html", "/receipts/sources/2026-12-31-report-card.html", "/king-county/", "/stories/makis-inception.html"]) {
+    await page.goto(path);
+    const bad = await page.evaluate(() => [...document.querySelectorAll("main p a[href], main li a[href]")].filter((a) => { const c = getComputedStyle(a); return c.display === "inline" && /rgba\(0, 0, 0, 0\)/.test(c.backgroundColor) && !a.closest("sup,nav,form,h1,h2,h3,h4,summary,.back,.pills,.jump,.jobs,.share,button,.bars") && !a.querySelector("*") && a.textContent.trim() && !(Number(c.fontWeight) >= 700 && /\brb\d/.test(a.className)); }).map((a) => a.textContent.trim().slice(0, 40)));
+    expect(bad.slice(0, 8), path).toEqual([]);
+  }
 });
 
 test("the headings and the bold words are a rainbow, and no two in a row match", async ({ page }) => {
