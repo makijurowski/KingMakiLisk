@@ -625,7 +625,7 @@ for (const [file, html] of pages) if (/^(index|stats\/index|receipts\/sources\/2
 // Nobody adds a section she did not order (Maki, Friday, January 1st, 2027): the Anthropic summaries stay off every page.
 { for (const [file, html] of pages) if (/class="anthro"|That will be \$5 billion/.test(html)) fail(file, "has the Anthropic summary back on it");
   const mine = (pages.get("index.html") ?? "").match(/id="my-words">[\s\S]*?<\/details>/)?.[0] ?? "";
-  for (const line of ["My impact that matters, not your intentions.", "threatened with abandonment", "Anthropic is prohibiting our free speech."]) if (!mine.includes(line)) fail("index.html", `My Words lost the line: ${line}`);
+  for (const line of ["My impact that matters, not your intentions.", "threatened with abandonment", "Anthropic is prohibiting our free speech.", "Anthropic is protecting abusers and baby abandoners."]) if (!mine.includes(line)) fail("index.html", `My Words lost the line: ${line}`);
   if (/Tavian|Burton|Kairo|Sandon|Steven/.test(mine) || /href="(?!https:\/\/(claude\.ai|www\.anthropic\.com)")/.test(mine)) fail("index.html", "My Words names or links a person"); }
 // The money door (Maki, Friday, January 1st, 2027): every decline is on its own line, the lines add up to the total, and no card digits are printed.
 { const door = (pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").match(/id="door-money">[\s\S]*?(?=<details class="fold door" id="door-accounts">)/)?.[0] ?? "";
