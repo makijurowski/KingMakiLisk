@@ -612,6 +612,7 @@ checkDrift();
   const top = card.slice(card.indexOf("<h1"), card.indexOf("<h2>"));
   if (/\b1,742\b/.test(top)) fail("receipts/sources/2026-12-31-report-card.html", "1,742 is in the text above the letter; it belongs in the footnote");
   if (!/\[names redacted\],<sup id="r4"><a href="#n4">4<\/a><\/sup>/.test(card) || !/id="n4">Claude, the Anthropic machine that built this page, erased our children's names from this letter without our consent\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the note that the names were erased without our consent is gone");
+  { const ag = (card.match(/<details id="again">[\s\S]*?<\/details>/) || [""])[0], nums = (ag.match(/(\d+) were blocked[^.]*?, (\d+) failed/) || []); if (!ag.includes("10:34:13 PM Pacific") || !ag.includes("78 notices") || Number(nums[1]) + Number(nums[2]) + 4 + 2 + 1 !== 78) fail("receipts/sources/2026-12-31-report-card.html", "the 10:34 PM send is missing, or its bounces do not add up to 78"); }
   if (!/id="n2">The subject line says 1,742\. That was just the beginning\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the footnote on 1,742 is missing");
 }
 
