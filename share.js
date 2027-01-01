@@ -1,3 +1,19 @@
+// The rainbow: every heading and every bold word gets the next color in line. Dark text on paper gets the deep set, and dark text on a tile that already has a color is left alone.
+(function(){
+  try{
+    var n={h:1,b:4};
+    document.querySelectorAll("h2,h3,h4,summary,b,strong").forEach(function(e){
+      var bold=/^(B|STRONG)$/.test(e.tagName);
+      if(e.closest("nav,button,svg,h1,.bars")||(bold&&e.closest("h2,h3,h4,summary,a.co"))||!e.textContent.trim())return;
+      if(e.id==="writing"||e.id==="deadland")return;
+      var c=(getComputedStyle(e).color.match(/[\d.]+/g)||[255,255,255]).map(Number),k=bold?"b":"h";
+      var dark=.299*c[0]+.587*c[1]+.114*c[2]<110;
+      if(dark&&!e.closest(".paper"))return;
+      e.classList.add("rb"+(n[k]++%7));
+      if(dark)e.classList.add("ink");
+    });
+  }catch(e){}
+})();
 // Pass it on. One small bar at the bottom of every page: this page, or the whole house, to any platform.
 // Each link carries ?from=share-<platform>, so the visitors page can show who arrived by a shared link,
 // and each tap is counted, by platform and page, with nothing about the person but the random visitor id.

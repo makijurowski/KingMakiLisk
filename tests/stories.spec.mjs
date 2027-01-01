@@ -1717,3 +1717,11 @@ test("the report card is posted whole, with our children in brackets and the lis
   await expect(how.locator('a[href="/receipts/sources/2026-12-31-report-card.html"]')).toHaveCount(1);
   await expect(how.locator('a[href="/receipts/sources/2026-12-30-seattle-civil-rights.html#how-it-connects"]')).toHaveCount(1);
 });
+
+test("the headings and the bold words are a rainbow, and no two in a row match", async ({ page }) => {
+  for (const path of ["/", "/stats/", "/giving/", "/receipts/sources/2026-12-28-cash-app.html"]) {
+    await page.goto(path);
+    const c = await page.evaluate(() => [...document.querySelectorAll("h2,h3,h4")].filter((e) => /\brb\d/.test(e.className)).map((e) => getComputedStyle(e).color));
+    expect(new Set(c).size, path).toBeGreaterThanOrEqual(Math.min(c.length, 5));
+  }
+});

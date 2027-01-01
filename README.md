@@ -1,12 +1,12 @@
 <!-- Hero -->
 <p align="center">
-  <img src="img/tiara-tile.jpg" alt="King Maki Lisk in a crown, the goblin queen in person" width="640">
+  <img src="img/tiara-tile.jpg" alt="King Maki Lisk in a crown, the goblin king in person" width="640">
 </p>
 
 <h1 align="center">King Maki Lisk</h1>
 
 <p align="center">
-  <strong>The front door of a goblin queen who is running for president.</strong><br>
+  <strong>The front door of a goblin king who is running for president.</strong><br>
   No feed. No ad tracker. No algorithm deciding who gets to see us. And every receipt on the table, including who is reading.
 </p>
 
@@ -104,7 +104,7 @@ Those fuckers are going down.
 - **`LICENSE`**: MIT, for the code.
 - **`USER-STORIES.md`**: Who shows up, what they came for, where the page hands it to them, and which test holds us to it.
 - **`tests/` and `.github/workflows/`**: The checks, and the two robots that run them.
-- **`img/`**: Our own photos, plus `img/sites/`, pictures of the finished sites we built. The photos are re-encoded with the location metadata stripped out, because a queen does not leave their coordinates in a JPEG.
+- **`img/`**: Our own photos, plus `img/sites/`, pictures of the finished sites we built. The photos are re-encoded with the location metadata stripped out, because a king does not leave their coordinates in a JPEG.
 - **`scroll.css`**: The paper scroll. One sheet for the stories section on the front page, the stories page and every story.
 - **`hotel.css`**: Red velvet, brass and a row of bulbs. One sheet for the Hotel Deadland section on the front page and the show's own page.
 - **`vendor/`**: The chart library, Apache ECharts 5.5.0, whole and unchanged. It is not our code and is not in our line count.
@@ -233,7 +233,7 @@ For enabling us to do this, and for hindering us the whole way.
 
 ## Licence
 
-The code is **MIT**, do what you like with it. The photos and the writing are ours and are not licensed for reuse, because the goblin queen's face is not stock art.
+The code is **MIT**, do what you like with it. The photos and the writing are ours and are not licensed for reuse, because the goblin king's face is not stock art.
 
 ## Who makes this
 

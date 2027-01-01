@@ -93,7 +93,8 @@ Maki's order, Friday, January 1st, 2027, 12:24 AM Pacific: "This is an adults we
 Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 
 - Numbers follow standard English practice. One through nine are spelled out in a sentence. 10 and up are digits. Times, dates, money, percentages and anything in a chart or table are always digits. Never spell out a big number and never put a lone digit in a sentence.
-- Real paragraphs. A paragraph makes 1 point and stops. A wall of text is a bug.
+- Headings and bold words are a rainbow. Never one color down the page. `share.js` hands out the next color and `hall.css` holds the two sets, one for dark rooms and one for light paper. Maki's order, Friday, January 1st, 2027.
+- Real paragraphs. A paragraph makes one point and stops. A wall of text is a bug.
 - Exposition goes in the footnotes at the bottom: how something was counted, why something is missing, who was on which list. The page says the thing; the note explains it.
 - A title is never all lowercase and never one block in one color. Title case, the name in one color and the rest in a second, smaller.
 - No send counts or batch tallies under a title. They go stale in an hour.
