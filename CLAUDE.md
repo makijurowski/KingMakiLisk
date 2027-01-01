@@ -65,6 +65,15 @@ Instructions for Claude working in this repository.
 - Lists of features or rules are drawers: a short line with an emoji, and the detail folds out.
 - The daily digest email follows the same pattern.
 
+## Her words, uncut
+
+Maki's order, Friday, January 1st, 2027, 12:24 AM Pacific: "This is an adults website with adults. You do not leave out any fucking dirty joke or censor me at all."
+
+- Maki's own words go up exactly as she wrote them: memos, jokes, letters, captions. Dirty ones, mean ones and weird ones included. Never leave one out, never soften one, never write "omitted" where her words were.
+- A payment memo is printed word for word in `giving/ledger.csv` and on the receipt page. Her phone number is the one thing taken out, by her own rule.
+- Two payments for the same amount on the same day are two payments. Never drop a row as a duplicate unless both receipts carry the same transaction number.
+- Nothing comes off a page without her say-so. `tests/files.mjs` fails on a cut memo or a missing payment.
+
 ## Style guide for every page
 
 Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.

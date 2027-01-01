@@ -720,8 +720,11 @@ checkDrift();
   const split = tiles.match(/\b(host|counter|log)\b/i);
   if (split) fail("stats/index.html", `a tile at the top splits traffic by who counted it: "${split[0]}"`);
   const live = stats.match(/var ln=([^;]*);/)?.[1] ?? "";
-  if (!/views today/.test(live) || !/Updated/.test(live) || /counter|in all|host/i.test(live)) fail("stats/index.html", "the live line is not just today's total and when it was updated");
-  if (!/hT\+sinceT/.test(live)) fail("stats/index.html", "the live line and the today tile do not print the same total");
+  if (!/views in the last 24 hours/.test(live) || !/Updated/.test(live) || /counter|in all|host/i.test(live)) fail("stats/index.html", "the live line is not just the last 24 hours and when it was updated");
+  if (!/n\(d24\)/.test(live) || /pday\(new Date\(READ\)\)/.test(stats)) fail("stats/index.html", "the top number resets at midnight instead of rolling");
+  const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")).site, hours = JSON.parse(stats.match(/HOURS=(\[[^\]]*\])/)?.[1] ?? "[]");
+  if (JSON.stringify(hours) !== JSON.stringify(t.hours) || hours.reduce((x, y) => x + y, 0) !== t.requests) fail("stats/index.html", "the hours behind the rolling window do not add up to the total in data/totals.json");
+  for (const w of [24, 48, 72, 168, 0]) if (!stats.includes(`data-w="${w}"`)) fail("stats/index.html", `no button for the ${w} hour window`);
 }
 // The visitors page opens at the top. The tally at the foot of every page links to the page, not to a spot halfway down it, and the page puts itself at the top when no spot was asked for.
 {
@@ -894,7 +897,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   if (listed !== mine.length || !tavian.includes(`${mine.length} payments, $${usd(mine)}.`)) fail("giving/receipts/tavian.html", `lists ${listed} payments and the ledger has ${mine.length}, $${usd(mine)}`);
   const dots = giving.slice(giving.indexOf('"dots":[['), giving.indexOf("]]", giving.indexOf('"dots":[['))).split("],[").length;
   if (dots !== rows.length) fail("giving/index.html", `the every-receipt chart has ${dots} dots and the ledger has ${rows.length} payments`);
-  for (const r of rows) if (/memo omitted/.test(r.join(" "))) fail("giving/ledger.csv", `the memo is cut out of the ${r[at("date")]} payment to ${r[at("recipient")]}`);
+  for (const r of rows) if (/memo omitted|memo: (?!")|word for word in our receipt/.test(r.join(" "))) fail("giving/ledger.csv", `the memo is cut out of the ${r[at("date")]} payment to ${r[at("recipient")]}`);
   for (const [day, usdEach, who, times] of [["2026-11-10", "444.00", "Tavian Burton", 2], ["2026-10-27", "777.00", "Tavian Burton", 2], ["2026-10-08", "555.00", "Tavian Burton", 2], ["2026-11-10", "333.00", "Kairo Sol", 2]]) if (rows.filter((r) => r[at("date")] === day && r[at("amount")] === usdEach && r[at("recipient")] === who).length !== times) fail("giving/ledger.csv", `${who} got $${usdEach} ${times} times on ${day}, on ${times} receipts, and one was eaten as a duplicate`);
 }
 
@@ -921,6 +924,14 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   if (!/12:32 PM Pacific: we switched away/.test(today)) fail("dick-ai/wrong-list.html", "the 12:32 PM deleted chat is at the top of the page and not in the count");
   if (/from 1:21 PM Pacific on/.test(wrong)) fail("dick-ai/wrong-list.html", "starts December 31st's count at 1:21 PM, after the chat was deleted");
   if (Number(today.match(/^(\d+)/)?.[1]) !== (today.match(/<blockquote>/g) || []).length) fail("dick-ai/wrong-list.html", "December 31st's number is not the entries under it");
+}
+
+// Every battle on the home page is three paragraphs, then links under headings worth tapping (Maki, December 31st, 2026).
+{
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8"), from = home.indexOf('id="battles"'), part = home.slice(from, home.indexOf("</section>", from));
+  const fights = part.split(/<h3 class="grp"[^>]*>/).slice(1);
+  if (fights.length !== 8) fail("index.html", `${fights.length} battles, not 8`);
+  for (const f of fights) { const name = f.slice(0, f.indexOf("</h3>")).replace(/<[^>]+>/g, ""), ps = (f.split('<ul class="bgo">')[0].match(/<p[ >]/g) || []).length; if (ps !== 3) fail("index.html", `the battle "${name}" has ${ps} paragraphs, not three`); if (!/<ul class="bgo">(<li><a href="[^"]+">[^<]+<\/a><\/li>){3,}/.test(f)) fail("index.html", `the battle "${name}" has no list of links under it`); }
 }
 
 if (problems.length) {
