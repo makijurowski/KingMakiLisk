@@ -47,3 +47,6 @@ These are ours. Match the energy, never copy them.
 ## The test
 
 Read it out loud. If you would say it, ship it. If you would never say it to a friend because it sounds like a brochure, rewrite it until you would.
+
+## Lists and legends
+- A legend or a list of names that matter (companies, agencies, people) puts every one on its own line. Bullets are optional, readable is not: never a row of names run together in a sentence, never two keys on one line. Use `.co-rows` from `hall.css`. Maki's order, Friday, January 1st, 2027.

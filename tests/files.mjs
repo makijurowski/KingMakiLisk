@@ -333,7 +333,7 @@ function checkNumbers() {
   const said = Number(wrong.match(/(\d+) entries are here/)?.[1]);
   const held = Number(wrong.match(/The other (\d+) count/)?.[1]);
   const total = Number(wrong.match(/(\d+) in all/)?.[1]);
-  const early = Number(wrong.match(/(\d+) of them comes? from before/)?.[1]);
+  const early = Number((wrong.match(/(\d+|One) of them comes? from before/)?.[1] || "").replace("One", "1"));
   const daily = [...wrong.matchAll(/<title>\w+ \d+: (\d+) entries<\/title>/g)].reduce((n, m) => n + Number(m[1]), 0);
   if (!shown || shown !== said) fail(file, `shows ${shown} entries and says ${said}`);
   // The invoice: the days from October 27th to the last day on the daily chart at the posted salary, the log and the first ledger at $35,000 a find.
@@ -586,7 +586,18 @@ function checkDrift() {
   { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>\S+ <a class="co" href="https:[^>]*>[^<]+<\/a> [^<]{60,}/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed, linked and given a shout-out: the line says ${n} and the list has ${li}`); }
   if (!/rb"\+\(n\[k\]\+\+%7\)/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/\.rb6\.ink/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the headings and bold words have lost their rainbow");
   { const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")); if (drawn(stats).trim() !== draw(t).trim()) fail("stats/index.html", "the graph of who tried to shut us up does not match data/totals.json: run node tools/mute-chart.mjs"); }
-for (const w of ["2:39 AM Pacific", "refused our $5 a day ad", "deliberately hindering the collection of evidence", "part of this conspiracy", "refused 26 times", "4:50 PM Pacific", "custom mail flow rule", "called it sexual", "in three minutes flat", "{CG_link}"]) if (!stats.slice(stats.indexOf('id="muzzle"'), stats.indexOf('id="how"')).includes(w)) fail("stats/index.html", `the list of doors they slammed has lost: ${w}`);
+if ((stats.match(/<p class="so"><em>/g) || []).length !== 5) fail("stats/index.html", "a chart has lost its italic caption saying what the data shows");
+if ((stats.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/figcaption>/g) || []).length !== 1) fail("stats/index.html", "the keys of the graph are run together on one line again");
+  for (const [f, h] of [["index.html", home], ["stats/index.html", stats], ["email/index.html", email]]) if (!h.includes('<span class="co-rows"><a class="co" href="https://www.forthepeople.com">')) fail(f, "the employers LinkedIn named are not on their own lines");
+// The money door (Maki, Friday, January 1st, 2027): every decline is on its own line, the lines add up to the total, and no card digits are printed.
+{ const door = (pages.get("stats/index.html") ?? "").match(/id="door-money">[\s\S]*?(?=<details class="fold door" id="door-accounts">)/)?.[0] ?? "";
+  const rows = [...door.matchAll(/data-decline="([\d.]+)"/g)].map((m) => Number(m[1]));
+  const said = door.match(/declined us (\d+) times, for \$([\d,.]+\d)/);
+  if (!said || Number(said[1]) !== rows.length || Number(said[2].replace(/,/g, "")) !== Number(rows.reduce((a, b) => a + b, 0).toFixed(2))) fail("stats/index.html", "the money door's lines do not add up to its total");
+  for (const w of ["American Express", "Chase", "Citi", "Venmo", "Sezzle", "Cash App"]) if (!door.includes(w)) fail("stats/index.html", `the money door lost ${w}`);
+  if ((door.match(/id="money-laws"[\s\S]*$/)?.[0].match(/<span><a href="https:/g) ?? []).length !== 10) fail("stats/index.html", "the money door lost one of its laws");
+  if (/ending in|\b(?:card|account) \d{4}\b/i.test(door)) fail("stats/index.html", "the money door prints card digits"); }
+for (const w of ["2:39 AM Pacific", "refused our $5 a day ad", "deliberately hindering the collection of evidence", "part of this conspiracy", "refused 26 times", "4:50 PM Pacific", "custom mail flow rule", "called it sexual", "in three minutes flat", "violating the First Amendment", "violating international human rights law", "stops them, January 1st, 2027 at 9:57 AM Pacific", "{CG_link}"]) if (!stats.slice(stats.indexOf('id="muzzle"'), stats.indexOf('id="how"')).includes(w)) fail("stats/index.html", `the list of doors they slammed has lost: ${w}`);
   for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
   if (/\)<36e5\}\)\[0\]/.test(stats)) fail("stats/index.html", "the last hour takes the oldest hour again");
   // The scaredy cats: one list by organization, biggest first, adding up to the total it states, and the number on the drawer is the number of rows.

@@ -73,7 +73,7 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
 test("the front page keeps its crown on top and its menu at the bottom", async ({ page }) => {
   await page.goto("/");
   const menu = page.locator("footer nav.hall");
-  await expect(menu.locator("a")).toHaveCount(32);
+  await expect(menu.locator("a")).toHaveCount(31);
   // Every section of the front page with a heading of its own has a door on the bar.
   for (const id of await page.locator("main h2[id], main section[id]:has(> h2)").evaluateAll((els) => els.map((e) => e.id))) {
     if (["receipts", "deadland", "music", "writing", "frank", "give"].includes(id)) continue; // these have a page of their own on the bar
@@ -103,7 +103,7 @@ test("the healers, the tickets and the cost section add up", async ({ page }) =>
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
   for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
-    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Frank", "Get help", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools", "Work with us", "Write us in", "Gemini Frank", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Frank", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools & help", "Work with us", "Write us in", "Gemini Frank", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
   }
 });
 
@@ -1183,8 +1183,8 @@ test("the host's log is drawn as bars on the visitors page", async ({ page }) =>
   await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(6);
   await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
   await expect(page.locator("ul.fresh li")).toHaveCount(3);
-  await expect(page.locator("#relations + figure.mute .hit")).toHaveCount(8);
-  await expect(page.locator("#relations ~ ol.hits li")).toHaveCount(8);
+  await expect(page.locator("#relations + figure.mute .hit")).toHaveCount(9);
+  await expect(page.locator("#relations ~ ol.hits li")).toHaveCount(9);
   await expect(page.locator("details.door")).toHaveCount(10);
   for (const d of await page.locator("details.door").all()) expect(await d.locator("a.co").count()).toBeGreaterThan(0);
   await expect(page.locator("#door-washington li")).toHaveCount(8);
@@ -1265,13 +1265,13 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await page.locator("#reach-views > summary").click();
   await expect(page.locator("#reach-views ul.bars")).toBeVisible();
   const fame = page.locator("#fame + p + ul.tiles");
-  await expect(fame.locator("b").nth(1)).toHaveText("42");
+  await expect(fame.locator("b").nth(1)).toHaveText("43");
   await fame.getByRole("link", { name: "heroes" }).click();
   await expect(page).toHaveURL(/\/#heroes$/);
-  await expect(page.locator("#heroes + ul > li")).toHaveCount(42);
+  await expect(page.locator("#heroes + ul > li")).toHaveCount(43);
   await expect(page.locator("#heroes + ul")).toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
-  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(16);
+  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(18);
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,912");
   await expect(page.locator("#fn44")).toContainText("236,493");
@@ -1309,7 +1309,7 @@ test("every name on the LinkedIn list gets a shout-out, and no machine gets the 
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.goto("/stats/");
   await expect(page.locator("#why")).toContainText("not what a tech post going viral looks like");
-  await expect(page.locator("#why + #named-list li")).toHaveCount(21);
+  await expect(page.locator("#why + #named-list li")).toHaveCount(22);
   await expect(page.locator("#named-list")).not.toContainText(/Gemini|Claude/);
   for (const li of await page.locator("#named-list li").all()) expect((await li.innerText()).length).toBeGreaterThan(90);
   await expect(page.locator("main")).not.toContainText("The whole of Gemini Frank");
@@ -1318,7 +1318,7 @@ test("every name on the LinkedIn list gets a shout-out, and no machine gets the 
   for (const who of ["Colorado Attorney General", "U.S. Department of Justice", "Federal Trade Commission"]) await expect(page.locator("#shoutouts ~ ul li, #shoutouts ~ * ul li").filter({ hasText: who }).filter({ hasText: "Why we think so" }).first()).toBeAttached();
   await expect(page.locator("body")).toContainText("Named at all six readings");
   await page.goto("/email/");
-  await expect(page.locator("#ai-letter")).toContainText("count on the letter six times");
+  await expect(page.locator("#ai-letter")).toContainText("count on the letter all week");
   await expect(page.locator('#ai-letter a[href="/stats/#why"]')).toBeAttached();
 });
 
@@ -1520,7 +1520,7 @@ test("there is one time section on the visitors page, and the shout-outs have ro
   await page.goto("/stats/");
   const heads = await page.locator("main h2, main h3").allInnerTexts();
   expect(heads.filter((h) => /when they came|hour by hour|day by day/i.test(h))).toEqual(["Watch Them Lose Control of the Story, Day by Day"]);
-  await expect(page.locator("#before-days + figure.combo + details#hourly")).toHaveCount(1);
+  await expect(page.locator("#before-days + figure.combo + p.so + details#hourly")).toHaveCount(1);
   await expect(page.locator("#when, #days, ol.cols#days")).toHaveCount(0);
   await expect(page.locator("main figure.combo")).toHaveCount(1);
   await page.locator('#tiles a[href="#hourly"]').click();

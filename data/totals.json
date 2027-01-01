@@ -26,7 +26,7 @@
   "mute": {
     "about": "The graph of everybody who tried to shut us up against the loads. tools/mute-chart.mjs draws it on /stats/.",
     "from": "2026-12-28T08:00:00Z",
-    "after": [1547, 1598, 207, 152, 349, 45, 149, 469, 351],
+    "after": [1547, 1598, 207, 152, 349, 45, 149, 469, 351, 451],
     "letters": [
       {"people": 1054, "what": "the letter to the AI industry", "hours": ["2026-12-30T05:00:00Z", "2026-12-30T06:00:00Z"]},
       {"people": 1556, "what": "our answer to Seattle", "hours": ["2026-12-31T00:00:00Z"]},
@@ -41,7 +41,8 @@
       {"who": "Google", "href": "https://www.google.com", "at": "2027-01-01T00:50:00Z", "did": "disabled one of our accounts while the report card was still going out."},
       {"who": "Instagram", "href": "https://www.instagram.com", "at": "2027-01-01T15:43:00Z", "did": "looked at our dressed kids on a train and called it sexual."},
       {"who": "Facebook", "href": "https://www.facebook.com", "at": "2027-01-01T16:15:00Z", "did": "banned us from going live for a whole year and cut off our messages."},
-      {"who": "TikTok", "href": "https://www.tiktok.com", "at": "2027-01-01T17:40:00Z", "did": "killed our video in three minutes and called it misinformation."}
+      {"who": "TikTok", "href": "https://www.tiktok.com", "at": "2027-01-01T17:40:00Z", "did": "killed our video in three minutes and called it misinformation."},
+      {"who": "TikTok again", "href": "https://www.tiktok.com", "at": "2027-01-01T17:57:00Z", "did": "stopped a private message that said they were trying to silence us."}
     ]
   },
   "posts": {
@@ -109,11 +110,7 @@
       "outOfNetworkPercent": 67,
       "profileViewers": 917,
       "postImpressions": 5312,
-      "kaiBirthdayPost": {
-        "impressions": 934,
-        "membersReached": 646,
-        "outOfNetworkPercent": 89
-      }
+      "kaiBirthdayPost": {"impressions": 1067, "membersReached": 687, "outOfNetworkPercent": 79}
     }
   },
   "reach": 2642437,
