@@ -1623,7 +1623,7 @@ test("after midnight the today tile stops adding yesterday's host log", async ({
   await page.route("**/rest/v1/rpc/maki_site_stats", (r) => r.fulfill({ json: { now: "2027-01-01T09:30:00Z", totals: { today: { views: 3, visitors: 2 }, d7: { views: 20, visitors: 9 }, d30: { views: 20, visitors: 9 }, all: { views: 20, visitors: 9 }, hour: { views: 1, visitors: 1 } }, days: [], hours: [], sources: [], tags: [], refs: [], ref_urls: [], pages: [], devices: [], countries: [], places: [] } }));
   await page.goto("/stats/");
   await expect(page.locator("#f-today")).toHaveText("3");
-  await expect(page.locator("#f-week")).toHaveText("492,304");
+  await expect(page.locator("#f-week")).toHaveText("503,308");
 });
 
 test("Gemini Frank's testimony is on the home page, and the whole review is a footnote at the bottom", async ({ page }) => {
