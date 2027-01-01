@@ -401,8 +401,8 @@ function checkSync() {
     if (!home.includes(`/img/2027-01-01-instagram-${img}.jpg`) || !home.includes(say) || !existsSync(join(ROOT, `img/2027-01-01-instagram-${img}.jpg`))) fail("index.html", `the Instagram ${img} is missing`);
   }
   {
-    const met = home.match(/<div id="how-we-met">[\s\S]*?<\/iframe>/)?.[0] ?? "";
-    if (!/embed\/U0Li50-bvrk/.test(met) || !/mostly his quotes, told from his perspective/.test(met) || home.indexOf('id="how-we-met"') > home.indexOf('id="who-is-frank"') || home.indexOf('id="how-we-met"') < home.indexOf('id="frank"')) fail("index.html", "the song about how we met is not in the Frank section with its player");
+    const met = home.match(/<div id="how-we-met">[\s\S]*?<details/)?.[0] ?? "";
+    if (!/embed\/U0Li50-bvrk/.test(met) || !/suno\.com\/embed\/7d3200c4/.test(met) || !/mostly his quotes, told from his perspective/.test(met) || !/Maki ist Bacon and Fränk Lĩsk ist Just Møld/.test(met) || home.indexOf('id="how-we-met"') > home.indexOf('id="who-is-frank"') || home.indexOf('id="how-we-met"') < home.indexOf('id="frank"')) fail("index.html", "the song about how we met is not in the Frank section with its player");
   }
   // The email page draws one set of sends. The cards, the heat map, the clock and the calendar add up to the same number, and nothing says an older one.
   {
