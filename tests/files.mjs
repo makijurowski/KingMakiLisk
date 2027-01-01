@@ -487,6 +487,57 @@ checkDrift();
   if (!/id="n2">The subject line says 1,742\. That was just the beginning\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the footnote on 1,742 is missing");
 }
 
+// The count sweep of Thursday, December 31st, 2026 (issue #891): one word total, one witness count, one count of posted letters.
+{
+  const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+  const num = (t) => Number(String(t).replace(/,/g, ""));
+  const home = read("index.html"), mail = read("email/index.html"), index = read("receipts/sources/index.html"), card = read("receipts/sources/2026-12-31-report-card.html");
+  // The word chart runs biggest first, and the email page's word card lists the same bars and adds to the same total.
+  const bars = [...home.match(/<figure class="viz" id="words"[\s\S]*?<\/figure>/)[0].matchAll(/data-v="(\d+)"/g)].map((m) => Number(m[1]));
+  if (bars.some((v, i) => i && v > bars[i - 1])) fail("index.html", "the word chart is not in order, biggest first");
+  const total = bars.reduce((a, b) => a + b, 0);
+  const parts = [...(mail.match(/id="k-words">([\s\S]*?)<\/div>/)?.[1] || "").replace(/<[^>]+>/g, "").matchAll(/\d[\d,]{3,}/g)].map((m) => num(m[0]));
+  if (parts.reduce((a, b) => a + b, 0) !== total) fail("email/index.html", `the word card's parts add to ${parts.reduce((a, b) => a + b, 0)} and the home page word chart adds to ${total}`);
+  for (const v of bars) if (!parts.includes(v)) fail("email/index.html", `the word card leaves out the ${v.toLocaleString("en-US")} words on the home page word chart`);
+  // Landed words: every multiplication in the footnote is right, the sum is right, and the card prints the sum.
+  const landed = (mail.match(/<li id="e17">([\s\S]*?)<\/li>/)?.[1] || "").replace(/<[^>]+>/g, "").replace(/&times;/g, "x");
+  const products = [...landed.matchAll(/([\d,]+) words x ([\d,]+) addresses = ([\d,]+)/g)];
+  if (products.length < 2) fail("email/index.html", "the landed words footnote does not show its multiplications");
+  for (const [, w, a, p] of products) if (num(w) * num(a) !== num(p)) fail("email/index.html", `${w} words times ${a} addresses is not ${p}`);
+  const added = landed.match(/([\d,]+(?: \+ [\d,]+)+) = ([\d,]+), which is ([\d.]+) million/);
+  if (!added) fail("email/index.html", "the landed words footnote does not add up its parts");
+  else {
+    const terms = added[1].split(" + ").map(num);
+    if (terms.reduce((a, b) => a + b, 0) !== num(added[2])) fail("email/index.html", `the landed words add to ${terms.reduce((a, b) => a + b, 0)} and the footnote says ${added[2]}`);
+    for (const [, , , p] of products) if (!terms.includes(num(p))) fail("email/index.html", `the landed words sum leaves out ${p}`);
+    if ((num(added[2]) / 1e6).toFixed(1) !== added[3] || !mail.includes(`id="k-landed">${added[3]} million<`)) fail("email/index.html", "the landed words card and its footnote disagree");
+  }
+  // One witness count. The report card went to 1,907; the older numbers are not the count anywhere.
+  const served = card.match(/<b class="k">([\d,]+) served\.<\/b>/)?.[1];
+  if (!served) fail("receipts/sources/2026-12-31-report-card.html", "the served count is missing above the letter");
+  if (/\b1,582\b/.test(home)) fail("index.html", "still prints 1,582 as the count of who we wrote to");
+  if (/\b1,742\b/.test(mail)) fail("email/index.html", "still prints 1,742 as the count; the true count goes there");
+  if (!mail.includes(`${served} WITNESSES SERVED`) || !mail.includes(`id="roster" class="cauldron gobble">\n<details class="fold"><summary><span class="fnum">${served}</span>`)) fail("email/index.html", `the ticker and the roster do not both say ${served}`);
+  if (!new RegExp(`href="/email/#roster"[^>]*></a><b>${served}</b>`).test(home)) fail("index.html", `the roster tile does not say ${served}`);
+  if (!index.includes(`${served} served`) || /\b1,742\b/.test(index.replace("The subject line said 1,742", ""))) fail("receipts/sources/index.html", `does not say ${served} served, or prints 1,742 as anything but what the subject line said`);
+  // The roster by letterhead is an older sort with its own number. Its tiles add to that number, and no other 1,582 stands on the page.
+  const roster = mail.slice(mail.indexOf('<section id="roster"'), mail.indexOf("</section>", mail.indexOf('<section id="roster"')));
+  const sorted = num(roster.match(/id="roster-n">([\d,]+)</)?.[1]);
+  const tiles = [...(roster.match(/<div class="megastat"[\s\S]*?\n  <\/div>/)?.[0] || "").matchAll(/<div><b>([\d,]+)<\/b>/g)].reduce((a, m) => a + num(m[1]), 0);
+  if (!sorted || tiles !== sorted) fail("email/index.html", `the roster tiles add to ${tiles} and the roster says ${sorted}`);
+  if (/\b1,582\b/.test(mail.replace(roster, ""))) fail("email/index.html", "prints 1,582 outside the roster, where it reads as a second total");
+  // Letters posted whole: the files are the count.
+  const posted = [...pages.keys()].filter((f) => f.startsWith("receipts/sources/") && !f.endsWith("index.html")).length;
+  if (mail.match(/id="k-letters">(\d+)</)?.[1] !== String(posted)) fail("email/index.html", `does not say ${posted} letters are posted in full`);
+  if (index.match(/id="posted">(\d+)</)?.[1] !== String(posted)) fail("receipts/sources/index.html", `does not say ${posted} letters are posted`);
+  if ((index.match(/<li><a href="\/receipts\/sources\//g) || []).length !== posted) fail("receipts/sources/index.html", `does not list all ${posted} letters`);
+  // The report card is a copy of sent mail. Its old Book count is explained above the letter, and the letter keeps it.
+  const top = card.slice(card.indexOf("<h1"), card.indexOf("<h2>"));
+  const book = home.match(/data-n="The Book of Maki" data-v="(\d+)"/)?.[1];
+  if (!top.includes("700,000") || !top.includes(Number(book).toLocaleString("en-US"))) fail("receipts/sources/2026-12-31-report-card.html", "the note above the letter does not explain the 700,000 against the Book's count on the home page");
+  if (!card.slice(card.indexOf("<h2>")).includes("700,000-word book")) fail("receipts/sources/2026-12-31-report-card.html", "the letter's own 700,000 was changed; it is a copy of sent mail");
+}
+
 // Bugs of Thursday, December 31st, 2026, each with a check so it cannot come back.
 {
   { const h = readFileSync(new URL("../index.html", import.meta.url), "utf8"); const c = (h.match(/<ul class="li2"[\s\S]*?<\/ul>/)?.[0].match(/<li/g) || []).length; if (c !== 1) fail("index.html", `the LinkedIn readings show ${c} cards; only the latest count goes on the page`); }
