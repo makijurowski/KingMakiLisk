@@ -1284,7 +1284,7 @@ test("the tally is at the bottom of every page, the top of the visitors page, an
   await expect(page.locator("#f-readers")).toHaveText((10004 + room.totals.all.visitors).toLocaleString("en-US"));
   for (const [tile, to] of [["#f-today", "#before-days"], ["#f-all", "#before-days"], ["#f-readers", "#where"], ["#t-tally", "#tally"]]) await expect(page.locator(`li:has(> ${tile}) > a.go`)).toHaveAttribute("href", to);
   await expect(page.locator("#tiles .spark")).toHaveCount(3);
-  await expect(page.locator("#countries li")).toHaveCount(11);
+  await expect(page.locator("#countries li")).toHaveCount(62);
   await expect(page.locator("#countries li").nth(1)).toContainText("1,329");
   await expect(page.locator("#countries li").nth(1)).toContainText("11 pages read");
   await expect(page.locator("#countries")).not.toContainText(/host|counter/);
@@ -1342,14 +1342,26 @@ test("Washington is inside the United States", async ({ page }) => {
   // The dot for the United States opens the country, and the country points at its doors.
   await page.locator('#map-host circle[data-cc="US"]').focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#map-say")).toContainText("United States: 1,329 readers.");
+  await expect(page.locator("#map-say")).toContainText("United States: 197,831 requests.");
   await expect(page.locator("#geo-US")).toHaveAttribute("open", "");
   await expect(page.locator('#geo-US a[href="#doors-us"]')).toContainText("Washington, D.C.");
   await expect(page.locator("#geo-US")).toContainText("Washington: 6 pages, 2 visitors");
   // The drop-down itself carries the capital with its whole total, on a map (Maki, issue #908).
   await expect(page.locator("#geo-US > summary")).toContainText("197,831 requests");
   await expect(page.locator("#geo-US > ul.doorsin li").first()).toHaveText("🚪 Washington, D.C.: 73,383 requests");
-  await expect(page.locator("#geo-US figure.cmap circle")).toHaveCount(5);
+  await expect(page.locator("#geo-US figure.cmap circle")).toHaveCount(4);
+  // One number for a country on the map, the bars and the drop-down; the capital's drawer carries the capital's count; no foreign door is listed as a city of the country (Maki, three bugs, 10:27 PM Pacific, Thursday, December 31st, 2026).
+  await expect(page.locator("#countries")).toContainText("197,831");
+  await expect(page.locator("#geo-US-DC > summary")).toContainText("Washington, D.C.: 73,383 requests");
+  await expect(page.locator("#geo-US > details.sub:not(.away)").first()).toHaveAttribute("id", "geo-US-DC");
+  await expect(page.locator("#geo-US > ul.doorsin")).not.toContainText("Paris");
+  await expect(page.locator("#geo-IE > ul.doorsin li")).toHaveCount(1);
+  await expect(page.locator("#geo-IE > ul.doorsin")).toHaveText("🚪 Dublin, Ireland: 7,235 requests");
+  await expect(page.locator("#geo-IE > details.away > summary")).toContainText("another country: 450 requests");
+  const us = await page.evaluate(() => [document.querySelector('#map-host circle[data-cc="US"]').getAttribute("data-say"), document.querySelector("#geo-US > summary").textContent].map((x) => (x.match(/([\d,]+) requests/) || [])[1]));
+  expect(us[0]).toBe(us[1]);
+  const dcUs = await page.evaluate(() => [document.querySelector("#geo-US-DC > summary").textContent, document.querySelector("#geo-US > summary").textContent].map((x) => Number((x.match(/([\d,]+) requests/) || [])[1].replace(/,/g, ""))));
+  expect(dcUs[0]).toBeLessThanOrEqual(dcUs[1]);
   await expect(page.locator("#geo > details").first()).toHaveAttribute("id", "geo-IN");
   expect(await page.locator("#geo > details figure.cmap svg").count()).toBe(62);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
@@ -1385,14 +1397,14 @@ test("the visitors page folds every count into one, trusts only our own tags and
   await expect(page.locator("#pages li", { hasText: "no-such-page-of-ours" }).locator("a")).toHaveCount(0);
   expect(await page.locator("#refs-t a, #urls-t a, #tags-t a, #share-pg a").count()).toBe(0);
   // One dot for a country, named in full, where the country is, and a tap does not move the page.
-  await expect(page.locator("#map-live circle")).toHaveCount(2);
+  await expect(page.locator("#map-live circle")).toHaveCount(34);
   const fi = page.locator('#map-live circle[data-cc="FI"]');
-  await expect(fi).toHaveAttribute("aria-label", "Finland: 1 reader.");
+  await expect(fi).toHaveAttribute("aria-label", "Finland: 49 requests.");
   expect([Number(await fi.getAttribute("cx")), Number(await fi.getAttribute("cy"))]).toEqual([(26 + 180) * 2, (90 - 64) * 2]);
   await fi.scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => window.scrollY);
   await fi.click({ force: true });
-  await expect(page.locator("#map-say")).toContainText("Finland: 1 reader.");
+  await expect(page.locator("#map-say")).toContainText("Finland: 49 requests.");
   expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(200);
   // Nothing on the page outside the footnotes says which counter caught a visit.
   const said = await page.evaluate(() => { const c = document.querySelector("main").cloneNode(true); c.querySelectorAll("ol.notes, script, style, [hidden]").forEach((e) => e.remove()); return c.textContent; });
@@ -1408,10 +1420,10 @@ test("the visitors page has a map to tap, pies, icons on the roads, and its note
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.goto("/stats/");
   await expect(page.locator("#map-host circle")).toHaveCount(10);
-  await expect(page.locator("#map-live circle")).toHaveCount(1);
-  await expect(page.locator("#map-live circle")).toHaveAttribute("aria-label", "South Africa: 1 reader.");
+  await expect(page.locator("#map-live circle")).toHaveCount(34);
+  await expect(page.locator('#map-live circle[data-cc="ZA"]')).toHaveAttribute("aria-label", "South Africa: 265 requests.");
   await page.locator('#map-host circle[aria-label^="India"]').focus();
-  await expect(page.locator("#map-say")).toContainText("India: 8,095 readers.");
+  await expect(page.locator("#map-say")).toContainText("India: 310,413 requests.");
   await expect(page.locator("#li-pies .pie")).toHaveCount(5);
   for (const dl of await page.locator("#li-pies dl").all()) expect(await dl.locator("dd.n").count()).toBeGreaterThanOrEqual(6);
   await expect(page.locator("#li-more li")).toHaveCount(5);
