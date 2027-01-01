@@ -58,7 +58,7 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;whi
 .none{color:var(--haze);font-style:italic}
 .fed{border-left:4px solid var(--gold);padding:.1rem 0 .1rem .9rem;margin:1rem 0}
 code{overflow-wrap:anywhere}
-main h3{color:var(--lip);font-size:1.45rem;margin:2rem 0 .5rem;padding-bottom:.3rem;border-bottom:3px solid var(--lip)}
+main h3{color:var(--lip);font-size:1.45rem;margin:2rem 0 .5rem}
 .bars .lab span{font-weight:600;color:var(--skin)}
 .bars .lab a{text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:.2em}
 .bars .ic{display:inline-block;width:1.5rem;height:1.5rem;vertical-align:-.35rem;margin-right:.45rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--gold)}
@@ -510,6 +510,7 @@ h1{color:var(--gold);text-shadow:0 3px 0 #5a1f6e}
   document.addEventListener("visibilitychange",function(){if(!document.hidden){load();shares()}});addEventListener("pageshow",function(e){if(e.persisted){load();shares()}});
 })();
 (function(){
+  try{if(!location.hash){history.scrollRestoration="manual";window.scrollTo(0,0);window.addEventListener("load",function(){if(!location.hash)window.scrollTo(0,0)})}}catch(e){}
   function openTo(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=document.getElementById(id);if(!el)return;for(var d=el;d;d=d.parentElement)if(d.tagName==="DETAILS")d.open=true;el.scrollIntoView()}
   window.addEventListener("hashchange",openTo);openTo();
 })();

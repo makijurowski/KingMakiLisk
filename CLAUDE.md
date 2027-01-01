@@ -72,6 +72,9 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - The latest number, or one chart over time. A reader cares about the newest reading. If the history matters it is one chart over time. Never a row of readings down the page, never several small charts where one would do.
 - The top of the visitors page is today's views as one number and when it was updated. Nothing else goes by the Live dot.
 - Each battle is three paragraphs, then links to everything relevant to it under sensational headings.
-- Percentages of a whole are pies with the latest numbers only. Job titles are spelled out: Chief Executive Officer, not C-suite.
+- A pie shows a whole dimension: every slice, a legend and a line that says what it means. A ring around one number is not a chart and does not go on a page. Percentages of a whole are pies with the latest numbers only. Job titles are spelled out: Chief Executive Officer, not C-suite.
 - Every bug Maki reports gets a check in `tests/files.mjs` in the same pull request, so it cannot come back.
 
+
+- Embeds wherever there is one. A song, a video or an episode is a full player on the page with its own `src`, loaded lazily. Never a link out, a tap-to-load door or a shut drawer in place of a player. The players are one reusable pattern: the same `iframe` markup on every page. A label is not repeated on every item under a heading that already says it.
+- No underline rules under headings.
