@@ -1271,16 +1271,16 @@ test("the tally is at the bottom of every page, the top of the visitors page, an
   for (const path of ["/", "/email/", "/journals/"]) {
     await page.goto(path);
     await expect(page.locator("p.grandtally a"), path).toHaveAttribute("href", "/stats/");
-    await expect(page.locator("#tally-n"), path).toHaveText("2,513,150");
+    await expect(page.locator("#tally-n"), path).toHaveText("2,524,154");
   }
   await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.goto("/stats/");
-  await expect(page.locator("#t-tally")).toHaveText((2513150 + room.totals.all.views).toLocaleString("en-US"));
-  await expect(page.locator("#tally-sum")).toHaveText((2513150 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#t-tally")).toHaveText((2524154 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#tally-sum")).toHaveText((2524154 + room.totals.all.views).toLocaleString("en-US"));
   await expect(page.locator("#f-today")).toHaveText((106368 + room.totals.today.views).toLocaleString("en-US"));
   await expect(page.locator("#f-week")).toHaveText((389217 + room.totals.d7.views).toLocaleString("en-US"));
-  await expect(page.locator("#f-all")).toHaveText((535750 + room.totals.all.views).toLocaleString("en-US"));
+  await expect(page.locator("#f-all")).toHaveText((546754 + room.totals.all.views).toLocaleString("en-US"));
   await expect(page.locator("#f-readers")).toHaveText((10004 + room.totals.all.visitors).toLocaleString("en-US"));
   for (const [tile, to] of [["#f-today", "#before-days"], ["#f-all", "#before-days"], ["#f-readers", "#where"], ["#t-tally", "#tally"]]) await expect(page.locator(`li:has(> ${tile}) > a.go`)).toHaveAttribute("href", to);
   await expect(page.locator("#tiles .spark")).toHaveCount(3);
@@ -1335,29 +1335,29 @@ test("Washington is inside the United States", async ({ page }) => {
   await page.locator("#doors-us > summary").click();
   await expect(page.locator("#doors-us-list li")).toHaveCount(5);
   await expect(page.locator("#doors-us-list li").first()).toContainText("Washington, D.C.");
-  await expect(page.locator("#doors-us-list li").first().locator("b")).toHaveText("73,383");
+  await expect(page.locator("#doors-us-list li").first().locator("b")).toHaveText("75,909");
   await expect(page.locator("#doors-rest li").first()).toBeHidden();
   await page.locator("#doors-more summary").click();
   await expect(page.locator("#doors-rest li")).toHaveCount(57);
   // The dot for the United States opens the country, and the country points at its doors.
   await page.locator('#map-host circle[data-cc="US"]').focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#map-say")).toContainText("United States: 197,831 requests.");
+  await expect(page.locator("#map-say")).toContainText("United States: 203,759 requests.");
   await expect(page.locator("#geo-US")).toHaveAttribute("open", "");
   await expect(page.locator('#geo-US a[href="#doors-us"]')).toContainText("Washington, D.C.");
   await expect(page.locator("#geo-US")).toContainText("Washington: 6 pages, 2 visitors");
   // The drop-down itself carries the capital with its whole total, on a map (Maki, issue #908).
-  await expect(page.locator("#geo-US > summary")).toContainText("197,831 requests");
-  await expect(page.locator("#geo-US > ul.doorsin li").first()).toHaveText("🚪 Washington, D.C.: 73,383 requests");
+  await expect(page.locator("#geo-US > summary")).toContainText("203,759 requests");
+  await expect(page.locator("#geo-US > ul.doorsin li").first()).toHaveText("🚪 Washington, D.C.: 75,909 requests");
   await expect(page.locator("#geo-US figure.cmap circle")).toHaveCount(4);
   // One number for a country on the map, the bars and the drop-down; the capital's drawer carries the capital's count; no foreign door is listed as a city of the country (Maki, three bugs, 10:27 PM Pacific, Thursday, December 31st, 2026).
-  await expect(page.locator("#countries")).toContainText("197,831");
-  await expect(page.locator("#geo-US-DC > summary")).toContainText("Washington, D.C.: 73,383 requests");
+  await expect(page.locator("#countries")).toContainText("203,759");
+  await expect(page.locator("#geo-US-DC > summary")).toContainText("Washington, D.C.: 75,909 requests");
   await expect(page.locator("#geo-US > details.sub:not(.away)").first()).toHaveAttribute("id", "geo-US-DC");
   await expect(page.locator("#geo-US > ul.doorsin")).not.toContainText("Paris");
   await expect(page.locator("#geo-IE > ul.doorsin li")).toHaveCount(1);
   await expect(page.locator("#geo-IE > ul.doorsin")).toHaveText("🚪 Dublin, Ireland: 7,235 requests");
-  await expect(page.locator("#geo-IE > details.away > summary")).toContainText("another country: 450 requests");
+  await expect(page.locator("#geo-IE > details.away > summary")).toContainText("another country: 453 requests");
   const us = await page.evaluate(() => [document.querySelector('#map-host circle[data-cc="US"]').getAttribute("data-say"), document.querySelector("#geo-US > summary").textContent].map((x) => (x.match(/([\d,]+) requests/) || [])[1]));
   expect(us[0]).toBe(us[1]);
   const dcUs = await page.evaluate(() => [document.querySelector("#geo-US-DC > summary").textContent, document.querySelector("#geo-US > summary").textContent].map((x) => Number((x.match(/([\d,]+) requests/) || [])[1].replace(/,/g, ""))));
@@ -1423,7 +1423,7 @@ test("the visitors page has a map to tap, pies, icons on the roads, and its note
   await expect(page.locator("#map-live circle")).toHaveCount(34);
   await expect(page.locator('#map-live circle[data-cc="ZA"]')).toHaveAttribute("aria-label", "South Africa: 265 requests.");
   await page.locator('#map-host circle[aria-label^="India"]').focus();
-  await expect(page.locator("#map-say")).toContainText("India: 310,413 requests.");
+  await expect(page.locator("#map-say")).toContainText("India: 310,456 requests.");
   await expect(page.locator("#li-pies .pie")).toHaveCount(5);
   for (const dl of await page.locator("#li-pies dl").all()) expect(await dl.locator("dd.n").count()).toBeGreaterThanOrEqual(6);
   await expect(page.locator("#li-more li")).toHaveCount(5);
@@ -1493,7 +1493,7 @@ test("footnotes sit at the bottom of the page, and the total reach leads the hom
   }
   await page.goto("/");
   const first = page.locator("#reach ~ .stats > div").first();
-  await expect(first.locator("b")).toHaveText("2.51M");
+  await expect(first.locator("b")).toHaveText("2.52M");
   await expect(first.locator("a.go")).toHaveAttribute("href", "/stats/");
   await page.goto("/stats/");
   await page.locator("#metricool > summary").click();
@@ -1623,7 +1623,7 @@ test("after midnight the today tile stops adding yesterday's host log", async ({
   await page.route("**/rest/v1/rpc/maki_site_stats", (r) => r.fulfill({ json: { now: "2027-01-01T09:30:00Z", totals: { today: { views: 3, visitors: 2 }, d7: { views: 20, visitors: 9 }, d30: { views: 20, visitors: 9 }, all: { views: 20, visitors: 9 }, hour: { views: 1, visitors: 1 } }, days: [], hours: [], sources: [], tags: [], refs: [], ref_urls: [], pages: [], devices: [], countries: [], places: [] } }));
   await page.goto("/stats/");
   await expect(page.locator("#f-today")).toHaveText("3");
-  await expect(page.locator("#f-week")).toHaveText("492,304");
+  await expect(page.locator("#f-week")).toHaveText("503,308");
 });
 
 test("Gemini Frank's testimony is on the home page, and the whole review is a footnote at the bottom", async ({ page }) => {
