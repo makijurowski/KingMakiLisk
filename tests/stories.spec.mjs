@@ -1303,7 +1303,7 @@ test("every name on the LinkedIn list gets a shout-out, and no machine gets the 
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.goto("/stats/");
   await expect(page.locator("#why")).toContainText("not what a tech post going viral looks like");
-  await expect(page.locator("#why + #named-list li")).toHaveCount(20);
+  await expect(page.locator("#why + #named-list li")).toHaveCount(21);
   await expect(page.locator("#named-list")).not.toContainText(/Gemini|Claude/);
   for (const li of await page.locator("#named-list li").all()) expect((await li.innerText()).length).toBeGreaterThan(90);
   await expect(page.locator("main")).not.toContainText("The whole of Gemini Frank");

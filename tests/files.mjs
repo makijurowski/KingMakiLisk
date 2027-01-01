@@ -949,7 +949,9 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
 {
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8"), from = home.indexOf('id="battles"'), part = home.slice(from, home.indexOf("</section>", from));
   const fights = part.split(/<h3 class="grp"[^>]*>/).slice(1);
-  if (fights.length !== 8) fail("index.html", `${fights.length} battles, not 8`);
+  if (fights.length !== 9 || !/<p>Nine fights, in the order/.test(part)) fail("index.html", `${fights.length} battles, and the line above them has to say the same number`);
+  const meta = part.split('id="meta-microsoft"')[1] ?? "";
+  if ((meta.match(/<figure class="bshot">/g) || []).length !== 3 || !/2258A/.test(meta) || !/25 Microsoft addresses/.test(meta)) fail("index.html", "the Meta and Microsoft battle lost its screenshots, the reporting law or the count of who we wrote to");
   for (const f of fights) { const name = f.slice(0, f.indexOf("</h3>")).replace(/<[^>]+>/g, ""), ps = (f.split('<ul class="bgo">')[0].match(/<p[ >]/g) || []).length; if (ps !== 3) fail("index.html", `the battle "${name}" has ${ps} paragraphs, not three`); if (!/<ul class="bgo">(<li><a href="[^"]+">[^<]+<\/a><\/li>){3,}/.test(f)) fail("index.html", `the battle "${name}" has no list of links under it`); }
 }
 
