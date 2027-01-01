@@ -546,6 +546,7 @@ function checkDrift() {
   { const i = home.indexOf('id="heroes"'), h = home.slice(i, home.indexOf("</ul>", i)); if (/<li><b>/.test(h)) fail("index.html", "a hero is back in the plain list instead of a drawer"); if (/<summary>(?:(?!<\/summary>).)*<a /.test(h)) fail("index.html", "a hero drawer has a link inside its handle, which a screen reader cannot use"); }
     }
   }
+  { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>👁️ <a class="co" href="https:/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed and linked: the line says ${n} and the list has ${li}`); }
   if (!/id="muzzle"[\s\S]{0,900}2:39 AM Pacific[\s\S]{0,900}refused our \$5 a day ad/.test(stats)) fail("stats/index.html", "the post LinkedIn took down and the ad WordPress.com refused are off the visitors page");
   for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
   if (/\)<36e5\}\)\[0\]/.test(stats)) fail("stats/index.html", "the last hour takes the oldest hour again");
