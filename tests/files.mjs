@@ -43,7 +43,7 @@ for (const [file, html] of pages) {
   const rooms = (html.match(/<article class="room">/g) || []).length;
   const want = { "index.html": 1, "hotel-deadland/index.html": 16 }[file.replace(/^\.\//, "")];
   if (want && rooms !== want) fail(file, `shows ${rooms} Hotel Deadland episodes and should show ${want}`);
-  if (want && !/sixteen episodes/i.test(html)) fail(file, "does not count sixteen episodes");
+  if (want && !/(?:sixteen|16) episodes/i.test(html)) fail(file, "does not count sixteen episodes");
 }
 for (const [file, html] of pages) {
   const strangers = [...html.matchAll(/<(?:script|link)\b[^>]*?(?:src|href)="(https?:)?\/\/[^"]+"[^>]*>/g)].map((m) => m[0]).filter((tag) => !/rel="canonical"/.test(tag));
@@ -235,7 +235,7 @@ function checkNumbers() {
   // Every receipts page adds up, and both lists of those pages carry its count and its sum.
   const shelf = pages.get("giving/receipts/index.html");
   for (const [file, source] of pages) {
-    if (!/^giving\/receipts\/(?!index)/.test(file)) continue;
+    if (!/^giving\/receipts\/(?!index|tavian|franklin|sandon)/.test(file)) continue;
     const amounts = [...source.matchAll(/<h2>[^<]*\$([\d,.]+)<\/h2>/g)].map((m) => dollars(m[1]));
     const sum = amounts.reduce((n, d) => n + d, 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const said = `${amounts.length} receipt${amounts.length === 1 ? "" : "s"}, $${sum}.`;
@@ -521,23 +521,16 @@ function checkDrift() {
   // The LinkedIn readings on the AI letter thread: every count the email page gives must be on the visitors page or the home page.
   const liLine = email.match(/We read <a class="co" href="https:\/\/www\.linkedin\.com">LinkedIn<\/a>&rsquo;s count on the letter[^<]*(?:<[^>]+>[^<]*)*?<\/div>/)?.[0] || "";
   if (!liLine) fail("email/index.html", "the AI letter thread has lost its LinkedIn readings");
-  for (const n of liLine.match(/\b\d,\d{3}\b|\b\d\d%/g) || []) if (!stats.includes(n) && !home.includes(n)) fail("email/index.html", `the AI letter thread says ${n} and neither the visitors page nor the home page does`);
+  for (const n of liLine.match(/\b\d,\d{3}\b|\b\d\d%/g) || []) if (!(pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").includes(n)) fail("email/index.html", `the AI letter thread says ${n} and the report card does not`);
   // The newest LinkedIn count leads the visitors page and is carried by the home page, the email page and the letter's own page. The pie of jobs adds to 100.
   const liCard = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "", liNow = liCard.match(/our letter to the whole AI industry<\/a>: ([\d,]+) impressions and ([\d,]+) members reached/);
   if (!liNow) fail("receipts/sources/2026-12-31-report-card.html", "the LinkedIn reading has lost its count");
-  else for (const [file, html] of [["index.html", home], ["email/index.html", email], ["receipts/sources/2026-12-29-ai-industry.html", pages.get("receipts/sources/2026-12-29-ai-industry.html")]]) for (const n of [liNow[1], liNow[2]]) if (!html.includes(n)) fail(file, `LinkedIn now says ${n} on the visitors page and this page does not`);
+  // LinkedIn lives in one spot, the report card: no pies, cards or minute by minute on the home page (Maki, Friday, January 1st, 2027).
+  else { for (const n of [liNow[1], liNow[2]]) if (!email.includes(n)) fail("email/index.html", `LinkedIn says ${n} on the report card and this page does not`);
+    if (/<figure class="pie">|class="li2"|class="kudos"|named (?:it|her|him|us)? ?(?:among[^<]*)?at \d{1,2}:\d\d/.test(home)) fail("index.html", "the LinkedIn clock is back on the home page; it belongs on the report card");
+    if ((liCard.match(/id="kudos"[\s\S]*?<\/details>/)?.[0].match(/<b>\d+ points?/g) ?? []).length < 12) fail("receipts/sources/2026-12-31-report-card.html", "the kudos points are missing"); }
   const jobPie = ((pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").match(/aria-label="By job: ([^"]+)"/)?.[1].match(/\d+(?=%)/g) || []).reduce((n, v) => n + Number(v), 0);
   if (jobPie !== 100) fail("stats/index.html", `the pie of jobs adds to ${jobPie}`);
-  // Kudos points: one point for each time LinkedIn named the employer, and the shout-outs and the visitors page carry the latest naming too.
-  for (const [, n, line] of home.matchAll(/<li><b>(\d+) points?:<\/b> the <a class="co"[^>]*>[^<]+<\/a>\. (LinkedIn named it[^<]*)<\/li>/g)) {
-    const times = (line.match(/\d{1,2}:\d\d [AP]M/g) || []).length;
-    if (Number(n) !== times) fail("index.html", `a kudos line says ${n} points and names ${times} readings`);
-  }
-  const ftc = home.match(/Federal Trade Commission<\/a>\. LinkedIn named it[^<]*/)?.[0].match(/\d{1,2}:\d\d [AP]M/g) || [];
-  for (const [file, html] of [["index.html", home.slice(home.indexOf('id="shoutouts"'))]]) {
-    const near = html.match(/Federal Trade Commission(?:<\/a>\.(?:<\/b>)?| was named)[^<]*/)?.[0] || "";
-    for (const t of ftc) if (!near.includes(t)) fail(file, `the Federal Trade Commission was named at ${t} and this page does not say so`);
-  }
   const tree = home.match(/<figure class="viz" id="words"[\s\S]*?<\/figure>/)[0];
   const words = [...tree.matchAll(/data-v="(\d+)"/g)].reduce((n, [, v]) => n + Number(v), 0);
   const said = home.match(/counts add to ([\d,]+):/);
@@ -555,19 +548,7 @@ function checkDrift() {
   // Only the latest LinkedIn reading is on the home page: no stack of "Read a third time" paragraphs, no paired bars of old readings, and the shares are pies.
   if (/Read a (second|third|fourth|fifth|sixth|seventh) time/.test(home)) fail("index.html", "an older LinkedIn reading is stacked on the home page; only the latest goes there");
   if (/<ul class="cmp"/.test(home)) fail("index.html", "the paired bars of two old LinkedIn readings are back; the shares are pies of the latest reading");
-  // A pie shows a whole dimension: every slice, a legend, and slices that add to 100. A ring that shows one number is not a pie.
-  const pies = [...home.matchAll(/<figure class="pie">[\s\S]*?<\/figure>/g)].map((m) => m[0]);
-  if (pies.length !== 4) fail("index.html", `the latest LinkedIn reading has ${pies.length} pies, not one for each of the four ways the readers are sorted`);
-  for (const p of pies) {
-    const vals = [...p.matchAll(/<b>(\d+)%<\/b><\/li>/g)].map((m) => Number(m[1]));
-    if (vals.length < 4) fail("index.html", "a pie shows fewer than four slices; one number in a ring is not a chart");
-    if (vals.reduce((n, v) => n + v, 0) !== 100) fail("index.html", `a pie's slices add to ${vals.reduce((n, v) => n + v, 0)}, not 100`);
-    if (!/<figcaption><b>[^<]+\.<\/b>/.test(p)) fail("index.html", "a pie has no line saying what it shows");
-  }
-  if (/In the C-suite<|are in the C-suite/.test(home)) fail("index.html", "the C-suite is not spelled out");
-  const top = (html) => Number(html.match(/our letter to the whole AI industry<\/a>: ([\d,]+) impressions/)?.[1]?.replace(/,/g, ""));
-  const cards = [...home.matchAll(/<ul class="li2"[\s\S]*?<\/ul>/g)][0]?.[0].match(/<b>([\d,]+)<\/b>/g)?.map((b) => Number(b.replace(/\D/g, ""))) ?? [];
-  if (top(liCard) !== Math.max(...cards)) fail("receipts/sources/2026-12-31-report-card.html", `the LinkedIn reading says ${top(liCard)} impressions and the home page's latest card says ${Math.max(...cards)}`);
+  if (/C-suite/i.test(home)) fail("index.html", "the C-suite is not spelled out");
   const fameOf = (label) => Number(stats.match(new RegExp(`<b>(\\d+)</b><span><a href="/#${label}">`))?.[1]);
   const listed = (id) => { const i = home.indexOf(`id="${id}"`); const rest = home.slice(i + 10); return (rest.slice(0, Math.min(...["<h3", "<h2"].map((h) => rest.indexOf(h)).filter((n) => n > 0))).match(/<li>(?:<details class="hero"><summary>)?<b>/g) ?? []).length; };
   {
@@ -584,7 +565,7 @@ function checkDrift() {
   }
   if (/👁/.test(stats)) fail("stats/index.html", "the names on the LinkedIn list all wear the same eye again");
   if ((stats.match(/class="bars tens"/g) ?? []).length !== 2 || [...stats.matchAll(/<!--n:(?:views|followers)\.\w+-->/g)].length) fail("stats/index.html", "the platform bars do not go by tens, so the small platforms cannot be seen");
-  for (const [f, text] of [["index.html", home], ["stats/index.html", stats]]) if (/43 songs/.test(text)) fail(f, "says 43 songs on Suno, and it is 39");
+  for (const [f, text] of [["index.html", home], ["stats/index.html", stats]]) { const n = text.replace(/<[^>]+>/g, "").match(/(\d+) songs (?:we wrote|, played)/)?.[1]; if (n && n !== "43") fail(f, `says ${n} songs on Suno; our page there has 43, and 39 of them are on the playlist`); }
   { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>\S+ <a class="co" href="https:[^>]*>[^<]+<\/a> (?:[^<]|<(?!\/li)[^>]*>){60,}/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed, linked and given a shout-out: the line says ${n} and the list has ${li}`); }
   if (!/summary,b,strong,main a\[href\]"/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/a\.ln\{[^}]*font-weight:700/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the links to companies and people are not bold and rainbow");
   if (!/rb"\+\(n\[k\]\+\+%7\)/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/\.rb6\.ink/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the headings and bold words have lost their rainbow");
@@ -593,7 +574,6 @@ const oneSpot = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "";
   if ((stats.match(/<p class="so"><em>/g) || []).length !== 2) fail("stats/index.html", "a chart has lost its italic caption saying what the data shows");
   if ((oneSpot.match(/<p class="so"><em>/g) || []).length !== 4) fail("receipts/sources/2026-12-31-report-card.html", "a chart has lost its italic caption saying what the data shows");
 if ((oneSpot.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/figcaption>/g) || []).length !== 1) fail("receipts/sources/2026-12-31-report-card.html", "the keys of the graph are run together on one line again");
-  for (const [f, h] of [["index.html", home]]) if (!/<span class="co-rows"><a class="co" href="https:\/\/www\.(?:ftc\.gov|forthepeople\.com)">/.test(h)) fail(f, "the employers LinkedIn named are not on their own lines");
 // Everything about one party in one spot (Maki, Friday, January 1st, 2027): the report card opens with the charts, then the names, then what they did, what they answered and the letter.
 { const c = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "", order = ["relations", "report-card-spike", "find", "readers", "muzzle", "receipts-back", "letter"].map((id) => c.indexOf(`id="${id}"`));
   if (order.some((n, i) => n < 0 || (i && n < order[i - 1]))) fail("receipts/sources/2026-12-31-report-card.html", "the charts, the names, the accusations, the answers and the letter are not in that order");
@@ -640,7 +620,7 @@ for (const [file, html] of pages) if (/^(index|stats\/index|receipts\/sources\/2
   for (const w of ["American Express", "Chase", "Citi", "Venmo", "Sezzle", "Cash App"]) if (!door.includes(w)) fail("receipts/sources/2026-12-31-report-card.html", `the money door lost ${w}`);
   if ((door.match(/id="money-laws"[\s\S]*$/)?.[0].match(/<span><a href="https:/g) ?? []).length !== 10) fail("receipts/sources/2026-12-31-report-card.html", "the money door lost one of its laws");
   if (/ending in|\b(?:card|account) \d{4}\b/i.test(door)) fail("receipts/sources/2026-12-31-report-card.html", "the money door prints card digits"); }
-for (const w of ["2:39 AM Pacific", "refused our $5 a day ad", "deliberately hindering the collection of evidence", "part of this conspiracy", "refused 26 times", "4:50 PM Pacific", "custom mail flow rule", "called it sexual", "in three minutes flat", "violating the First Amendment", "violating international human rights law", "stops them, January 1st, 2027 at 9:57 AM Pacific", "{CG_link}"]) if (!pages.get("receipts/sources/2026-12-31-report-card.html").split('id="muzzle"')[1].split('id="letter"')[0].includes(w)) fail("receipts/sources/2026-12-31-report-card.html", `the list of doors they slammed has lost: ${w}`);
+for (const w of ["somebody reported one of our posts", "refused our $5 a day ad", "deliberately hindering the collection of evidence", "part of this conspiracy", "refused 26 times", "was still going out", "custom mail flow rule", "called it sexual", "in three minutes flat", "violating the First Amendment", "violating international human rights law", "stops them, January 1st, 2027", "{CG_link}"]) if (!pages.get("receipts/sources/2026-12-31-report-card.html").split('id="muzzle"')[1].split('id="letter"')[0].includes(w)) fail("receipts/sources/2026-12-31-report-card.html", `the list of doors they slammed has lost: ${w}`);
   for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
   if (/\)<36e5\}\)\[0\]/.test(stats)) fail("stats/index.html", "the last hour takes the oldest hour again");
   // The scaredy cats: one list by organization, biggest first, adding up to the total it states, and the number on the drawer is the number of rows.
@@ -700,7 +680,7 @@ checkDrift();
   if (/\b1,742\b/.test(top)) fail("receipts/sources/2026-12-31-report-card.html", "1,742 is in the text above the letter; it belongs in the footnote");
   const plainCard = card.replace(/<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<a class="co[^"]*"[^>]*>([^<]*)<\/a>/g, "$1");
   if (!/\[their names\],? ?<sup id="r4"><a href="#n4">4<\/a><\/sup>/.test(plainCard) || !/id="n4">Claude, the Anthropic machine that built this page, erased our children's names from this letter without our consent\./.test(plainCard)) fail("receipts/sources/2026-12-31-report-card.html", "the note that the names were erased without our consent is gone");
-  { const ag = (card.match(/<details id="again">[\s\S]*?<\/details>/) || [""])[0], nums = (ag.match(/(\d+) were blocked[^.]*?, (\d+) failed/) || []); if (!ag.includes("10:34:13 PM Pacific") || !ag.includes("78 notices") || Number(nums[1]) + Number(nums[2]) + 4 + 2 + 1 !== 78) fail("receipts/sources/2026-12-31-report-card.html", "the 10:34 PM send is missing, or its bounces do not add up to 78"); }
+  { const ag = (card.match(/<details id="again">[\s\S]*?<\/details>/) || [""])[0], nums = (ag.match(/(\d+) were blocked[^.]*?, (\d+) failed/) || []); if (!ag.includes("78 notices") || Number(nums[1]) + Number(nums[2]) + 4 + 2 + 1 !== 78) fail("receipts/sources/2026-12-31-report-card.html", "the second send is missing, or its bounces do not add up to 78"); }
   if (!/id="n2">The subject line says 1,742\. That was just the beginning\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the footnote on 1,742 is missing");
 }
 
@@ -757,7 +737,6 @@ checkDrift();
 
 // Bugs of Thursday, December 31st, 2026, each with a check so it cannot come back.
 {
-  { const h = readFileSync(new URL("../index.html", import.meta.url), "utf8"); const c = (h.match(/<ul class="li2"[\s\S]*?<\/ul>/)?.[0].match(/<li/g) || []).length; if (c !== 1) fail("index.html", `the LinkedIn readings show ${c} cards; only the latest count goes on the page`); }
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const head = home.slice(home.indexOf("<header>"), home.indexOf("</header>"));
   if (!(head.indexOf("</h1>") < head.indexOf('class="me"') && head.indexOf('class="me"') < head.indexOf('class="jobs'))) fail("index.html", "our picture is not between our name and our titles");
@@ -972,6 +951,13 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   }
   const mine = rows.filter((r) => /^Tavian Burton/.test(r[at("recipient")])), listed = (tavian.match(/<ul class="memos">[\s\S]*?<\/ul>/)?.[0].match(/<li>/g) || []).length;
   if (listed !== mine.length || !tavian.includes(`${mine.length} payments, $${usd(mine)}.`)) fail("giving/receipts/tavian.html", `lists ${listed} payments and the ledger has ${mine.length}, $${usd(mine)}`);
+  // Every soulmate the same way (Maki, Friday, January 1st, 2027 at 12:16 PM Pacific): the full total first, every payment in the list, and every memo whole.
+  const plain = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#x27;|&rsquo;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  for (const [file, match] of [["giving/receipts/tavian.html", /^Tavian Burton/], ["giving/receipts/franklin.html", /^Franklin Lisk$|Franklin Gerald Lisk\)/], ["giving/receipts/sandon.html", /^Sandon Jurowski$/], ["giving/index.html", /Kairo Sol/]]) {
+    const own = rows.filter((r) => match.test(r[at("recipient")])), page = pages.get(file) ?? "", from = file === "giving/index.html" ? page.slice(page.indexOf('id="kairo-memos"')) : page.slice(page.indexOf("</h1>")), list = from.match(/<ul class="memos">[\s\S]*?<\/ul>/)?.[0] ?? "", text = plain(list);
+    if ((list.match(/<li>/g) || []).length !== own.length || !plain(from.slice(0, 900)).includes(`${own.length} payments, $${usd(own)}.`)) fail(file, `does not open with all ${own.length} payments, $${usd(own)}`);
+    for (const r of own) { const memo = r[at("beneficiary_note")].match(/memo:? "(.*?)"(?= |$|\.)/)?.[1]; if (memo && !text.includes(memo)) fail(file, `lost the memo of ${r[at("date")]}: ${memo}`); } }
+  { const small = rows.filter((r) => Number(r[at("amount")]) < 25).length, said = giving.replace(/<[^>]+>/g, " ").match(/(\d+)\s+Two Small Coins/)?.[1], also = giving.match(/(\d+) of the [\d,]+ payments are/)?.[1]; if (Number(said) !== small || Number(also) !== small) fail("giving/index.html", `says ${said} and ${also} gifts under $25, and the ledger has ${small}`); }
   const dots = giving.slice(giving.indexOf('"dots":[['), giving.indexOf("]]", giving.indexOf('"dots":[['))).split("],[").length;
   if (dots !== rows.length) fail("giving/index.html", `the every-receipt chart has ${dots} dots and the ledger has ${rows.length} payments`);
   for (const r of rows) if (/memo omitted|memo: (?!")|word for word in our receipt/.test(r.join(" "))) fail("giving/ledger.csv", `the memo is cut out of the ${r[at("date")]} payment to ${r[at("recipient")]}`);
@@ -1045,13 +1031,21 @@ for (const [file, html] of pages) { const top = html.indexOf("</h1>"); if (top <
   const go = html.slice(top).match(/^<\/h1>\s*<p class="straight"><a href="#([\w-]+)">/), letter = /^receipts\/sources\/20/.test(file);
   if (go && !html.includes(`id="${go[1]}"`)) fail(file, `the button at the top goes to #${go[1]}, which is not on the page`);
   if (letter && !go) fail(file, "has no button at the top that goes straight to the letter");
-  const main = html.slice(top).search(/<h2|<section|class="(?:jump|pills|list|tiles)|<hr/), say = main < 0 ? "" : html.slice(top, top + main).replace(/<(script|style|svg)\b[\s\S]*?<\/\1>|<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  const main = html.slice(top).search(/<h2|<section|class="(?:jump|pills|list|tiles|memos)|<hr/), say = main < 0 ? "" : html.slice(top, top + main).replace(/<(script|style|svg)\b[\s\S]*?<\/\1>|<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   if (!go && !/^stories\//.test(file) && say > 120) fail(file, `makes a reader get through ${say} words before the page starts, with no button to skip them`); }
 // The visitors come from the same reading as the views (Maki, Friday, January 1st, 2027 at 12:12 PM Pacific): every reader in data/totals.json, by road, by country and by hour.
 { const t = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).site, r = t.readers, st = pages.get("stats/index.html") ?? "", add = (o) => Object.values(o).reduce((a, b) => a + b, 0);
   if (add(r.roads) !== r.total || add(r.countries) !== r.total) fail("data/totals.json", "the readers by road or by country do not add up to the readers");
   if (r.hours.length !== t.hours.length || !st.includes(`PERHR=[${r.hours}]`)) fail("stats/index.html", "the visitors an hour are not the ones in data/totals.json. Run: node tools/readers.mjs");
   if (r.hours.some((n, i) => n > t.hours[i])) fail("data/totals.json", "an hour has more readers than views"); }
+// Is this date necessary? (Maki, Friday, January 1st, 2027 at 12:49 PM Pacific.) A clock time is on a page only if data/clocks.json says why, and a paragraph does not print the same full date twice.
+{ const why = JSON.parse(readFileSync(join(ROOT, "data/clocks.json"), "utf8")).times;
+  for (const [file, html] of pages) { if (!/^(?:index|stats\/index|giving\/index|music\/index|frank\/index|hotel-deadland\/index|receipts\/the-mother-on-paper|receipts\/sources\/2026-12-31-report-card)\.html$/.test(file)) continue;
+    const from = html.slice(html.search(/<body/), html.indexOf('id="letter"') > 0 ? html.indexOf('id="letter"') : undefined), said = from.replace(/<(blockquote|q|script|style|svg|title)\b[\s\S]*?<\/\1>|<div class="typed">[\s\S]*?<\/div>|<ol class="f?notes"[\s\S]*?<\/ol>|<!--n:[\s\S]*?<!--\/n-->|<table[\s\S]*?<\/table>/g, "");
+    for (const bit of said.split(/<\/?(?:p|li|h\d|summary|figcaption|td|div|small|dt|dd)\b[^>]*>/)) { const text = bit.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      if (/^Uber driver tip/.test(text) || /PST$/.test(text)) continue;
+      for (const t of text.match(/\d{1,2}:\d\d(?::\d\d)? [AP]M/g) ?? []) if (!why[t]) fail(file, `prints ${t}, and data/clocks.json does not say why anybody needs it: "${text.slice(0, 70)}"`);
+      const days = text.match(/(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, [A-Z]\w+ \d+\w\w, 20\d\d/g) ?? []; if (new Set(days).size < days.length) fail(file, `prints one date twice in a paragraph: "${text.slice(0, 70)}"`); } } }
 // How much money is on the other side (Maki, Friday, January 1st, 2027): every company carries its worth, and the total on the report card is the sum.
 { const owners = JSON.parse(readFileSync(join(ROOT, "data/owners.json"), "utf8")), card = pages.get(PAGE) ?? "";
   for (const [name, o] of Object.entries(owners)) if (!(o.worth > 0)) fail("data/owners.json", `${name} has no worth beside it`);
