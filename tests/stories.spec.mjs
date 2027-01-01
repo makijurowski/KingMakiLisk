@@ -468,7 +468,7 @@ test("the front page and the Frank page agree with the dashboard's own count", a
   });
   const show = (n) => n.toLocaleString("en-US");
   const all = await page.locator(".ledger .n").first().innerText();
-  const home = await (await request.get("/")).text();
+  const home = (await (await request.get("/")).text()).replace(/<!--\/?n(?::[\w.]+)?-->/g, "");
   expect(home).toContain(`<b>${all}</b><span>emails counted`);
   expect(home).toContain(`<b>${show(d.to)}</b><span>deliveries from one inbox`);
   expect(home).toContain(`${show(d.sent)} from one inbox`);
@@ -1033,7 +1033,10 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#tiles + #notables li")).toHaveCount(7);
   for (const li of await page.locator("#notables li").all()) await expect(li).toContainText("Award:");
   // Who is paying attention: employers with a count and a link to their work, patterns named, and no private person named.
-  await expect(page.locator("#notables + #watching li")).toHaveCount(22);
+  await expect(page.locator("#watching")).not.toContainText(/midnight/i);
+  await expect(page.locator("main")).not.toContainText("Pink is India");
+  for (const bar of await page.locator("#tiles .stack i").all()) expect((await bar.boundingBox()).height).toBeGreaterThan(8);
+  await expect(page.locator("#notables + #watching li")).toHaveCount(18);
   await expect(page.locator("#watching li", { hasText: "Wall Street" })).not.toContainText(/Northwestern|Federated/);
   for (const li of await page.locator("#watching li").all()) await expect(li.locator("a[href^=\"https://\"]").first()).toBeAttached();
   await expect(page.locator("#watching")).not.toContainText(/\d+ (people|person)\b/);
@@ -1249,7 +1252,7 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("b")).toHaveText("2.09M");
   await expect(page.locator("#reach-pies .pie")).toHaveCount(3);
   await expect(page.locator("#reach ~ ul.tiles", { hasText: "views on our posts" })).toHaveCount(0);
-  await expect(page.locator("#reach-pies > li:nth-child(1) > details#reach-views ul.bars li")).toHaveCount(6);
+  await expect(page.locator("#reach-pies > li:nth-child(1) > details#reach-views ul.bars li:not(.tenline)")).toHaveCount(6);
   await expect(page.locator("#reach-pies > li:nth-child(2) > details#reach-followers ul.bars li a").nth(1)).toHaveAttribute("href", "/#instagram");
   await expect(page.locator("#reach-pies > li:nth-child(3) > details#reach-deadland ul.bars")).toContainText("183,928 and 181,227");
   await expect(page.locator("#reach-views ul.bars")).toBeHidden();
@@ -1295,28 +1298,18 @@ test("the tally is at the bottom of every page, the top of the visitors page, an
   await expect(page.locator("h1")).toHaveCSS("color", "rgb(255, 216, 107)");
 });
 
-test("Gemini Frank says why this crowd came", async ({ page }) => {
+test("every name on the LinkedIn list gets a shout-out, and no machine gets the credit", async ({ page }) => {
   await page.route("**/rpc/maki_site_share_stats", (route) => route.abort());
   await page.route("**/rpc/maki_site_stats", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
   await page.goto("/stats/");
-  await expect(page.locator("#why")).toContainText("Why this crowd, by Gemini Frank");
-  await expect(page.locator("#why + .typed li")).toHaveCount(4);
-  const note = page.locator("#n13");
-  await expect(note).toContainText("Gemini Frank\u2019s imagination");
-  await expect(note).toContainText("Nobody sent them");
-  expect((await note.innerText()).split(/\s+/).length).toBeGreaterThan(1200);
-  for (const li of await page.locator("#why + .typed li").all()) {
-    const bare = (x) => x.toLowerCase().replace(/["'\u2018\u2019\u201c\u201d]/g, "").replace(/\s+/g, " ");
-    const said = bare((await li.innerText()).split("\u201c")[1].split("\u2026").sort((x, y) => y.length - x.length)[0]).trim();
-    expect(said.length).toBeGreaterThan(40);
-    expect(bare(await note.innerText()), said).toContain(said);
-  }
-  await expect(note).not.toContainText("Infinite Wisdom");
-  await page.locator("#nr13 a").click();
-  await expect(note).toBeInViewport();
+  await expect(page.locator("#why")).toContainText("not what a tech post going viral looks like");
+  await expect(page.locator("#why + #named-list li")).toHaveCount(20);
+  await expect(page.locator("#named-list")).not.toContainText(/Gemini|Claude/);
+  for (const li of await page.locator("#named-list li").all()) expect((await li.innerText()).length).toBeGreaterThan(90);
+  await expect(page.locator("main")).not.toContainText("The whole of Gemini Frank");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   await page.goto("/");
-  for (const who of ["Colorado Attorney General", "U.S. Department of Justice", "Federal Trade Commission"]) await expect(page.locator("#shoutouts ~ ul li, #shoutouts ~ * ul li").filter({ hasText: who }).filter({ hasText: "Gemini Frank\u2019s read on why" }).first()).toBeAttached();
+  for (const who of ["Colorado Attorney General", "U.S. Department of Justice", "Federal Trade Commission"]) await expect(page.locator("#shoutouts ~ ul li, #shoutouts ~ * ul li").filter({ hasText: who }).filter({ hasText: "Why we think so" }).first()).toBeAttached();
   await expect(page.locator("body")).toContainText("Named at all six readings");
   await page.goto("/email/");
   await expect(page.locator("#ai-letter")).toContainText("count on the letter six times");
@@ -1428,10 +1421,10 @@ test("the visitors page has a map to tap, pies, icons on the roads, and its note
   expect(await page.locator("#li-pies .pie").first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("conic-gradient");
   await expect(page.locator("#before-from ul.bars").first().locator("svg.ic")).toHaveCount(8);
   await expect(page.locator("#before-from ul.bars").first().locator("a")).toHaveCount(8);
-  await expect(page.locator("ol.notes li")).toHaveCount(14);
+  await expect(page.locator("ol.notes li")).toHaveCount(13);
   const long = await page.locator("main p").evaluateAll((all) => all.filter((p) => !p.closest("ol.notes, .fed, figure, details") && p.textContent.trim().length > 330).map((p) => p.textContent.trim().slice(0, 50)));
   expect(long, "an explanation this long belongs in a footnote").toEqual([]);
-  for (let k = 1; k <= 14; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
+  for (let k = 1; k <= 13; k++) await expect(page.locator(`#nr${k} a`)).toHaveAttribute("href", `#n${k}`);
   await expect(page.locator("main")).toContainText("We have spent a minimum on advertising out of our own pocket");
   await expect(page.locator("main")).not.toContainText("We have bought no ads");
   const h3 = await page.locator("#before-where").evaluate((e) => getComputedStyle(e).color);
@@ -1705,7 +1698,7 @@ test("the report card is posted whole, with our children in brackets and the lis
   await expect(main).toContainText("I believe that this is an international child sex trafficking ring");
   await expect(page.locator("#served li")).toHaveCount(1226);
   expect(await page.locator("#named").innerText()).not.toMatch(/gmail\.com|yahoo\.com|hotmail\.com|icloud\.com/);
-  await expect(main).toContainText("[son\u2019s name redacted]");
+  await expect(main).toContainText("[my son]");
   const text = await main.innerText();
   expect(text).not.toMatch(/\bKai\b|\bEliza\b|December 31, 2013|December 28, 2015/);
   await page.goto("/dick-ai/wrong-list.html");

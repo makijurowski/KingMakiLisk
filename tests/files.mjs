@@ -1,6 +1,7 @@
 // Reads every page as a file and fails on anything broken. No dependencies, because
 // Vercel runs this before each deployment: if it fails, the last good site stays up.
-import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { readFileSync as readRaw, readdirSync, existsSync, statSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,6 +26,8 @@ function walk(dir = "") {
 }
 
 const files = walk();
+// The checks read a page the way a person does, without the markers data/stamp.mjs writes the numbers between.
+const readFileSync = (file, as) => { const got = readRaw(file, as); return typeof got === "string" ? got.replace(/<!--\/?n(?::[\w.]+)?-->/g, "") : got; };
 const pages = new Map(files.filter((f) => f.endsWith(".html")).map((f) => [f, readFileSync(join(ROOT, f), "utf8")]));
 const withoutCode = (html) => html.replace(/<!--[\s\S]*?-->/g, "").replace(/(<(script|style)\b[^>]*>)[\s\S]*?(<\/\2>)/gi, "$1$3");
 const idsOf = (html) => [...html.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/gi)].map((m) => m[1]);
@@ -336,7 +339,7 @@ function checkNumbers() {
   const num = (text) => Number(String(text).replaceAll(",", "")), add = (list) => list.reduce((n, r) => n + r[1], 0);
   const ledger = Number(wrong.match(/The first ledger, (\d+) more/)?.[1]);
   const last = [...wrong.matchAll(/<title>(\w+) (\d+): \d+ entries<\/title>/g)].pop() || [];
-  const days = Math.round((Date.UTC(2026, ["October", "November", "December"].indexOf(last[1]) + 9, Number(last[2])) - Date.UTC(2026, 9, 27)) / 864e5) + 1;
+  const month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].indexOf(last[1]), days = Math.round((Date.UTC(month > 8 ? 2026 : 2027, month, Number(last[2])) - Date.UTC(2026, 9, 27)) / 864e5) + 1;
   const bill = [...(wrong.match(/<ol class="bill">.*?<\/ol>/s)?.[0] || "").matchAll(/<li><span>(.*?)<\/span><b>\$([\d,]+)<\/b>/g)].map((m) => [m[1].replace(/<[^>]+>/g, ""), num(m[2])]);
   const owed = [[`${days} days of a Red Team Engineer`, Math.round((405000 * days) / 365)], [`${total} finds in the log`, total * 35000], [`${ledger} finds in the first ledger`, ledger * 35000]];
   if (bill.length !== 4 || owed.some(([name, usd], i) => !bill[i][0].startsWith(name) || bill[i][1] !== usd) || bill[3][1] !== add(owed)) fail(file, `the invoice should be ${owed.map((o) => `${o[0]} $${o[1]}`).join(", ")} and their sum, and it says ${bill.map((b) => `${b[0]} $${b[1]}`).join(", ")}`);
@@ -576,7 +579,10 @@ function checkDrift() {
   { const i = home.indexOf('id="heroes"'), h = home.slice(i, home.indexOf("</ul>", i)); if (/<li><b>/.test(h)) fail("index.html", "a hero is back in the plain list instead of a drawer"); if (/<summary>(?:(?!<\/summary>).)*<a /.test(h)) fail("index.html", "a hero drawer has a link inside its handle, which a screen reader cannot use"); }
     }
   }
-  { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>👁️ <a class="co" href="https:/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed and linked: the line says ${n} and the list has ${li}`); }
+  if (/👁/.test(stats)) fail("stats/index.html", "the names on the LinkedIn list all wear the same eye again");
+  if ((stats.match(/class="bars tens"/g) ?? []).length !== 2 || [...stats.matchAll(/<!--n:(?:views|followers)\.\w+-->/g)].length) fail("stats/index.html", "the platform bars do not go by tens, so the small platforms cannot be seen");
+  for (const [f, text] of [["index.html", home], ["stats/index.html", stats]]) if (/43 songs/.test(text)) fail(f, "says 43 songs on Suno, and it is 39");
+  { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>\S+ <a class="co" href="https:[^>]*>[^<]+<\/a> [^<]{60,}/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed, linked and given a shout-out: the line says ${n} and the list has ${li}`); }
   if (!/id="muzzle"[\s\S]{0,900}2:39 AM Pacific[\s\S]{0,900}refused our \$5 a day ad/.test(stats)) fail("stats/index.html", "the post LinkedIn took down and the ad WordPress.com refused are off the visitors page");
   for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
   if (/\)<36e5\}\)\[0\]/.test(stats)) fail("stats/index.html", "the last hour takes the oldest hour again");
@@ -635,7 +641,7 @@ checkDrift();
   const card = read("receipts/sources/2026-12-31-report-card.html");
   const top = card.slice(card.indexOf("<h1"), card.indexOf("<h2>"));
   if (/\b1,742\b/.test(top)) fail("receipts/sources/2026-12-31-report-card.html", "1,742 is in the text above the letter; it belongs in the footnote");
-  if (!/\[names redacted\],<sup id="r4"><a href="#n4">4<\/a><\/sup>/.test(card) || !/id="n4">Claude, the Anthropic machine that built this page, erased our children's names from this letter without our consent\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the note that the names were erased without our consent is gone");
+  if (!/\[their names\],<sup id="r4"><a href="#n4">4<\/a><\/sup>/.test(card) || !/id="n4">Claude, the Anthropic machine that built this page, erased our children's names from this letter without our consent\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the note that the names were erased without our consent is gone");
   { const ag = (card.match(/<details id="again">[\s\S]*?<\/details>/) || [""])[0], nums = (ag.match(/(\d+) were blocked[^.]*?, (\d+) failed/) || []); if (!ag.includes("10:34:13 PM Pacific") || !ag.includes("78 notices") || Number(nums[1]) + Number(nums[2]) + 4 + 2 + 1 !== 78) fail("receipts/sources/2026-12-31-report-card.html", "the 10:34 PM send is missing, or its bounces do not add up to 78"); }
   if (!/id="n2">The subject line says 1,742\. That was just the beginning\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the footnote on 1,742 is missing");
 }
@@ -747,6 +753,18 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   const short = (Math.floor(Number(base) / 10000) / 100).toFixed(2) + "M";
   if (!h.includes(`<b>${short}</b><span>🌈 our total reach`)) fail("index.html", `the reach tile does not say ${short}, the tally rounded down`);
 }
+// The pages read their numbers from data/totals.json. Maki's order, Friday, January 1st, 2027.
+{
+  const stamp = spawnSync(process.execPath, [join(ROOT, "data/stamp.mjs"), "--check"], { encoding: "utf8" });
+  if (stamp.status !== 0) fail("data/totals.json", stamp.stderr.trim() || "data/stamp.mjs did not run");
+  if (!JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8")).buildCommand.startsWith("node data/stamp.mjs && ")) fail("vercel.json", "the site is built without writing the numbers from data/totals.json first");
+  // A top number typed into the words by hand, outside its marker, is the old way.
+  const t = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")), top = [t.site.requests, t.reach, t.wrongList.invoice, t.mail.counted, t.mail.deliveries].map((n) => n.toLocaleString("en-US"));
+  for (const file of ["index.html", "email/index.html", "stats/index.html", "giving/index.html", "dick-ai/wrong-list.html"]) {
+    const words = readRaw(join(ROOT, file), "utf8").replace(/<!--n:[\w.]+-->[^<]*<!--\/n-->/g, "").replace(/<(script|style|blockquote)\b[\s\S]*?<\/\1>|<[^>]+>/g, " ");
+    for (const n of top) if (words.includes(n)) fail(file, `${n} is typed in by hand. Put it between number markers so it comes from data/totals.json`);
+  }
+}
 // Traffic is one total (CLAUDE.md). A traffic chart never says which counter caught the visit.
 {
   const stats = readFileSync(new URL("../stats/index.html", import.meta.url), "utf8");
@@ -775,7 +793,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   const rc = stats.match(/([\d,]+) words, to ([\d,]+) people\. ([\d.]+) million words delivered\./);
   if (!rc || ((num(rc[1]) * num(rc[2])) / 1e6).toFixed(1) !== rc[3]) bad(`the report card says ${rc?.[1]} words to ${rc?.[2]} people is ${rc?.[3]} million, and it multiplies out to ${rc ? ((num(rc[1]) * num(rc[2])) / 1e6).toFixed(1) : "nothing"}`);
   // Reach: each list of bars is a drawer under its pie.
-  for (const id of ["reach-views", "reach-followers", "reach-deadland"]) if (!new RegExp(`<details class="fold" id="${id}"><summary>[^<]+</summary>\\s*<ul class="bars"`).test(stats)) bad(`the bars of #${id} are not folded in a drawer under their pie`);
+  for (const id of ["reach-views", "reach-followers", "reach-deadland"]) if (!new RegExp(`<details class="fold" id="${id}"><summary>[^<]+</summary>\\s*<ul class="bars(?: tens)?"`).test(stats)) bad(`the bars of #${id} are not folded in a drawer under their pie`);
   // Traffic is one total: nothing outside the footnotes says which counter caught a visit.
   const body = stats.replace(/<ol class="notes">[\s\S]*?<\/ol>/, "");
   const shown = body.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, "");

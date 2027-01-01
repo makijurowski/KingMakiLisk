@@ -109,7 +109,7 @@ Those fuckers are going down.
 - **`hotel.css`**: Red velvet, brass and a row of bulbs. One sheet for the Hotel Deadland section on the front page and the show's own page.
 - **`vendor/`**: The chart library, Apache ECharts 5.5.0, whole and unchanged. It is not our code and is not in our line count.
 - **`fonts/`**: Every face on the site. `fonts.css` has the three used everywhere; also Cinzel Decorative, only for the Reality Bends X Maki section so it matches Kairo's own site; IM Fell English and La Belle Aurore for the scroll.
-- **`vercel.json`**: The whole configuration: build the search list, then run the file checks. If either fails, the last good site stays up.
+- **`vercel.json`**: The whole configuration: write the numbers from `data/totals.json` into the pages, build the search list, then run the file checks. If any of them fails, the last good site stays up.
 - **`robots.txt` / `sitemap.xml`**: The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is us.
 
 Every font is hosted here, in `fonts/`, so reading a page does not call Google ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
@@ -268,4 +268,5 @@ Every line is open source and free, so anyone can read exactly what it does: [gi
 - **Now.** Plain-word search over every page, in the reader's own browser. Nothing a reader types is sent anywhere except the address bar, which the door counter reads like any other link.
 - **Next (V2).** AI-assisted search: a question in plain words, answered from the site's own pages with links to them. It needs a key and one function on our accounts. Tracked in issue 665.
 
-- `data/totals.json` is the one source of truth for the counted numbers: the host log read, the social totals, the reach and the invoice. `tests/files.mjs` checks every page against it.
+- `data/totals.json` is the one source of truth for the counted numbers: the host log read, the social totals, the mail, the list, the giving and the sums of them. `data/stamp.mjs` writes it into every page, and Vercel runs that ahead of every deploy. `tests/files.mjs` fails a page that disagrees or has a top number typed in by hand.
+- `tools/wrong-list.mjs` puts a day's entries on the Wrong List once a day, redraws its charts and moves the totals in the JSON.

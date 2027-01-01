@@ -45,8 +45,19 @@ Instructions for Claude working in this repository.
 - Documentation moves with the code. When a page changes, the README, `docs/` and this file are read again and corrected in the same pull request.
 - Material that comes from outside the mailboxes (Reddit, Messenger, exports) is kept whole in two places: the issue it was logged on, and the Project shelf.
 
+## The Wrong List: once a day, and only once
+
+Maki's order, Friday, January 1st, 2027: "We update your wrong list once a day and reconcile all the numbers and update all the totals."
+
+- When Maki orders something onto the list, leave one comment on issue #865 with her exact words, the day, the time and what happened, in a `json` block. Nothing else: no branch, no pull request, no page, no recount. Tell her in one line that it is in today's batch.
+- The scheduled task "Maki's Wrong List, once a day" runs at 11:38 PM Pacific. It reads the comments on #865 written since the last run, runs `node tools/wrong-list.mjs`, recounts the totals, and ships it all in one pull request.
+- `tools/wrong-list.mjs` adds the entries and redraws the charts and tables. It refuses an entry that is already there. An empty list, `[]`, still counts everything again.
+- Her words go on whole. Her multipliers and the charges she names go on the bill in her words, beside the sum and never inside it.
+
 ## One source of truth: data/totals.json
 
+- **The pages read the JSON.** Maki's order, Friday, January 1st, 2027. A top number is changed in `data/totals.json` and nowhere else, then `node data/stamp.mjs` writes it into every page, script and the README. Vercel runs it ahead of every deploy. Sums (the reach, the invoice, the giving total) are added up in `data/stamp.mjs` and never typed.
+- In the text of a page a number sits between `<!--n:mail.counted-->` and `<!--/n-->`. In an attribute, a script or the README it is listed in `PLACES` in `data/stamp.mjs`. A top number typed in by hand fails `tests/files.mjs`.
 - Change a number in `data/totals.json` first, never in a page. It holds the host log read (by day, by country, when it was read), the social views and followers by platform and by account, the total reach and the invoice.
 - Then make the pages say it. `tests/files.mjs` fails any page that disagrees with the file, so a recount that skips a page cannot deploy.
 - The host log is one read. The top tiles, the day chart, the tally, the footer on every page and the country section all print that read. Our own counter is added only for what came after `site.readAt`, so nothing is counted twice.
@@ -92,6 +103,8 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - Traffic is one total. Add every counter together and print the sum. Never break a visit count down by which counter or host caught it, not in a chart, a label or small type. `tests/files.mjs` fails a traffic chart that names a counter.
 - A chart tells a story: what happened, when, and what we did to cause it. It fills the width of the phone. A chart nobody can read without squinting is a bug.
 - Only the latest count. A stack of earlier readings of the same number is bloat. Replace the number; do not pile the old ones under it.
+- No machine gets credit anywhere on the site: not Gemini, not Claude. Maki's order, Friday, January 1st, 2027. The words are ours. Blame is not credit, and stays.
+- No minute by minute plays. Who looked at us at what hour is not a story. Say who reads us and what it means.
 - The latest number, or one chart over time. A reader cares about the newest reading. If the history matters it is one chart over time. Never a row of readings down the page, never several small charts where one would do.
 - The top of the visitors page is today's views as one number and when it was updated. Nothing else goes by the Live dot.
 - Each battle is three paragraphs, then links to everything relevant to it under sensational headings.

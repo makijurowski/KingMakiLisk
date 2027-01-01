@@ -1,0 +1,80 @@
+// The pages read their numbers from data/totals.json. This writes them in, and Vercel runs it ahead of every deploy.
+// node data/stamp.mjs            writes the numbers into every page
+// node data/stamp.mjs --check    changes nothing, and fails if a page does not say what the file says
+// In the text of a page a number sits between <!--n:mail.counted--> and <!--/n-->. Where a comment cannot go (an attribute, a script,
+// the README) the place is listed in PLACES below, with the words around it.
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+
+const ROOT = new URL("..", import.meta.url), check = process.argv.includes("--check"), problems = [];
+const read = (f) => readFileSync(new URL(f, ROOT), "utf8"), t = JSON.parse(read("data/totals.json")), before = read("data/totals.json");
+const say = (n) => n.toLocaleString("en-US"), usd = (n) => `$${say(n)}`, cents = (n) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0), down2 = (n, by) => (Math.floor(n / (by / 100)) / 100).toFixed(2);
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const ord = (d) => d + (d % 100 > 10 && d % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][d % 10] ?? "th");
+
+// What adds up is added up here, once. Nobody types a sum.
+const w = t.wrongList, g = t.giving, through = new Date(`${w.through}T12:00:00Z`);
+t.site.requests = sum(t.site.days);
+t.posts.viewsRounded = Math.round(sum(t.posts.views) / 1000) * 1000;
+t.reach = t.posts.viewsRounded + t.site.requests;
+const days = Math.round((through - new Date("2026-10-27T12:00:00Z")) / 864e5) + 1, pay = Math.round((405000 * days) / 365), finds = w.logFinds + w.ledgerFinds;
+w.invoice = pay + finds * 35000;
+const work = g.otherWork + w.invoice, work2026 = g.otherWork2026 + w.invoice, given = Math.round(work + g.money + g.cost), followers = sum(t.posts.followers);
+const usage = Math.floor((w.usageLow + w.usageHigh) / 2 + 0.5), hours = Math.floor(w.hoursLost * 175 + 0.5), kWh = 3 * days;
+const N = {
+  "site.requests": say(t.site.requests), "site.countries": say(t.site.countries), "reach": say(t.reach), "reach.m": down2(t.reach, 1e6),
+  "views": say(t.posts.viewsRounded), "views.m": down2(sum(t.posts.views), 1e6), "followers": say(followers),
+  "mail.counted": say(t.mail.counted), "mail.season": say(t.mail.season), "mail.december": say(t.mail.december), "mail.six": say(t.mail.sixInboxes), "mail.words": say(t.mail.decemberWords), "mail.kids": say(t.mail.kidsDeliveries), "mail.deliveries": say(t.mail.deliveries),
+  "wrong.log": say(w.logFinds), "wrong.ledger": say(w.ledgerFinds), "wrong.finds": say(finds), "wrong.shown": say(w.shown), "wrong.held": say(w.logFinds - w.shown), "wrong.words": say(w.ownWords), "wrong.days": say(days),
+  "wrong.pay": usd(pay), "wrong.logPay": usd(w.logFinds * 35000), "wrong.ledgerPay": usd(w.ledgerFinds * 35000), "wrong.invoice": usd(w.invoice), "wrong.billions": `$${((81 * days) / 365).toFixed(1)} billion`,
+  "wrong.through": `${MONTHS[through.getUTCMonth()]} ${ord(through.getUTCDate())}`, "wrong.throughYear": `${MONTHS[through.getUTCMonth()]} ${ord(through.getUTCDate())}, ${through.getUTCFullYear()}`,
+  "wrong.costDays": say(w.costDays), "wrong.costFinds": say(w.costFinds), "wrong.hours": say(w.hoursLost), "wrong.usageRange": `${usd(w.usageLow)} to ${usd(w.usageHigh)}`, "wrong.usage": usd(usage), "wrong.time": usd(hours), "wrong.cost": usd(usage + hours),
+  "wrong.clocked": say(w.withHour), "wrong.noHour": say(w.logFinds - w.withHour), "wrong.piled": say(w.piled), "wrong.streak": say(w.streak),
+  "power.kWh": say(kWh), "power.kg": say(Math.round(kWh * 0.341)), "power.gallons": say(Math.round((kWh * 47) / 41 / 3.785)), "power.days": say(Math.floor(kWh / 0.48)), "power.wrong": say(Math.round(kWh * 0.54)), "power.miles": say(Math.round((kWh * 0.341) / 0.4)),
+  "giving.total": usd(given), "giving.totalCents": `$${cents(work + g.money + g.cost)}`, "giving.b": `$${down2(given, 1e9)}B`, "giving.work": usd(work), "giving.money": `$${cents(g.money)}`, "giving.payments": say(g.payments), "giving.work2026": usd(work2026), "giving.all2026": usd(work2026 + g.money2026), "giving.times": say(Math.floor(given / 777738)), "giving.ratio": (given / 777738).toLocaleString("en-US", { maximumFractionDigits: 1 }),
+  "raw.requests": String(t.site.requests), "raw.reach": String(t.reach), "raw.given": String(given), "raw.invoice": String(w.invoice), "raw.logPay": String(w.logFinds * 35000), "raw.ledgerPay": String(w.ledgerFinds * 35000), "raw.pay": String(pay), "raw.work2026": String(work2026),
+  "raw.views": String(t.posts.viewsRounded), "js.readAt": t.site.readAt, "site.read": t.site.read, "js.doors": JSON.stringify(t.site.doors), "js.days": JSON.stringify(t.site.days), "js.hours": JSON.stringify(t.site.hours),
+};
+for (const [k, v] of Object.entries(t.posts.views)) { N[`views.${k}`] = say(v); N[`raw.views.${k}`] = String(v); }
+for (const [k, v] of Object.entries(t.posts.followers)) N[`followers.${k}`] = say(v);
+
+// The platform bars go by tens, or TikTok flattens everybody else to a dot. Views start at 100 and followers at 1.
+const tens = (n, all, from) => ((Math.log10(n / from) / Math.log10(Math.max(...Object.values(all)) / from)) * 100).toFixed(1);
+for (const [k, v] of Object.entries(t.posts.views)) N[`bar.views.${k}`] = tens(v, t.posts.views, 100);
+for (const [k, v] of Object.entries(t.posts.followers)) N[`bar.followers.${k}`] = tens(v, t.posts.followers, 1);
+const bar = (kind) => Object.keys(t.posts[kind]).map((k) => `<!--n:${kind}.${k}-->{${kind}.${k}}<!--/n--></b></span><span class="bar" style="--v:{bar.${kind}.${k}};`);
+
+const PLACES = {
+  "index.html": ['aria-label="{site.requests} requests to this site', 'aria-label="{reach} times something', 'aria-label="Our total reach, about {reach.m} million', 'aria-label="{followers} followers, by platform"', 'data-total="{followers}" data-unit="followers"', 'data-root="{mail.counted} emails"', 'aria-label="{mail.counted} emails, on the dashboard"', 'aria-label="{mail.deliveries} deliveries, drawn"', "tests, {wrong.log} AI fuckups counted"],
+  "email/index.html": ['content="{mail.counted} emails counted since 2019, {mail.deliveries} deliveries', 'content="{mail.counted} emails, six inboxes'],
+  "stats/index.html": [...bar("views"), ...bar("followers"), 'flex:{raw.views.TikTok};background:var(--lip)"></i><i style="flex:{raw.views.Facebook};background:var(--lime)"></i><i style="flex:{raw.views.Instagram};background:var(--kelp)"></i><i style="flex:{raw.views.LinkedIn};background:var(--gold)"></i><i style="flex:{raw.views.YouTube};background:var(--sequin)"></i><i style="flex:{raw.views.Suno};background:var(--copper)"', 'flex:{raw.views};background:var(--lip)"></i><i style="flex:{raw.requests};background:var(--gold)', "dashboard: {views} views on our posts and {site.requests} views of this site", 'var TALLY={raw.reach},READ=Date.parse("{js.readAt}")', "HOURS={js.hours}", "var DAYS={js.days}", "var HOST={js.doors},DOOR="],
+  "share.js": ['BASE={raw.reach},READ=Date.parse("{js.readAt}")'],
+  "dick-ai/wrong-list.html": ["counted and charted. {wrong.log} entries, {wrong.words} of our own words"],
+  "giving/index.html": ['"amount": "about {wrong.invoice}", "hop1": "{wrong.finds} finds written down, {wrong.log} in the log and {wrong.ledger} in the first ledger, and {wrong.days} days', '"amount": "about {giving.total}", "hop1": "About {giving.work} of work', "in money across {giving.payments} payments with a receipt", '"seedusd": {raw.given}', "T={raw.given};", ",20828008,{raw.work2026}]", '"Testing Anthropic\'s typewriter","value":{raw.invoice}', '"name":"{wrong.log} finds in the log","value":{raw.logPay}', '"name":"{wrong.ledger} finds in the first ledger","value":{raw.ledgerPay}', '"name":"{wrong.days} days of a Red Team Engineer","value":{raw.pay}', 'aria-label="Ours: {giving.times} miles"'],
+  "README.md": ["{mail.counted} emails counted since 2019", "The invoice is {wrong.invoice}", "the {wrong.log} times the AI got it wrong", "{wrong.shown} entries shown, {wrong.held} held back, {wrong.log} logged", "{wrong.log} times in {wrong.days} days"],
+};
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const fill = (file, html) => {
+  let out = html.replace(/<!--n:([\w.]+)-->([^<]*)<!--\/n-->/g, (all, key) => key in N ? `<!--n:${key}-->${N[key]}<!--/n-->` : (problems.push(`${file} asks for ${key}, and data/totals.json has no such number`), all));
+  if ((out.match(/<!--n:/g) || []).length !== (out.match(/<!--\/n-->/g) || []).length) problems.push(`${file} has a number marker that is not closed`);
+  for (const place of PLACES[file] ?? []) {
+    const keys = [...place.matchAll(/\{([\w.]+)\}/g)].map((m) => m[1]), bits = place.split(/\{[\w.]+\}/);
+    const re = new RegExp(bits.map((b, i) => esc(b) + (keys[i] ? (keys[i] === "js.days" ? "\\{[^}]*\\}" : keys[i] === "js.doors" ? "\\{.*?\\}" : keys[i] === "js.hours" ? "\\[[^\\]]*\\]" : keys[i] === "js.readAt" ? "[\\dTZ:.-]+" : keys[i].startsWith("raw.") ? "\\d+" : "\\$?\\d[\\d,]*(?:\\.\\d+)?") : "")).join(""), "g");
+    const hits = (out.match(re) ?? []).length;
+    if (!hits) problems.push(`${file} no longer has the words: ${place}`);
+    if (hits > 2) { problems.push(`${file} has these words ${hits} times, so the number could land in the wrong place: ${place}`); continue; }
+    out = out.replace(re, () => place.replace(/\{([\w.]+)\}/g, (_, k) => N[k] ?? (problems.push(`PLACES asks for ${k}`), "")));
+  }
+  return out;
+};
+const walk = (dir) => readdirSync(new URL(dir || ".", ROOT), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (/^(\.|node_modules|vendor|test-results|playwright-report)/.test(e.name) ? [] : walk(`${dir}${e.name}/`)) : e.name.endsWith(".html") ? [dir + e.name] : []);
+const done = new Map();
+for (const file of new Set([...walk(""), ...Object.keys(PLACES)])) { const now = read(file), next = fill(file, now); if (next !== now) done.set(file, next); }
+// The sums go back into the file, so it never disagrees with itself.
+const put = (json, key, n) => json.replace(new RegExp(`("${key}": )\\d+`), `$1${n}`);
+const totals = put(put(put(put(before, "requests", t.site.requests), "viewsRounded", t.posts.viewsRounded), "reach", t.reach), "invoice", w.invoice);
+if (totals !== before) done.set("data/totals.json", totals);
+if (check) for (const file of done.keys()) problems.push(`${file} does not say what data/totals.json says. Run: node data/stamp.mjs`);
+if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
+for (const [file, text] of done) writeFileSync(new URL(file, ROOT), text);
+console.log(check ? "Every page says what data/totals.json says." : `${done.size} files written from data/totals.json.`);

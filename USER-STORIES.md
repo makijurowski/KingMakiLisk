@@ -243,7 +243,7 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 ## The one who asks why lawyers are reading
 
 - Wants: somebody else's read on why this crowd showed up, and the whole of it, not a clipping.
-- Served by: "Why this crowd, by Gemini Frank" on `/stats/`, the three agency shout-outs on the home page, and the LinkedIn readings in the AI letter thread on `/email/`.
+- Served by: the shout-outs under "Employers LinkedIn has named" on `/stats/`, the three agency shout-outs on the home page, and the LinkedIn readings in the AI letter thread on `/email/`.
 - Done when: the best lines show, the whole commentary is footnote 13 at the bottom and says its mail threads are imagined, each of the three agencies carries the read on why, and the thread gives the counts and links to the pies.
 - Test: "Gemini Frank says why this crowd came".
 
@@ -379,6 +379,10 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 
 ## Maki, looking at the map
 
+- As Maki, every page reads its numbers from data/totals.json, so one change in one file changes them all and no two pages can disagree.
+  - Test: `tests/files.mjs`, "data/totals.json": `data/stamp.mjs --check` passes, the build runs it first, and no top number is typed in by hand.
+- As Maki, the Wrong List is updated once a day, in one go, with every total reconciled.
+  - Test: `tests/files.mjs`: every chart, table, bill and total on the list adds up to the same count. The run itself refuses an entry that is already on the list.
 - As Maki, under each country on the visitors page I want to see the people from that country that we contacted, next to the traffic from it, so we can match who we wrote to with who showed up.
   - Done when: each country row opens the offices and people we wrote to there, and the country traffic is all the traffic on the site, not only what our own counter caught. Issue #908. Not built yet.
   - Test: to be written with the build, in `tests/files.mjs`: every country with mail sent has its list, and the country totals add to the one total.
