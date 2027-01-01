@@ -485,6 +485,10 @@ function checkDrift() {
     if (host.US?.[1][0][0] !== "iad1" || !/iad1":\["Washington, D\.C\."/.test(stats) || !/DC:"Washington, D\.C\."/.test(stats)) fail("stats/index.html", "Washington, D.C. is not first inside the United States drop-down with its total");
     { const dc = usDoors.find(([name]) => name === "Washington, D.C.")?.[1] ?? 0, us = doorRows.find(([name]) => name === "United States")?.[1] ?? 0; if (dc > us || dc > (host.US?.[0] ?? 0)) fail("stats/index.html", `Washington, D.C. says ${dc} and the United States says ${us}: the capital cannot be bigger than the country it is in`); }
     if (!/figure",null,"cmap"/.test(stats)) fail("stats/index.html", "the country drop-downs have lost their maps"); }
+  // The door section and the top of the page are one read of the host log: they print the same total (#932).
+  { const num = (html, re) => Number((html.match(re)?.[1] || "0").replace(/,/g, ""));
+    const top = num(stats, /id="f-all">([\d,]+)</), tallySite = num(stats, /id="tally-site">([\d,]+)</), chart = num(stats, /class="tot">([\d,]+) in all</);
+    for (const [what, n] of [["the top tile", top], ["the tally", tallySite], ["the day chart", chart]]) if (n !== doorSaid) fail("stats/index.html", `${what} says ${n} requests and the door section says ${doorSaid}`); }
   if (!usDoors.some(([name]) => name === "Washington, D.C.")) fail("stats/index.html", "Washington, D.C. is not inside the United States drawer of the doors");
   if (addUp(usDoors) !== doorRows.find(([name]) => name === "United States")?.[1]) fail("stats/index.html", `the doors in the United States add to ${addUp(usDoors)} and the country's row says ${doorRows.find(([name]) => name === "United States")?.[1]}`);
   if (/id="map-door"|circle\.door/.test(stats)) fail("stats/index.html", "Washington, D.C. has its own dot on the map again, outside the United States");
