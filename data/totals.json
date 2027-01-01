@@ -110,11 +110,7 @@
       "outOfNetworkPercent": 67,
       "profileViewers": 917,
       "postImpressions": 5312,
-      "kaiBirthdayPost": {
-        "impressions": 934,
-        "membersReached": 646,
-        "outOfNetworkPercent": 89
-      }
+      "kaiBirthdayPost": {"impressions": 1067, "membersReached": 687, "outOfNetworkPercent": 79}
     }
   },
   "reach": 2642437,

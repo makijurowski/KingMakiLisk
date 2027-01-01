@@ -73,7 +73,7 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
 test("the front page keeps its crown on top and its menu at the bottom", async ({ page }) => {
   await page.goto("/");
   const menu = page.locator("footer nav.hall");
-  await expect(menu.locator("a")).toHaveCount(32);
+  await expect(menu.locator("a")).toHaveCount(31);
   // Every section of the front page with a heading of its own has a door on the bar.
   for (const id of await page.locator("main h2[id], main section[id]:has(> h2)").evaluateAll((els) => els.map((e) => e.id))) {
     if (["receipts", "deadland", "music", "writing", "frank", "give"].includes(id)) continue; // these have a page of their own on the bar
@@ -1271,7 +1271,7 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#heroes + ul > li")).toHaveCount(42);
   await expect(page.locator("#heroes + ul")).toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
-  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(16);
+  await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(18);
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,912");
   await expect(page.locator("#fn44")).toContainText("236,493");
@@ -1520,7 +1520,7 @@ test("there is one time section on the visitors page, and the shout-outs have ro
   await page.goto("/stats/");
   const heads = await page.locator("main h2, main h3").allInnerTexts();
   expect(heads.filter((h) => /when they came|hour by hour|day by day/i.test(h))).toEqual(["Watch Them Lose Control of the Story, Day by Day"]);
-  await expect(page.locator("#before-days + figure.combo + details#hourly")).toHaveCount(1);
+  await expect(page.locator("#before-days + figure.combo + p.so + details#hourly")).toHaveCount(1);
   await expect(page.locator("#when, #days, ol.cols#days")).toHaveCount(0);
   await expect(page.locator("main figure.combo")).toHaveCount(1);
   await page.locator('#tiles a[href="#hourly"]').click();

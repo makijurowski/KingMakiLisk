@@ -44,7 +44,7 @@ export function draw(t) {
   const list = n.hits.map((h) => `<li><b><a class="co" href="${h.href}">${h.who}</a></b> ${h.did} <b>${h.since < 1000 ? "That was January 1st, and the line is still going up." : `${say(h.since)} loads since.`}</b></li>`).join("\n");
   return `<figure class="mute"><svg viewBox="0 0 360 672" role="img" aria-label="${label}">${p.join("")}</svg>
 <p class="so"><em>Cash App shut our complaint in 27 seconds, so we mailed ${say(m.letters[0].people)} people. Then ${say(m.letters[1].people)}. Then ${say(m.letters[2].people)}, and the site took ${say(peak)} loads in a single hour, which is a lot of rubbernecking for people who swear there is nothing to see. ${a.desks} offices wrote back. The rest are very busy, we are sure, deleting absolutely nothing.</em></p>
-<figcaption><i class="k w"></i>Everybody who ever loaded this site, added up. <i class="k l"></i>Loads each hour. <i class="k g"></i>The hours our letters were going out. <i class="k r"></i>Somebody trying to shut us up.</figcaption></figure>
+<figcaption><span><i class="k w"></i>Everybody who ever loaded this site, added up.</span><span><i class="k l"></i>Loads each hour.</span><span><i class="k g"></i>The hours our letters were going out.</span><span><i class="k r"></i>Somebody trying to shut us up.</span></figcaption></figure>
 <ol class="hits">
 ${list}
 </ol>
