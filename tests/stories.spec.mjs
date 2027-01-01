@@ -1183,8 +1183,8 @@ test("the host's log is drawn as bars on the visitors page", async ({ page }) =>
   await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(6);
   await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
   await expect(page.locator("ul.fresh li")).toHaveCount(3);
-  await expect(page.locator("#relations + figure.mute .hit")).toHaveCount(7);
-  await expect(page.locator("#relations ~ ol.hits li")).toHaveCount(7);
+  await expect(page.locator("#relations + figure.mute .hit")).toHaveCount(8);
+  await expect(page.locator("#relations ~ ol.hits li")).toHaveCount(8);
   await expect(page.locator("details.door")).toHaveCount(10);
   for (const d of await page.locator("details.door").all()) expect(await d.locator("a.co").count()).toBeGreaterThan(0);
   await expect(page.locator("#door-washington li")).toHaveCount(8);
@@ -1519,7 +1519,7 @@ test("there is one time section on the visitors page, and the shout-outs have ro
   await page.route("**/rpc/maki_site_*", (route) => route.abort());
   await page.goto("/stats/");
   const heads = await page.locator("main h2, main h3").allInnerTexts();
-  expect(heads.filter((h) => /when they came|hour by hour|day by day/i.test(h))).toEqual(["Day by day, everything folded"]);
+  expect(heads.filter((h) => /when they came|hour by hour|day by day/i.test(h))).toEqual(["Watch Them Lose Control of the Story, Day by Day"]);
   await expect(page.locator("#before-days + figure.combo + details#hourly")).toHaveCount(1);
   await expect(page.locator("#when, #days, ol.cols#days")).toHaveCount(0);
   await expect(page.locator("main figure.combo")).toHaveCount(1);
