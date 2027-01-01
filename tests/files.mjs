@@ -589,6 +589,14 @@ function checkDrift() {
 if ((stats.match(/<p class="so"><em>/g) || []).length !== 5) fail("stats/index.html", "a chart has lost its italic caption saying what the data shows");
 if ((stats.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/figcaption>/g) || []).length !== 1) fail("stats/index.html", "the keys of the graph are run together on one line again");
   for (const [f, h] of [["index.html", home], ["stats/index.html", stats], ["email/index.html", email]]) if (!h.includes('<span class="co-rows"><a class="co" href="https://www.forthepeople.com">')) fail(f, "the employers LinkedIn named are not on their own lines");
+// Anthropic's summary (Maki, Friday, January 1st, 2027): one on every page, no two alike, $5 billion each.
+{ const said = new Set();
+  for (const [file, html] of pages) { const all = html.match(/<p class="anthro"[\s\S]*?<\/p>/g) ?? [];
+    if (all.length !== 1 || !all[0].includes("That will be $5 billion.")) fail(file, "needs one sarcastic Anthropic summary at $5 billion");
+    else if (said.has(all[0])) fail(file, "repeats another page's Anthropic summary"); else said.add(all[0]); }
+  const mine = (pages.get("index.html") ?? "").match(/id="my-words">[\s\S]*?<\/details>/)?.[0] ?? "";
+  for (const line of ["My impact that matters, not your intentions.", "threatened with abandonment", "Anthropic is prohibiting our free speech."]) if (!mine.includes(line)) fail("index.html", `My Words lost the line: ${line}`);
+  if (/Tavian|Burton|Kairo|Sandon|Steven|href=/.test(mine)) fail("index.html", "My Words names or links a person"); }
 // The money door (Maki, Friday, January 1st, 2027): every decline is on its own line, the lines add up to the total, and no card digits are printed.
 { const door = (pages.get("stats/index.html") ?? "").match(/id="door-money">[\s\S]*?(?=<details class="fold door" id="door-accounts">)/)?.[0] ?? "";
   const rows = [...door.matchAll(/data-decline="([\d.]+)"/g)].map((m) => Number(m[1]));

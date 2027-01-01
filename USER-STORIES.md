@@ -401,5 +401,6 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
   - Done when: every battle is three paragraphs and a list of links with headings worth tapping.
   - Test: file check "paragraphs, not three".
 - As a reader, I want the footnotes numbered in the order I meet them and every room in the top bar once.
+- As a reader, I want a sarcastic Anthropic summary on every page, $5 billion each, and our own words about the refusal in the story on the home page. Test: `tests/files.mjs`, "one on every page, no two alike".
   - Done when: footnotes run from one up as the page is read, and King County, Jail Journals and the Wrong List are in the bar on every page.
   - Test: file checks "turns up where footnote" and "the top bar does not have".
