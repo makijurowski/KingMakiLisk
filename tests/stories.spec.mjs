@@ -1333,12 +1333,12 @@ test("Washington is inside the United States", async ({ page }) => {
   await expect(page.locator("#doors-top")).not.toContainText("D.C.");
   await expect(page.locator("#doors-us-list li").first()).toBeHidden();
   await page.locator("#doors-us > summary").click();
-  await expect(page.locator("#doors-us-list li")).toHaveCount(4);
+  await expect(page.locator("#doors-us-list li")).toHaveCount(5);
   await expect(page.locator("#doors-us-list li").first()).toContainText("Washington, D.C.");
-  await expect(page.locator("#doors-us-list li").first().locator("b")).toHaveText("25,709");
+  await expect(page.locator("#doors-us-list li").first().locator("b")).toHaveText("73,383");
   await expect(page.locator("#doors-rest li").first()).toBeHidden();
   await page.locator("#doors-more summary").click();
-  await expect(page.locator("#doors-rest li")).toHaveCount(10);
+  await expect(page.locator("#doors-rest li")).toHaveCount(57);
   // The dot for the United States opens the country, and the country points at its doors.
   await page.locator('#map-host circle[data-cc="US"]').focus();
   await page.keyboard.press("Enter");
@@ -1346,6 +1346,12 @@ test("Washington is inside the United States", async ({ page }) => {
   await expect(page.locator("#geo-US")).toHaveAttribute("open", "");
   await expect(page.locator('#geo-US a[href="#doors-us"]')).toContainText("Washington, D.C.");
   await expect(page.locator("#geo-US")).toContainText("Washington: 6 pages, 2 visitors");
+  // The drop-down itself carries the capital with its whole total, on a map (Maki, issue #908).
+  await expect(page.locator("#geo-US > summary")).toContainText("197,831 requests");
+  await expect(page.locator("#geo-US > ul.doorsin li").first()).toHaveText("🚪 Washington, D.C.: 73,383 requests");
+  await expect(page.locator("#geo-US figure.cmap circle")).toHaveCount(5);
+  await expect(page.locator("#geo > details").first()).toHaveAttribute("id", "geo-IN");
+  expect(await page.locator("#geo > details figure.cmap svg").count()).toBe(62);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
