@@ -397,6 +397,9 @@ function checkSync() {
   const same = (file, what, a, b) => { if (!Number.isFinite(a) || a !== b) fail(file, `${what}: ${a} against ${b}`); };
   const sum = (list) => list.reduce((x, y) => x + y, 0);
 
+  for (const [img, say] of [["train-post", "shared 5,912 times"], ["train-poll", "60% Say"]]) {
+    if (!home.includes(`/img/2027-01-01-instagram-${img}.jpg`) || !home.includes(say) || !existsSync(join(ROOT, `img/2027-01-01-instagram-${img}.jpg`))) fail("index.html", `the Instagram ${img} is missing`);
+  }
   // The email page draws one set of sends. The cards, the heat map, the clock and the calendar add up to the same number, and nothing says an older one.
   {
     const d = JSON.parse(email.match(/^const DATA = (\{.*\});?$/m)[1]), add = (a) => a.reduce((x, y) => x + y, 0), sends = add(d.days.map((x) => x.n)), m = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).mail;
@@ -1011,7 +1014,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   const fights = part.split(/<h3 class="grp"[^>]*>/).slice(1);
   if (fights.length !== 9 || !/<p>Nine fights, in the order/.test(part) || !/\b9 open right now/.test(home.replace(/<[^>]+>/g, ""))) fail("index.html", `${fights.length} battles, and the line above them has to say the same number`);
   const meta = part.split('id="meta-microsoft"')[1] ?? "";
-  if ((meta.match(/<figure class="bshot">/g) || []).length !== 4 || !/going live until January 1st, 2028/.test(meta) || !/2258A/.test(meta) || !/on a train, fully clothed/.test(meta) || !/25 Microsoft addresses/.test(meta)) fail("index.html", "the Meta and Microsoft battle lost its screenshots, the reporting law or the count of who we wrote to");
+  if ((meta.match(/<figure class="bshot">/g) || []).length !== 6 || !/going live until January 1st, 2028/.test(meta) || !/2258A/.test(meta) || !/on a train, fully clothed/.test(meta) || !/25 Microsoft addresses/.test(meta)) fail("index.html", "the Meta and Microsoft battle lost its screenshots, the reporting law or the count of who we wrote to");
   for (const f of fights) { const name = f.slice(0, f.indexOf("</h3>")).replace(/<[^>]+>/g, ""), ps = (f.split('<ul class="bgo">')[0].match(/<p[ >]/g) || []).length; if (ps !== 3) fail("index.html", `the battle "${name}" has ${ps} paragraphs, not three`); if (!/<ul class="bgo">(<li><a href="[^"]+">[^<]+<\/a><\/li>){3,}/.test(f)) fail("index.html", `the battle "${name}" has no list of links under it`); }
 }
 
