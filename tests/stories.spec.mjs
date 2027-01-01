@@ -1570,6 +1570,7 @@ test("the report card is posted whole, with our children in brackets and the lis
   expect(await page.locator("#people").innerText()).not.toMatch(/@/);
   await expect(main).toContainText("At least 1,742 served");
   await expect(page.locator("#top50 li")).toHaveCount(51);
+  await expect(page.locator("#pictures img")).toHaveCount(7);
   await expect(main).toContainText("I believe that this is an international child sex trafficking ring");
   await expect(page.locator("#served li")).toHaveCount(1141);
   expect(await page.locator("#named").innerText()).not.toMatch(/gmail\.com|yahoo\.com|hotmail\.com|icloud\.com/);

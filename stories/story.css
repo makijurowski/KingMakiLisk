@@ -47,3 +47,7 @@ body.deadland hr{border-radius:0;height:2px;background:#d9a441}
 /* rainbow headings and rainbow buttons, by royal decree */
 .wrap h2:nth-of-type(5n+1){color:var(--kelp)}.wrap h2:nth-of-type(5n+2){color:var(--lip)}.wrap h2:nth-of-type(5n+3){color:var(--gold)}.wrap h2:nth-of-type(5n+4){color:var(--lime)}.wrap h2:nth-of-type(5n+5){color:var(--sequin)}
 .join button{background:linear-gradient(90deg,#5fe3d6,#a78bfa,#ff6fb5,#ffd86b,#b6f24a)}
+
+/* A screenshot or photograph inside a receipt. */
+.shot4{margin:1rem 0}
+.shot4 img{display:block;max-width:min(100%,360px);height:auto;border-radius:14px;border:1px solid #6b5bd6}
