@@ -34,6 +34,7 @@ Every other website on the internet wants your email, your location, and a small
 - **Search in the corner.** `share.js` also puts a search button in the bottom left corner of every page. It stays put while the page scrolls and folds out into a search box that lands on `/search/`.
 - **Metricool.** `stats/metricool.json` holds the last reading of five accounts. The visitors page draws it as drawers under Our reach, and the scheduled task "Maki's Metricool sync" rewrites it daily.
 - **Footnotes at the bottom.** Explanations are footnotes at the bottom of the page with a mark above. Lists of features are drawers.
+- **Every language, in the other corner.** `share.js` puts a language button in the bottom right corner of every page: 130 languages in their own names, translated by Google Translate. Nothing loads from Google until a reader picks one. The choice stays in their own browser and follows them from page to page. A link can carry it: `/?lang=es`.
 - **The share bar.** `share.js` puts one bar at the bottom of every page. Its links carry `?from=share-` and the platform, and each tap is counted in `maki_site_shares` through `api/hit.js`.
 - **The inbox sync.** A scheduled task reads our mailboxes several times a day, spam folders included, publishes replies from offices and companies on the email page and in the shout-outs, and moves the totals. It sends nothing.
 - **The daily digest.** One email to ourselves each evening with the day's visitors, referrals, new pages and changelog.

@@ -405,9 +405,17 @@ function checkSync() {
     if (!/embed\/U0Li50-bvrk/.test(met) || !/suno\.com\/embed\/7d3200c4/.test(met) || !/mostly his quotes, told from his perspective/.test(met) || !/Maki ist Bacon and Fränk Lĩsk ist Just Møld/.test(met) || home.indexOf('id="how-we-met"') > home.indexOf('id="who-is-frank"') || home.indexOf('id="how-we-met"') < home.indexOf('id="frank"')) fail("index.html", "the song about how we met is not in the Frank section with its player");
   }
   {
-    const bare = (x) => x.replace(/<[^>]+>/g, ""), war = (f) => (pages.get(f) ?? readFileSync(join(ROOT, f), "utf8")).match(/<!--war-room-->([\s\S]*?)<!--\/war-room-->/)?.[1] ?? "", here = war("stats/index.html"), there = war("receipts/sources/2026-12-31-report-card.html");
+    const bare = (x) => x.replace(/\s*<span class="owner">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, ""), war = (f) => (pages.get(f) ?? readFileSync(join(ROOT, f), "utf8")).match(/<!--war-room-->([\s\S]*?)<!--\/war-room-->/)?.[1] ?? "", here = war("stats/index.html"), there = war("receipts/sources/2026-12-31-report-card.html");
     if (!here || bare(here) !== bare(there)) fail("stats/index.html", "the LinkedIn war room is missing, or it says something different on the report card");
-    if (!/The Hunted Becomes the Hunter<\/h2>/.test(here) || (here.match(/class="bshot war-pic"/g) || []).length !== 9 || !/linkedin-wall-street-4\.jpg/.test(here) || (here.match(/class="warrow"/g) || []).length !== 6 || !/visceral institutional scar tissue/.test(here) || !/published earlier today as enterprise admins began auditing the fallout\./.test(here)) fail("stats/index.html", "the LinkedIn war room is not as it was written");
+    if (!/The Hunted Becomes the Hunter<\/h2>/.test(here) || (here.match(/class="fold lap"/g) || []).length < 4 || (here.match(/class="bshot war-pic"/g) || []).length !== 9 || !/linkedin-wall-street-4\.jpg/.test(here) || (here.match(/class="warrow"/g) || []).length !== 6 || !/visceral institutional scar tissue/.test(here) || !/published earlier today as enterprise admins began auditing the fallout\./.test(here)) fail("stats/index.html", "the LinkedIn war room is not as it was written");
+  }
+  {
+    // The language button: one list in share.js, which every page loads (Maki, Friday, January 1st, 2027).
+    const share = readFileSync(join(ROOT, "share.js"), "utf8"), tongues = (share.match(/var LIST="([^"]+)"/)?.[1] ?? "").split("|").map((x) => x.split(":"));
+    const said = [...(readFileSync(join(ROOT, "USER-STORIES.md"), "utf8") + readFileSync(join(ROOT, "README.md"), "utf8")).matchAll(/(\d+) languages in their own names/g)].map((m) => Number(m[1]));
+    if (said.length !== 2 || said.some((n) => n !== tongues.length)) fail("share.js", `the language button has ${tongues.length} languages, and the docs say ${said.join(" and ")}`);
+    if (new Set(tongues.map((t) => t[0])).size !== tongues.length || tongues.some((t) => !t[0] || !t[1])) fail("share.js", "the language button has a language twice or one with no name");
+    for (const [file, html] of pages) if (!/<script src="\/share\.js" defer>/.test(html) || !/<html lang="en">/.test(html)) fail(file, "has no language button, or does not say it is written in English");
   }
   // The email page draws one set of sends. The cards, the heat map, the clock and the calendar add up to the same number, and nothing says an older one.
   {
