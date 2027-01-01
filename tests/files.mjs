@@ -492,6 +492,17 @@ function checkDrift() {
   if (top(stats) !== Math.max(...cards)) fail("stats/index.html", `the LinkedIn reading says ${top(stats)} impressions and the home page's latest card says ${Math.max(...cards)}`);
   const fameOf = (label) => Number(stats.match(new RegExp(`<b>(\\d+)</b><span><a href="/#${label}">`))?.[1]);
   const listed = (id) => { const i = home.indexOf(`id="${id}"`); const rest = home.slice(i + 10); return (rest.slice(0, Math.min(...["<h3", "<h2"].map((h) => rest.indexOf(h)).filter((n) => n > 0))).match(/<li><b>/g) ?? []).length; };
+  {
+    const i = home.indexOf('id="teachers"'), knobs = home.slice(i, home.indexOf("</ul>", i));
+    for (const who of ["Cash App</a>", "Civil Rights Division</a>", "FinCEN</a>", "Google</a>", "Blueground</a>", "feedback desk", "Law Enforcement Oversight</a>", "Human Rights Commission</a>"]) {
+      const at = knobs.indexOf(who), li = at < 0 ? "" : knobs.slice(at, knobs.indexOf("</li>", at));
+      if (!/<details class="reply"><summary>[^<]+<\/summary><blockquote>[^<]{40,}<\/blockquote><p class="gut">[^<]{120,}<\/p><\/details>/.test(li)) fail("index.html", `a Golden Doorknob has no reply to open: ${who}`);
+    }
+    for (const who of ["techjusticelaw.org", "retractionwatch.com", "Information Commissioner", "mail scanners"]) {
+      if (knobs.includes(who)) fail("index.html", `a confirmation of receipt is filed as a Golden Doorknob: ${who}`);
+      if (!home.slice(home.indexOf('id="heroes"'), i).includes(who)) fail("index.html", `${who} fell off the hall of fame`);
+    }
+  }
   for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
   if (/\)<36e5\}\)\[0\]/.test(stats)) fail("stats/index.html", "the last hour takes the oldest hour again");
   // The scaredy cats: one list by organization, biggest first, adding up to the total it states, and the number on the drawer is the number of rows.
