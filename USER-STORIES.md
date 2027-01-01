@@ -382,4 +382,7 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As Maki, under each country on the visitors page I want to see the people from that country that we contacted, next to the traffic from it, so we can match who we wrote to with who showed up.
   - Done when: each country row opens the offices and people we wrote to there, and the country traffic is all the traffic on the site, not only what our own counter caught. Issue #908. Not built yet.
   - Test: to be written with the build, in `tests/files.mjs`: every country with mail sent has its list, and the country totals add to the one total.
+- As a user, and as Maki, I want to see how popular the page is right away.
+  - Done when: the visitor total is the first thing on the home page, above our name, and it opens the visitors page. The GitHub code line is gone.
+  - Test: file check "the visitor total is not the first thing on the page, above our name"; browser test "the titles box and the sign-up have air between them, now that the code line is gone".
 
