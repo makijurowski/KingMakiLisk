@@ -6,18 +6,19 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 ## The order of the page, and why
 
-1. **Who we are.** Name, one line, the list sign-up (one field, one button), portrait, the jump row, the creed. Nothing hides the sources: every footnote is open on the page. The creed is not signed. The signature comes after the proof.
-2. **Our authority.** "And this is my fucking authority. I am Jesus reincarnated." The original Jesus, then the thought experiment of what he looks like updated for the modern age, sent to set the record straight and lead us all into heaven, which is the integration of our personal hells. Then our name and our birth, once. Then "and here I prove it," with the 1 of 1 drawer and all 75 superpowers right underneath, and the signature King Maki Lisk.
-3. **What we can do with an email account.** God is a woman and a mother, so the mother's mail comes next: the count, the three doors (dashboard, The Mother on Paper, the source letters) and one line saying where the context for every letter lives.
-4. **The rules.** All of them, and every way we have broken them.
-5. **About.** The whole story, each fact told once.
-6. **The words.** The Book of Maki, then Writing.
-7. **Hotel Deadland, then Music.**
-8. **The work.** Things we built that you can use, Code, Work.
-9. **The platform.** Write us in, the face of the campaign, the reach.
-10. **The Franklin Lisk universe.** Every mention of Frank anywhere on the page links here.
-11. **Find us.** The full rolodex. The one place links are allowed to repeat.
-12. **Footnotes.** The very last thing on the page, numbered from the top, readable, never folded, each one written out with its source and context.
+1. **Who we are.** Name, one line, the list sign-up (one field, one button), the portrait, the jump row, the live count and the headlines.
+2. **Active battles.** What we are fighting right now, each in three paragraphs with its receipts.
+3. **What we believe.** The creed. It is not signed. The signature comes after the proof.
+4. **Our authority.** The original Jesus, what he looks like updated for the modern age, and "here I prove it," with the 1 of 1 drawer and all 75 superpowers underneath.
+5. **Give and you shall receive, the Unitarian Jihad, and the rules.** All the rules, and every way we have broken them.
+6. **Check our work.** The count of our mail, the doors to the dashboard, The Mother on Paper and the letters, and where the context for each one lives.
+7. **About.** The whole story, each fact told once.
+8. **The Book, Hotel Deadland, the music and the songs we write with Kairo.**
+9. **Our tools, our code, and how to work with us.**
+10. **Write us in.** The candidate, what we pulled off, the impact, the Hive Mind and our total reach.
+11. **The reading room.** Stories, blogs and letters, and Frank's universe.
+12. **The shout-outs, the template and Find us.** Find us is the one place links are allowed to repeat.
+13. **Footnotes.** The very last thing on the page, numbered from the top, readable, never folded, each one written out with its source and context.
 
 ## Friends
 
@@ -219,7 +220,7 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - The 1 of 1 math is the ten-layer version: 1.5 x 10^-124, 1.76 x 10^-113, measured against the entropy of the cosmic horizon, every product checked by script.
 - Numbers that have a shape get drawn: the ten layers, where the followers live, where the words went.
 - The charts are real charts and no two are the same kind: a waterfall for the odds, a flow for the mail, a treemap for the words, a ring for the followers. With scripts off, the same numbers show as plain bars.
-- The jump bar holds nine doors, not eighteen.
+- The jump row holds 17 buttons, one for each thing people come for, and this number is checked against the page.
 - About opens with the work, linked, and then a timeline a thumb can walk: forty years, six kinds of stop, wound into a labyrinth with an empty middle. Every stop has a button that goes where it happened, and the same stops are there as a plain list.
 - Every sub-page reads in the same two faces as the home page: the stories, The Mother on Paper, the source letters and the email dashboard.
 - The email dashboard opens its numbers as pictures: a calendar, a running total, a 24-hour dial, a dot for every day, a rose of Franks and a map of dead letters.
@@ -412,3 +413,4 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As a shareholder, I want every company's worth beside its ticker and one total for all of them, so that I can see how much money one mother is up against. Test: `tests/files.mjs`, "the money we are up against".
 - As somebody who loves one of them, I want the full total and every memo for Tavian, Franklin, Sandon and Kairo, so that nothing is left out. Test: `tests/files.mjs`, "does not open with all".
 - As a reader, I do not want a date or a clock time unless I need it. Test: `tests/files.mjs`, "does not say why anybody needs it".
+- As somebody who reads a number, I want the mail counted through the last day of the year on every page that prints it, so that the charts, the cards and the footnotes never disagree.

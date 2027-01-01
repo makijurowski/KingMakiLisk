@@ -397,13 +397,29 @@ function checkSync() {
   const same = (file, what, a, b) => { if (!Number.isFinite(a) || a !== b) fail(file, `${what}: ${a} against ${b}`); };
   const sum = (list) => list.reduce((x, y) => x + y, 0);
 
+  // The email page draws one set of sends. The cards, the heat map, the clock and the calendar add up to the same number, and nothing says an older one.
+  {
+    const d = JSON.parse(email.match(/^const DATA = (\{.*\});?$/m)[1]), add = (a) => a.reduce((x, y) => x + y, 0), sends = add(d.days.map((x) => x.n)), m = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).mail;
+    if (add(d.hours) !== sends || add(d.heat.flat()) !== sends) fail("email/index.html", "the hours, the week and the calendar count different sends");
+    if (!email.includes(`id="k-sent">${sends.toLocaleString("en-US")}<`) || !email.includes(`id="k-void">${d.deadtot.toLocaleString("en-US")}<`)) fail("email/index.html", "the cards and the charts disagree");
+    if (add(d.days.map((x) => x.recips)) !== m.deliveries || add(d.days.map((x) => x.dead)) !== d.deadtot) fail("email/index.html", "the deliveries on the calendar are not the deliveries in data/totals.json");
+    if (/Status, \d+ (?:Dec|Jan)/.test(email)) fail("email/index.html", "a status line carries a date nobody needs");
+  }
+  {
+    const jump = (home.match(/class="jump"[\s\S]*?<\/nav>/)?.[0].match(/<a /g) || []).length, said = Number(readFileSync(join(ROOT, "USER-STORIES.md"), "utf8").match(/The jump row holds (\d+) buttons/)?.[1]);
+    if (jump !== said) fail("USER-STORIES.md", `says ${said} jump buttons, and the page has ${jump}`);
+  }
+  for (const who of ["tavian", "franklin", "sandon"]) {
+    const page = readFileSync(join(ROOT, `giving/receipts/${who}.html`), "utf8"), [, n, usd] = page.match(/<strong>(\d+) payments, (\$[\d,.]+)\.<\/strong>/) || [];
+    if (!n || !page.match(/name="description" content="([^"]*)"/)?.[1].startsWith(`${n} payments`) || !page.match(/og:description" content="([^"]*)"/)?.[1].includes(usd)) fail(`giving/receipts/${who}.html`, "the preview says a different number of payments than the page");
+  }
   // The mail. The parts make the total, the accounts make December, and the home page draws the same numbers.
   const mail = plain(email), parts = mail.match(/([\d,]+)emails counted, .*?: (\d+) to schools\d, (\d+) to the department, clinicians and lawyers\d, (\d+) to the teacher.*?hospital, ([\d,]+) this season/);
   if (!parts) fail("email/index.html", "no longer lists what its total is made of");
   else same("email/index.html", "emails counted and their parts", n(parts[1]), sum(parts.slice(2).map(n)));
   const season = mail.match(/([\d,]+) \+ (\d+) \+ (\d+ \+ \d+) = ([\d,]+)\. The charts/);
   if (!season) fail("email/index.html", "the season's sum is missing"); else { same("email/index.html", "the season's sum", n(season[4]), n(season[1]) + n(season[2]) + sum(season[3].split(" + ").map(n))); if (parts) same("email/index.html", "the season in two places", n(season[4]), n(parts[5])); }
-  const december = mail.match(/([\d,]+)words sent in December alone, at least, across the first (\d+) emails of the month: (.*?makikjurowski)/);
+  const december = mail.match(/([\d,]+)words sent in December alone, at least, across the (\d+) emails of the month: (.*?makikjurowski)/);
   if (!december) fail("email/index.html", "December's words are missing"); else same("email/index.html", "December's words by account", n(december[1]), sum([...december[3].matchAll(/([\d,]+) from/g)].map((m) => n(m[1]))));
   const month = mail.match(/December, all of them together: (\d+)\./)?.[1];
   if (!month || !email.includes(`✦ ${month} IN DECEMBER`) || !home.includes(`${month} of them in December`)) fail("email/index.html", "the ticker and the ledger disagree about December");
