@@ -435,6 +435,7 @@ function checkSync() {
       for (const k of kept) if (!seen.has(k)) fail("data/titles.json", `keeps "${k}" for ${file}, and no title there says that`);
     }
   }
+  { const rc = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "", at = rc.indexOf('id="poster"'); if (at < 0 || at > rc.indexOf('id="relations"')) fail("receipts/sources/2026-12-31-report-card.html", "the One Woman With a Phone poster is not at the top"); }
   // The email page draws one set of sends. The cards, the heat map, the clock and the calendar add up to the same number, and nothing says an older one.
   {
     const d = JSON.parse(email.match(/^const DATA = (\{.*\});?$/m)[1]), add = (a) => a.reduce((x, y) => x + y, 0), sends = add(d.days.map((x) => x.n)), m = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).mail;
