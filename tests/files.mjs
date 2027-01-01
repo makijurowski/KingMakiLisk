@@ -499,7 +499,7 @@ function checkDrift() {
   }
   const ftc = home.match(/Federal Trade Commission<\/a>\. LinkedIn named it[^<]*/)?.[0].match(/\d{1,2}:\d\d [AP]M/g) || [];
   for (const [file, html] of [["index.html", home.slice(home.indexOf('id="shoutouts"'))], ["stats/index.html", stats]]) {
-    const near = html.match(/Federal Trade Commission(?:<\/a>\.<\/b>(?: <span class="tro">.*?<\/summary><p>)?| was named)[^<]*/)?.[0] || "";
+    const near = html.match(/Federal Trade Commission(?:<\/a>\.(?:<\/b>)?| was named)[^<]*/)?.[0] || "";
     for (const t of ftc) if (!near.includes(t)) fail(file, `the Federal Trade Commission was named at ${t} and this page does not say so`);
   }
   const tree = home.match(/<figure class="viz" id="words"[\s\S]*?<\/figure>/)[0];
@@ -543,7 +543,7 @@ function checkDrift() {
     for (const who of ["techjusticelaw.org", "retractionwatch.com", "Information Commissioner", "mail scanners"]) {
       if (knobs.includes(who)) fail("index.html", `a confirmation of receipt is filed as a Golden Doorknob: ${who}`);
       if (!home.slice(home.indexOf('id="heroes"'), i).includes(who)) fail("index.html", `${who} fell off the hall of fame`);
-  { const i = home.indexOf('id="heroes"'), h = home.slice(i, home.indexOf("</ul>", i)); if (/<li><b>/.test(h)) fail("index.html", "a hero is back in the plain list instead of a drawer"); }
+  { const i = home.indexOf('id="heroes"'), h = home.slice(i, home.indexOf("</ul>", i)); if (/<li><b>/.test(h)) fail("index.html", "a hero is back in the plain list instead of a drawer"); if (/<summary>(?:(?!<\/summary>).)*<a /.test(h)) fail("index.html", "a hero drawer has a link inside its handle, which a screen reader cannot use"); }
     }
   }
   for (const id of ["people", "heroes", "teachers"]) if (fameOf(id) !== listed(id)) fail("stats/index.html", `the hall of fame says ${fameOf(id)} under ${id} and the home page lists ${listed(id)}`);
