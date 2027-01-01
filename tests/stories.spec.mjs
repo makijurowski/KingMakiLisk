@@ -1564,6 +1564,10 @@ test("the report card is posted whole, with our children in brackets and the lis
   const main = page.locator("main");
   await expect(main).toContainText("THERMONUCLEAR REPORT CARD");
   await expect(main).toContainText("382 addresses");
+  await expect(page.locator("h1")).toContainText("The Report Card");
+  await expect(page.locator("h1 span")).toContainText("Taking Down a Global Pedophile Child Trafficking Ring");
+  expect(await page.locator("h1").evaluate((h) => getComputedStyle(h).color)).not.toBe(await page.locator("h1 span").evaluate((h) => getComputedStyle(h).color));
+  await expect(page.locator("p.by", { hasText: "nine batches" })).toHaveCount(0);
   await expect(page.locator("#named li")).toHaveCount(328);
   await expect(page.locator("#people li")).toHaveCount(31);
   await expect(page.locator("#people")).toContainText("13 inboxes in our children");
@@ -1580,7 +1584,7 @@ test("the report card is posted whole, with our children in brackets and the lis
   await page.goto("/dick-ai/wrong-list.html");
   await expect(page.locator("#redacted")).toContainText("Anthropic redacted our children");
   await page.goto("/receipts/sources/");
-  await expect(page.locator("main")).toContainText("December 31, 2026: the report card");
+  await expect(page.locator("main")).toContainText("The Report Card: Taking Down a Global Pedophile");
   await page.goto("/");
   await expect(page.locator("#battles > p").first().locator('a[href="/receipts/sources/2026-12-31-report-card.html"]')).toHaveCount(1);
   const how = page.locator("#battles > p", { hasText: "Read how it connects" });
