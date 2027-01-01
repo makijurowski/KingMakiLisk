@@ -708,7 +708,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   else if (card.match(/id="pop-n">([\d,]+)</)?.[1].replace(/,/g, "") !== base) fail("index.html", "the visitor total card and the tally at the bottom of every page disagree");
   if (h.indexOf('class="popcard"') > h.indexOf('id="join"') && h.indexOf('id="join"') > 0) fail("index.html", "the visitor total card is below the sign-up, not right at the top");
   if (/All our code is on/.test(h)) fail("index.html", "the redundant line about GitHub is back at the top");
-  if (h.indexOf('class="popcard"') > h.indexOf("<h1>King") ) fail("index.html", "the visitor total is not the first thing on the page, above our name");
+  { const at = ['class="hi"', "<h1>King", 'class="jobs', 'class="popcard"'].map((x) => h.indexOf(x)); if (at.some((n, i) => n < 0 || (i && n < at[i - 1]))) fail("index.html", "the top of the home page is out of order: hi, our name, the titles, then the visitor total"); }
   const short = (Math.floor(Number(base) / 10000) / 100).toFixed(2) + "M";
   if (!h.includes(`<b>${short}</b><span>🌈 our total reach`)) fail("index.html", `the reach tile does not say ${short}, the tally rounded down`);
 }
