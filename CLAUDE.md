@@ -55,3 +55,14 @@ Instructions for Claude working in this repository.
 - The social numbers in `stats/metricool.json` come from Metricool. The scheduled task "Maki's Metricool sync" rewrites that file once a day in a pull request with an issue.
 - Lists of features or rules are drawers: a short line with an emoji, and the detail folds out.
 - The daily digest email follows the same pattern.
+
+## Style guide for every page
+
+Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
+
+- Numbers are digits. 7, not seven. 2 pictures, not two pictures.
+- Real paragraphs. A paragraph makes 1 point and stops. A wall of text is a bug.
+- Exposition goes in the footnotes at the bottom: how something was counted, why something is missing, who was on which list. The page says the thing; the note explains it.
+- A title is never all lowercase and never one block in one color. Title case, the name in one color and the rest in a second, smaller.
+- No send counts or batch tallies under a title. They go stale in an hour.
+- Lists of people or organizations: the name with its link, the achievement under it, and a caret on the achievement that opens the explanation. Show the top 10, the rest in one drawer.
