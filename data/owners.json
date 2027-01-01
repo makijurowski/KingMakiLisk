@@ -5,21 +5,24 @@
   "exchange": "NYSE",
   "ticker": "XYZ",
   "quote": "https://finance.yahoo.com/quote/XYZ",
-  "note": "run by <a class=\"co\" href=\"https://x.com/jack\">Jack Dorsey</a>"
+  "note": "run by <a class=\"co\" href=\"https://x.com/jack\">Jack Dorsey</a>",
+  "worth": 43.3
  },
  "LinkedIn": {
   "parent": "Microsoft",
   "url": "https://www.microsoft.com",
   "exchange": "NASDAQ",
   "ticker": "MSFT",
-  "quote": "https://finance.yahoo.com/quote/MSFT"
+  "quote": "https://finance.yahoo.com/quote/MSFT",
+  "worth": 3400
  },
  "GitHub": {
   "parent": "Microsoft",
   "url": "https://www.microsoft.com",
   "exchange": "NASDAQ",
   "ticker": "MSFT",
-  "quote": "https://finance.yahoo.com/quote/MSFT"
+  "quote": "https://finance.yahoo.com/quote/MSFT",
+  "worth": 3400
  },
  "Instagram": {
   "parent": "Meta",
@@ -27,7 +30,8 @@
   "exchange": "NASDAQ",
   "ticker": "META",
   "quote": "https://finance.yahoo.com/quote/META",
-  "note": "controlled by <a class=\"co\" href=\"https://www.facebook.com/zuck\">Mark Zuckerberg</a>"
+  "note": "controlled by <a class=\"co\" href=\"https://www.facebook.com/zuck\">Mark Zuckerberg</a>",
+  "worth": 1840
  },
  "Facebook": {
   "parent": "Meta",
@@ -35,7 +39,8 @@
   "exchange": "NASDAQ",
   "ticker": "META",
   "quote": "https://finance.yahoo.com/quote/META",
-  "note": "controlled by <a class=\"co\" href=\"https://www.facebook.com/zuck\">Mark Zuckerberg</a>"
+  "note": "controlled by <a class=\"co\" href=\"https://www.facebook.com/zuck\">Mark Zuckerberg</a>",
+  "worth": 1840
  },
  "WhatsApp": {
   "parent": "Meta",
@@ -43,7 +48,8 @@
   "exchange": "NASDAQ",
   "ticker": "META",
   "quote": "https://finance.yahoo.com/quote/META",
-  "note": "controlled by <a class=\"co\" href=\"https://www.facebook.com/zuck\">Mark Zuckerberg</a>"
+  "note": "controlled by <a class=\"co\" href=\"https://www.facebook.com/zuck\">Mark Zuckerberg</a>",
+  "worth": 1840
  },
  "Google": {
   "parent": "Alphabet",
@@ -51,7 +57,8 @@
   "exchange": "NASDAQ",
   "ticker": "GOOGL",
   "quote": "https://finance.yahoo.com/quote/GOOGL",
-  "note": "controlled by Larry Page and Sergey Brin"
+  "note": "controlled by Larry Page and Sergey Brin",
+  "worth": 3460
  },
  "Gmail": {
   "parent": "Alphabet",
@@ -59,7 +66,8 @@
   "exchange": "NASDAQ",
   "ticker": "GOOGL",
   "quote": "https://finance.yahoo.com/quote/GOOGL",
-  "note": "controlled by Larry Page and Sergey Brin"
+  "note": "controlled by Larry Page and Sergey Brin",
+  "worth": 3460
  },
  "YouTube": {
   "parent": "Alphabet",
@@ -67,7 +75,8 @@
   "exchange": "NASDAQ",
   "ticker": "GOOGL",
   "quote": "https://finance.yahoo.com/quote/GOOGL",
-  "note": "controlled by Larry Page and Sergey Brin"
+  "note": "controlled by Larry Page and Sergey Brin",
+  "worth": 3460
  },
  "xAI": {
   "parent": "SpaceX",
@@ -75,7 +84,8 @@
   "exchange": "NASDAQ",
   "ticker": "SPCX",
   "quote": "https://finance.yahoo.com/quote/SPCX",
-  "note": "controlled by <a class=\"co\" href=\"https://x.com/elonmusk\">Elon Musk</a>"
+  "note": "controlled by <a class=\"co\" href=\"https://x.com/elonmusk\">Elon Musk</a>",
+  "worth": 2070
  },
  "Grok": {
   "parent": "SpaceX",
@@ -83,106 +93,127 @@
   "exchange": "NASDAQ",
   "ticker": "SPCX",
   "quote": "https://finance.yahoo.com/quote/SPCX",
-  "note": "controlled by <a class=\"co\" href=\"https://x.com/elonmusk\">Elon Musk</a>"
+  "note": "controlled by <a class=\"co\" href=\"https://x.com/elonmusk\">Elon Musk</a>",
+  "worth": 2070
  },
  "Claude": {
   "parent": "Anthropic",
   "url": "https://www.anthropic.com",
   "exchange": "NASDAQ",
   "ticker": "ANT",
-  "quote": "https://finance.yahoo.com/quote/ANT"
+  "quote": "https://finance.yahoo.com/quote/ANT",
+  "worth": 1980
  },
  "Venmo": {
   "parent": "PayPal",
   "url": "https://www.paypal.com",
   "exchange": "NASDAQ",
   "ticker": "PYPL",
-  "quote": "https://finance.yahoo.com/quote/PYPL"
+  "quote": "https://finance.yahoo.com/quote/PYPL",
+  "worth": 45
  },
  "ChatGPT": {
   "parent": "OpenAI",
   "url": "https://openai.com",
-  "note": "private, with Microsoft holding a stake"
+  "note": "private, with Microsoft holding a stake",
+  "worth": 1250
  },
  "TikTok": {
   "parent": "TikTok USDS Joint Venture",
-  "note": "<a class=\"co\" href=\"https://www.oracle.com\">Oracle</a>, <a class=\"co\" href=\"https://www.silverlake.com\">Silver Lake</a> and <a class=\"co\" href=\"https://www.mgx.ae\">MGX</a> hold 15% each and ByteDance keeps 19.9%"
+  "note": "owned by <a class=\"co\" href=\"https://www.oracle.com\">Oracle</a>, <a class=\"co\" href=\"https://www.silverlake.com\">Silver Lake</a>, <a class=\"co\" href=\"https://www.mgx.ae\">MGX</a> and ByteDance",
+  "worth": 14,
+  "url": "https://www.tiktok.com"
  },
  "WordPress.com": {
   "parent": "Automattic",
   "url": "https://automattic.com",
-  "note": "private"
+  "note": "private",
+  "worth": 7.5
  },
  "Microsoft": {
   "exchange": "NASDAQ",
   "ticker": "MSFT",
-  "quote": "https://finance.yahoo.com/quote/MSFT"
+  "quote": "https://finance.yahoo.com/quote/MSFT",
+  "worth": 3400
  },
  "Anthropic": {
   "exchange": "NASDAQ",
   "ticker": "ANT",
-  "quote": "https://finance.yahoo.com/quote/ANT"
+  "quote": "https://finance.yahoo.com/quote/ANT",
+  "worth": 1980
  },
  "Opendoor": {
   "exchange": "NASDAQ",
   "ticker": "OPEN",
-  "quote": "https://finance.yahoo.com/quote/OPEN"
+  "quote": "https://finance.yahoo.com/quote/OPEN",
+  "worth": 1.06
  },
  "American Express": {
   "exchange": "NYSE",
   "ticker": "AXP",
-  "quote": "https://finance.yahoo.com/quote/AXP"
+  "quote": "https://finance.yahoo.com/quote/AXP",
+  "worth": 200
  },
  "Citi": {
   "parent": "Citigroup",
   "url": "https://www.citigroup.com",
   "exchange": "NYSE",
   "ticker": "C",
-  "quote": "https://finance.yahoo.com/quote/C"
+  "quote": "https://finance.yahoo.com/quote/C",
+  "worth": 209
  },
  "Chase": {
   "parent": "JPMorgan Chase",
   "url": "https://www.jpmorganchase.com",
   "exchange": "NYSE",
   "ticker": "JPM",
-  "quote": "https://finance.yahoo.com/quote/JPM"
+  "quote": "https://finance.yahoo.com/quote/JPM",
+  "worth": 811
  },
  "Amazon": {
   "exchange": "NASDAQ",
   "ticker": "AMZN",
-  "quote": "https://finance.yahoo.com/quote/AMZN"
+  "quote": "https://finance.yahoo.com/quote/AMZN",
+  "worth": 2920
  },
  "Accenture": {
   "exchange": "NYSE",
   "ticker": "ACN",
-  "quote": "https://finance.yahoo.com/quote/ACN"
+  "quote": "https://finance.yahoo.com/quote/ACN",
+  "worth": 133
  },
  "DoorDash": {
   "exchange": "NASDAQ",
   "ticker": "DASH",
-  "quote": "https://finance.yahoo.com/quote/DASH"
+  "quote": "https://finance.yahoo.com/quote/DASH",
+  "worth": 75
  },
  "Reddit": {
   "exchange": "NYSE",
   "ticker": "RDDT",
-  "quote": "https://finance.yahoo.com/quote/RDDT"
+  "quote": "https://finance.yahoo.com/quote/RDDT",
+  "worth": 20.8
  },
  "Etsy": {
   "exchange": "NYSE",
   "ticker": "ETSY",
-  "quote": "https://finance.yahoo.com/quote/ETSY"
+  "quote": "https://finance.yahoo.com/quote/ETSY",
+  "worth": 7
  },
  "Sezzle": {
   "exchange": "NASDAQ",
   "ticker": "SEZL",
-  "quote": "https://finance.yahoo.com/quote/SEZL"
+  "quote": "https://finance.yahoo.com/quote/SEZL",
+  "worth": 4.8
  },
  "Spotify": {
   "exchange": "NYSE",
   "ticker": "SPOT",
-  "quote": "https://finance.yahoo.com/quote/SPOT"
+  "quote": "https://finance.yahoo.com/quote/SPOT",
+  "worth": 130
  },
  "OpenAI": {
-  "note": "private, with Microsoft holding a stake"
+  "note": "private, with Microsoft holding a stake",
+  "worth": 1250
  }
 }
