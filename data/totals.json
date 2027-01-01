@@ -27,6 +27,6 @@
     "linkedin": { "impressions365": 26916, "membersReached365": 13736, "outOfNetworkPercent": 67, "profileViewers": 917, "postImpressions": 5312, "kaiBirthdayPost": { "impressions": 934, "membersReached": 646, "outOfNetworkPercent": 89 } }
   },
   "reach": 2641754,
-  "wrongList": { "logFinds": 645, "ledgerFinds": 91, "invoice": 25833233 },
+  "wrongList": { "logFinds": 657, "ledgerFinds": 91, "invoice": 26253233 },
   "witnesses": { "served": 1907 }
 }
