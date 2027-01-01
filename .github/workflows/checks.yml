@@ -1,6 +1,7 @@
 name: Checks
 on:
   pull_request:
+    types: [opened, edited, synchronize, reopened]
   push:
     branches: [main]
 permissions:
@@ -9,6 +10,17 @@ concurrency:
   group: checks-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  issue:
+    name: Issue attached
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: The pull request closes an issue
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s' "$BODY" | grep -Eiq '(close[sd]?|fix(e[sd])?|resolve[sd]?) #[0-9]+'; then echo "Issue attached."; else echo "No 'Closes #N' line in the pull request body. No issue, no merge."; exit 1; fi
   files:
     name: Files
     runs-on: ubuntu-latest
