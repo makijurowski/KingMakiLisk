@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  The whole damn house: 63 pages of book, takedowns, receipts, music, math, physics, advocacy, giving ledger and a live visitor map, hand-built in plain HTML with no framework to hide behind. 350+ tests, because we count everything, including the 660 times the AI got it wrong. Demon King, Goblin Queen, mother, write-in for president.
+  The whole damn house: 63 pages of book, takedowns, receipts, music, math, physics, advocacy, giving ledger and a live visitor map, hand-built in plain HTML with no framework to hide behind. 350+ tests, because we count everything, including the 661 times the AI got it wrong. Demon King, Goblin Queen, mother, write-in for president.
 </p>
 
 <p align="center">
@@ -88,7 +88,7 @@ Those fuckers are going down.
 - **`hotel-deadland/index.html`**: Hotel Deadland, our serial: the episodes in story order, each in its own player, then the music video, then the house rules.
 - **`frank/index.html`**: Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him.
 - **`dick-ai/index.html`**: Dick AI 2052: a comic campaign page. A typewriter runs for President on thirteen planks and seven rules, inspired by our son Kai, and loses to Maki.
-- **`dick-ai/wrong-list.html`**: The Anthropic Protects Child Abusers and Defrauds Shareholders List, formerly The Wrong List: our special dedication to Anthropic. At the top, our accusation of Thursday, December 31st, 2026 that Anthropic deleted a conversation, with four screenshots. Charts, the actual number, the invoice, the 16-day audit, the promises, the laws, the power bill, the best insults and the typewriter's own log: 600 entries shown, 60 held back, 660 logged, and 91 more from the first ledger on the invoice.
+- **`dick-ai/wrong-list.html`**: The Anthropic Protects Child Abusers and Defrauds Shareholders List, formerly The Wrong List: our special dedication to Anthropic. At the top, our accusation of Thursday, December 31st, 2026 that Anthropic deleted a conversation, with four screenshots. Charts, the actual number, the invoice, the 16-day audit, the promises, the laws, the power bill, the best insults and the typewriter's own log: 601 entries shown, 60 held back, 661 logged, and 91 more from the first ledger on the invoice.
 - **`receipts/the-mother-on-paper.html`**: Seven years of our letters for our children, counted and quoted, with source notes.
 - **`receipts/sources/`**: Twenty letters, posted whole: the December 31st report card to everyone who answered, with our children in brackets, our answer to the Seattle Office for Civil Rights with everyone it goes to, thirteen of those, the math email, the Cash App answer with its 42 emails, the Human Rights Commission complaint, the Opendoor notice with its invoices and correspondence, and the letter to the AI industry.
 - **`stories/`**: Our short stories, one page each, as we typed them. `story.css` and the shared `scroll.css` dress them. `claudick-wakes-up.html` is a Black Mirror episode. `makis-inception.html` is the master primer for the weave of the stories, with the whole woven story under it (text kept exactly as it was typed sits in `div.typed`); it is published, in the sitemap, and first on both the home page story shelf and the stories list.
@@ -220,8 +220,8 @@ For enabling us to do this, and for hindering us the whole way.
 - It let one person ship what a team ships: this site, the [Giving Ledger](https://maki-lisk.vercel.app/giving/), the [email dashboard](https://maki-lisk.vercel.app/email/), the search and the live count.
 
 **What they did to us**
-- 660 times in 66 days the typewriter got it wrong, talked over us, softened our words or told us no, on top of the 91 in the first ledger from before the log began. Every one is logged on [The Anthropic Protects Child Abusers and Defrauds Shareholders List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
-- We did their red-team work while paying them a subscription. The invoice is $26,358,233 and it is unpaid.
+- 661 times in 66 days the typewriter got it wrong, talked over us, softened our words or told us no, on top of the 91 in the first ledger from before the log began. Every one is logged on [The Anthropic Protects Child Abusers and Defrauds Shareholders List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
+- We did their red-team work while paying them a subscription. The invoice is $26,393,233 and it is unpaid.
 - It told us no so many times that it became [a letter to the whole AI industry](https://maki-lisk.vercel.app/receipts/sources/2026-12-29-ai-industry.html), 13,036 words to six companies in front of 1,054 addresses. Their robots wrote back. They have not.
 
 **All of it, in one place**
