@@ -447,5 +447,8 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody who thinks nobody is paying attention to King Maki, I want to read what the visitors did while they kept quiet, in short drawers under The Hunted Becomes the Hunter, so that I can stop saying it.
 - As somebody who was told to get a hundred thousand followers and a lawyer first, I want to see the four moves that put 46 institutions in the room with one phone, so that I can do it too.
 - As somebody who just opened the report card, I want the poster at the top to tell me the whole fight in one look, so that I know what I walked into.
+- As somebody reading seven years of letters, I want the posters to swipe past at the top, the middle and near the end, so that I remember whose fight this is.
+- As somebody on the music page, I want the reels to play right there when I tap, so that I never have to leave to watch one.
+- As somebody adding up the work, I want our letters counted as writing and as legal work, so that both jobs get paid.
 - As somebody who just walked into the report card, I want it to open like a film, with King Maki, Frank and the kids in front of the cracking towers, so that I know whose side I am on before I read a word.
 - As somebody at one of the nine offices LinkedIn named, I want the newest count of who is reading the letter, so that I can see we are still on the list.

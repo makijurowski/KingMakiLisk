@@ -436,6 +436,11 @@ function checkSync() {
     }
   }
   { const rc = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "", at = rc.indexOf('id="poster"'); if (at < 0 || at > rc.indexOf('id="relations"')) fail("receipts/sources/2026-12-31-report-card.html", "the One Woman With a Phone poster is not at the top"); }
+  { const f = "receipts/the-mother-on-paper.html", mp = pages.get(f) ?? "", rows = mp.split('<figure class="posters">').slice(1).map((x) => x.split("</figure>")[0]);
+    if (rows.length !== 3 || rows.some((x) => ["the-receipts", "mama-bear", "god-and-satan"].some((n) => !x.includes(`<img src="/img/2027-01-01-${n}.png"`)) || (x.match(/<em>/g) || []).length !== 1)) fail(f, "the three posters are not in all three carousels, each with one caption");
+    if (mp.indexOf('class="posters"') > mp.indexOf('id="the-count"') || mp.lastIndexOf('class="posters"') < mp.length / 2) fail(f, "the poster carousels are not at the top, the middle and near the end");
+    const mu = pages.get("music/index.html") ?? "";
+    for (const v of ["for-them-for-2027", "one-mother-one-phone"]) if (!existsSync(join(ROOT, `music/${v}.mp4`)) || !new RegExp(`<video [^>]*controls playsinline preload="none"[^>]*src="/music/${v}\\.mp4"`).test(mu)) fail("music/index.html", `the reel ${v} does not play on the page`); }
   { // LinkedIn's count on the letter is one number in data/totals.json, and every head count under the pies is worked out from it.
     const rc = readRaw(join(ROOT, "receipts/sources/2026-12-31-report-card.html"), "utf8"), pies = rc.slice(rc.indexOf('id="li-pies"'), rc.indexOf('id="kudos"'));
     for (const f of ["receipts/sources/2026-12-31-report-card.html", "email/index.html", "receipts/sources/2026-12-29-ai-industry.html"]) if (!/<!--n:letter\.reached-->/.test(readRaw(join(ROOT, f), "utf8"))) fail(f, "types LinkedIn's count on the letter by hand");
@@ -1034,12 +1039,12 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   const saidAll = Number((giving.match(/([\d,]+)<\/b>\s*<span>commits across all/)?.[1] ?? giving.replace(/<[^>]+>/g, " ").match(/([\d,]+)\s+commits across all/)?.[1] ?? "").replace(/,/g, ""));
   if (lit !== saidAll) fail("giving/index.html", `the grid of months holds ${lit} commits and the tile says ${saidAll}`);
   if (/4,291/.test(giving)) fail("giving/index.html", "prints 4,291, a second thank-you count; 4,538 is the one count");
-  if (/\$26,500/.test(giving) && !/which is \$532,000; the count by words/.test(giving)) fail("giving/index.html", "footnote adds the writing up the old way without saying the table's $761,000 is the count by words");
+  if (/\$26,500/.test(giving) && !/which is \$532,000; the count by words/.test(giving)) fail("giving/index.html", "footnote adds the writing up the old way without saying the table's $809,000 is the count by words");
   const card = giving.match(/174 \+ 30 \+ 49 = (\d+) hours[\s\S]*?= \$([\d,]+)\. This \$([\d,]+) and these (\d+) hours/);
   if (!card || Number(card[1]) !== 253 || card[2] !== "133,450" || card[3] !== card[2] || card[4] !== card[1] || 30 * 850 + 174 * 550 + 49 * 250 !== 133450) fail("giving/index.html", "the report card is not priced in footnote 29, or its hours and dollars do not add up");
-  if (/Legal work for our children<\/span>|<strong>Answered Seattle|<strong>Graded the Whole Class/.test(giving) || !/Answered Seattle/.test(giving) || !/Graded the Whole Class/.test(giving) || 488000 + 133400 + 133450 !== 754850 || 1148 + 248 + 253 !== 1649) fail("giving/index.html", "legal work is split into more than one line; it is one category, $754,850 and 1,649 hours");
-  if (!(pages.get("index.html") ?? "").includes("the legal work, about $754,850")) fail("index.html", "does not give the legal work as one figure, $754,850");
-  for (const spot of ['id="w-report"', '"name":"Legal work","value":754850', '"name":"The report card","value":133450', "<span>Legal work</span><b>$754,850</b>", "About 1,649 hours"]) if (!giving.includes(spot)) fail("giving/index.html", `the report card's $133,450 is missing from ${spot}`);
+  if (/Legal work for our children<\/span>|<strong>Answered Seattle|<strong>Graded the Whole Class/.test(giving) || !/Answered Seattle/.test(giving) || !/Graded the Whole Class/.test(giving) || 488000 + 133400 + 133450 + 257 * 425 !== 864075 || 1148 + 248 + 253 + 257 !== 1906 || 30042 + 17416 + 12461 + 9418 !== 69337 || 1001227 + 83792 + 13036 + 69337 !== 1167392) fail("giving/index.html", "legal work is split into more than one line; it is one category, $864,075 and 1,906 hours");
+  if (!(pages.get("index.html") ?? "").includes("the legal work, about $864,075")) fail("index.html", "does not give the legal work as one figure, $864,075");
+  for (const spot of ['id="w-report"', '"name":"Legal work","value":864075', '"name":"The report card","value":133450', "<span>Legal work</span><b>$864,075</b>", "About 1,906 hours"]) if (!giving.includes(spot)) fail("giving/index.html", `the report card's $133,450 is missing from ${spot}`);
   const mother = pages.get("receipts/the-mother-on-paper.html") ?? "", closing = mother.split('<h2 id="accusation">')[1]?.split("<h2")[0] ?? "";
   if (!/colluding together in a child trafficking ring/.test(closing) || !closing.includes('href="/receipts/sources/2026-12-31-report-card.html"') || !/the one who made us mama/.test(closing)) fail("receipts/the-mother-on-paper.html", "the closing accusation of December 31st is missing, or does not link the report card");
   if (!/he turned 13 on Thursday, December 31st, 2026/.test(mother) || !/thirteenth birthday/.test(mother)) fail("receipts/the-mother-on-paper.html", "our oldest son's thirteenth birthday is off the page again");
