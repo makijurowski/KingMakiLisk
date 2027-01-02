@@ -29,80 +29,106 @@
     paint.forEach(function(q){q[0].style.setProperty("color",q[1],"important")});
   }catch(e){}
 })();
-// Pass it on. One small bar at the bottom of every page: this page, or the whole house, to any platform.
+// The bar along the bottom of every page: back, search, the ticker, one share button, and the languages in the corner.
+// Maki, Friday, January 1st, 2027, 9:34 PM and 9:37 PM Pacific.
+var DOCK=(function(){
+  try{
+    var st=document.createElement("style");
+    st.textContent=":root{--dock:calc(51px + env(safe-area-inset-bottom,0px))}body{padding-bottom:var(--dock)!important}html{scroll-padding-bottom:var(--dock)}.dock{position:fixed;left:0;right:0;bottom:0;z-index:9980;height:var(--dock);box-sizing:border-box;display:flex;align-items:stretch;direction:ltr;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:#0d0626;border-top:3px solid #b6f24a;border-image:linear-gradient(90deg,#ff6fb5,#ff9e6b,#ffd86b,#b6f24a,#5fe3d6,#7db8ff,#b79bff) 1;color:#f4e9ff;font-size:1rem;line-height:1.2}.dock [hidden]{display:none!important}.dock-b{flex:none;box-sizing:border-box;width:48px;min-height:48px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:#f4e9ff;padding:0;margin:0;cursor:pointer}.dock-b svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.dock-b:hover,.dock-b[aria-expanded=true]{color:#b6f24a}.dock :focus-visible{outline:3px solid #ffd479;outline-offset:-3px}.dock .tick{flex:1 1 0;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}.tick-run{display:flex;width:max-content;animation:tick-go var(--t,120s) linear infinite}.dock .tick:hover .tick-run,.dock .tick:focus-within .tick-run,.dock .tick:active .tick-run,.tick-run.held{animation-play-state:paused}.dock .tick ul{display:flex;list-style:none;margin:0;padding:0}.dock .tick li{margin:0;padding:0;white-space:nowrap}.dock .tick a{display:flex;align-items:center;min-height:48px;padding:0 1.1rem;font-weight:800;text-decoration:none;color:#ff8fc6}.dock .tick li:nth-child(7n+2) a{color:#ff9e6b}.dock .tick li:nth-child(7n+3) a{color:#ffd86b}.dock .tick li:nth-child(7n+4) a{color:#b6f24a}.dock .tick li:nth-child(7n+5) a{color:#5fe3d6}.dock .tick li:nth-child(7n+6) a{color:#7db8ff}.dock .tick li:nth-child(7n) a{color:#b79bff}.dock .tick a:hover{text-decoration:underline}@keyframes tick-go{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.dock .tick{overflow-x:auto;scrollbar-width:none}.tick-run{animation:none}.dock .tick ul+ul{display:none}}.dock-box{position:absolute;right:max(8px,env(safe-area-inset-right,0px));bottom:calc(var(--dock) + 5px);width:min(calc(100vw - 16px),22rem);box-sizing:border-box;padding:.9rem 1rem;border:2px solid #7fe7dc;border-radius:14px;background:#150a3a;color:#f4e9ff;box-shadow:0 8px 34px #000c;overflow-wrap:anywhere}.dock-box ul{list-style:none;margin:0;padding:0}.dock-box li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;margin:0}.dock-box li b{text-align:right;color:#b6f24a}.dock-box a{display:flex;align-items:center;min-height:48px;color:#ffd479;font-weight:800}.dock-room i{position:absolute;right:9px;top:10px;width:10px;height:10px;border-radius:50%;background:#b6f24a;border:2px solid #0d0626}.dock-room{position:relative}.totop{bottom:calc(var(--dock) + 10px)!important}.goblin-dock{bottom:calc(var(--dock) + 10px)!important}@media print{.dock{display:none}body{padding-bottom:0!important}}";
+    document.head.appendChild(st);
+    var d=document.createElement("div"),slot={};d.className="dock";d.setAttribute("role","region");d.setAttribute("aria-label","Tools and headlines");
+    ["back","find","tick","room","share","tongue"].forEach(function(k){var s=document.createElement("div");s.style.display="contents";slot[k]=s;d.appendChild(s)});
+    document.body.appendChild(d);
+    // Back is the browser's own back, to wherever the reader really was. With nowhere to go back to, it goes home.
+    if(location.pathname!=="/"&&location.pathname!=="/index.html"){
+      var b=document.createElement("button");b.type="button";b.className="dock-b dock-back";b.setAttribute("aria-label","Back");
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>';
+      b.addEventListener("click",function(){if(history.length>1)history.back();else location.href="/"});
+      slot.back.appendChild(b);
+    }
+    // Who is here and when the house last changed: one icon, and the rest is in the box it opens.
+    var rb=document.createElement("button"),box=document.createElement("div");rb.type="button";rb.className="dock-b dock-room";rb.setAttribute("aria-label","Who is reading, and when this was updated");rb.setAttribute("aria-expanded","false");rb.setAttribute("aria-controls","room-box");
+    rb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/></svg><i aria-hidden="true"></i>';
+    box.id="room-box";box.className="dock-box";box.hidden=true;
+    box.innerHTML='<ul><li><span>Readers this hour</span><b id="room-hour">counting</b></li><li><span>Readers today</span><b id="room-today">counting</b></li><li><span>Last page opened</span><b id="room-last">counting</b></li><li><span>Site updated</span><b id="room-fresh"></b></li></ul><a href="/stats/">See who is in the room</a>';
+    var fold=function(on){box.hidden=!on;rb.setAttribute("aria-expanded",on?"true":"false")};
+    rb.addEventListener("click",function(){fold(box.hidden)});
+    document.addEventListener("click",function(e){if(!box.hidden&&!slot.room.contains(e.target))fold(false)});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden){fold(false);rb.focus()}});
+    slot.room.appendChild(rb);slot.room.appendChild(box);
+    slot.ago=function(t){var m=Math.max(0,Math.round((Date.now()-Date.parse(t))/60000));return m<1?"just now":m<60?m+(m===1?" minute ago":" minutes ago"):m<1440?Math.round(m/60)+(Math.round(m/60)===1?" hour ago":" hours ago"):Math.round(m/1440)+(Math.round(m/1440)===1?" day ago":" days ago")};
+    fetch("/data/updated.json").then(function(r){return r.json()}).then(function(u){document.getElementById("room-fresh").textContent=slot.ago(u.at)}).catch(function(){});
+    fetch("/data/headlines.json").then(function(r){return r.json()}).then(function(j){
+      var t=document.createElement("div"),run=document.createElement("div"),u=document.createElement("ul");
+      t.className="tick";t.setAttribute("role","region");t.setAttribute("aria-label","Latest headlines");run.className="tick-run";
+      j.headlines.forEach(function(h){var l=document.createElement("li"),a=document.createElement("a");a.href=h[0];a.textContent=h[1];l.appendChild(a);u.appendChild(l)});
+      var two=u.cloneNode(true);two.setAttribute("aria-hidden","true");[].forEach.call(two.querySelectorAll("a"),function(a){a.tabIndex=-1});
+      run.appendChild(u);run.appendChild(two);t.appendChild(run);slot.tick.appendChild(t);
+      run.style.setProperty("--t",Math.round(u.scrollWidth/55)+"s");
+      // A finger on the ticker holds it still, long enough to read and tap.
+      var hold;t.addEventListener("touchstart",function(){clearTimeout(hold);run.classList.add("held")},{passive:true});
+      t.addEventListener("touchend",function(){hold=setTimeout(function(){run.classList.remove("held")},3000)},{passive:true});
+      t.addEventListener("focusin",function(){t.scrollLeft=0});
+    }).catch(function(){});
+    return slot;
+  }catch(e){return{}}
+})();
+
+// Pass it on. One share button in the bar at the bottom of every page: this page, or the whole house, to any platform.
 // Each link carries ?from=share-<platform>, so the visitors page can show who arrived by a shared link,
 // and each tap is counted, by platform and page, with nothing about the person but the random visitor id.
 (function(){
   try{
     var SITE="https://maki-lisk.vercel.app",here=SITE+location.pathname;
     var title=(document.querySelector('meta[property="og:title"]')||{}).content||document.title;
-    var P=[["linkedin","LinkedIn",function(u){return"https://www.linkedin.com/sharing/share-offsite/?url="+u}],
-      ["facebook","Facebook",function(u){return"https://www.facebook.com/sharer/sharer.php?u="+u}],
-      ["x","X",function(u,t){return"https://twitter.com/intent/tweet?url="+u+"&text="+t}],
-      ["bluesky","Bluesky",function(u,t){return"https://bsky.app/intent/compose?text="+t+"%20"+u}],
-      ["threads","Threads",function(u,t){return"https://www.threads.net/intent/post?text="+t+"%20"+u}],
-      ["reddit","Reddit",function(u,t){return"https://www.reddit.com/submit?url="+u+"&title="+t}],
-      ["whatsapp","WhatsApp",function(u,t){return"https://wa.me/?text="+t+"%20"+u}],
-      ["email","Email",function(u,t){return"mailto:?subject="+t+"&body="+u}]];
-    var nav=document.createElement("nav");nav.className="share";nav.setAttribute("aria-label","Share this");
-    var scope="page";
-    function link(name){return(scope==="site"?SITE+"/":here)+"?from=share-"+name}
+    var scope="page",home=document.querySelector("main")||document.body;
     function count(name){
       if(location.hostname==="localhost"||location.hostname==="127.0.0.1"||navigator.webdriver)return;
       var v="";try{v=localStorage.getItem("ml_v")||""}catch(e){}
       var note=JSON.stringify({k:"share",v:v,p:location.pathname,pl:name,sc:scope});
       if(!(navigator.sendBeacon&&navigator.sendBeacon("/api/hit",note)))fetch("/api/hit",{method:"POST",body:note,keepalive:true}).catch(function(){});
     }
-    var h='<p class="share-say"><b>Pass it on.</b> Send <button type="button" class="share-scope" aria-pressed="true" data-s="page">this page</button> or <button type="button" class="share-scope" aria-pressed="false" data-s="site">the whole house</button> to:</p><ul>';
-    P.forEach(function(p){h+='<li><a data-p="'+p[0]+'" target="_blank" rel="noopener">'+p[1]+'</a></li>'});
-    h+='<li><button type="button" data-p="copy">Copy the link</button></li>';
-    if(navigator.share)h+='<li><button type="button" data-p="phone">Your phone&rsquo;s share sheet</button></li>';
-    h+='</ul><output class="share-out" role="status" aria-live="polite"></output>';
-    nav.innerHTML=h;
-    function set(){
-      P.forEach(function(p){nav.querySelector('a[data-p="'+p[0]+'"]').href=p[2](encodeURIComponent(link(p[0])),encodeURIComponent(scope==="site"?"King Maki Lisk: the whole record":title))});
-      [].forEach.call(nav.querySelectorAll(".share-scope"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-s")===scope?"true":"false")});
-    }
-    nav.addEventListener("click",function(e){
-      var t=e.target.closest("[data-s],[data-p]");if(!t)return;
-      var out=nav.querySelector(".share-out");
-      if(t.hasAttribute("data-s")){scope=t.getAttribute("data-s");set();out.textContent=scope==="site"?"The links now send the whole house.":"The links now send this page.";return}
-      var name=t.getAttribute("data-p");count(name);
-      if(name==="copy"){
-        var u=link("copy");
-        (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){out.textContent="Copied. Paste it anywhere."},function(){out.textContent=u});
-      }else if(name==="phone"){navigator.share({title:title,url:link("phone")}).catch(function(){})}
+    var sb=document.createElement("button"),said=document.createElement("output"),gone;sb.type="button";sb.className="dock-b dock-share";sb.setAttribute("aria-label","Share");
+    sb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8"/></svg>';
+    said.className="dock-box share-out";said.setAttribute("role","status");said.hidden=true;
+    function say(t){said.textContent=t;said.hidden=false;clearTimeout(gone);gone=setTimeout(function(){said.hidden=true},4000)}
+    // The phone's own share sheet, or the computer's. A browser without one copies the link instead.
+    sb.addEventListener("click",function(){
+      if(navigator.share){count("phone");navigator.share({title:title,url:here+"?from=share-phone"}).catch(function(){});return}
+      var u=here+"?from=share-copy";count("copy");
+      (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){say("Link copied. Paste it anywhere.")},function(){say(u)});
     });
-    set();
-    var home=document.querySelector("main")||document.body;
-    home.appendChild(nav);
+    DOCK.share.appendChild(sb);DOCK.share.appendChild(said);
     // The tally: everything counted everywhere, plus what our own counter has seen since the host log was read.
     var BASE=2689534,READ=Date.parse("2027-01-01T20:00:00Z"),tally=document.createElement("p");tally.className="grandtally";
     tally.innerHTML='<a href="/stats/"><span>Opened </span><b id="tally-n">'+BASE.toLocaleString("en-US")+'</b><span> times, everywhere, and counting</span></a>';
     home.appendChild(tally);
     if(location.hostname!=="localhost"&&location.hostname!=="127.0.0.1"&&!navigator.webdriver){
       var K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFneXhmZm12dG5qZ3dkbnJwdmF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0NTgyMzYsImV4cCI6MjA3MzAzNDIzNn0.2qfHYdLZq-MfgcMEZD7bJLuF8ofMvCue3loAVvXFS4U";
-      var read=function(){fetch("https://qgyxffmvtnjgwdnrpvaz.supabase.co/rest/v1/rpc/maki_site_stats",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(d){if(d&&d.totals){var since=0;(d.hours||[]).forEach(function(x){if(Date.parse(x.t)>=READ)since+=x.views});var tv=(BASE+since).toLocaleString("en-US");document.getElementById("tally-n").textContent=tv;var pn=document.getElementById("pop-n");if(pn)pn.textContent=tv}}).catch(function(){})};
+      var read=function(){fetch("https://qgyxffmvtnjgwdnrpvaz.supabase.co/rest/v1/rpc/maki_site_stats",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.json()}).then(function(d){if(d&&d.totals){var hs=d.hours||[],hr=hs[hs.length-1],now=Date.parse(d.now);document.getElementById("room-hour").textContent=hr&&now-Date.parse(hr.t)<36e5?hr.visitors.toLocaleString("en-US"):"0";document.getElementById("room-today").textContent=d.totals.today.visitors.toLocaleString("en-US");document.getElementById("room-last").textContent=DOCK.ago(d.last);var since=0;(d.hours||[]).forEach(function(x){if(Date.parse(x.t)>=READ)since+=x.views});var tv=(BASE+since).toLocaleString("en-US");document.getElementById("tally-n").textContent=tv;var pn=document.getElementById("pop-n");if(pn)pn.textContent=tv}}).catch(function(){})};
       read();setInterval(function(){if(!document.hidden)read()},60000);
     }
   }catch(e){}
 })();
 
-// Search, in the corner of every page. It stays put while the page scrolls and folds out when tapped.
+// Search, in the bar. On a phone it folds out over the bar when tapped; on a wide screen the box is always open.
 (function(){
   try{
     if(location.pathname.indexOf("/search")===0)return;
     var st=document.createElement("style");
-    st.textContent=".findit{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:21;font:inherit}.findit>button{min-width:48px;min-height:48px;border-radius:999px;border:3px solid #7fe7dc;background:#150a3a;color:#f4e9ff;font-size:1.3rem;cursor:pointer}.findit form{display:flex;gap:.4rem;align-items:center;padding:.4rem;border:3px solid #7fe7dc;border-radius:999px;background:#150a3a}.findit input{width:min(62vw,17rem);min-height:44px;font-size:16px;padding:0 .8rem;border-radius:999px;border:2px solid #a78bfa;background:#0d0626;color:#f4e9ff}.findit form button{min-height:44px;min-width:44px;border-radius:999px;border:0;background:#b6f24a;color:#150a3a;font-weight:700;padding:0 .9rem;cursor:pointer}.findit :focus-visible{outline:3px solid #b6f24a;outline-offset:2px}.findit [hidden]{display:none}";
+    st.textContent=".findit{flex:none;display:flex;font:inherit}.findit form{position:absolute;inset:0 0 env(safe-area-inset-bottom,0px) 0;z-index:2;display:flex;gap:.3rem;align-items:center;padding:0 .4rem;background:#0d0626}.findit input{flex:1;min-width:0;height:40px;box-sizing:border-box;font-family:inherit;font-size:16px;padding:0 .9rem;border-radius:999px;border:2px solid #7fe7dc;background:#150a3a;color:#f4e9ff}.findit form button{min-height:48px;min-width:48px;border:0;background:none;color:#b6f24a;font:inherit;font-weight:800;cursor:pointer}@media(min-width:900px){.findit.wide form{position:static;padding:0 .5rem}.findit.wide input{width:15rem;flex:none}.findit.wide .findit-x{display:none}}";
     document.head.appendChild(st);
     var d=document.createElement("div");d.className="findit";d.setAttribute("role","search");
-    d.innerHTML='<button type="button" aria-expanded="false" aria-controls="findit-form" aria-label="Search this site">\uD83D\uDD0D</button><form id="findit-form" action="/search/" method="get" hidden><label for="findit-q" style="position:absolute;left:-999em">Search this site</label><input id="findit-q" name="q" type="search" placeholder="Search the whole house" enterkeyhint="search" autocomplete="off"><button type="submit">Go</button><button type="button" class="findit-x" aria-label="Close search">\u2715</button></form>';
-    document.body.appendChild(d);
+    d.innerHTML='<button type="button" class="dock-b" aria-expanded="false" aria-controls="findit-form" aria-label="Search this site"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/></svg></button><form id="findit-form" action="/search/" method="get" hidden><label for="findit-q" style="position:absolute;left:-999em">Search this site</label><input id="findit-q" name="q" type="search" placeholder="Search the whole house" enterkeyhint="search" autocomplete="off"><button type="submit">Go</button><button type="button" class="findit-x" aria-label="Close search">\u2715</button></form>';
+    DOCK.find.appendChild(d);
     var b=d.firstChild,f=d.querySelector("form"),q=d.querySelector("input");
     function open_(on){f.hidden=!on;b.hidden=on;b.setAttribute("aria-expanded",on?"true":"false");if(on)q.focus();else b.focus()}
+    // On a wide screen the box is simply there.
+    var mq=matchMedia("(min-width:900px)"),lay=function(){d.classList.toggle("wide",mq.matches);f.hidden=!mq.matches;b.hidden=mq.matches};
+    lay();if(mq.addEventListener)mq.addEventListener("change",lay);
     b.addEventListener("click",function(){open_(true)});
     d.querySelector(".findit-x").addEventListener("click",function(){open_(false)});
-    d.addEventListener("keydown",function(e){if(e.key==="Escape"&&!f.hidden)open_(false)});
+    d.addEventListener("keydown",function(e){if(e.key==="Escape"&&!f.hidden&&!mq.matches)open_(false)});
     f.addEventListener("submit",function(e){if(!q.value.trim()){e.preventDefault();q.focus()}});
   }catch(e){}
 })();
@@ -157,7 +183,7 @@
     else{try{now=known(localStorage.getItem("ml_lang"))}catch(e){}cookie(now)}
     var mine=known((navigator.languages||[navigator.language||""])[0]),en=/^en/i.test(navigator.language||"en");
     var st=document.createElement("style");
-    st.textContent=".tongue{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:21;display:flex;align-items:center;justify-content:center;gap:.4rem;min-width:48px;min-height:48px;max-width:min(60vw,16rem);padding:0 .7rem;border-radius:999px;border:3px solid #7fe7dc;background:#150a3a;color:#f4e9ff;font-size:1rem;line-height:1.1;direction:ltr}.tongue:focus-within{outline:3px solid #ffd479;outline-offset:2px}.tongue select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.tongue small{display:block;font-size:.7rem}.tongue-out{position:fixed;right:12px;bottom:72px;z-index:21;max-width:min(80vw,20rem);padding:.6rem .9rem;border-radius:12px;background:#150a3a;color:#f4e9ff;border:2px solid #ffd479}.tongue-out:empty{display:none}.tongue-out a{color:#ffd479;font-weight:700;display:inline-block;padding:.6rem 0}body>.skiptranslate,iframe.skiptranslate,.goog-te-banner-frame{display:none!important}body{top:0!important}html[dir=rtl] .skip:not(:focus),html[dir=rtl] .findit label{left:auto!important;right:-9999px!important}html[dir=rtl] body{overflow-x:clip}html[dir=rtl] .co-rows>*{padding-left:0!important;padding-right:1rem}html[dir=rtl] .co-rows>*::before,html[dir=rtl] .legend li::before{left:auto;right:0}html[dir=rtl] .bars,html[dir=rtl] svg,html[dir=rtl] table{direction:ltr}@media print{.tongue,.tongue-out{display:none}}";
+    st.textContent=".tongue{position:relative;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.35rem;min-width:48px;min-height:48px;max-width:7.5rem;padding:0 .5rem;color:#7fe7dc;font-size:1rem;font-weight:800;line-height:1.05;direction:ltr;overflow:hidden}.tongue:focus-within{outline:3px solid #ffd479;outline-offset:-3px}.tongue select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.tongue small{display:block;font-size:.7rem}.tongue-out{position:fixed;right:12px;bottom:calc(var(--dock) + 10px);z-index:21;max-width:min(80vw,20rem);padding:.6rem .9rem;border-radius:12px;background:#150a3a;color:#f4e9ff;border:2px solid #ffd479}.tongue-out:empty{display:none}.tongue-out a{color:#ffd479;font-weight:700;display:inline-block;padding:.6rem 0}body>.skiptranslate,iframe.skiptranslate,.goog-te-banner-frame{display:none!important}body{top:0!important}html[dir=rtl] .skip:not(:focus),html[dir=rtl] .findit label{left:auto!important;right:-9999px!important}html[dir=rtl] body{overflow-x:clip}html[dir=rtl] .co-rows>*{padding-left:0!important;padding-right:1rem}html[dir=rtl] .co-rows>*::before,html[dir=rtl] .legend li::before{left:auto;right:0}html[dir=rtl] .bars,html[dir=rtl] svg,html[dir=rtl] table{direction:ltr}@media print{.tongue,.tongue-out{display:none}}";
     document.head.appendChild(st);
     var d=document.createElement("div");d.className="tongue notranslate";d.setAttribute("translate","no");
     var face=document.createElement("span");face.setAttribute("aria-hidden","true");face.textContent="\u6587A";d.appendChild(face);
@@ -167,7 +193,7 @@
     function add(v,t){var o=document.createElement("option");o.value=v;o.textContent=t;o.lang=v?(TAG[v]||v):"en";s.appendChild(o)}
     add("","English, the original");if(mine)add(mine,name[mine]);
     LIST.slice().sort(function(a,b){return a[1].localeCompare(b[1])}).forEach(function(l){if(l[0]!==mine)add(l[0],l[1])});
-    s.value=now;d.appendChild(s);document.body.appendChild(d);
+    s.value=now;d.appendChild(s);DOCK.tongue.appendChild(d);
     var out=document.createElement("output");out.className="tongue-out notranslate";out.setAttribute("role","status");document.body.appendChild(out);
     s.addEventListener("change",function(){
       keep(s.value);
@@ -220,7 +246,7 @@
     [].forEach.call(document.querySelectorAll("main figure svg text"),function(t){var m=RE.exec(t.textContent.trim());if(!m||t.querySelector("title"))return;var v=Number(m[3].replace(/,/g,""));if(v<1e4)return;var full=t.textContent.trim();t.textContent=m[2]+short(v);var n=document.createElementNS("http://www.w3.org/2000/svg","title");n.textContent=full;t.appendChild(n)});
   }
   function go(){
-    var st=document.createElement("style");st.textContent="[data-k]{font-size:0!important}[data-k]::before{content:attr(data-k);font-size:var(--kf)}[data-k].exact{font-size:var(--kf)!important}[data-k].exact::before{content:none}";document.head.appendChild(st);
+    var st=document.createElement("style");st.textContent="[data-k][data-k][data-k]{font-size:0!important}[data-k]::before{content:attr(data-k);font-size:var(--kf)}[data-k][data-k][data-k].exact{font-size:var(--kf)!important}[data-k].exact::before{content:none}";document.head.appendChild(st);
     all();var wait;new MutationObserver(function(list){if(!list.some(function(x){return x.type==="childList"||x.type==="characterData"}))return;clearTimeout(wait);wait=setTimeout(all,30)}).observe(document.body,{childList:true,characterData:true,subtree:true});
     var wide=innerWidth,turn;addEventListener("resize",function(){if(innerWidth===wide)return;wide=innerWidth;clearTimeout(turn);turn=setTimeout(function(){[].forEach.call(document.querySelectorAll("[data-k]"),function(e){e.removeAttribute("data-k");e.removeAttribute("title");e.style.removeProperty("--kf")});all()},30)});
     document.addEventListener("click",function(e){var k=e.target.closest&&e.target.closest("[data-k]");if(k&&!k.closest("a,summary"))k.classList.toggle("exact")});

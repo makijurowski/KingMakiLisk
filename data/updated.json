@@ -1,0 +1,86 @@
+{
+  "about": "When each source of numbers last changed. data/stamp.mjs writes this; nobody types it.",
+  "at": "2027-01-02T05:44:02Z",
+  "sources": {
+    "totals.site": {
+      "updated": "2027-01-01T20:00:00Z",
+      "mark": "36f05b70e9cc"
+    },
+    "totals.site.pages": {
+      "updated": "2027-01-02T05:00:00Z",
+      "mark": "51954e44b992"
+    },
+    "totals.site.states": {
+      "updated": "2027-01-01T20:00:00Z",
+      "mark": "3219a740bc5e"
+    },
+    "totals.counter": {
+      "updated": "2027-01-02T01:00:00.000Z",
+      "mark": "e6f2fc5cf32e"
+    },
+    "totals.mute": {
+      "updated": "2027-01-01T20:49:30Z",
+      "mark": "c1e65ccb6c08"
+    },
+    "totals.posts": {
+      "updated": "2027-01-02T05:36:39Z",
+      "mark": "a49942d23f82"
+    },
+    "totals.wrongList": {
+      "updated": "2027-01-01T10:19:48Z",
+      "mark": "b9bb0970578c"
+    },
+    "totals.giving": {
+      "updated": "2027-01-02T00:50:36Z",
+      "mark": "5d38b2bef9d1"
+    },
+    "totals.mail": {
+      "updated": "2027-01-01T21:28:35Z",
+      "mark": "a5f386e4fc1a"
+    },
+    "totals.witnesses": {
+      "updated": "2027-01-01T08:47:38Z",
+      "mark": "68df9afefd99"
+    },
+    "totals.written": {
+      "updated": "2027-01-02T05:12:51Z",
+      "mark": "9eff77d4872f"
+    },
+    "cards": {
+      "updated": "2027-01-02T06:01:44.980Z",
+      "mark": "35588e7797d8"
+    },
+    "clocks": {
+      "updated": "2027-01-01T21:11:41Z",
+      "mark": "fc42bb83ce91"
+    },
+    "damages": {
+      "updated": "2027-01-02T02:30:45Z",
+      "mark": "a5ee51d5b35f"
+    },
+    "headlines": {
+      "updated": "2027-01-02T05:48:39.925Z",
+      "mark": "c1cd65bc7e34"
+    },
+    "links": {
+      "updated": "2027-01-02T05:54:39.771Z",
+      "mark": "2dfdc84223ee"
+    },
+    "owners": {
+      "updated": "2027-01-02T01:08:16Z",
+      "mark": "4b6f8abf8238"
+    },
+    "titles": {
+      "updated": "2027-01-02T02:30:45Z",
+      "mark": "c8080fd7bbc8"
+    },
+    "walls": {
+      "updated": "2027-01-02T02:30:45Z",
+      "mark": "4bb0c449bb12"
+    },
+    "metricool": {
+      "updated": "2027-01-01T04:25:00.000Z",
+      "mark": "16a0b5fbb807"
+    }
+  }
+}

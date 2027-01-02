@@ -1,0 +1,77 @@
+{
+ "about": "The ticker in the bottom bar, newest and loudest first. Each line is the heading at its link, word for word; tests/files.mjs fails if they part ways.",
+ "headlines": [
+  [
+   "/#king-county",
+   "Civil Rights Violation: King County Jailed Us Sick, Booked Us Under the Wrong Name and Locked Us in Isolation 23 Hours a Day"
+  ],
+  [
+   "/superpowers/#prophecy",
+   "We Wrote It Down First. Then It Happened."
+  ],
+  [
+   "/#meta-microsoft",
+   "First Amendment Violation: Meta Called Our Fully Dressed Kids Sexual and Gagged Their Mother for a Year While Microsoft Watched"
+  ],
+  [
+   "/superpowers/#sun-dragon",
+   "A Dragon Lifted Off the Sun and the Government Put It on a List"
+  ],
+  [
+   "/#opendoor",
+   "Consumer Protection Violation: Opendoor Took Our House, Held Back $320,000 and Made Two Bedrooms Disappear"
+  ],
+  [
+   "/superpowers/#vashon",
+   "Vashon: Four Eighth-Grade Girls Planned It, and 300 Kids Walked Out on ICE"
+  ],
+  [
+   "/#ai-industry",
+   "Destruction of Evidence: We Accuse Anthropic of Deleting Our Testimony, and We Served the Whole AI Industry"
+  ],
+  [
+   "/superpowers/#roman",
+   "A Telescope Named for a Woman Put 300 Million Stars in One Picture"
+  ],
+  [
+   "/stats/#the-hunter",
+   "The Hunted Becomes the Hunter"
+  ],
+  [
+   "/superpowers/#vampire",
+   "They Were So Scared of a Teenage Girl They Padlocked Her Toe"
+  ],
+  [
+   "/#impact",
+   "We Mailed 1,907 Witnesses and Their Filing System Shat Itself"
+  ],
+  [
+   "/superpowers/#shamans",
+   "The Shamans Called Maduro’s Fall. Now They Have Notes on 2027."
+  ],
+  [
+   "/#pulled-off",
+   "One Mother Ran a Publishing House, a Code Shop and a Newsroom for Two Weeks on Pure Spite"
+  ],
+  [
+   "/superpowers/#drowned-city",
+   "The Drowned City of Ys Had a Wall, and Divers Just Touched It"
+  ],
+  [
+   "/superpowers/#four-states",
+   "Four States Sued the Robots, Including Both of the Ones We Have Been Screaming About"
+  ],
+  [
+   "/stats/#reach",
+   "Two Million Views They Can Never Take Back"
+  ],
+  [
+   "/superpowers/#looking-glass",
+   "The Astrologers Call 2027 the Year of the Looking Glass"
+  ],
+  [
+   "/superpowers/#coming",
+   "They’re Coming for You"
+  ]
+ ]
+}

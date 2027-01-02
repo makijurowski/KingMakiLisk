@@ -270,9 +270,9 @@ They open the visitors page and want every request the host served, not only the
 - Test: "the host's log is drawn as bars on the visitors page".
 
 **The one who wants to pass it on.** As a reader who just found something, I want to send this page, or the whole site, to the place I talk to people, without hunting for a button.
-- Served by: the share bar at the bottom of every page (`share.js`), and "Who passed it on" on `/stats/`.
-- Done when: every page ends with one bar that says what it does, offers this page or the whole house, links LinkedIn, Facebook, X, Bluesky, Threads, Reddit, WhatsApp and email, copies the link, and every link carries a `?from=share-` tag so the visitors page can count the arrivals and the taps.
-- Test: "the share bar is at the bottom of every page and sends this page or the whole house".
+- Served by: the one share button in the bar at the bottom of every page (`share.js`), and "Who passed it on" on `/stats/`.
+- Done when: every page has one share icon that opens the phone's or the computer's own share sheet, or copies the link where there is none, and every link carries a `?from=share-` tag so the visitors page can count the arrivals and the taps.
+- Test: "one thin bar at the bottom of every page holds back, search, the headlines, one share button and the languages".
 
 **The one who wants to know what we are.** As a reader skimming the titles, I want Whistleblower on the list and one tap to the battles that earned it.
 - Served by: the titles line on the home page.
@@ -303,7 +303,7 @@ They open the visitors page and want every request the host served, not only the
 
 **Maki, who wants one number and not six counters.** As the one who runs this house, I want every counter folded into each other: the host's log, our own counter, the social dashboards and the mail. I never want two lists of the same thing side by side, on the site or in my digest.
 
-**Anybody who wants to find one thing.** As a reader on any page, I want search within reach the whole time: a button in the corner that stays with me while I scroll and folds out into a search box, so I never have to hunt for the search page.
+**Anybody who wants to find one thing.** As a reader on any page, I want search within reach the whole time: a search in the bar at the bottom that stays with me while I scroll, so I never have to hunt for the search page.
 
 **Maki, who hates a wall of explanation.** As the one who reads this on a phone, I want every explanation at the bottom of the page as a footnote with a mark above, and every long list as drawers with an emoji on each, so the page is numbers and pictures first.
 - Served by: the tiles at the top of `/stats/`, the one country list under "Where in the world", the tally at the bottom of every page, and the daily digest.
@@ -381,6 +381,7 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 
 ## The ones who read in another language
 
+- As a reader on any page, I want one thin bar at the bottom with a real back button, search, a rainbow ticker of the latest headlines, one share icon and the languages in the corner, and one small eye that opens to show how many people are reading and when the site was last updated, so that everything I need is under my thumb and nothing floats over the words.
 - As somebody who reads another language, I want one button in the same corner of every page that lists 130 languages in their own names, so that I can read the whole record in mine.
   - Done when: the button is on all the pages, it opens the phone's own list, the reader's own language sits right under English, and every language is written the way its speakers write it.
   - Test: browser test "every page can be read in another language"; file check "the language button".
@@ -484,4 +485,8 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody reading the day chart, I want its last column to be the same number as the last 24 hours on the tile, so the page never argues with itself.
 - As somebody watching the traffic, I want one rolling line of the last 24 hours with the dates marked under it, so I see it climb and fall without a midnight chopping it up.
 - As somebody glancing at a phone, I want big numbers as K, M and B with the exact one a tap or a hover away, and the total split into every platform and this site in a rainbow, so I get it in one look.
+- As somebody who just walked into the hive, I want a living brain at the top with a cell for every story, pulses running out from the Queen and a card that names whoever she is calling, so I can spin it, tap a cell and go straight to that story.
+- As a reader on a phone, I want a shortened number to show once and never run over the long one. Test: "a shortened number shows once, never with the long one on top of it".
+- As a reader on a phone, I want every chart drawn in real type from `data/cards.json` instead of a picture of tiny words, and something to read between any two pictures, so I can see it without pinching. Test: `tests/files.mjs`, "stacked on the picture above it".
+- As somebody who wants to know what they read, I want the top 10 pages numbered, counted from every source of traffic, with the rest in one drawer and a last updated time on every source, so I can trust the order.
 - As somebody who wants proof, I want one page that sets our superpowers beside the beautiful, the amazing, the strange, the unexplained, the magical and the rebellious of the year, and what is coming next, with the footage, a source in the footnotes for every story and a link from each one into the rest of the house, so I can check it myself.

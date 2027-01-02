@@ -31,13 +31,17 @@ Every other website on the internet wants your email, your location, and a small
 - **The host's own log.** `/stats/` also carries every request the host served, by day, by sending site, by country and by network, read again every night into `data/totals.json`.
 - **Our reach and the hall of fame.** `/stats/` carries the social numbers by platform and counts the heroes and teachers; the names live once, in the shout-outs on the home page, at `#people`, `#heroes` and `#teachers`.
 - **Fold at the top, drill down below.** On `/stats/` and in the daily digest every counter is added into one set of numbers at the top; the sections under it only add grain (country, state, city; road, tag, site, address). The rule is written out in `CLAUDE.md`.
-- **Search in the corner.** `share.js` also puts a search button in the bottom left corner of every page. It stays put while the page scrolls and folds out into a search box that lands on `/search/`.
+- **The bar.** `share.js` puts one thin bar along the bottom of every page: back (the browser's own, to wherever the reader was; not on the home page), search, a rainbow ticker, one share button and the languages in the right corner. The ticker reads `data/headlines.json`; each line is the heading at its link, and `tests/files.mjs` fails if they part ways. It stops under a finger, a mouse or the keyboard, and it holds still for readers who ask for less motion.
+- **Search in the bar.** On a phone it folds out over the bar; on a wide screen the box is always open. It lands on `/search/`.
 - **Metricool.** `stats/metricool.json` holds the last reading of five accounts. The visitors page draws it as drawers under Our reach, and the scheduled task "Maki's Metricool sync" rewrites it daily.
 - **Footnotes at the bottom.** Explanations are footnotes at the bottom of the page with a mark above. Lists of features are drawers.
 - **Readers are devices.** A reader is one browser at one network address, counted by the host for every visit, so an office with one address is no longer one reader. `site.readers` in `data/totals.json` holds the count, the pages they opened, and nothing about who they are.
 - **Headlines, not labels.** `data/titles.json` holds the words no title may use and the short names King Maki chose herself. `tests/files.mjs` fails a page whose title is weak.
-- **Every language, in the other corner.** `share.js` puts a language button in the bottom right corner of every page: 130 languages in their own names, translated by Google Translate. Nothing loads from Google until a reader picks one. The choice stays in their own browser and follows them from page to page. A link can carry it: `/?lang=es`.
-- **The share bar.** `share.js` puts one bar at the bottom of every page. Its links carry `?from=share-` and the platform, and each tap is counted in `maki_site_shares` through `api/hit.js`.
+- **Every language, in the corner.** `share.js` puts a language button at the right end of the bar on every page: 130 languages in their own names, translated by Google Translate. Nothing loads from Google until a reader picks one. The choice stays in their own browser and follows them from page to page. A link can carry it: `/?lang=es`.
+- **Cards.** `data/cards.json` holds the charts that used to be pictures; `data/cards.mjs` draws them wherever a page says `<!--card:name-->`, and a number in braces comes from `data/totals.json`.
+- **The eye.** One icon in the bar. It opens to readers this hour, readers today, when the last page was opened and when the site was updated. `data/updated.json` holds that time and the last updated time of every source of numbers; `data/stamp.mjs` writes it.
+- **The hive.** `superpowers/hive.js` draws the brain at the top of `/superpowers/` in plain WebGL, no library. Every `h3` with an id on that page is a cell in its section's color, so a new story grows its own.
+- **One share icon.** It opens the phone's own share sheet; a browser without one copies the link. Links carry `?from=share-phone` or `?from=share-copy`, and each tap is counted in `maki_site_shares` through `api/hit.js`.
 - **Ice, fire and smoke.** `split.js` moves snow, embers and smoke over the picture of Kairo's site on the front page. It stops when the picture is off the screen and never starts for a reader who asked for less motion.
 - **The inbox sync.** A scheduled task reads our mailboxes several times a day, spam folders included, publishes replies from offices and companies on the email page and in the shout-outs, and moves the totals. It sends nothing.
 - **The daily digest.** One email to ourselves each evening with the day's visitors, referrals, new pages and changelog.
@@ -117,7 +121,7 @@ Those fuckers are going down.
 - **`vercel.json`**: The whole configuration: write the numbers from `data/totals.json` into the pages, build the search list, then run the file checks. If any of them fails, the last good site stays up.
 - **`robots.txt` / `sitemap.xml`**: The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is us.
 
-The site itself is 387,441 words on 64 pages, held up by 1,463 lines of code. The build counts them every time it runs, and nobody types them.
+The site itself is 392,301 words on 64 pages, held up by 1,643 lines of code. The build counts them every time it runs, and nobody types them.
 
 Every font is hosted here, in `fonts/`, so reading a page does not call Google ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
 

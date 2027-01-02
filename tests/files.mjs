@@ -411,9 +411,13 @@ function checkSync() {
   {
     const bare = (x) => x.replace(/\s*<span class="owner">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, ""), war = (f) => (pages.get(f) ?? readFileSync(join(ROOT, f), "utf8")).match(/<!--war-room-->([\s\S]*?)<!--\/war-room-->/)?.[1] ?? "", here = war("stats/index.html"), there = war("receipts/sources/2026-12-31-report-card.html");
     if (!here || bare(here) !== bare(there)) fail("stats/index.html", "the LinkedIn war room is missing, or it says something different on the report card");
-    if (!/The Hunted Becomes the Hunter<\/h2>/.test(here) || (here.match(/class="fold lap"/g) || []).length < 10 || (here.match(/class="bshot war-pic"/g) || []).length !== 25 || !/squeeze-2\.jpg/.test(here) || !/spam-email-1\.jpg/.test(here) || !/yeshua-and-mary-1\.jpg/.test(here) || !/linkedin-wall-street-4\.jpg/.test(here) || (here.match(/class="warrow"/g) || []).length !== 6 || !/visceral institutional scar tissue/.test(here) || !/published earlier today as enterprise admins began auditing the fallout\./.test(here)) fail("stats/index.html", "the LinkedIn war room is not as it was written");
+    if (!/The Hunted Becomes the Hunter<\/h2>/.test(here) || (here.match(/class="fold lap"/g) || []).length < 10 || (here.match(/class="bshot war-pic"/g) || []).length !== 8 || (here.match(/<figure class="story clockwork"/g) || []).length !== 17 || !/squeeze-2\.jpg/.test(here) || !/spam-email-1\.jpg/.test(here) || !/yeshua-and-mary-1\.jpg/.test(here) || !/id="card-defcon"/.test(here) || (here.match(/class="warrow"/g) || []).length !== 6 || !/visceral institutional scar tissue/.test(here) || !/published earlier today as enterprise admins began auditing the fallout\./.test(here)) fail("stats/index.html", "the LinkedIn war room is not as it was written");
   }
   {
+    // The ticker in the bottom bar: every headline is the heading at its link, word for word (Maki, Friday, January 1st, 2027).
+    const lines = JSON.parse(readFileSync(join(ROOT, "data/headlines.json"), "utf8")).headlines, plain = (x) => x.replace(/<sup[\s\S]*?<\/sup>|<!--[\s\S]*?-->|<[^>]+>/g, "").replace(/&rsquo;/g, "\u2019").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+    if (lines.length < 10) fail("data/headlines.json", "the ticker has fewer than 10 headlines");
+    for (const [href, line] of lines) { const [path, id] = href.split("#"), file = `${path.slice(1)}index.html`, head = (pages.get(file) ?? "").match(new RegExp(`<h[23][^>]*id="${id}"[^>]*>([\\s\\S]*?)</h[23]>`))?.[1]; if (!head || !plain(head).endsWith(line)) fail("data/headlines.json", `the ticker says "${line}" and ${href} says "${head ? plain(head) : "nothing"}"`); }
     // The language button: one list in share.js, which every page loads (Maki, Friday, January 1st, 2027).
     const share = readFileSync(join(ROOT, "share.js"), "utf8"), tongues = (share.match(/var LIST="([^"]+)"/)?.[1] ?? "").split("|").map((x) => x.split(":"));
     const said = [...(readFileSync(join(ROOT, "USER-STORIES.md"), "utf8") + readFileSync(join(ROOT, "README.md"), "utf8")).matchAll(/(\d+) languages in their own names/g)].map((m) => Number(m[1]));
@@ -721,7 +725,11 @@ function checkDrift() {
   if (!/rb"\+\(n\[k\]\+\+%7\)/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/\.rb6\.ink/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the headings and bold words have lost their rainbow");
   { const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")); if (bare(drawn(pages.get("receipts/sources/2026-12-31-report-card.html") ?? "")).trim() !== bare(draw(t)).trim()) fail("receipts/sources/2026-12-31-report-card.html", "the graph of who tried to shut us up does not match data/totals.json: run node tools/mute-chart.mjs"); }
 const oneSpot = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "";
-  if ((stats.match(/<p class="so"><em>/g) || []).length !== 2) fail("stats/index.html", "a chart has lost its italic caption saying what the data shows");
+  if (/<p class="so">|This line never resets/.test(stats)) fail("stats/index.html", "a subtitle under a chart is back: if it is not necessary, it goes (Maki, Friday, January 1st, 2027, 9:45 PM Pacific)");
+  { const up = JSON.parse(readFileSync(new URL("../data/updated.json", import.meta.url), "utf8")).sources, tt = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")); // Maki, 9:47 PM: every source in the JSON carries the time it was last updated
+    for (const k of [...Object.keys(tt).filter((x) => x !== "about" && x !== "reach").map((x) => `totals.${x}`), "totals.site.pages", "totals.site.states", "metricool", "links", "owners"]) if (Number.isNaN(Date.parse(up[k]?.updated))) fail("data/updated.json", `${k} has no last updated time`);
+    const ten = (stats.match(/<ol class="bars ranked" id="pages">([\s\S]*?)<\/ol>/)?.[1].match(/<li>/g) ?? []).length, rest = (stats.match(/id="pages-rest" start="11">([\s\S]*?)<\/ol>/)?.[1].match(/<li>/g) ?? []).length;
+    if (ten !== 10 || ten + rest !== tt.site.pages.rows.length) fail("stats/index.html", `the pages list shows ${ten} and folds ${rest} of ${tt.site.pages.rows.length}`); }
   if ((oneSpot.match(/<p class="so"><em>/g) || []).length !== 4) fail("receipts/sources/2026-12-31-report-card.html", "a chart has lost its italic caption saying what the data shows");
 if ((oneSpot.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/figcaption>/g) || []).length !== 1) fail("receipts/sources/2026-12-31-report-card.html", "the keys of the graph are run together on one line again");
 // Everything about one party in one spot (Maki, Friday, January 1st, 2027): the report card opens with the charts, then the names, then what they did, what they answered and the letter.
@@ -751,6 +759,8 @@ if ((oneSpot.match(/<figcaption>(<span><i class="k \w"><\/i>[^<]+<\/span>){4}<\/
 // Who they are and why they matter (Maki, Friday, January 1st, 2027): the people we tagged each get a line of their own.
 { const tagged = (pages.get("index.html") ?? "").match(/The ones we called by name under the post:[\s\S]*?<\/details>/)?.[0] ?? "", lines = tagged.match(/<p><a class="co"[^>]*>[^<]+<\/a> [^<]{50,}<\/p>/g) ?? [];
   if (lines.length !== 5) fail("index.html", `the people we tagged are missing who they are and why they matter: ${lines.length} of 5 have a line`); }
+// Two pictures never sit back to back: there is something to read between them (Maki, Friday, January 1st, 2027, 9:48 PM Pacific). A carousel is one picture.
+for (const [file, html] of pages) for (const [, src] of html.replace(/<!--[\s\S]*?-->/g, "").matchAll(/<\/figure>(?:\s|<\/?div[^>]*>)*<figure class="bshot[^>]*>\s*(?:<a[^>]*>)?<img src="([^"]+)"/g)) fail(file, `${src} is stacked on the picture above it with nothing to read between them`);
 // Every picture has a caption that explains it (Maki, Friday, January 1st, 2027): what it shows and why it matters, never just a date or a time.
 for (const [file, html] of pages) for (const [, fig] of html.matchAll(/<figure class="(?:shot4|bshot)[^"]*">([\s\S]*?)<\/figure>/g)) { const t = (fig.match(/<figcaption>([\s\S]*?)<\/figcaption>/)?.[1] ?? "").replace(/<[^>]+>/g, "").trim();
   if (t.length < 50) fail(file, `a screenshot's caption does not explain it: "${t}"`); if (!/<a href="\/img\//.test(fig)) fail(file, "a screenshot does not open full size"); }
@@ -1011,7 +1021,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   const ours = code.match(/var OURS=\/\^\(([^\n]*?)\)\$\/;/)?.[1];
   if (!ours || !/OURS\.test\(x\.tag\)\|\|\(x\.views>=3/.test(code)) bad("tags typed by strangers are shown without a list of our own tags");
   else for (const [file, html] of pages) for (const [, tag] of withoutCode(html).matchAll(/href="(?:https:\/\/maki-lisk\.vercel\.app)?\/[^"]*[?&]from=([a-z0-9-]+)/g)) if (!new RegExp(`^(${ours})$`).test(tag)) fail(file, `hands out the tag ${tag}, and the visitors page does not know it as ours`);
-  if (/a\.href=x\.(path|url|host)/.test(code.replace(/if\(OWN&&OWN\[norm\(x\.path\)\][^{]*\{var a=el\("a",x\.path\);a\.href=x\.path;/, ""))) bad("a path or address sent by a visitor is made a link without checking it is one of our own pages");
+  if (/a\.href=x\.(path|url|host)/.test(code.replace(/if\(\(x\.name\|\|OWN&&OWN\[norm\(x\.path\)\]\)[^{]*\{var a=el\("a",x\.name\|\|x\.path\);a\.href=x\.path;/, ""))) bad("a path or address sent by a visitor is made a link without checking it is one of our own pages");
   // Who is paying attention (#939): no head counts, each employer named in one bucket, and the reading is the one in data/totals.json.
   const watching = stats.match(/<details class="fold" id="watching">[\s\S]*?<\/details>/)?.[0] ?? "";
   if (/\d+ (?:people|person)\b/.test(watching.replace(/<[^>]+>/g, ""))) bad("the LinkedIn section counts people again; it names employers and what it means");
@@ -1215,7 +1225,7 @@ for (const [file, html] of pages) { const bar = html.match(/<nav class="hall( en
     if (/<sup class="cens"><a[^>]*>\s*<\/a>/.test(html)) fail(file, "a redaction has an empty link"); } }
 // The letter is one tap from the top (Maki, Friday, January 1st, 2027): every letter page opens with a button to the letter, and no page keeps a reader in the preamble for more than 120 words without one.
 for (const [file, html] of pages) { const top = html.indexOf("</h1>"); if (top < 0 || file === "index.html") continue;
-  const go = html.slice(top).match(/^<\/h1>\s*<p class="straight"><a href="#([\w-]+)">/), letter = /^receipts\/sources\/20/.test(file);
+  const go = html.slice(top).match(/^<\/h1>\s*(?:<figure id="hive-map"[\s\S]*?<\/figure>\s*)?<p class="straight[^"]*"><a href="#([\w-]+)">/), letter = /^receipts\/sources\/20/.test(file);
   if (go && !html.includes(`id="${go[1]}"`)) fail(file, `the button at the top goes to #${go[1]}, which is not on the page`);
   if (letter && !go) fail(file, "has no button at the top that goes straight to the letter");
   const main = html.slice(top).search(/<h2|<section|class="(?:jump|pills|list|tiles|memos)|<hr/), say = main < 0 ? "" : html.slice(top, top + main).replace(/<(script|style|svg)\b[\s\S]*?<\/\1>|<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
