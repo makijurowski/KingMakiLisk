@@ -12,7 +12,7 @@ const LIST = "dick-ai/wrong-list.html", TOTALS = "data/totals.json";
 for (const f of [LIST, TOTALS]) files[f] = readFileSync(f, "utf8");
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const SMALL = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+const SMALL = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const say = (n) => n.toLocaleString("en-US"), num = (t) => Number(String(t).replace(/,/g, "")), stop = (why) => { throw new Error(why); };
 const swap = (f, from, to) => { if (from instanceof RegExp ? !from.test(files[f]) : !files[f].includes(from)) stop(`${f} no longer says: ${from}`); files[f] = from instanceof RegExp ? files[f].replace(from, to) : files[f].replaceAll(from, () => to); };
 const find = (f, re) => files[f].match(re) ?? stop(`${f} has nothing like ${re}`);

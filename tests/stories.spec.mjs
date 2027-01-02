@@ -1182,7 +1182,7 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
   await expect(page.locator('nav.hall a[aria-current="page"]')).toHaveText("Music & Videos");
   const list = readFileSync(new URL("../dick-ai/wrong-list.html", import.meta.url), "utf8");
   expect(list).toContain("<tr><td>December 30</td><td>43</td></tr>");
-  expect(list).toContain("<tr><td>11 am</td><td>30</td></tr>");
+  expect(list).toContain("<tr><td>11 am</td><td>38</td></tr>");
   await page.goto("/giving/");
   await expect(page.locator("#trophies ~ .trophies").first()).toContainText("$864,075");
 });
