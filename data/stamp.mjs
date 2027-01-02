@@ -43,7 +43,7 @@ for (const [k, v] of Object.entries(t.posts.followers)) N[`followers.${k}`] = sa
 N["letter.views"] = say(t.posts.linkedin.letter.impressions); N["letter.reached"] = say(t.posts.linkedin.letter.membersReached);
 for (let p = 1; p <= 100; p += 1) N[`letter.pct.${p}`] = say(Math.round((t.posts.linkedin.letter.membersReached * p) / 100));
 
-N["engaged.LinkedIn"] = say(t.posts.linkedin.engagements365); N["viewers.LinkedIn"] = say(t.posts.linkedin.profileViewers); N["birthday.views"] = say(t.posts.linkedin.kaiBirthdayPost.impressions); N["birthday.reached"] = say(t.posts.linkedin.kaiBirthdayPost.membersReached);
+N["engaged.LinkedIn"] = say(t.posts.linkedin.engagements365); N["viewers.LinkedIn"] = say(t.posts.linkedin.profileViewers); N["top.views"] = say(t.posts.linkedin.topPost.impressions); N["birthday.views"] = say(t.posts.linkedin.kaiBirthdayPost.impressions); N["birthday.reached"] = say(t.posts.linkedin.kaiBirthdayPost.membersReached);
 
 // The platform bars go by tens, or TikTok flattens everybody else to a dot. Views start at 100 and followers at 1.
 const tens = (n, all, from) => ((Math.log10(n / from) / Math.log10(Math.max(...Object.values(all)) / from)) * 100).toFixed(1);

@@ -132,6 +132,8 @@
       "profileViewers": 932,
       "engagements365": 95,
       "postImpressions": 5312,
+      "topPost": {"read": "Friday, January 1st, 2027", "what": "It all started with a spam email", "impressions": 5099, "membersReached": 4205, "outOfNetworkPercent": 94, "plays": 2542, "watched": "6 hours 23 minutes", "reactions": 4, "saves": 1, "sends": 2, "profileViewers": 7, "followersGained": 2},
+      "sovereigntyPost": {"read": "Friday, January 1st, 2027 at 4:48 PM Pacific", "url": "https://lnkd.in/p/g7gh7eEa", "impressions": 2208, "membersReached": 1791, "outOfNetworkPercent": 90, "reactions": 2, "comments": 0, "sends": 1, "profileViewers": 4},
       "kaiBirthdayPost": {"impressions": 1109, "membersReached": 692, "outOfNetworkPercent": 76}
     }
   },
