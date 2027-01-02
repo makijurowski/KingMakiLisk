@@ -150,6 +150,7 @@ Maki's orders, Friday, January 1st, 2027.
 - A list is a rainbow: the bar at its left, the seal, the number and the name on one line wear one color, and the colors run in order. Never a column of one color.
 - The seals are in `img/seals.svg`. `tools/seals.py` draws them.
 - "Find Your Name" is drawn by `tools/wall.mjs` from `data/damages.json` and `data/owners.json`. Change a law, an ask or a joke there.
+- The title inside a colored box is the color of the box, on every page (`share.js` paints it). A list of boxes is a rainbow, never one color.
 - Pictures run edge to edge on a phone. Each one starts with a rainbow bar along the top, like a section break (the poster has a lime one), and fades into its caption. Captions are peach, never the color of the text. Nothing sits in a box.
 - A picture file is never deleted, even when no page shows it. Somebody has the old page open.
 - A paragraph with eight numbers in it is a chart nobody drew. `node tools/walls.mjs` lists them, and the file checks fail a new one. Draw one idea big, say what it means in plain words, and make the caption bite. `data/walls.json` holds the few that stay words, with the reason.

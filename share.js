@@ -14,6 +14,19 @@
       todo.push([e,bold?"b":"h",dark]);
     });
     todo.forEach(function(t){var k=t[1];if(t[0].tagName==="A")t[0].classList.add("ln");t[0].classList.add("rb"+(n[k]++%7));if(t[2])t[0].classList.add("ink")});
+    // King Maki, Friday, January 1st, 2027, 6:51 PM Pacific: the title inside a colored box is the color of the box. Read every edge first, then paint.
+    var paint=[];
+    document.querySelectorAll("main li,main li>a,main a.card,main li>details").forEach(function(e){
+      if(e.closest("nav,.paper,.share,form,.typed"))return;
+      var c=getComputedStyle(e),edge=null;
+      ["Left","Top"].some(function(s){if(parseFloat(c["border"+s+"Width"])>=2&&c["border"+s+"Style"]==="solid"){edge=c["border"+s+"Color"];return true}});
+      if(!edge)return;
+      var m=edge.match(/[\d.]+/g).map(Number),hi=Math.max(m[0],m[1],m[2]);
+      if((m.length>3&&m[3]<.6)||hi<150||hi-Math.min(m[0],m[1],m[2])<40)return;
+      var x=e.querySelector("b,strong,h3,h4,summary")||(e.tagName==="A"?e:e.querySelector("a"));
+      if(x&&x.textContent.trim()&&!/rgba\(0, 0, 0, 0\)/.test(getComputedStyle(x).color))paint.push([x,edge]);
+    });
+    paint.forEach(function(q){q[0].style.setProperty("color",q[1],"important")});
   }catch(e){}
 })();
 // Pass it on. One small bar at the bottom of every page: this page, or the whole house, to any platform.

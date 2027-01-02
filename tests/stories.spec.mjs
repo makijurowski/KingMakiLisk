@@ -1844,3 +1844,26 @@ test("no picture and no video has a border, and neither does the link around it"
     expect(framed, path).toEqual([]);
   }
 });
+
+// King Maki, Friday, January 1st, 2027, 6:51 PM Pacific: "Make them match the color on the outside", and the same with everything else.
+test("the title in a colored box is the color of the box, and a list of boxes is a rainbow", async ({ page }) => {
+  for (const path of ["/", "/stats/", "/giving/", "/frank/", "/music/", "/email/", "/receipts/sources/2026-12-31-report-card.html"]) {
+    await page.goto(path);
+    const wrong = await page.evaluate(() => [...document.querySelectorAll("main li,main li>a,main a.card,main li>details")].filter((e) => {
+      if (e.closest("nav,.paper,.share,form,.typed")) return false;
+      const c = getComputedStyle(e), side = ["Left", "Top"].find((s) => parseFloat(c[`border${s}Width`]) >= 2 && c[`border${s}Style`] === "solid");
+      if (!side) return false;
+      const edge = c[`border${side}Color`], m = edge.match(/[\d.]+/g).map(Number), hi = Math.max(...m.slice(0, 3));
+      if ((m[3] ?? 1) < 0.6 || hi < 150 || hi - Math.min(...m.slice(0, 3)) < 40) return false;
+      const title = e.querySelector("b,strong,h3,h4,summary") || (e.tagName === "A" ? e : e.querySelector("a"));
+      const now = title && getComputedStyle(title).color;
+      return title && title.textContent.trim() && !/rgba\(0, 0, 0, 0\)/.test(now) && now !== edge;
+    }).map((e) => e.textContent.trim().slice(0, 40)));
+    expect(wrong.slice(0, 6), path).toEqual([]);
+  }
+  await page.goto("/");
+  for (const list of await page.locator(".bgo").all()) {
+    const colors = await list.locator("a").evaluateAll((all) => all.map((a) => getComputedStyle(a).color));
+    expect(new Set(colors).size, "two links in one battle list share a color").toBe(Math.min(7, colors.length));
+  }
+});
