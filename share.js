@@ -7,7 +7,7 @@
       if(e.closest("nav,button,svg,h1,.bars")||(bold&&(e.closest("h2,h3,h4,summary")||(e.tagName!=="A"&&e.closest("a.co"))))||!e.textContent.trim())return;
       // A link in the body of the page: a word in a sentence or a line in a list. Buttons, cards, footnote marks and menus keep their own looks.
       if(e.tagName==="A"){var st=getComputedStyle(e);if(st.display.indexOf("inline")<0&&!e.closest(".co-rows")||/flex|grid/.test(st.display)||!/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor)||e.closest("sup,.back,form,.pills,.jump,.jobs,.share")||e.classList.contains("back")||e.querySelector("img,svg,b,div,h3,i,span:not(.who)"))return}
-      if(e.id==="writing"||e.id==="deadland"||e.closest(".why,.kudos,ol.hits,.kills,.ppl,.bigask"))return;
+      if(e.id==="writing"||e.id==="deadland"||e.closest(".why,.kudos,ol.hits,.kills,.ppl,.bigask,.knocks,.when"))return;
       var c=(getComputedStyle(e.tagName==="A"?e.parentElement:e).color.match(/[\d.]+/g)||[255,255,255]).map(Number);
       var dark=.299*c[0]+.587*c[1]+.114*c[2]<110;
       if(dark&&!e.closest(".paper"))return;

@@ -1,5 +1,6 @@
 // Reads every page as a file and fails on anything broken. No dependencies, because
 // Vercel runs this before each deployment: if it fails, the last good site stays up.
+import { walls } from "../tools/walls.mjs";
 import { ask, about } from "../tools/wall.mjs";
 import { missing, wrong, lists, runs, broken, desks, mark, censored, owned, QUOTED } from "../tools/links.mjs";
 import { chart, PAGE } from "../tools/worth.mjs";
@@ -437,6 +438,10 @@ function checkSync() {
     }
   }
   if (!/id="help"[\s\S]{0,200}id="fight-back"[\s\S]*?(?:<li>[\s\S]*?<\/li>\s*){4}<\/ul>[\s\S]*?#the-class"/.test(home)) fail("index.html", "the four ways to fight back are not in the help section");
+  if (!/\.ppl>li,#main \.ppl>li\{display:grid/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "a bar chart draws no bars on a page without its own styles");
+  // A wall of statistics is a chart nobody drew.
+  for (const [file, html] of pages) for (const w of walls(file, html)) fail(file, `a paragraph has ${w.n} numbers in it. Draw it: "${w.text.slice(0, 80)}"`);
+  if ((pages.get("stats/index.html").match(/class="story"/g) ?? []).length < 6) fail("stats/index.html", "the pictures in the long read are gone");
   // A count in a title is short: 77.4K, not 77,416 (King Maki, Friday, January 1st, 2027, 6:03 PM Pacific). Money in a ledger keeps every cent, and a letter keeps the words it was sent with.
   for (const [file, html] of pages) { if (/^stories\/|^journals\/|^receipts\/sources\/(?!2026-12-31-report)|^email\/joyce/.test(file)) continue;
     for (const [, tag, inner] of html.replace(/<div class="typed">[\s\S]*?<\/div>/g, "").matchAll(/<(h[1-4]|summary)\b[^>]*>([\s\S]*?)<\/\1>/g)) { const say = inner.replace(/<[^>]+>/g, ""), long = say.match(/(?<![\d$.,])(?:\d{2,3},\d{3}|\d{1,3},\d{3},\d{3})(?![\d,])/); if (long) fail(file, `a title says ${long[0]}. Write it short, like 77.4K: "${say.slice(0, 80)}"`); } }

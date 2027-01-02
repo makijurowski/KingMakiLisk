@@ -152,3 +152,5 @@ Maki's orders, Friday, January 1st, 2027.
 - "Find Your Name" is drawn by `tools/wall.mjs` from `data/damages.json` and `data/owners.json`. Change a law, an ask or a joke there.
 - Pictures run edge to edge on a phone. An infographic gets a thin rainbow along the top, a screenshot fades out at the bottom, and nothing sits in a box.
 - A picture file is never deleted, even when no page shows it. Somebody has the old page open.
+- A paragraph with eight numbers in it is a chart nobody drew. `node tools/walls.mjs` lists them, and the file checks fail a new one. Draw one idea big, say what it means in plain words, and make the caption bite. `data/walls.json` holds the few that stay words, with the reason.
+- Say what a number means for people who have never seen it: who, what it lets us do, and why they should worry.

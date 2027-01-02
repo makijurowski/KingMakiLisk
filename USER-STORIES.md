@@ -458,6 +458,7 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody who reads every line, I want each name, number and comma right the first time, so nothing we say can be waved off as a typo.
 - As somebody who was told to stay a dependency, I want the whole of Sovereignty v2.0 on the writing shelf and its 33 rules in the rules, so I can revoke access.
 - As somebody who wonders who is really reading King Maki on LinkedIn, I want each post's crowd as a joke I can repeat and a picture that fits my phone.
+- As somebody with no attention span, I want the numbers drawn big with one line that says what they mean, so I get the story without reading a wall.
 - As somebody a system is hurting, I want the four moves in the help section, with the tools to do each one, so I can fight back from a phone.
 - As somebody we accuse, I want to find my name, what I am worth, which laws I broke and what it will cost me, without scrolling past a wall of pink.
 - As somebody opening the report card, I want the poster edge to edge, fading into the newest headlines, so I know what happened this week before I scroll.
