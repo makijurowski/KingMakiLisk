@@ -478,3 +478,6 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody a system is hurting, I want to write a formal notice and keep a log on my own phone, so I have the paper before they say it never happened.
 - As a reader with a calculator, I want the word counts and code counts read from one file, so no two pages disagree about how much we wrote.
 - As a stranger at the front door, I want to see the garden at sundown behind the crown and watch it melt into the purple, so I know a person lives here.
+- As somebody reading on a phone, I want a screenshot to show only the thing it is a picture of, so I am not scrolling past a clock, a battery and a search bar.
+- As somebody at one of those desks, I want to see that the children were introduced to me as people, with their pictures, so I can never say I did not know.
+- As a reader who hits a bracket, I want a footnote number on it like every other footnote, so I can tap it and see who censored King Maki and what it costs them.

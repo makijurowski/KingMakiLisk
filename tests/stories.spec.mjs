@@ -1935,3 +1935,16 @@ test("our garden is behind the top of the home page and melts into the purple", 
   expect(s[2], "the garden stays at the top and does not follow you down").toBe("absolute");
   expect((await page.request.get("/img/garden-at-sundown.jpg")).status()).toBe(200);
 });
+
+test("our children's pictures run edge to edge, with a bar on top and no frame", async ({ page }) => {
+  for (const url of ["/receipts/sources/2026-12-31-report-card.html", "/"]) {
+    await page.goto(url);
+    await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
+    const figs = page.locator("figure.bshot.full");
+    expect(await figs.count()).toBeGreaterThan(0);
+    for (const f of await figs.evaluateAll((all) => all.map((e) => { const i = e.querySelector("img").getBoundingClientRect(), c = getComputedStyle(e); return [i.left, i.right - document.documentElement.clientWidth, parseFloat(c.borderTopWidth), parseFloat(c.borderLeftWidth), parseFloat(c.borderBottomWidth)]; }))) {
+      expect(Math.abs(f[0])).toBeLessThan(2); expect(Math.abs(f[1])).toBeLessThan(2);
+      expect(f[2]).toBeGreaterThan(0); expect(f[3]).toBe(0); expect(f[4]).toBe(0);
+    }
+  }
+});

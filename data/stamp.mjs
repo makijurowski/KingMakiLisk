@@ -45,7 +45,7 @@ for (let p = 1; p <= 100; p += 1) N[`letter.pct.${p}`] = say(Math.round((t.posts
 
 // What we wrote (issue 886). The site counts its own pages and its own code every time this runs, and the README says so.
 const files = (dir) => readdirSync(new URL(dir || ".", ROOT), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (/^(\.|node_modules|vendor|test-results|playwright-report)/.test(e.name) ? [] : files(`${dir}${e.name}/`)) : [dir + e.name]), all = files("");
-const wordsIn = (h) => h.replace(/<(script|style|svg|nav)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[^>]+>/g, " ").split(/\s+/).filter((x) => /[A-Za-z0-9]/.test(x)).length, hers = all.filter((f) => f.endsWith(".html")), code = all.filter((f) => /\.(m?js|css)$/.test(f));
+const wordsIn = (h) => h.replace(/<(script|style|svg|nav)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[^>]+>/g, " ").split(/\s+/).filter((x) => /[A-Za-z0-9]/.test(x)).length, hers = all.filter((f) => f.endsWith(".html")), code = all.filter((f) => /\.(m?js|css)$/.test(f) && !f.startsWith("tests/"));
 N["written.code"] = say(t.written.codeLines); N["written.mail"] = say(t.written.mailWords); N["written.words"] = say(t.written.allWords);
 N["here.pages"] = say(hers.length); N["here.words"] = say(hers.reduce((n, f) => n + wordsIn(read(f)), 0)); N["here.code"] = say(code.reduce((n, f) => n + read(f).split("\n").length, 0));
 

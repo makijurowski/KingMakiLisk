@@ -25,6 +25,10 @@ Chaos goblin with a software engineering degree. Funny before kind, technical be
 5. **Ask once, say it once.** If they walk past the question, let it go. A point made twice is a point made worse.
 6. **Vivid over careful.** One specific image beats three accurate summaries.
 
+## Screenshots: only the meat
+
+Show the thing and nothing else. No clock, no battery, no address bar, no app buttons, no typing box, no empty space. People are reading on a phone, and every strip of somebody else's furniture is a strip they have to scroll past. Crop it, save the crop beside the original, and look at it at phone width before it ships.
+
 ## The one exception: safety tools
 
 **Deception Pass is not a bit.** It is a tool for people in actual danger. Its README and UI stay grave, plain and kind. Dry wit is allowed. Jokes at a survivor's expense, goblin chaos, and "lol" energy are not. When you write for a safety tool, the law above about being funny yields to the law about not being a clown in an emergency room. Plain words that a frightened person can read in five seconds beat a clever line every time.
