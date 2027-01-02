@@ -439,11 +439,16 @@ function checkSync() {
   }
   if (!/id="help"[\s\S]{0,200}id="fight-back"[\s\S]*?(?:<li>[\s\S]*?<\/li>\s*){4}<\/ul>[\s\S]*?#the-class"/.test(home)) fail("index.html", "the four ways to fight back are not in the help section");
   if (!/\.ppl>li,#main \.ppl>li\{display:grid/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "a bar chart draws no bars on a page without its own styles");
-  { // King Maki, Friday, January 1st, 2027, 6:12 PM Pacific: a lime line on top so it looks intentional, a fade into the caption, and a caption in its own color.
+  { // King Maki, Friday, January 1st, 2027, 6:12 PM Pacific: a bar on top so it looks intentional (rainbow, 6:20 PM), a fade into the caption, and a caption in its own color.
     const css = readFileSync(join(ROOT, "hall.css"), "utf8");
-    if (!/\.marquee,main \.bshot,main \.shot4\{border-top:4px solid #b6f24a\}/.test(css)) fail("hall.css", "a picture starts with a hard edge and no lime line");
+    if (!/\.marquee,main \.bshot,main \.shot4\{border-top:5px solid #b6f24a\}main \.bshot,main \.shot4\{border-image:linear-gradient\(90deg,#ff6fb5,/.test(css)) fail("hall.css", "a picture starts with a hard edge and no rainbow bar, or the bars are all green");
     if (!/main \.bshot img,main \.shot4 img\{[^}]*mask-image:linear-gradient\(#000 90%,transparent\)/.test(css)) fail("hall.css", "a picture does not fade into its caption");
     if (!/figcaption:not\(#_\) em,main \.so em\{color:#ffc99b!important\}/.test(css)) fail("hall.css", "a caption is the same color as the text around it");
+  }
+  { // Reality Bends x Maki, cut up for a phone: three pieces in the music section, two in the shout-outs, each opening the whole picture.
+    const home = readFileSync(join(ROOT, "index.html"), "utf8"), rbx = home.slice(home.indexOf('id="reality-bends"'), home.indexOf('class="lovefuck"')), thanks = home.slice(home.indexOf('id="shoutouts"'), home.indexOf('id="heroes"'));
+    for (const [part, names] of [[rbx, ["pair", "robot", "strips"]], [thanks, ["mvp", "shiba"]]]) for (const n of names) if (!part.includes(`<a href="/img/2027-01-01-reality-bends-x-maki.jpg"><img src="/img/2027-01-01-reality-bends-x-maki-${n}.jpg"`)) fail("index.html", `the ${n} cut of Reality Bends x Maki is missing or does not open the whole picture`);
+    if (/[},]\.doors( svg)?\{/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "the chart took the name of Frank's row of doors and pushes his sites off the screen");
   }
   // A wall of statistics is a chart nobody drew.
   for (const [file, html] of pages) for (const w of walls(file, html)) fail(file, `a paragraph has ${w.n} numbers in it. Draw it: "${w.text.slice(0, 80)}"`);
