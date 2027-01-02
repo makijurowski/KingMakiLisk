@@ -445,9 +445,10 @@ function checkSync() {
     if (!/main \.bshot img,main \.shot4 img\{[^}]*mask-image:linear-gradient\(#000 90%,transparent\)/.test(css)) fail("hall.css", "a picture does not fade into its caption");
     if (!/figcaption:not\(#_\) em,main \.so em\{color:#ffc99b!important\}/.test(css)) fail("hall.css", "a caption is the same color as the text around it");
   }
-  { // Reality Bends x Maki, cut up for a phone: three pieces in the music section, two in the shout-outs, each opening the whole picture.
-    const home = readFileSync(join(ROOT, "index.html"), "utf8"), rbx = home.slice(home.indexOf('id="reality-bends"'), home.indexOf('class="lovefuck"')), thanks = home.slice(home.indexOf('id="shoutouts"'), home.indexOf('id="heroes"'));
-    for (const [part, names] of [[rbx, ["pair", "robot", "strips"]], [thanks, ["mvp", "shiba"]]]) for (const n of names) if (!part.includes(`<a href="/img/2027-01-01-reality-bends-x-maki.jpg"><img src="/img/2027-01-01-reality-bends-x-maki-${n}.jpg"`)) fail("index.html", `the ${n} cut of Reality Bends x Maki is missing or does not open the whole picture`);
+  { // One picture, not a pile of cuts (King Maki, Friday, January 1st, 2027, 6:30 PM Pacific): it sits behind the start of the section and opens whole.
+    const home = readFileSync(join(ROOT, "index.html"), "utf8");
+    for (const [n, next] of [["pair", '<h3 id="rbx-h">'], ["shiba", '<h2 id="shoutouts">']]) { const at = home.indexOf(`<a class="backdrop" href="/img/2027-01-01-reality-bends-x-maki.jpg"><img src="/img/2027-01-01-reality-bends-x-maki-${n}.jpg"`); if (at < 0 || !home.slice(home.indexOf("</a>", at) + 4).trimStart().startsWith(next)) fail("index.html", `the ${n} picture is not the background of the start of its section`); }
+    if ((home.match(/reality-bends-x-maki-[a-z]+\.jpg/g) ?? []).length !== 2) fail("index.html", "Reality Bends x Maki is cut into a pile of pictures again");
     if (/[},]\.doors( svg)?\{/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "the chart took the name of Frank's row of doors and pushes his sites off the screen");
   }
   // A wall of statistics is a chart nobody drew.
