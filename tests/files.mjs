@@ -437,8 +437,8 @@ function checkSync() {
   }
   { const rc = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "", at = rc.indexOf('id="poster"'); if (at < 0 || at > rc.indexOf('id="relations"')) fail("receipts/sources/2026-12-31-report-card.html", "the One Woman With a Phone poster is not at the top"); }
   { // LinkedIn's count on the letter is one number in data/totals.json, and every head count under the pies is worked out from it.
-    const rc = readFileSync(join(ROOT, "receipts/sources/2026-12-31-report-card.html"), "utf8"), pies = rc.slice(rc.indexOf('id="li-pies"'), rc.indexOf('id="kudos"'));
-    for (const f of ["receipts/sources/2026-12-31-report-card.html", "email/index.html", "receipts/sources/2026-12-29-ai-industry.html"]) if (!/<!--n:letter\.reached-->/.test(readFileSync(join(ROOT, f), "utf8"))) fail(f, "types LinkedIn's count on the letter by hand");
+    const rc = readRaw(join(ROOT, "receipts/sources/2026-12-31-report-card.html"), "utf8"), pies = rc.slice(rc.indexOf('id="li-pies"'), rc.indexOf('id="kudos"'));
+    for (const f of ["receipts/sources/2026-12-31-report-card.html", "email/index.html", "receipts/sources/2026-12-29-ai-industry.html"]) if (!/<!--n:letter\.reached-->/.test(readRaw(join(ROOT, f), "utf8"))) fail(f, "types LinkedIn's count on the letter by hand");
     if (/about [\d,]+ people/.test(pies) || (pies.match(/<!--n:letter\.pct\./g) || []).length < 45) fail("receipts/sources/2026-12-31-report-card.html", "a head count under the LinkedIn pies is typed by hand");
   }
   // The email page draws one set of sends. The cards, the heat map, the clock and the calendar add up to the same number, and nothing says an older one.
