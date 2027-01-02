@@ -1995,6 +1995,7 @@ test("the superpowers page sources every clue, weighs the names right, and turns
   await expect(queen).toHaveText("We Are Claiming to Be the Hive Queen.");
   expect(await queen.evaluate((e) => [getComputedStyle(e).backgroundImage.startsWith("linear-gradient"), e.previousElementSibling.tagName]), "her own line, all rainbow").toEqual([true, "BR"]);
   expect(await page.locator(".last-word").evaluate((e) => [e.textContent.trim().endsWith("coming for you."), e.nextElementSibling.id]), "her last word comes right before the footnotes").toEqual([true, "notes"]);
+  await expect(page.locator(".last-word")).toContainText("Mama Earth itself is coming for them.");
   const shut = await page.locator("main h3[id]").evaluateAll((all) => all.filter((h) => { for (let e = h.nextElementSibling; e && !/^H[23]$/.test(e.tagName); e = e.nextElementSibling) if (e.matches(".door") && e.querySelector('a[href^="/"]')) return false; return true; }).map((h) => h.id));
   expect(shut, "every story has a door into the rest of the house").toEqual([]);
   await expect(page.locator(".straight a")).toHaveText(["The beautiful", "The amazing", "The strange", "The unexplained", "The magical", "The rebellious", "2027"]);
