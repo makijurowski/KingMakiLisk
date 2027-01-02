@@ -460,6 +460,8 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody who wonders who is really reading King Maki on LinkedIn, I want each post's crowd as a joke I can repeat and a picture that fits my phone.
 - As somebody with no attention span, I want the numbers drawn big with one line that says what they mean, so I get the story without reading a wall.
 - As somebody who scrolls with a thumb, I want one big picture behind the start of a section instead of a pile of cuts, so the section opens like a poster. Test: `tests/files.mjs`, "cut into a pile of pictures again".
+- As somebody who has never met Kairo's site, I want to see both of its faces in one picture, the main one and the Fractured one, so I know there is a lever before I tap. Test: `tests/files.mjs`, "split between the main one and the Fractured one".
+- As a reader deciding whether Meta was protecting children, I want to see the same photo still up under a different caption, so I can tell it was the words they objected to. Test: `tests/files.mjs`, "still up under another caption".
 - As somebody a system is hurting, I want the four moves in the help section, with the tools to do each one, so I can fight back from a phone.
 - As somebody we accuse, I want to find my name, what I am worth, which laws I broke and what it will cost me, without scrolling past a wall of pink.
 - As somebody opening the report card, I want the poster edge to edge, fading into the newest headlines, so I know what happened this week before I scroll.
