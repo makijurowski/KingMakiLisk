@@ -448,6 +448,8 @@ function checkSync() {
   { // One picture, not a pile of cuts (King Maki, Friday, January 1st, 2027, 6:30 PM Pacific): it sits behind the start of the section and opens whole.
     const home = readFileSync(join(ROOT, "index.html"), "utf8");
     for (const [n, next] of [["pair", '<h3 id="rbx-h">'], ["shiba", '<h2 id="shoutouts">']]) { const at = home.indexOf(`<a class="backdrop" href="/img/2027-01-01-reality-bends-x-maki.jpg"><img src="/img/2027-01-01-reality-bends-x-maki-${n}.jpg"`); if (at < 0 || !home.slice(home.indexOf("</a>", at) + 4).trimStart().startsWith(next)) fail("index.html", `the ${n} picture is not the background of the start of its section`); }
+    if (!home.includes('<a class="split" href="https://realitybends.vercel.app/?from=maki-lisk"><img src="/img/sites/reality-bends-split.jpg"')) fail("index.html", "Kairo's site, split between the main one and the Fractured one, is missing or does not open his site");
+    if (!home.includes('Reality Bends <span class="x">X</span> King Maki</h3>')) fail("index.html", "the title does not read X King Maki");
     if ((home.match(/reality-bends-x-maki-[a-z]+\.jpg/g) ?? []).length !== 2) fail("index.html", "Reality Bends x Maki is cut into a pile of pictures again");
     if (/[},]\.doors( svg)?\{/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "the chart took the name of Frank's row of doors and pushes his sites off the screen");
   }
