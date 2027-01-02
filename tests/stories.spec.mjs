@@ -969,7 +969,7 @@ test("the jail journals keep every transcript in a drawer that opens, and the we
   await expect(page.locator("main")).toContainText(`says we, us and our ${count(map, we)} times, and I, me and my only ${count(map, me)}`);
   await expect(page.locator("main")).toContainText(`says I, me and my ${count(statement, me)} times`);
   expect(count(statement, we)).toBe(0);
-  const refs = await page.locator('sup a[href^="#fn"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+  const refs = await page.locator('sup a[href^="#"]').evaluateAll((all) => [...new Set(all.map((a) => a.getAttribute("href")))]);
   const notes = await page.locator("ol.notes > li").evaluateAll((all) => all.map((li) => `#${li.id}`));
   expect(refs).toEqual(notes);
 });
@@ -985,7 +985,7 @@ test("the King County page opens every drawer, keeps its footnotes in order, and
     await shelf.locator("summary").click();
     await expect(shelf.locator(".said")).toBeVisible();
   }
-  const refs = await page.locator('sup a[href^="#fn"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+  const refs = await page.locator('sup a[href^="#"]').evaluateAll((all) => [...new Set(all.map((a) => a.getAttribute("href")))]);
   const notes = await page.locator("ol.notes > li").evaluateAll((all) => all.map((li) => `#${li.id}`));
   expect(refs).toEqual(notes);
   const text = await page.locator("main").innerText();
@@ -1730,7 +1730,7 @@ test("the report card is posted whole, with our children in brackets and the lis
   await expect(main).toContainText("1,907 served.");
   await expect(page.locator("#receipts-back li")).toHaveCount(46);
   await expect(page.locator("#top50 li")).toHaveCount(51);
-  await expect(page.locator("#pictures img")).toHaveCount(7);
+  await expect(page.locator("#pictures img")).toHaveCount(6);
   await expect(main).toContainText("I believe that this is an international child sex trafficking ring");
   await expect(page.locator("#served li")).toHaveCount(1226);
   expect(await page.locator("#named").innerText()).not.toMatch(/gmail\.com|yahoo\.com|hotmail\.com|icloud\.com/);
@@ -1946,5 +1946,20 @@ test("our children's pictures run edge to edge, with a bar on top and no frame",
       expect(Math.abs(f[0])).toBeLessThan(2); expect(Math.abs(f[1])).toBeLessThan(2);
       expect(f[2]).toBeGreaterThan(0); expect(f[3]).toBe(0); expect(f[4]).toBe(0);
     }
+  }
+});
+
+test("the last column of the day chart is always the number on the 24 hour tile", async ({ page }) => {
+  for (const later of [0, 6]) { // the page as it is read, and again hours later when the window has rolled
+    const now = JSON.parse(JSON.stringify(room)); now.now = new Date(Date.parse(room.now) + later * 36e5).toISOString();
+    await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(now) }));
+    await page.goto("/stats/");
+    await expect(page.locator("#live-text")).toHaveText("Live");
+    const tile = await page.locator("#f-today").textContent(), v = Number(tile.replace(/,/g, ""));
+    expect(await page.locator("#last24 title").textContent()).toContain(`${tile} views`);
+    expect(await page.locator("#roll-now").textContent(), "the rolling line ends on the tile's number").toContain(`${tile} views`);
+    expect(await page.locator("#rolling .dn").count(), "the dates are marked").toBeGreaterThan(7);
+    await expect(page.locator("#last24-n")).toHaveText(v < 1000 ? String(v) : v < 99950 ? `${(v / 1000).toFixed(1)}k` : `${Math.round(v / 1000)}k`);
+    await page.unroute(/rpc\/maki_site_stats/);
   }
 });

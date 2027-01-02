@@ -469,10 +469,18 @@ function checkSync() {
     }
     for (const [here, { f, next }] of foot) for (const to of next.length === 1 && /^\/(giving\/)?receipts\//.test(here) ? next : []) { const q = foot.get(to); if (q && q.back.length && /^\/(receipts|giving\/receipts|stories)\//.test(to) && to.endsWith(".html") && here.endsWith(".html") && !q.back.includes(here)) fail(f, `says next is ${to}, and ${to} does not say back to ${here}`); }
   }
+  { // The last column of the day chart is the last 24 hours, the same number as the tile at the top (Maki, January 1st, 2027, 7:57 PM).
+    const s = pages.get("stats/index.html"), tile = s.match(/<b id="f-today">([\d,]+)</)?.[1], bar = s.match(/id="last24"[^>]*><title>The last 24 hours: ([\d,]+) views/)?.[1];
+    if (!tile || tile !== bar) fail("stats/index.html", `the tile says ${tile} in the last 24 hours and the last column says ${bar}. Run: node tools/readers.mjs`);
+    if (!/showWin\(\);last24\(d24\)/.test(s)) fail("stats/index.html", "the live page moves the tile and leaves the last column behind");
+    const roll = s.match(/id="roll-now">The last 24 hours: ([\d,]+) views/)?.[1];
+    if (roll !== tile) fail("stats/index.html", `the rolling line ends on ${roll} and the tile says ${tile}. Run: node tools/readers.mjs`);
+  }
   // One list of footnotes to a page, numbered 1, 2, 3 in the order a reader meets them, the censorship included.
   for (const [file, html] of pages) {
     if (number(html) !== html) fail(file, "its footnotes are out of order. Run: node tools/links.mjs");
     if (/&lt;(?:a|iframe)\b/.test(html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ""))) fail(file, "prints raw code where a link should be");
+    if (/children(?:&rsquo;|’|')s faces: \[?covered/.test(html)) fail(file, "says covered where it should say censored by Anthropic");
     for (const shot of ["deleted-chat-1", "deleted-chat-2", "deleted-chat-3", "deleted-chat-4", "report-card-gemini", "report-card-room", "2027-01-01-facebook-account-at-risk", "2027-01-01-instagram-review-complete", "2027-01-01-instagram-why-this-happened", "2027-01-01-instagram-train-still-up"]) if (html.includes(`${shot}.jpg`)) fail(file, `shows ${shot}.jpg with the phone still in it. Use ${shot}-meat.jpg`);
   }
   { // The receipts page adds up its own rows, and the unpaid hours are the four jobs added together.

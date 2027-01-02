@@ -481,3 +481,5 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody reading on a phone, I want a screenshot to show only the thing it is a picture of, so I am not scrolling past a clock, a battery and a search bar.
 - As somebody at one of those desks, I want to see that the children were introduced to me as people, with their pictures, so I can never say I did not know.
 - As a reader who hits a bracket, I want a footnote number on it like every other footnote, so I can tap it and see who censored King Maki and what it costs them.
+- As somebody reading the day chart, I want its last column to be the same number as the last 24 hours on the tile, so the page never argues with itself.
+- As somebody watching the traffic, I want one rolling line of the last 24 hours with the dates marked under it, so I see it climb and fall without a midnight chopping it up.

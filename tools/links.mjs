@@ -114,7 +114,7 @@ export function desks(html, { links }) {
     .replace(new RegExp(`<li>(${MAIL})(?=</li>| \\| <a)`, "g"), (_, m) => `<li>${to(m)}`);
 }
 // Every bracket Claude put over her words carries a mark, and the mark goes to one footnote on that page.
-const OVER = /\[(?:(?:my|our|his|her|their|that|one of our)\b[^\][<]*?(?:child|children|daughters?[’']?|sons?|stepson|oldest|baby|student|names?|email|birth date|address|number|brother)|birth date|[^\][<]{0,40}\b(?:removed|redacted|left off[^\][<]*)|a word held back|(?:his|her) name and (?:his |her )?birth date|covered|evaluation report|address given|\d+ inboxes in our children(?:&rsquo;|’|')s names)\]/gi;
+const OVER = /\[(?:(?:my|our|his|her|their|that|one of our)\b[^\][<]*?(?:child|children|daughters?[’']?|sons?|stepson|oldest|baby|student|names?|email|birth date|address|number|brother)|birth date|[^\][<]{0,40}\b(?:removed|redacted|left off[^\][<]*)|a word held back|(?:his|her) name and (?:his |her )?birth date|covered|evaluation report|address given|\d+ inboxes in our children(?:&rsquo;|’|')s names)\]|our children(?:&rsquo;|’|')s faces: censored by Anthropic/gi;
 // Two brackets are her own rule and nobody's fine: her phone number and her street address, and Frank's address. Other people's children are not hers to name. Her own brackets, in her fiction and her notes, are hers.
 const HERS = /^\[(?:our (?:phone number|street address)|his address|name removed)\]$/i;
 export const censored = (html) => html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>|<li id="censored">[\s\S]*?<\/li>/g, "").replace(/<[^>]+>/g, "\u0001").match(OVER)?.filter((b) => !HERS.test(b)).reduce((n, b) => n + (/name and .*birth date/i.test(b) ? 2 : 1), 0) ?? 0;
