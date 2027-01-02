@@ -461,6 +461,10 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody with no attention span, I want the numbers drawn big with one line that says what they mean, so I get the story without reading a wall.
 - As somebody who scrolls with a thumb, I want one big picture behind the start of a section instead of a pile of cuts, so the section opens like a poster. Test: `tests/files.mjs`, "cut into a pile of pictures again".
 - As somebody who has never met Kairo's site, I want to see both of its faces in one picture, the main one and the Fractured one, so I know there is a lever before I tap. Test: `tests/files.mjs`, "split between the main one and the Fractured one".
+- As a visitor who will give this ten seconds, I want the three biggest headlines under the total, so I know what just happened before I scroll. Test: `tests/stories.spec.mjs`, "the front page news sits under the total".
+- As somebody living with a person who hurts them, I want each of their moves named and the same move pointed back at them, with an example I can open, so I can copy it. Test: `tests/files.mjs`, "the playbook we flipped".
+- As a reader in another language whose phone blocks Google's script, I want one tap to Google's own translated copy, so I am not left with an apology. Test: `tests/stories.spec.mjs`, "a translator that does not answer says so".
+- As a reader, I want quoted letters in handwriting, so I can tell a letter from the page around it. Test: `tests/stories.spec.mjs`, "quoted letters are in handwriting".
 - As a reader going down a list of boxes, I want each title in the color of its own box and the boxes in a rainbow, so I can tell one from the next at a glance. Test: `tests/stories.spec.mjs`, "the title in a colored box is the color of the box".
 - As a reader deciding whether Meta was protecting children, I want to see the same photo still up under a different caption, so I can tell it was the words they objected to. Test: `tests/files.mjs`, "still up under another caption".
 - As somebody a system is hurting, I want the four moves in the help section, with the tools to do each one, so I can fight back from a phone.

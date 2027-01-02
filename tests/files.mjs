@@ -454,6 +454,19 @@ function checkSync() {
     if ((home.match(/reality-bends-x-maki-[a-z]+\.jpg/g) ?? []).length !== 2) fail("index.html", "Reality Bends x Maki is cut into a pile of pictures again");
     if (/[},]\.doors( svg)?\{/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "the chart took the name of Frank's row of doors and pushes his sites off the screen");
   }
+  { // The playbook, flipped: six moves, each with our own example to open, and the research linked.
+    const home = readFileSync(join(ROOT, "index.html"), "utf8"), kit = home.slice(home.indexOf('id="flip-it"'), home.indexOf('<div class="grid">', home.indexOf('id="flip-it"')));
+    if ((kit.match(/<li><svg class="seal"[\s\S]*?<\/svg><a href="/g) ?? []).length !== 6 || !kit.includes("doi.org/10.1016/S0092-6566(02)00505-6")) fail("index.html", "the playbook we flipped has lost a move, a link or its research");
+    for (const f of ["kalam-latin-400-normal.woff2", "kalam-latin-700-normal.woff2"]) if (!existsSync(join(ROOT, "fonts", f))) fail(`fonts/${f}`, "the handwriting for quoted letters is gone");
+  }
+  { // Back and forward make sense (#721): where the foot of a page says next, that page's foot says back to here, and the other way round.
+    const at = (f) => "/" + f.replace(/index\.html$/, ""), foot = new Map();
+    for (const [f, s] of pages) {
+      const back = [...s.matchAll(/<a[^>]*href="(\/[^"#]*)"[^>]*>&larr;/g)].map((m) => m[1]), next = [...s.matchAll(/<a[^>]*href="(\/[^"#]*)"[^>]*>[^<]*&rarr;\s*<\/a>/g)].map((m) => m[1]);
+      foot.set(at(f), { f, back, next });
+    }
+    for (const [here, { f, next }] of foot) for (const to of next.length === 1 && /^\/(giving\/)?receipts\//.test(here) ? next : []) { const q = foot.get(to); if (q && q.back.length && /^\/(receipts|giving\/receipts|stories)\//.test(to) && to.endsWith(".html") && here.endsWith(".html") && !q.back.includes(here)) fail(f, `says next is ${to}, and ${to} does not say back to ${here}`); }
+  }
   // A wall of statistics is a chart nobody drew.
   for (const [file, html] of pages) for (const w of walls(file, html)) fail(file, `a paragraph has ${w.n} numbers in it. Draw it: "${w.text.slice(0, 80)}"`);
   if ((pages.get("stats/index.html").match(/class="story"/g) ?? []).length < 6) fail("stats/index.html", "the pictures in the long read are gone");

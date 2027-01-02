@@ -1834,6 +1834,7 @@ test("a translator that does not answer says so", async ({ page }) => {
   await page.route(/translate\.google\.com/, (route) => route.abort());
   await page.goto("/giving/?lang=fr");
   await expect(page.locator(".tongue-out")).toContainText("still in English");
+  await expect(page.locator(".tongue-out a")).toHaveAttribute("href", "https://translate.google.com/translate?sl=en&tl=fr&u=https%3A%2F%2Fmaki-lisk.vercel.app%2Fgiving%2F");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
@@ -1866,4 +1867,27 @@ test("the title in a colored box is the color of the box, and a list of boxes is
     const colors = await list.locator("a").evaluateAll((all) => all.map((a) => getComputedStyle(a).color));
     expect(new Set(colors).size, "two links in one battle list share a color").toBe(Math.min(7, colors.length));
   }
+});
+
+test("the front page news sits under the total: three headlines, each a link that lands", async ({ page }) => {
+  await page.goto("/");
+  const lines = page.locator("#front-page li a");
+  await expect(lines).toHaveCount(3);
+  const total = await page.locator(".popcard").boundingBox(), news = await page.locator("#front-page").boundingBox(), form = await page.locator("#join-form").boundingBox();
+  expect(news.y).toBeGreaterThan(total.y); expect(news.y).toBeLessThan(form.y);
+  for (const a of await lines.all()) {
+    expect((await a.innerText()).length).toBeLessThan(90);
+    const to = await a.getAttribute("href");
+    if (to.startsWith("#")) await expect(page.locator(to)).toHaveCount(1); else expect((await page.request.get(to)).status(), to).toBe(200);
+  }
+});
+
+test("quoted letters are in handwriting, and the count of superpowers is the count in the heading", async ({ page }) => {
+  await page.goto("/receipts/the-mother-on-paper.html");
+  expect(await page.locator("main blockquote").first().evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Kalam");
+  await page.goto("/");
+  const drawer = page.locator("details.drawer", { has: page.locator("summary", { hasText: "superpowers" }) }).first();
+  const said = Number((await drawer.locator("summary").first().innerText()).match(/\d+/)[0]);
+  await expect(drawer.locator("ol > li")).toHaveCount(said);
+  await expect(drawer.locator("ol > li:not(:has(a))")).toHaveCount(0);
 });
