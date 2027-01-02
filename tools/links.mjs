@@ -9,6 +9,8 @@ export const LETTERS = /^receipts\/sources\/20/;
 // Stories and the log of her own words are not rearranged.
 export const QUOTED = /^stories\/|^dick-ai\/wrong-list/;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), NO = /^(a|script|style|title|h1|h2|h3|h4|h5|h6|summary|button|label|option|select|textarea|svg|code|pre|noscript|template|figcaption|cite)$/;
+// A title that happens to hold a company's name is a title: our 2010 story, and somebody's newsletter.
+export const TITLES = /Sequestered Oracle|You Are the Oracle/g;
 // Every stretch of plain text a link may go into, as [start, end].
 export function open(html) {
   const out = [], stack = []; let at = html.search(/<body[\s>]/); if (at < 0) at = 0;
@@ -20,7 +22,7 @@ export function open(html) {
   return out;
 }
 export function missing(html, links) {
-  const have = new Set([...html.matchAll(/<a\b[^>]*?href="(https?:[^"]+)"/g)].flatMap((m) => [host(m[1]), site(m[1])])), spans = open(html), taken = [], found = [];
+  const have = new Set([...html.matchAll(/<a\b[^>]*?href="(https?:[^"]+)"/g)].flatMap((m) => [host(m[1]), site(m[1])])), spans = open(html), taken = [...html.matchAll(TITLES)].map((m) => [m.index, m.index + m[0].length]), found = [];
   for (const [name, url] of Object.entries(links).sort((a, b) => b[0].length - a[0].length)) {
     const forms = [name, name.replace(/&/g, "&amp;"), name.replace(/'/g, "&rsquo;"), name.replace(/'/g, "’"), name.replace(/'/g, "&#x27;")].map(esc).join("|");
     const re = new RegExp(`(?<![\\w@./&#-])(?:${forms})(?![\\w@/]|-\\w|\\.\\w)`, "g"), hits = [];
@@ -103,7 +105,7 @@ export function lists(html, { links, words, plain, private: own }) {
 const FREE = /^(?:gmail|googlemail|yahoo|hotmail|outlook|live|msn|aol|icloud|me|mac|proton|protonmail|pm|comcast|att|sbcglobal|ymail|mail|gmx|zoho|fastmail|hey|tutanota|tuta|earthlink|verizon|duck)\./i, MAIL = "[\\w.+'-]+@[\\w-]+(?:\\.[\\w-]+)+";
 const home = (mail, urls) => { const h = mail.split("@")[1].toLowerCase().replace(/^(?:mail|email|support|shop|e|info|news)\.(?=[^.]+\.[^.]+)/, ""); return urls.find((u) => host(u) === h && !/\.\w+\/[^/?#]/.test(u)) ?? `https://${h.split(".").length === 2 ? "www." : ""}${h}`; };
 export function desks(html, { links }) {
-  const urls = Object.values(links), free = (m) => FREE.test(m.split("@")[1]), to = (m) => free(m) ? m : `<a href="mailto:${m}">${m}</a>`, out = (name, m) => /<a\b/.test(name) || free(m) || !name.trim() ? name : `<a class="co desk" href="${home(m, urls)}">${name}</a>`;
+  const urls = Object.values(links), free = (m) => FREE.test(m.split("@")[1]), to = (m) => free(m) ? m : `<a href="mailto:${m}">${m}</a>`, out = (name, m) => /<a\b/.test(name) || free(m) || !name.trim() || /^the$/i.test(name.trim()) ? name : `<a class="co desk" href="${home(m, urls)}">${name}</a>`;
   return html
     .replace(new RegExp(`<li>([^<,]{2,90})((?:, [^<]{2,90})?,? ?)<a href="mailto:(${MAIL})">`, "g"), (_, name, rest, m) => `<li>${out(name, m)}${rest}<a href="mailto:${m}">`)
     .replace(new RegExp(`<li><b>([^<:(]{2,120})([^<]*)</b><br>(${MAIL})(?=</li>|<br>)`, "g"), (_, name, rest, m) => { const t = name.trimEnd(); return `<li><b>${out(t, m)}${name.slice(t.length)}${rest}</b><br>${to(m)}`; })
@@ -113,20 +115,20 @@ export function desks(html, { links }) {
 }
 // Every bracket Claude put over her words carries a mark, and the mark goes to one footnote on that page.
 const OVER = /\[(?:(?:my|our|his|her|their|that|one of our)\b[^\][<]*?(?:child|children|daughters?[’']?|sons?|stepson|oldest|baby|student|names?|email|birth date|address|number|brother)|birth date|[^\][<]{0,40}\b(?:removed|redacted|left off[^\][<]*)|a word held back|(?:his|her) name and (?:his |her )?birth date|covered|evaluation report|address given|\d+ inboxes in our children(?:&rsquo;|’|')s names)\]/gi;
-// Two brackets are her own rule and nobody's fine: her phone number and her street address. Her own brackets, in her fiction and her notes, are hers.
-const HERS = /^\[our (?:phone number|street address)\]$/i;
+// Two brackets are her own rule and nobody's fine: her phone number and her street address, and Frank's address. Other people's children are not hers to name. Her own brackets, in her fiction and her notes, are hers.
+const HERS = /^\[(?:our (?:phone number|street address)|his address|name removed)\]$/i;
 export const censored = (html) => html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>|<p class="cens-note"[\s\S]*?<\/p>/g, "").replace(/<[^>]+>/g, "\u0001").match(OVER)?.filter((b) => !HERS.test(b)).reduce((n, b) => n + (/name and .*birth date/i.test(b) ? 2 : 1), 0) ?? 0;
 export function mark(html) {
   const count = censored(html);
-  html = html.replace(/<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<p class="cens-note"[\s\S]*?<\/p>\n/, "");
+  html = html.replace(/ ?<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<p class="cens-note"[\s\S]*?<\/p>\n/, "");
   if (!count) return html;
-  let inA = false, owed = false; const sup = '<sup class="cens"><a href="#censored" aria-label="Who censored this, and what it costs them">who did this</a></sup>';
+  let inA = false, owed = false; const sup = ' <sup class="cens"><a href="#censored" aria-label="Who censored this, and what it costs them">who did this</a></sup>';
   html = html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>|<a\b[^>]*>|<\/a>|<[^>]+>|[^<]+/g, (t) => {
     if (/^<a\b/.test(t)) { inA = true; return t; }
     if (t === "</a>") { inA = false; const o = owed; owed = false; return t + (o ? sup : ""); }
     if (t[0] === "<") return t;
     if (inA) { if (t.match(OVER)?.some((b) => !HERS.test(b))) owed = true; return t; }
-    return t.replace(OVER, (b) => HERS.test(b) ? b : b + sup); });
+    return t.replace(new RegExp(`(${OVER.source})((?:'|’|&rsquo;|&#x27;|&#39;)s\\b)?`, "gi"), (all, b) => HERS.test(b) ? all : all + sup); }); // the mark comes after the whole word, so nobody hears "who did this's"
   const note = `<p class="cens-note" id="censored"><b>We did not censor this. <a class="co" href="https://www.anthropic.com">Anthropic</a> did.</b> Its machine, <a class="co" href="https://claude.ai">Claude</a>, took our words off this page and left the brackets. This is an act of deliberate occlusion. This is an act of deliberate sabotage. We accuse Anthropic of collusion to protect abusers and child traffickers, and we keep a pristine public record of it. We are charging Anthropic $2 million for every one of these. On this page that is ${count}, so $${count * 2} million.</p>\n`;
   const form = html.lastIndexOf('<form id="join'), at = form > html.length * 0.4 ? form : html.lastIndexOf("</main>");
   return html.slice(0, at) + note + html.slice(at);
@@ -134,10 +136,10 @@ export function mark(html) {
 // Who owns whom, in parentheses after the first mention on the page: the parent, the exchange and the ticker, each linked, so the money can be followed up.
 export const money = (b) => b >= 1000 ? `$${(b / 1000).toFixed(2)} trillion` : `$${b >= 100 ? Math.round(b) : b} billion`;
 const say = (o, again) => { const bits = []; if (o.parent) bits.push(o.url ? `<a class="co desk" href="${o.url}">${o.parent}</a>` : o.parent); if (again && o.parent) return ` <span class="owner">(${bits[0]})</span>`; if (o.ticker) bits.push(`${o.exchange}: <a class="co desk" href="${o.quote}">${o.ticker}</a>`); bits.push(`worth ${money(o.worth)}`); if (o.note) bits.push(o.note); return ` <span class="owner">(${bits.join(", ")})</span>`; };
-const unowned = (html) => html.replace(/ ?<span class="owner">(?:(?!<\/?span)[\s\S])*<\/span>/g, "");
+const unowned = (html) => { for (let was = ""; was !== html;) { was = html; html = html.replace(/ ?<span class="owner">(?:(?!<\/?span)[\s\S])*<\/span>/g, ""); } return html; }; // one inside another comes out too
 export function owned(html, owners) {
   const stop = html.indexOf('id="letter"') > 0 ? html.indexOf('id="letter"') : html.length, put = [];
-  const shut = [...html.matchAll(/<(script|style|h[1-4]|summary|q|blockquote|nav|svg|figcaption)\b[\s\S]*?<\/\1>|<p class="cens-note"[\s\S]*?<\/p>|id="my-words">[\s\S]*?<\/details>|<span class="co-rows">(?:<span>[\s\S]*?<\/span>|<a\b[\s\S]*?<\/a>)+<\/span>/g)].map((m) => [m.index, m.index + m[0].length]);
+  const shut = [...html.matchAll(/<(script|style|h[1-4]|summary|q|blockquote|nav|svg|figcaption)\b[\s\S]*?<\/\1>|<p class="cens-note"[\s\S]*?<\/p>|id="my-words">[\s\S]*?<\/details>|<span class="owner">(?:(?!<\/span>)[\s\S])*<\/span>|<span class="co-rows">(?:<span>[\s\S]*?<\/span>|<a\b[\s\S]*?<\/a>)+<\/span>/g)].map((m) => [m.index, m.index + m[0].length]);
   for (const [name, o] of Object.entries(owners)) {
     if (new RegExp(`>${name.replace(".", "\\.")}</a></?[^>]*>?\\s*<span class="owner">|>${name.replace(".", "\\.")}</a> <span class="owner">`).test(html)) continue;
     for (const m of html.matchAll(new RegExp(`<a class="co" href="[^"]*">${name.replace(".", "\\.")}</a>(?=[ ,.;:]|</li>)(?! (?:Shop|Ads|Analytics|Garage|Live))`, "g"))) { const e = m.index + m[0].length; if (e > stop || shut.some(([a, b]) => m.index >= a && e <= b)) continue; put.push([e, o, name]); break; }

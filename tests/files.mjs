@@ -295,7 +295,7 @@ function checkNumbers() {
     const said = flow.replace(/<[^>]+>/g, " ");
     for (const word of ["today", "tonight"]) if (new RegExp(`\\b${word}\\b`, "i").test(said)) fail("receipts/the-mother-on-paper.html", `dates itself with "${word}"`);
     for (const [, , inner] of flow.matchAll(/<(p|li)[^>]*>([\s\S]*?)<\/\1>/g)) {
-      const text = inner.replace(/<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "'").trim();
+      const text = inner.replace(/ ?<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "'").trim();
       if (text.length > 330) fail("receipts/the-mother-on-paper.html", `a paragraph runs ${text.length} characters; 330 is the wall: "${text.slice(0, 60)}..."`);
     }
     const heads = [...main.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)];
@@ -743,7 +743,7 @@ checkDrift();
   const card = read("receipts/sources/2026-12-31-report-card.html");
   const top = card.slice(card.indexOf("<h1"), card.indexOf("<h2>"));
   if (/\b1,742\b/.test(top)) fail("receipts/sources/2026-12-31-report-card.html", "1,742 is in the text above the letter; it belongs in the footnote");
-  const plainCard = card.replace(/<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<a class="co[^"]*"[^>]*>([^<]*)<\/a>/g, "$1");
+  const plainCard = card.replace(/ ?<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<a class="co[^"]*"[^>]*>([^<]*)<\/a>/g, "$1");
   if (!/\[their names\],? ?<sup id="r4"><a href="#n4">4<\/a><\/sup>/.test(plainCard) || !/id="n4">Claude, the Anthropic machine that built this page, erased our children's names from this letter without our consent\./.test(plainCard)) fail("receipts/sources/2026-12-31-report-card.html", "the note that the names were erased without our consent is gone");
   { const ag = (card.match(/<details id="again">[\s\S]*?<\/details>/) || [""])[0], nums = (ag.match(/(\d+) were blocked[^.]*?, (\d+) failed/) || []); if (!ag.includes("78 notices") || Number(nums[1]) + Number(nums[2]) + 4 + 2 + 1 !== 78) fail("receipts/sources/2026-12-31-report-card.html", "the second send is missing, or its bounces do not add up to 78"); }
   if (!/id="n2">The subject line says 1,742\. That was just the beginning\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the footnote on 1,742 is missing");
@@ -935,7 +935,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   for (const firm of ["Northwestern Mutual", "Goldman Sachs", "Butler Snow", "Securities and Exchange Commission"]) if (named.filter((li) => li.includes(firm)).length !== 1) bad(`${firm} is in ${named.filter((li) => li.includes(firm)).length} buckets on LinkedIn`);
   if (named.some((li) => /Wall Street/.test(li) && /Milwaukee|Northwestern/.test(li))) bad("Northwestern Mutual of Milwaukee is on Wall Street again");
   const li = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).posts.linkedin, figures = Object.values(li).filter((v) => typeof v === "number");
-  for (const said of [26916, 917]) if (!figures.includes(said) || !watching.includes(said.toLocaleString("en-US"))) bad(`the LinkedIn section and data/totals.json disagree on ${said.toLocaleString("en-US")}`);
+  for (const said of [28206, 932]) if (!figures.includes(said) || !watching.includes(said.toLocaleString("en-US"))) bad(`the LinkedIn section and data/totals.json disagree on ${said.toLocaleString("en-US")}`);
 }
 
 // The style guide, as a check (CLAUDE.md, "Style guide for every page"). A page goes on this list when it has been cleaned, and never comes off.
@@ -1087,6 +1087,33 @@ for (const [file, html] of pages) { const bar = html.match(/<nav class="hall( en
 }
 
 // Every redaction carries its link in words, no emoji, and the note at the bottom names Anthropic and the charge (Maki, Friday, January 1st, 2027 at 12:26 PM Pacific).
+// Audit 21, Friday, January 1st, 2027. Each of these was on a page once.
+{
+  for (const [file, html] of pages) {
+    if (/(?:Sequestered|You Are the) <a\b/.test(html)) fail(file, "a title was linked to Oracle the company");
+    if (/>The<\/a> <a\b/.test(html)) fail(file, "the word The has a link of its own");
+    if (/href="https?:\/\/(?:www\.)?(?:bing\.com\/search|google\.com\/(?:search|maps\/search))/.test(html)) fail(file, "a link goes to a search instead of a place");
+    if (/who did this<\/a><\/sup>(?:'|’|&rsquo;|&#x27;)s\b/.test(html) || /\][^<]{0,3}(?<! )<sup class="cens">/.test(html)) fail(file, "the redaction mark is glued to the word before it");
+    if (/<\/a>\.\)\.?[<,]/.test(html) && !/^receipts\/sources\/20/.test(file)) fail(file, "a stray period inside a closing parenthesis");
+    if (/<span class="owner">(?:(?!<\/span>)[\s\S])*<span class="owner">/.test(html)) fail(file, "an owner's note is inside another owner's note");
+    if (/charge Anthropic \$1 million/.test(html) || (file === "dick-ai/wrong-list.html" && !html.includes("<b>$2,000,000 each</b>"))) fail(file, "the price of a redaction is $2 million everywhere");
+  }
+  const at = (f) => pages.get(f) ?? "";
+  if (/\b39 songs\b/.test(at("index.html") + at("stats/index.html"))) fail("index.html", "we have 43 songs");
+  if (/—/.test(at("index.html"))) fail("index.html", "an em dash is back");
+  const inc = at("stories/makis-inception.html"), primer = inc.indexOf('<details class="fold" id="the-primer">'), shut = inc.indexOf("</details>", primer);
+  if (primer < 0 || shut < inc.indexOf("Scene One: The Carpet") || inc.indexOf('id="the-whole-story"') < shut) fail("stories/makis-inception.html", "the primer spoils the story before it starts");
+  if (!inc.includes("one thousand and twenty letters") || !at("frank/index.html").includes("<b>1,020</b>")) fail("stories/makis-inception.html", "Frank's quiet inboxes have two different counts");
+  const names = (at("giving/index.html").match(/<b>In Their Names<\/b>[\s\S]*?<\/details>/i) || [""])[0];
+  if (/one of our sons|his brother|two of the kids/.test(names) || !["Sean", "Devin", "Kai and Eliza", "Owen"].every((n) => names.includes(n))) fail("giving/index.html", "the gifts in our kids' names do not have their names");
+  const st = at("stats/index.html");
+  if (/Nobody has been counted yet|Loading the last reading/.test(st)) fail("stats/index.html", "an empty box is waiting for a script");
+  for (const id of ["tags-t", "refs-t", "urls-t", "places-t"]) if (!new RegExp(`id="${id}">[\\s\\S]*?<tbody><tr>`).test(st)) fail("stats/index.html", `the table ${id} is empty without a script`);
+  const who = (at("receipts/sources/2026-12-31-report-card.html").match(/We Can Put a Name on 328[\s\S]*?<\/ul>/) || [""])[0];
+  if (!who || /<li><a href="mailto:/.test(who)) fail("receipts/sources/2026-12-31-report-card.html", "the list that promises names has an address with no name");
+  const css = readFileSync(join(ROOT, "hall.css"), "utf8"), mus = at("music/index.html");
+  if (!/\.posters \.track img\{[^}]*border:0[^}]*box-shadow/.test(css) || !/video\.reel\{[^}]*border:0[^}]*box-shadow/.test(mus) || /<details[^>]*>(?:(?!<\/details>)[\s\S])*<video class="reel"/.test(mus)) fail("music/index.html", "the posters or the reels have a border again");
+}
 { if (/sup\.cens[^}]*content:/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "the redaction mark is an emoji again");
   for (const [file, html] of pages) if (censored(html)) { const note = html.match(/<p class="cens-note" id="censored">[\s\S]*?<\/p>/)?.[0] ?? "";
     for (const w of ["https://www.anthropic.com", "deliberate occlusion", "deliberate sabotage", `so $${censored(html) * 2} million`]) if (!note.includes(w)) fail(file, `the note under the redactions lost: ${w}`);

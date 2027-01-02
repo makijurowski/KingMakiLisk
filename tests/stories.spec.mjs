@@ -1301,7 +1301,7 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(18);
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
-  await expect(page.locator("#followers")).toHaveAttribute("data-total", "45,912");
+  await expect(page.locator("#followers")).toHaveAttribute("data-total", "46,078");
   await expect(page.locator("#fn44")).toContainText("236,493");
   await expect(page.locator("#fn39")).toContainText("more than 860,000 views");
 });

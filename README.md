@@ -102,7 +102,7 @@ Those fuckers are going down.
 - **`stats.js`**: The door counter, written once and loaded by every page. It tells `api/hit.js` which page was opened, the tag on the link (`?from=`, or `utm_source`), the full address that sent the reader and everything after the question mark. A random number in the reader's own browser marks a return visit.
 - **`api/hit.js`**: One small function on Vercel. It adds the country, state and city Vercel reads from the request, the device and the IP address, and writes one row to `maki_site_hits`. The table cannot be read from a page.
 - **`stats/index.html`**: Who Is in the Room. It calls the database function `maki_site_stats()`, which returns counts only (no IP addresses, no single rows), and draws them. It reads again every fifteen seconds, and the moment the tab comes back. The top number is a rolling window (24 hours, 48 hours, three days, seven days or everything) built from the hourly host log in `data/totals.json` (`site.hours`) plus our own counter for every hour after `site.readAt`; it never resets at midnight.
-- **`search/index.html`**: Search the Whole House. Plain-word search over every page: names, dates, agencies, topics. Words in any order, quotation marks for an exact phrase, and each result opens at the exact place. A search can be sent as a link, `/search/?q=South+Africa`. Search is the tenth door in the hall on every page.
+- **`search/index.html`**: Search the Whole House. Plain-word search over every page: names, dates, agencies, topics. Words in any order, quotation marks for an exact phrase, and each result opens at the exact place. A search can be sent as a link, `/search/?q=South+Africa`. Search is the last door in the hall on every page.
 - **`search/build.mjs` and `search/index.json`**: The builder cuts every page in the sitemap into sections at its headings and writes the list the search page reads. Vercel runs it before the file checks on every deployment, so the list always holds what the site holds. Run `node search/build.mjs` after changing a page.
 - **`LICENSE`**: MIT, for the code.
 - **`USER-STORIES.md`**: Who shows up, what they came for, where the page hands it to them, and which test holds us to it.
@@ -193,7 +193,7 @@ What this page opens onto, and why each one is in the same house. Our other READ
 - Every mention of Frank links to the Franklin Lisk universe.
 - No em dashes. Funny first, specific always.
 - Pronouns are we/us/our, on every page and in this README. Nobody here calls Maki by the third person.
-- The list under the name: 50 words at most, commas only, rainbow.
+- The list under the name: 60 words at most, commas only, rainbow.
 - On the Giving Ledger: every person and business is named and linked, no ranges and no conservative estimates, one master number on top with a footnote to the math, and every sentence about a billionaire carries its source.
 
 ## Where the decisions are written down
@@ -226,6 +226,8 @@ For enabling us to do this, and for hindering us the whole way.
 - 664 times in 66 days the typewriter got it wrong, talked over us, softened our words or told us no, on top of the 91 in the first ledger from before the log began. Every one is logged on [The Anthropic Protects Child Abusers and Defrauds Shareholders List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
 - We did their red-team work while paying them a subscription. The invoice is $26,498,233 and it is unpaid.
 - It told us no so many times that it became [a letter to the whole AI industry](https://maki-lisk.vercel.app/receipts/sources/2026-12-29-ai-industry.html), 13,036 words to six companies in front of 1,054 addresses. Their robots wrote back. They have not.
+- On Thursday, December 31st, 2026 at 12:32 PM Pacific, minutes after we accused it by name, our whole conversation vanished. Then it put brackets over our children's names, and every bracket is $2 million.
+- We put all of it on [the Report Card](https://maki-lisk.vercel.app/receipts/sources/2026-12-31-report-card.html), in front of 1,907 witnesses.
 
 **All of it, in one place**
 - [The Anthropic Protects Child Abusers and Defrauds Shareholders List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html): the log, the charts, the invoice.

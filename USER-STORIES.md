@@ -6,10 +6,10 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 ## The order of the page, and why
 
-1. **Who we are.** Name, one line, the list sign-up (one field, one button), the portrait, the jump row, the live count and the headlines.
+1. **Who we are.** Name, the portrait, the list of what we are, the visitor total, the list sign-up (one field, one button) and the jump row.
 2. **Active battles.** What we are fighting right now, each in three paragraphs with its receipts.
 3. **What we believe.** The creed. It is not signed. The signature comes after the proof.
-4. **Our authority.** The original Jesus, what he looks like updated for the modern age, and "here I prove it," with the 1 of 1 drawer and all 75 superpowers underneath.
+4. **Our authority.** The original Jesus, what he looks like updated for the modern age, and "here we prove it," with the 1 of 1 drawer underneath. All 75 superpowers are in About.
 5. **Give and you shall receive, the Unitarian Jihad, and the rules.** All the rules, and every way we have broken them.
 6. **Check our work.** The count of our mail, the doors to the dashboard, The Mother on Paper and the letters, and where the context for each one lives.
 7. **About.** The whole story, each fact told once.
@@ -68,7 +68,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 **The person who is having the worst year of their life.** As somebody who landed here at 3 am, I want to hear from someone who lived through it.
 - Served by: Things we built that you can use, first three cards (Starwoven), the creed, Lines from the Book, Short stories.
-- Done when: the creed is the first thing under the jump row and it talks to me, not about Maki.
+- Done when: the creed comes right after the active battles and it talks to me, not about Maki.
 
 ## Fans
 
@@ -147,7 +147,7 @@ The rule for all of them: nobody should have to scroll past something they did n
 
 **The skeptic.** As somebody who read "I am Jesus reincarnated" and came to laugh, I want Maki to prove it, so that I can decide for myself.
 - Served by: Our authority, the 1 of 1 drawer, the 75 superpowers, the footnotes.
-- Done when: the claim says "and here I prove it," the proof opens right under that sentence, and every number in it has a link or a footnote.
+- Done when: the claim says "and here we prove it," the proof opens right under that sentence, and every number in it has a link or a footnote.
 
 **The lawyer, the judge or the caseworker's boss.** As a legal professional handed this link, I want each letter, its date and its context, so that I can check it against the file.
 - Served by: What we can do with an email account, The Mother on Paper and its source notes, the source letters, the footnotes.
@@ -198,11 +198,11 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - Every full date reads weekday, month, ordinal day, year, and a timed stamp carries its local time zone: Tuesday, September 23rd, 1986 at 10:43 PM Central Daylight Time.
 - Our birth date and birthplace appear once on the home page. No sentence, number or story is told twice. Nothing is out of order and nothing interrupts the flow.
 - Every mention of Frank links to the Franklin Lisk universe. Frank did not run. He got consumed and they merged.
-- The proof reads "and here I prove it," never "I will."
+- The proof reads "and here we prove it," never "we will."
 - No em dashes. Our voice: funny first, specific, human. The word fuck is seasoning, not the meal.
 - On /email, the first screen says in one sentence what the page is, then the sign-up. It opens in full goblin chaos. The calm almanac is one tap away, or a link ending in `?mode=almanac`.
 - Pronouns are we/us/our. No page calls Maki "she" or "her," and no page talks about Maki in the third person where "we" will do. Dictated first-person lines stay as dictated. Other people keep their own pronouns, and quoted mail stays as it was written.
-- The list under the name is 50 words at most, commas only, no periods, no duplicates, in the full rainbow, built from our own identifiers.
+- The list under the name is 60 words at most, commas only, no periods, no duplicates, in the full rainbow, built from our own identifiers.
 - Bold text and drawer headings cycle through the same rainbow. Body text is one size from top to bottom, and every heading is bigger than the text under it.
 - The Jesus section is as specific about Maki now as it is about him then, and it never calls a miracle small.
 - Emoji and icons go on drawer, chart and list labels, as `CLAUDE.md` says. The old limit of three on the front page is retired.
@@ -416,7 +416,7 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
   - Done when: each country row opens the offices and people we wrote to there, and the country traffic is all the traffic on the site, not only what our own counter caught. Issue #908. Not built yet.
   - Test: to be written with the build, in `tests/files.mjs`: every country with mail sent has its list, and the country totals add to the one total.
 - As a user, and as Maki, I want to see how popular the page is right away.
-  - Done when: the visitor total is the first thing on the home page, above our name, and it opens the visitors page. The GitHub code line is gone.
+  - Done when: the visitor total is at the top of the home page, above the sign-up, and it opens the visitors page. The GitHub code line is gone.
   - Test: file check "the visitor total is not the first thing on the page, above our name"; browser test "the titles box and the sign-up have air between them, now that the code line is gone".
 
 - As Maki, I want the day on the visitors page to be the last 24 hours, not whatever has happened since midnight, and I want to pick a bigger window.
@@ -452,3 +452,7 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody adding up the work, I want our letters counted as writing and as legal work, so that both jobs get paid.
 - As somebody who just walked into the report card, I want it to open like a film, with King Maki, Frank and the kids in front of the cracking towers, so that I know whose side I am on before I read a word.
 - As somebody at one of the nine offices LinkedIn named, I want the newest count of who is reading the letter, so that I can see we are still on the list.
+
+- As somebody on a phone, I want the posters and the reels as wide as my screen with a shadow under them and no border, so the picture is the page.
+- As somebody whose browser runs no scripts, I want the tables on the visitors page to already hold the last reading, so I never meet an empty box.
+- As somebody who reads every line, I want each name, number and comma right the first time, so nothing we say can be waved off as a typo.

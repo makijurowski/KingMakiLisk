@@ -43,6 +43,8 @@ for (const [k, v] of Object.entries(t.posts.followers)) N[`followers.${k}`] = sa
 N["letter.views"] = say(t.posts.linkedin.letter.impressions); N["letter.reached"] = say(t.posts.linkedin.letter.membersReached);
 for (let p = 1; p <= 100; p += 1) N[`letter.pct.${p}`] = say(Math.round((t.posts.linkedin.letter.membersReached * p) / 100));
 
+N["engaged.LinkedIn"] = say(t.posts.linkedin.engagements365); N["viewers.LinkedIn"] = say(t.posts.linkedin.profileViewers); N["birthday.views"] = say(t.posts.linkedin.kaiBirthdayPost.impressions); N["birthday.reached"] = say(t.posts.linkedin.kaiBirthdayPost.membersReached);
+
 // The platform bars go by tens, or TikTok flattens everybody else to a dot. Views start at 100 and followers at 1.
 const tens = (n, all, from) => ((Math.log10(n / from) / Math.log10(Math.max(...Object.values(all)) / from)) * 100).toFixed(1);
 for (const [k, v] of Object.entries(t.posts.views)) N[`bar.views.${k}`] = tens(v, t.posts.views, 100);
@@ -58,6 +60,22 @@ const PLACES = {
   "giving/index.html": ['"amount": "about {wrong.invoice}", "hop1": "{wrong.finds} finds written down, {wrong.log} in the log and {wrong.ledger} in the first ledger, and {wrong.days} days', '"amount": "about {giving.total}", "hop1": "About {giving.work} of work', "in money across {giving.payments} payments with a receipt", '"seedusd": {raw.given}', "T={raw.given};", ",20837050,{raw.work2026}]", '"Testing Anthropic\'s typewriter","value":{raw.invoice}', '"name":"{wrong.log} finds in the log","value":{raw.logPay}', '"name":"{wrong.ledger} finds in the first ledger","value":{raw.ledgerPay}', '"name":"{wrong.days} days of a Red Team Engineer","value":{raw.pay}', 'aria-label="Ours: {giving.times} miles"'],
   "README.md": ["{mail.counted} emails counted since 2019", "The invoice is {wrong.invoice}", "the {wrong.log} times the AI got it wrong", "{wrong.shown} entries shown, {wrong.held} held back, {wrong.log} logged", "{wrong.log} times in {wrong.days} days"],
 };
+// The last reading of our own counter and of Metricool, as plain rows, so the visitors page is never an empty box. The live page writes over them.
+const safe = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), HUES = ["lip", "lime", "kelp", "sequin", "gold", "copper"], many = (n, one, more) => `${say(n)} ${n === 1 ? one : more}`;
+const row = (cells) => `<tr>${cells.map((c, i) => i && typeof c === "number" ? `<td class="n">${say(c)}</td>` : `<td>${safe(c)}</td>`).join("")}</tr>`;
+const barRows = (list, name, under) => { const top = Math.max(...list.map((r) => r[1])); return list.map((r, i) => `<li><span class="lab"><span>${name(r)}</span><b>${say(r[1])}</b></span><span class="bar" style="--v:${((r[1] / top) * 100).toFixed(2)};--c:var(--${HUES[i % HUES.length]})"></span>${under ? `<small>${under(r)}</small>` : ""}</li>`).join(""); };
+const fallback = (html) => {
+  const c = t.counter, r = c.repeat, all = r.once + r.back, mc = JSON.parse(read("stats/metricool.json"));
+  const into = (re, rows) => { if ((html.match(new RegExp(re.source, "g")) || []).length !== 1) problems.push(`stats/index.html lost a place for its rows: ${re.source.slice(0, 60)}`); html = html.replace(re, (_, a, b) => a + rows + b); };
+  into(/(<p id="back-say">)[^<]*(<\/p>)/, `${many(r.back, "visitor", "visitors")} came back out of ${say(all)}, which is ${((r.back / all) * 100).toFixed(1)}%. The most one visitor has come in is ${many(r.most_visits, "time", "times")}, and the most pages one visitor has read is ${say(r.most_views)}.`);
+  into(/(<ul class="bars" id="back-list">)[\s\S]*?(<\/ul>)/, barRows([["Came once", r.once], ["Came back", r.back], ["Here on two different days", r.days2], ["Here on three days or more", r.days3]], (x) => x[0]));
+  into(/(<ul class="bars" id="pages">)[\s\S]*?(<\/ul>)/, barRows(c.pages, (x) => `<a href="${safe(x[0])}">${safe(x[0])}</a>`, (x) => many(x[2], "visitor", "visitors")));
+  for (const k of ["tags", "refs", "urls", "places"]) into(new RegExp(`(<table class="t" id="${k}-t">[\\s\\S]*?<tbody>)[\\s\\S]*?(</tbody>)`), c[k].map(row).join(""));
+  if (check) return html; // the Metricool task changes its own file once a day, and the deploy writes it in
+  into(/(<p class="foldnote" id="mc-say">)[^<]*(<\/p>)/, `Read from Metricool on ${safe(mc.read.replace(/, \d+:.*$/, ""))}. It tracks ${mc.accounts.length} of our accounts, for ${safe(mc.window)}.`);
+  into(/(<div id="mc">)[\s\S]*?(<\/div>)/, mc.accounts.map((a) => `<details class="fold sub"><summary>${safe(`${a.icon} ${a.name} ${a.handle}: ${say(a.followers)} followers`)}</summary><ul class="cities">${a.facts.map((f) => `<li>${safe(f[0])}: ${say(f[1])}</li>`).join("")}${a.days.map((x) => `<li>📅 ${safe(x[0])}: ${say(x[1])} ${safe(a.dayLabel)}</li>`).join("")}</ul></details>`).join(""));
+  return html;
+};
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const fill = (file, html) => {
   let out = html.replace(/<!--n:([\w.]+)-->([^<]*)<!--\/n-->/g, (all, key) => key in N ? `<!--n:${key}-->${N[key]}<!--/n-->` : (problems.push(`${file} asks for ${key}, and data/totals.json has no such number`), all));
@@ -70,7 +88,7 @@ const fill = (file, html) => {
     if (hits > 2) { problems.push(`${file} has these words ${hits} times, so the number could land in the wrong place: ${place}`); continue; }
     out = out.replace(re, () => place.replace(/\{([\w.]+)\}/g, (_, k) => N[k] ?? (problems.push(`PLACES asks for ${k}`), "")));
   }
-  return out;
+  return file === "stats/index.html" ? fallback(out) : out;
 };
 const walk = (dir) => readdirSync(new URL(dir || ".", ROOT), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (/^(\.|node_modules|vendor|test-results|playwright-report)/.test(e.name) ? [] : walk(`${dir}${e.name}/`)) : e.name.endsWith(".html") ? [dir + e.name] : []);
 const done = new Map();
