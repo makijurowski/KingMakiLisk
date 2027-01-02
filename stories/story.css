@@ -50,7 +50,7 @@ body.deadland hr{border-radius:0;height:2px;background:#d9a441}
 
 /* A screenshot or photograph inside a receipt. */
 .shot4{margin:1rem 0}
-.shot4 img{display:block;max-width:min(100%,360px);height:auto;border-radius:14px;border:1px solid #6b5bd6}
+.shot4 img{display:block;max-width:min(100%,360px);height:auto;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
 h1.two{color:var(--gold)}h1.two{font-size:clamp(2.9rem,13vw,4.6rem);line-height:1}h1.two>span{display:block;margin-top:.6rem;font-size:.46em;line-height:1.25;letter-spacing:0;color:var(--kelp)}
 b.k{color:var(--gold);font-weight:800}p.big{font-size:1.45rem;line-height:1.3}
 /* Two-tone headings on the record: the lead keeps the rainbow, the rest sits under it, smaller, in a second colour. */

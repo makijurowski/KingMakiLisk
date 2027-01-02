@@ -1834,3 +1834,11 @@ test("a translator that does not answer says so", async ({ page }) => {
   await expect(page.locator(".tongue-out")).toContainText("still in English");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+test("no picture and no video has a border, and neither does the link around it", async ({ page }) => {
+  for (const path of ["/", "/receipts/the-mother-on-paper.html", "/receipts/sources/2026-12-31-report-card.html", "/stats/", "/music/", "/frank/", "/journals/", "/dick-ai/wrong-list.html"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const framed = await page.evaluate(() => [...document.querySelectorAll("img, video")].flatMap((i) => i.parentElement.tagName === "A" ? [i, i.parentElement] : [i]).filter((e) => { const c = getComputedStyle(e); return ["Top", "Right", "Bottom", "Left"].some((s) => parseFloat(c[`border${s}Width`]) > 0); }).map((e) => e.outerHTML.slice(0, 120)));
+    expect(framed, path).toEqual([]);
+  }
+});

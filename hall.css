@@ -71,3 +71,5 @@ body:has(>.cine){position:relative;overflow-x:clip;--film:min(133.4vw,90svh)}
 .cine~main{position:relative;padding-top:calc(var(--film) - 9.5rem)}
 .cine~main>nav,.cine~main>.by:first-of-type,.cine~main>h1{text-shadow:0 1px 3px #0d0626,0 2px 16px #0d0626,0 0 34px #0d0626}
 .posters{margin:1.5rem calc(50% - 50vw);width:100vw;max-width:none}.posters .track{display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(12px,calc(50vw - 380px)) 34px}.posters .track:focus-visible{outline:3px solid #fff;outline-offset:-3px}.posters .track a{flex:0 0 min(calc(100vw - 24px),760px);scroll-snap-align:center;cursor:zoom-in;background:none!important;border:0!important}.posters .track img{display:block;width:100%;max-width:none;height:auto;border:0;border-radius:0;box-shadow:0 14px 30px rgba(0,0,0,.55)}.posters figcaption{text-align:center;padding:0 1rem}
+/* No picture has a border, and neither does the link around it. A shadow, and nothing else. */
+a.card:has(>img),.doors a:has(>img){border:0!important;box-shadow:0 10px 24px rgba(0,0,0,.5)!important}
