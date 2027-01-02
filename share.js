@@ -100,7 +100,7 @@ var DOCK=(function(){
     });
     DOCK.share.appendChild(sb);DOCK.share.appendChild(said);
     // The tally: everything counted everywhere, plus what our own counter has seen since the host log was read.
-    var BASE=2689534,READ=Date.parse("2027-01-01T20:00:00Z"),tally=document.createElement("p");tally.className="grandtally";
+    var BASE=2695245,READ=Date.parse("2027-01-02T07:00:00Z"),tally=document.createElement("p");tally.className="grandtally";
     tally.innerHTML='<a href="/stats/"><span>Opened </span><b id="tally-n">'+BASE.toLocaleString("en-US")+'</b><span> times, everywhere, and counting</span></a>';
     home.appendChild(tally);
     if(location.hostname!=="localhost"&&location.hostname!=="127.0.0.1"&&!navigator.webdriver){

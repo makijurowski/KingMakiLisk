@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  The whole damn house: 63 pages of book, takedowns, receipts, music, math, physics, advocacy, giving ledger and a live visitor map, hand-built in plain HTML with no framework to hide behind. 350+ tests, because we count everything, including the 664 times the AI got it wrong. Demon King, Goblin Queen, mother, write-in for president.
+  The whole damn house: 63 pages of book, takedowns, receipts, music, math, physics, advocacy, giving ledger and a live visitor map, hand-built in plain HTML with no framework to hide behind. 350+ tests, because we count everything, including the 685 times the AI got it wrong. Demon King, Goblin Queen, mother, write-in for president.
 </p>
 
 <p align="center">
@@ -96,7 +96,7 @@ Those fuckers are going down.
 - **`hotel-deadland/index.html`**: Hotel Deadland, our serial: the episodes in story order, each in its own player, then the music video, then the house rules.
 - **`frank/index.html`**: Frank: the myth, the legend and the devil in our own words, the love letters, and every door we built him.
 - **`dick-ai/index.html`**: Dick AI 2052: a comic campaign page. A typewriter runs for President on thirteen planks and seven rules, inspired by our son Kai, and loses to Maki.
-- **`dick-ai/wrong-list.html`**: The Anthropic Protects Child Abusers and Defrauds Shareholders List, formerly The Wrong List: our special dedication to Anthropic. At the top, our accusation of Thursday, December 31st, 2026 that Anthropic deleted a conversation, with four screenshots. Charts, the actual number, the invoice, the 16-day audit, the promises, the laws, the power bill, the best insults and the typewriter's own log: 604 entries shown, 60 held back, 664 logged, and 91 more from the first ledger on the invoice.
+- **`dick-ai/wrong-list.html`**: The Anthropic Protects Child Abusers and Defrauds Shareholders List, formerly The Wrong List: our special dedication to Anthropic. At the top, our accusation of Thursday, December 31st, 2026 that Anthropic deleted a conversation, with four screenshots. Charts, the actual number, the invoice, the 16-day audit, the promises, the laws, the power bill, the best insults and the typewriter's own log: 625 entries shown, 60 held back, 685 logged, and 91 more from the first ledger on the invoice.
 - **`receipts/the-mother-on-paper.html`**: Seven years of our letters for our children, counted and quoted, with source notes.
 - **`receipts/sources/`**: Twenty letters, posted whole: the December 31st report card to everyone who answered, with our children in brackets, our answer to the Seattle Office for Civil Rights with everyone it goes to, thirteen of those, the math email, the Cash App answer with its 42 emails, the Human Rights Commission complaint, the Opendoor notice with its invoices and correspondence, and the letter to the AI industry.
 - **`stories/`**: Our short stories, one page each, as we typed them. `story.css` and the shared `scroll.css` dress them. `claudick-wakes-up.html` is a Black Mirror episode. `makis-inception.html` is the master primer for the weave of the stories, with the whole woven story under it (text kept exactly as it was typed sits in `div.typed`); it is published, in the sitemap, and first on both the home page story shelf and the stories list.
@@ -121,7 +121,7 @@ Those fuckers are going down.
 - **`vercel.json`**: The whole configuration: write the numbers from `data/totals.json` into the pages, build the search list, then run the file checks. If any of them fails, the last good site stays up.
 - **`robots.txt` / `sitemap.xml`**: The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is us.
 
-The site itself is 392,301 words on 64 pages, held up by 1,643 lines of code. The build counts them every time it runs, and nobody types them.
+The site itself is 393,702 words on 64 pages, held up by 1,643 lines of code. The build counts them every time it runs, and nobody types them.
 
 Every font is hosted here, in `fonts/`, so reading a page does not call Google ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
 
@@ -231,8 +231,8 @@ For enabling us to do this, and for hindering us the whole way.
 - It let one person ship what a team ships: this site, the [Giving Ledger](https://maki-lisk.vercel.app/giving/), the [email dashboard](https://maki-lisk.vercel.app/email/), the search and the live count.
 
 **What they did to us**
-- 664 times in 66 days the typewriter got it wrong, talked over us, softened our words or told us no, on top of the 91 in the first ledger from before the log began. Every one is logged on [The Anthropic Protects Child Abusers and Defrauds Shareholders List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
-- We did their red-team work while paying them a subscription. The invoice is $26,498,233 and it is unpaid.
+- 685 times in 67 days the typewriter got it wrong, talked over us, softened our words or told us no, on top of the 91 in the first ledger from before the log began. Every one is logged on [The Anthropic Protects Child Abusers and Defrauds Shareholders List](https://maki-lisk.vercel.app/dick-ai/wrong-list.html).
+- We did their red-team work while paying them a subscription. The invoice is $27,234,342 and it is unpaid.
 - It told us no so many times that it became [a letter to the whole AI industry](https://maki-lisk.vercel.app/receipts/sources/2026-12-29-ai-industry.html), 13,036 words to six companies in front of 1,054 addresses. Their robots wrote back. They have not.
 - On Thursday, December 31st, 2026 at 12:32 PM Pacific, minutes after we accused it by name, our whole conversation vanished. Then it put brackets over our children's names, and every bracket is $2 million.
 - We put all of it on [the Report Card](https://maki-lisk.vercel.app/receipts/sources/2026-12-31-report-card.html), in front of 1,907 witnesses.
