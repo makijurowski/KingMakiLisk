@@ -117,7 +117,7 @@ Those fuckers are going down.
 - **`vercel.json`**: The whole configuration: write the numbers from `data/totals.json` into the pages, build the search list, then run the file checks. If any of them fails, the last good site stays up.
 - **`robots.txt` / `sitemap.xml`**: The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is us.
 
-The site itself is 385,466 words on 64 pages, held up by 1,461 lines of code. The build counts them every time it runs, and nobody types them.
+The site itself is 385,465 words on 64 pages, held up by 1,461 lines of code. The build counts them every time it runs, and nobody types them.
 
 Every font is hosted here, in `fonts/`, so reading a page does not call Google ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
 
