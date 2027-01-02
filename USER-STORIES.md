@@ -456,3 +456,5 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody on a phone, I want the posters and the reels as wide as my screen with a shadow under them and no border, and the same for every other picture on the site, so the picture is the page.
 - As somebody whose browser runs no scripts, I want the tables on the visitors page to already hold the last reading, so I never meet an empty box.
 - As somebody who reads every line, I want each name, number and comma right the first time, so nothing we say can be waved off as a typo.
+- As somebody who was told to stay a dependency, I want the whole of Sovereignty v2.0 on the writing shelf and its 33 rules in the rules, so I can revoke access.
+- As somebody who wonders who is really reading King Maki on LinkedIn, I want each post's crowd as a joke I can repeat and a picture that fits my phone.

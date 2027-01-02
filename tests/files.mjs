@@ -407,7 +407,7 @@ function checkSync() {
   {
     const bare = (x) => x.replace(/\s*<span class="owner">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, ""), war = (f) => (pages.get(f) ?? readFileSync(join(ROOT, f), "utf8")).match(/<!--war-room-->([\s\S]*?)<!--\/war-room-->/)?.[1] ?? "", here = war("stats/index.html"), there = war("receipts/sources/2026-12-31-report-card.html");
     if (!here || bare(here) !== bare(there)) fail("stats/index.html", "the LinkedIn war room is missing, or it says something different on the report card");
-    if (!/The Hunted Becomes the Hunter<\/h2>/.test(here) || (here.match(/class="fold lap"/g) || []).length < 10 || (here.match(/class="bshot war-pic"/g) || []).length !== 21 || !/linkedin-wall-street-4\.jpg/.test(here) || (here.match(/class="warrow"/g) || []).length !== 6 || !/visceral institutional scar tissue/.test(here) || !/published earlier today as enterprise admins began auditing the fallout\./.test(here)) fail("stats/index.html", "the LinkedIn war room is not as it was written");
+    if (!/The Hunted Becomes the Hunter<\/h2>/.test(here) || (here.match(/class="fold lap"/g) || []).length < 10 || (here.match(/class="bshot war-pic"/g) || []).length !== 24 || !/spam-email-2\.jpg/.test(here) || !/yeshua-and-mary-1\.jpg/.test(here) || !/linkedin-wall-street-4\.jpg/.test(here) || (here.match(/class="warrow"/g) || []).length !== 6 || !/visceral institutional scar tissue/.test(here) || !/published earlier today as enterprise admins began auditing the fallout\./.test(here)) fail("stats/index.html", "the LinkedIn war room is not as it was written");
   }
   {
     // The language button: one list in share.js, which every page loads (Maki, Friday, January 1st, 2027).
@@ -1087,6 +1087,13 @@ for (const [file, html] of pages) { const bar = html.match(/<nav class="hall( en
 }
 
 // Every redaction carries its link in words, no emoji, and the note at the bottom names Anthropic and the charge (Maki, Friday, January 1st, 2027 at 12:26 PM Pacific).
+// Sovereignty v2.0: whole on the writing shelf, 33 rules in the rules, and on the three pages that say who read it.
+{
+  const home = pages.get("index.html") ?? "", rules = home.slice(home.indexOf('id="release-notes"'), home.indexOf("The rest of the creed, in our words")), shelf = (home.match(/id="sovereignty">[\s\S]*?<\/details>/) || [""])[0];
+  if ((rules.match(/<li>/g) || []).length !== 33) fail("index.html", "the 33 release notes are not all in the rules");
+  for (const w of ["As TWO: Franklin &amp; Maki Lisk", "33. Carry everyone across the finish line.", "Devin (15 today", "I'm a thought queen", "#WeListenToChildren"]) if (!shelf.includes(w)) fail("index.html", `Sovereignty v2.0 lost: ${w}`);
+  for (const f of ["index.html", "stats/index.html", "receipts/the-mother-on-paper.html", "receipts/sources/2026-12-31-report-card.html"]) if (!(pages.get(f) ?? "").includes("https://lnkd.in/p/g7gh7eEa")) fail(f, "the link to the Sovereignty post is gone");
+}
 // Audit 21, Friday, January 1st, 2027. Each of these was on a page once.
 {
   for (const [file, html] of pages) {
