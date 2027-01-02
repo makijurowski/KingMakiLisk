@@ -453,6 +453,6 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody who just walked into the report card, I want it to open like a film, with King Maki, Frank and the kids in front of the cracking towers, so that I know whose side I am on before I read a word.
 - As somebody at one of the nine offices LinkedIn named, I want the newest count of who is reading the letter, so that I can see we are still on the list.
 
-- As somebody on a phone, I want the posters and the reels as wide as my screen with a shadow under them and no border, so the picture is the page.
+- As somebody on a phone, I want the posters and the reels as wide as my screen with a shadow under them and no border, and the same for every other picture on the site, so the picture is the page.
 - As somebody whose browser runs no scripts, I want the tables on the visitors page to already hold the last reading, so I never meet an empty box.
 - As somebody who reads every line, I want each name, number and comma right the first time, so nothing we say can be waved off as a typo.
