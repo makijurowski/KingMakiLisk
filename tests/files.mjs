@@ -439,6 +439,12 @@ function checkSync() {
   }
   if (!/id="help"[\s\S]{0,200}id="fight-back"[\s\S]*?(?:<li>[\s\S]*?<\/li>\s*){4}<\/ul>[\s\S]*?#the-class"/.test(home)) fail("index.html", "the four ways to fight back are not in the help section");
   if (!/\.ppl>li,#main \.ppl>li\{display:grid/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "a bar chart draws no bars on a page without its own styles");
+  { // King Maki, Friday, January 1st, 2027, 6:12 PM Pacific: a lime line on top so it looks intentional, a fade into the caption, and a caption in its own color.
+    const css = readFileSync(join(ROOT, "hall.css"), "utf8");
+    if (!/\.marquee,main \.bshot,main \.shot4\{border-top:4px solid #b6f24a\}/.test(css)) fail("hall.css", "a picture starts with a hard edge and no lime line");
+    if (!/main \.bshot img,main \.shot4 img\{[^}]*mask-image:linear-gradient\(#000 90%,transparent\)/.test(css)) fail("hall.css", "a picture does not fade into its caption");
+    if (!/figcaption:not\(#_\) em,main \.so em\{color:#ffc99b!important\}/.test(css)) fail("hall.css", "a caption is the same color as the text around it");
+  }
   // A wall of statistics is a chart nobody drew.
   for (const [file, html] of pages) for (const w of walls(file, html)) fail(file, `a paragraph has ${w.n} numbers in it. Draw it: "${w.text.slice(0, 80)}"`);
   if ((pages.get("stats/index.html").match(/class="story"/g) ?? []).length < 6) fail("stats/index.html", "the pictures in the long read are gone");

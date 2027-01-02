@@ -150,7 +150,7 @@ Maki's orders, Friday, January 1st, 2027.
 - A list is a rainbow: the bar at its left, the seal, the number and the name on one line wear one color, and the colors run in order. Never a column of one color.
 - The seals are in `img/seals.svg`. `tools/seals.py` draws them.
 - "Find Your Name" is drawn by `tools/wall.mjs` from `data/damages.json` and `data/owners.json`. Change a law, an ask or a joke there.
-- Pictures run edge to edge on a phone. An infographic gets a thin rainbow along the top, a screenshot fades out at the bottom, and nothing sits in a box.
+- Pictures run edge to edge on a phone. Each one starts with a lime line along the top, like a section break, and fades into its caption. Captions are peach, never the color of the text. Nothing sits in a box.
 - A picture file is never deleted, even when no page shows it. Somebody has the old page open.
 - A paragraph with eight numbers in it is a chart nobody drew. `node tools/walls.mjs` lists them, and the file checks fail a new one. Draw one idea big, say what it means in plain words, and make the caption bite. `data/walls.json` holds the few that stay words, with the reason.
 - Say what a number means for people who have never seen it: who, what it lets us do, and why they should worry.
