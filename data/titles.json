@@ -79,7 +79,8 @@
       "2022",
       "2023",
       "2025",
-      "2026"
+      "2026",
+      "Where Every Single Dollar Went"
     ],
     "giving/receipts/family.html": [
       "May 21, 2023: $1,300.00"
@@ -119,7 +120,13 @@
       "The heroes",
       "The press office of the Information Commissioner's Office in the United Kingdom. 🏴 Rydym Wedi Derbyn Eich Ebost.",
       "Find us",
-      "Everywhere else"
+      "Everywhere else",
+      "What we believe"
+    ],
+    "stats/index.html": [
+      "Who Sent Them Crawling In",
+      "What They Read Behind Our Back",
+      "Who Had the Guts to Pass It On"
     ]
   }
 }

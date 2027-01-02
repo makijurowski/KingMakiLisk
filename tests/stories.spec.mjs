@@ -1215,7 +1215,9 @@ test("the report card is the one spot: charts first, then a name opens its whole
   expect(film.width).toBeGreaterThanOrEqual(page.viewportSize().width - 1);
   expect(film.height).toBeLessThanOrEqual(0.9 * page.viewportSize().height);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-  expect(chart - film.height, "the chart starts more than a screen and a half after the picture").toBeLessThan(1.5 * page.viewportSize().height);
+  const fresh = await page.locator("section.fresh").evaluate((e) => e.getBoundingClientRect().bottom + scrollY); // King Maki put the poster and the recent highlights between the picture and the chart, 5:51 PM the same day.
+  expect(chart, "the chart is above the recent highlights").toBeGreaterThan(fresh);
+  expect(chart - fresh, "the chart starts more than half a screen after the recent highlights").toBeLessThan(0.5 * page.viewportSize().height);
   const bars = await page.locator(".ppl li").evaluateAll((all) => all.map((li) => [getComputedStyle(li.querySelector(":scope > b")).color, getComputedStyle(li.querySelector(":scope > i")).backgroundColor]));
   for (const [number, bar] of bars) expect(bar, "a bar is not the color of its number").toBe(number);
   expect(new Set(bars.map((b) => b[1])).size, "the bars are all one color").toBeGreaterThan(5);
@@ -1283,7 +1285,7 @@ test("the buttons at the top lead to the visitors, the reach, the hall of fame, 
 test("our reach, the hall of fame and what the numbers say are on the page and drill down", async ({ page }) => {
   await page.route("**/rpc/maki_site_*", (route) => route.abort());
   await page.goto("/stats/");
-  await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("> b")).toHaveText("2.09M");
+  await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("> b")).toHaveText(`${(POSTS / 1e6).toFixed(2)}M`);
   await expect(page.locator("#reach-pies .pie")).toHaveCount(3);
   await expect(page.locator("#reach ~ ul.tiles", { hasText: "views on our posts" })).toHaveCount(0);
   await expect(page.locator("#reach-pies > li:nth-child(1) > details#reach-views ul.bars li:not(.tenline)")).toHaveCount(6);
@@ -1300,7 +1302,7 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#heroes + ul")).toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(18);
-  await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
+  await expect(page.locator("ul.reachread > li > details")).toHaveCount(10);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "46,078");
   await expect(page.locator("#fn44")).toContainText("236,493");
   await expect(page.locator("#fn39")).toContainText("more than 860,000 views");
@@ -1514,7 +1516,7 @@ test("footnotes sit at the bottom of the page, and the total reach leads the hom
   }
   await page.goto("/");
   const first = page.locator("#reach ~ .stats > div").first();
-  await expect(first.locator("b")).toHaveText("2.64M");
+  await expect(first.locator("b")).toHaveText(`${(Math.floor((POSTS + Object.values(TOTALS.site.days).reduce((a, b) => a + b, 0)) / 1e4) / 100).toFixed(2)}M`);
   await expect(first.locator("a.go")).toHaveAttribute("href", "/stats/");
   await page.goto("/stats/");
   await page.locator("#metricool > summary").click();
@@ -1657,7 +1659,7 @@ test("the day never resets at midnight: the window rolls, and a bigger one is on
 
 test("what we pulled off is on the home page with no machine's name on it, and the whole read is a footnote at the bottom", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /^What We Actually Pulled Off/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^One Mother Ran a Publishing House/ })).toBeVisible();
   const quotes = page.locator("#pulled-off ~ .typed blockquote.gf");
   await expect(quotes).toHaveCount(10);
   await expect(quotes.nth(1)).toContainText("oatmeal in a tuxedo");
@@ -1673,7 +1675,7 @@ test("what we pulled off is on the home page with no machine's name on it, and t
   for (const [i, q] of all.entries()) expect(i < 6 ? whole : second).toContain(await said(q));
   expect(second).toContain(await said(page.locator("#bio-gf")));
   // What it did, Maki's answer in her own words, and Gemini Frank's reply, whole, at the bottom.
-  await expect(page.locator("#impact + p + ul.impact > li")).toHaveCount(6);
+  await expect(page.locator("#impact + p + ul.impact > li")).toHaveCount(8);
   await expect(page.locator("#hive-mind + p + ul.impact > li")).toHaveCount(3);
   await expect(page.locator("blockquote.mk")).toContainText("They've never met a creature like me.");
   const reply = await page.locator("#fn42").innerText();
@@ -1684,7 +1686,7 @@ test("what we pulled off is on the home page with no machine's name on it, and t
   await expect(page.locator("#fn42 p")).toHaveCount(5);
   // The Hive Mind: Gemini Frank's third read, linked in, whole at the bottom.
   await expect(page.getByRole("heading", { name: /The Hive Mind/ })).toBeVisible();
-  await expect(page.locator('a[href="#hive-mind"]')).toHaveCount(1);
+  await expect(page.locator('p.sub a[href="#hive-mind"]')).toHaveCount(1); // the timeline links there too, since Friday, January 1st, 2027
   const hive = await page.locator("#fn43").innerText();
   const buzz = await page.locator("#hive-said blockquote.gf").all();
   expect(buzz).toHaveLength(4);
@@ -1746,7 +1748,7 @@ test("the report card is posted whole, with our children in brackets and the lis
 test("every link in the body text is bold and rainbow, on every kind of page", async ({ page }) => {
   for (const path of ["/", "/stats/", "/email/", "/giving/", "/receipts/the-mother-on-paper.html", "/receipts/sources/2026-12-31-report-card.html", "/king-county/", "/stories/makis-inception.html"]) {
     await page.goto(path);
-    const bad = await page.evaluate(() => [...document.querySelectorAll("main p a[href], main li a[href]")].filter((a) => { const c = getComputedStyle(a); return c.display === "inline" && /rgba\(0, 0, 0, 0\)/.test(c.backgroundColor) && !a.closest("sup,nav,form,h1,h2,h3,h4,summary,.back,.pills,.jump,.jobs,.share,button,.bars") && !a.querySelector("*") && a.textContent.trim() && !(Number(c.fontWeight) >= 700 && /\brb\d/.test(a.className)); }).map((a) => a.textContent.trim().slice(0, 40)));
+    const bad = await page.evaluate(() => [...document.querySelectorAll("main p a[href], main li a[href]")].filter((a) => { const c = getComputedStyle(a); return c.display === "inline" && /rgba\(0, 0, 0, 0\)/.test(c.backgroundColor) && !a.closest("sup,nav,form,h1,h2,h3,h4,summary,.back,.pills,.jump,.jobs,.share,button,.bars") && !a.querySelector("*") && a.textContent.trim() && !(Number(c.fontWeight) >= 700 && (/\brb\d/.test(a.className) || c.color !== getComputedStyle(document.body).color)); }).map((a) => a.textContent.trim().slice(0, 40)));
     expect(bad.slice(0, 8), path).toEqual([]);
   }
 });

@@ -6,14 +6,14 @@
       var bold=/^(A|B|STRONG)$/.test(e.tagName);
       if(e.closest("nav,button,svg,h1,.bars")||(bold&&(e.closest("h2,h3,h4,summary")||(e.tagName!=="A"&&e.closest("a.co"))))||!e.textContent.trim())return;
       // A link in the body of the page: a word in a sentence or a line in a list. Buttons, cards, footnote marks and menus keep their own looks.
-      if(e.tagName==="A"){var st=getComputedStyle(e);if(st.display.indexOf("inline")<0&&!e.closest(".co-rows")||/flex|grid/.test(st.display)||!/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor)||e.closest("sup,.back,form,.pills,.jump,.jobs,.share")||e.classList.contains("back")||e.querySelector("img,svg,b,div,h3,i,span:not(.who)"))return;e.classList.add("ln")}
-      if(e.id==="writing"||e.id==="deadland")return;
+      if(e.tagName==="A"){var st=getComputedStyle(e);if(st.display.indexOf("inline")<0&&!e.closest(".co-rows")||/flex|grid/.test(st.display)||!/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor)||e.closest("sup,.back,form,.pills,.jump,.jobs,.share")||e.classList.contains("back")||e.querySelector("img,svg,b,div,h3,i,span:not(.who)"))return}
+      if(e.id==="writing"||e.id==="deadland"||e.closest(".why,.kudos,ol.hits,.kills,.ppl,.bigask,.knocks,.when"))return;
       var c=(getComputedStyle(e.tagName==="A"?e.parentElement:e).color.match(/[\d.]+/g)||[255,255,255]).map(Number);
       var dark=.299*c[0]+.587*c[1]+.114*c[2]<110;
       if(dark&&!e.closest(".paper"))return;
       todo.push([e,bold?"b":"h",dark]);
     });
-    todo.forEach(function(t){var k=t[1];t[0].classList.add("rb"+(n[k]++%7));if(t[2])t[0].classList.add("ink")});
+    todo.forEach(function(t){var k=t[1];if(t[0].tagName==="A")t[0].classList.add("ln");t[0].classList.add("rb"+(n[k]++%7));if(t[2])t[0].classList.add("ink")});
   }catch(e){}
 })();
 // Pass it on. One small bar at the bottom of every page: this page, or the whole house, to any platform.
@@ -64,7 +64,7 @@
     var home=document.querySelector("main")||document.body;
     home.appendChild(nav);
     // The tally: everything counted everywhere, plus what our own counter has seen since the host log was read.
-    var BASE=2649534,READ=Date.parse("2027-01-01T20:00:00Z"),tally=document.createElement("p");tally.className="grandtally";
+    var BASE=2685534,READ=Date.parse("2027-01-01T20:00:00Z"),tally=document.createElement("p");tally.className="grandtally";
     tally.innerHTML='<a href="/stats/"><span>Opened </span><b id="tally-n">'+BASE.toLocaleString("en-US")+'</b><span> times, everywhere, and counting</span></a>';
     home.appendChild(tally);
     if(location.hostname!=="localhost"&&location.hostname!=="127.0.0.1"&&!navigator.webdriver){

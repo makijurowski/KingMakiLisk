@@ -1,5 +1,7 @@
 // Reads every page as a file and fails on anything broken. No dependencies, because
 // Vercel runs this before each deployment: if it fails, the last good site stays up.
+import { walls } from "../tools/walls.mjs";
+import { ask, about } from "../tools/wall.mjs";
 import { missing, wrong, lists, runs, broken, desks, mark, censored, owned, QUOTED } from "../tools/links.mjs";
 import { chart, PAGE } from "../tools/worth.mjs";
 import { draw, drawn } from "../tools/mute-chart.mjs";
@@ -430,12 +432,54 @@ function checkSync() {
         seen.add(title);
         if (kept.has(title) || /^(?:Foot)?notes$/i.test(title)) continue;
         if (word) fail(file, `weak title: "${title}" hides behind "${word}". Say the worst true thing first`);
-        else if (tag !== "summary" && (dull.test(title) || title.split(" ").length < 3)) fail(file, `weak title: "${title}" is a label, not a headline. Say who did what and how much`);
+        else if (tag !== "summary" && (dull.test(title) || title.split(" ").length < 3 || (/^\W*(?:what|how|where|when|why|who)\b/i.test(title) && !title.endsWith("?") && title.split(" ").length < 8))) fail(file, `weak title: "${title}" is a label, not a headline. Say who did what and how much`);
       }
       for (const k of kept) if (!seen.has(k)) fail("data/titles.json", `keeps "${k}" for ${file}, and no title there says that`);
     }
   }
-  { const rc = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "", at = rc.indexOf('id="poster"'); if (at < 0 || at > rc.indexOf('id="relations"')) fail("receipts/sources/2026-12-31-report-card.html", "the One Woman With a Phone poster is not at the top"); }
+  if (!/id="help"[\s\S]{0,200}id="fight-back"[\s\S]*?(?:<li>[\s\S]*?<\/li>\s*){4}<\/ul>[\s\S]*?#the-class"/.test(home)) fail("index.html", "the four ways to fight back are not in the help section");
+  if (!/\.ppl>li,#main \.ppl>li\{display:grid/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "a bar chart draws no bars on a page without its own styles");
+  { // King Maki, Friday, January 1st, 2027, 6:12 PM Pacific: a bar on top so it looks intentional (rainbow, 6:20 PM), a fade into the caption, and a caption in its own color.
+    const css = readFileSync(join(ROOT, "hall.css"), "utf8");
+    if (!/\.marquee,main \.bshot,main \.shot4\{border-top:5px solid #b6f24a\}main \.bshot,main \.shot4\{border-image:linear-gradient\(90deg,#ff6fb5,/.test(css)) fail("hall.css", "a picture starts with a hard edge and no rainbow bar, or the bars are all green");
+    if (!/main \.bshot img,main \.shot4 img\{[^}]*mask-image:linear-gradient\(#000 90%,transparent\)/.test(css)) fail("hall.css", "a picture does not fade into its caption");
+    if (!/figcaption:not\(#_\) em,main \.so em\{color:#ffc99b!important\}/.test(css)) fail("hall.css", "a caption is the same color as the text around it");
+  }
+  { // Reality Bends x Maki, cut up for a phone: three pieces in the music section, two in the shout-outs, each opening the whole picture.
+    const home = readFileSync(join(ROOT, "index.html"), "utf8"), rbx = home.slice(home.indexOf('id="reality-bends"'), home.indexOf('class="lovefuck"')), thanks = home.slice(home.indexOf('id="shoutouts"'), home.indexOf('id="heroes"'));
+    for (const [part, names] of [[rbx, ["pair", "robot", "strips"]], [thanks, ["mvp", "shiba"]]]) for (const n of names) if (!part.includes(`<a href="/img/2027-01-01-reality-bends-x-maki.jpg"><img src="/img/2027-01-01-reality-bends-x-maki-${n}.jpg"`)) fail("index.html", `the ${n} cut of Reality Bends x Maki is missing or does not open the whole picture`);
+    if (/[},]\.doors( svg)?\{/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "the chart took the name of Frank's row of doors and pushes his sites off the screen");
+  }
+  // A wall of statistics is a chart nobody drew.
+  for (const [file, html] of pages) for (const w of walls(file, html)) fail(file, `a paragraph has ${w.n} numbers in it. Draw it: "${w.text.slice(0, 80)}"`);
+  if ((pages.get("stats/index.html").match(/class="story"/g) ?? []).length < 6) fail("stats/index.html", "the pictures in the long read are gone");
+  // A count in a title is short: 77.4K, not 77,416 (King Maki, Friday, January 1st, 2027, 6:03 PM Pacific). Money in a ledger keeps every cent, and a letter keeps the words it was sent with.
+  for (const [file, html] of pages) { if (/^stories\/|^journals\/|^receipts\/sources\/(?!2026-12-31-report)|^email\/joyce/.test(file)) continue;
+    for (const [, tag, inner] of html.replace(/<div class="typed">[\s\S]*?<\/div>/g, "").matchAll(/<(h[1-4]|summary)\b[^>]*>([\s\S]*?)<\/\1>/g)) { const say = inner.replace(/<[^>]+>/g, ""), long = say.match(/(?<![\d$.,])(?:\d{2,3},\d{3}|\d{1,3},\d{3},\d{3})(?![\d,])/); if (long) fail(file, `a title says ${long[0]}. Write it short, like 77.4K: "${say.slice(0, 80)}"`); } }
+  if (/box-shadow:0 \d+px \d+px rgba\(0,0,0/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "a picture has a dark smudge under it. The shadow is an offset rainbow");
+  { // Biggest first, and never one color of bar (King Maki, Friday, January 1st, 2027, 5:57 PM Pacific). Ages, years and hours keep the order of the clock: those charts are not .ppl or .pies.
+    for (const [file, html] of pages) {
+      for (const [, u] of html.matchAll(/<ul class="ppl">([\s\S]*?)<\/ul>/g)) { const v = [...u.matchAll(/--w:([\d.]+)%/g)].map((m) => Number(m[1])); if (v.some((n, i) => i && n > v[i - 1])) fail(file, `a bar chart is not in descending order: ${v.join(", ")}`); }
+      for (const [, u] of html.matchAll(/<dl>((?:(?!<\/dl>)[\s\S])*class="n"[\s\S]*?)<\/dl>/g)) { const v = [...u.matchAll(/class="n">([\d.]+)%/g)].map((m) => Number(m[1])); if (v.some((n, i) => i && n > v[i - 1])) fail(file, `a pie's list is not in descending order: ${v.join(", ")}`); }
+    }
+    const rc = pages.get("receipts/sources/2026-12-31-report-card.html"), d = JSON.parse(readFileSync(join(ROOT, "data/damages.json"), "utf8")), owners = JSON.parse(readFileSync(join(ROOT, "data/owners.json"), "utf8")), seals = readFileSync(join(ROOT, "img/seals.svg"), "utf8");
+    for (const w of d.wall.filter((x) => x.owner)) if (!rc.includes(`We want about ${about(ask(w, owners))}`)) fail("receipts/sources/2026-12-31-report-card.html", `the wall does not say what we want from ${w.name}. Run: node tools/wall.mjs`);
+    if ((rc.match(/id="the-wall"[\s\S]*?<\/ul>/)?.[0].match(/class="seal"/g) ?? []).length !== d.wall.length) fail("receipts/sources/2026-12-31-report-card.html", "a name on the wall has no seal");
+    for (const [, id] of rc.matchAll(/seals\.svg#(\w+)/g)) if (!seals.includes(`id="${id}"`)) fail("img/seals.svg", `has no ${id}`);
+    if (/classList\.add\("ln"\)\}/.test(readFileSync(join(ROOT, "share.js"), "utf8"))) fail("share.js", "paints each link while it is still measuring, which freezes a phone and leaves the links white");
+    for (const f of ["2027-01-01-spam-email-2.jpg"]) if (!existsSync(join(ROOT, "img", f))) fail("img/" + f, "was deleted, and a page somebody has open still asks for it. Pictures are never deleted");
+  }
+  { // King Maki, Friday, January 1st, 2027, 5:48 PM Pacific: "The title on this is weak, and so are the subtitles. This should have been caught by a test."
+    const lines = [...home.matchAll(/<ul class="(?:impact|reachread game)">[\s\S]*?<\/ul>/g)].flatMap((u) => [...u[0].matchAll(/<li>(?:<details><summary><span[^>]*>[^<]*<\/span> )?<b>([\s\S]*?)<\/b>([\s\S]*?)<\/li>/g)]);
+    if (lines.length < 20) fail("index.html", "the headline cards are missing");
+    for (const [, b, rest] of lines) { const said = b.replace(/<[^>]+>/g, "").replace(/^[^\w]+/, "").trim(); if (said.split(" ").length < 6) fail("index.html", `weak subtitle: "${said}". Say who did what and how much`); if (/^\W*<\/summary>/.test(rest) && !/<a (?!class="co")/.test(rest)) fail("index.html", `"${said}" opens and goes nowhere`); }
+    for (const row of home.match(/<div class="stats">[\s\S]*?\n<\/div>/g) ?? []) if ((row.match(/^ {2}<div>/gm) || []).length % 2) fail("index.html", "a row of number boxes has a hole in it on a phone");
+    if (!/\.totop\{[^}]*\+ 60px\)/.test(home)) fail("index.html", "the button to the top sits under the language button");
+    if (!/class="yt tall"><iframe src="[^"]*oMr5n3aCo9Y/.test(home)) fail("index.html", "Between Every Universe is a tall video in a wide box");
+  }
+  { const rc = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "", at = rc.indexOf('id="poster"'); if (at < 0 || at > rc.indexOf('id="relations"')) fail("receipts/sources/2026-12-31-report-card.html", "the One Woman With a Phone poster is not at the top"); for (const w of ["What it is.", "Who got it.", "Why it matters.", "Why it is on this page."]) if (!rc.includes(`<p><b>${w}</b>`)) fail("receipts/sources/2026-12-31-report-card.html", `the chart of the letter does not say: ${w}`);
+    { const css = readFileSync(join(ROOT, "hall.css"), "utf8"); for (let i = 1; i <= 7; i++) if (!css.includes(`.why>li:nth-child(7n+${i}),.kudos>li:nth-child(7n+${i}),ol.hits>li:nth-child(7n+${i})`)) fail("hall.css", "the lists on the report card lost a color of the rainbow"); }
+    if (!/<section class="fresh"[^>]*>\s*<figure class="marquee" id="poster">[\s\S]*?<h2 id="fresh">[\s\S]*?<ul class="kills">\s*(?:<li><a href="[^"]+"><b>[\s\S]*?<\/li>\s*){6}<\/ul>/.test(rc)) fail("receipts/sources/2026-12-31-report-card.html", "the poster is not the full-width top of the fresh headlines"); }
   { const f = "receipts/the-mother-on-paper.html", mp = pages.get(f) ?? "", rows = mp.split('<figure class="posters">').slice(1).map((x) => x.split("</figure>")[0]);
     if (rows.length !== 3 || rows.some((x) => ["the-receipts", "mama-bear", "god-and-satan"].some((n) => !x.includes(`<img src="/img/2027-01-01-${n}.png"`)) || (x.match(/<em>/g) || []).length !== 1)) fail(f, "the three posters are not in all three carousels, each with one caption");
     if (mp.indexOf('class="posters"') > mp.indexOf('id="the-count"') || mp.lastIndexOf('class="posters"') < mp.length / 2) fail(f, "the poster carousels are not at the top, the middle and near the end");
@@ -892,7 +936,7 @@ if (/main h[1-4]\{[^}]*border-bottom/.test(readFileSync(new URL("../stats/index.
   if (/\.combo[^\n]*min-width/.test(stats)) bad("the day chart scrolls sideways again");
   for (const [, size] of (stats.match(/\.combo\{[^\n]*/)?.[0] ?? "").matchAll(/font-size:([\d.]+)px/g)) if (Number(size) < 12) bad(`the day chart has type at ${size}px, too small to read on a phone`);
   // The report card: words times people is the number of words delivered.
-  const rc = (pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").match(/([\d,]+) words, to ([\d,]+) people\. ([\d.]+) million words delivered\./);
+  const rc = (pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").match(/a letter, ([\d,]+) words long[\s\S]*?([\d,]+) witnesses:[\s\S]*?([\d.]+) million words delivered\./);
   if (!rc || ((num(rc[1]) * num(rc[2])) / 1e6).toFixed(1) !== rc[3]) bad(`the report card says ${rc?.[1]} words to ${rc?.[2]} people is ${rc?.[3]} million, and it multiplies out to ${rc ? ((num(rc[1]) * num(rc[2])) / 1e6).toFixed(1) : "nothing"}`);
   // Reach: each list of bars is a drawer under its pie.
   for (const id of ["reach-views", "reach-followers", "reach-deadland"]) if (!new RegExp(`<details class="fold" id="${id}"><summary>[^<]+</summary>\\s*<ul class="bars(?: tens)?"`).test(stats)) bad(`the bars of #${id} are not folded in a drawer under their pie`);
