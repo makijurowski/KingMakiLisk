@@ -1055,6 +1055,11 @@ test("the one who came to see who is watching: the room is counted live, by road
   await expect(page.locator("#from ~ details.fold:has(table)")).toHaveCount(4);
   await expect(page.locator("#from ~ #before-from")).toHaveCount(1);
   await expect(page.locator("#pages li").first()).toContainText("🚪");
+  // The top 10 numbered, the rest folded, and every load is Vercel's reading: our own counter only adds what came after it.
+  await expect(page.locator("#pages > li")).toHaveCount(10);
+  await expect(page.locator("#pages li").first().locator("b")).toHaveText(TOTALS.site.pages.rows[0][1].toLocaleString("en-US"));
+  await expect(page.locator("#more-pages")).toHaveJSProperty("open", false);
+  expect(await page.locator("#pages-rest > li").count()).toBeGreaterThan(40);
   await expect(page.locator("#tags-t tbody tr")).toContainText("email-seattle");
   await expect(page.locator("#urls-t tbody tr")).toContainText("https://www.linkedin.com/feed/");
   await expect(page.locator("#places-t tbody tr")).toContainText("Washington, DC, 🇺🇸 United States");
@@ -1088,7 +1093,7 @@ test("the stats page says so when the counter cannot be reached, and every page 
     expect(html.split('src="/stats.js"').length, path).toBe(2);
   }
   await page.goto("/");
-  await expect(page.locator('a[href="/stats/"]').last()).toBeVisible();
+  await expect(page.locator('a[href="/stats/"]:not(.dock a)').last()).toBeVisible();
 });
 
 test("the one looking for a name: search finds it anywhere on the site and opens at the place", async ({ page }) => {
@@ -1228,21 +1233,45 @@ test("the report card is the one spot: charts first, then a name opens its whole
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("the share bar is at the bottom of every page and sends this page or the whole house", async ({ page }) => {
-  for (const path of ["/", "/giving/", "/receipts/the-mother-on-paper.html", "/stats/"]) {
+test("a shortened number shows once, never with the long one on top of it", async ({ page }) => {
+  for (const path of ["/", "/stats/", "/giving/", "/receipts/sources/2026-12-31-report-card.html"]) {
     await page.goto(path);
-    const bar = page.locator("nav.share");
-    await expect(bar, path).toBeVisible();
-    await expect(bar.locator("a")).toHaveCount(8);
+    await expect(page.locator("[data-k]").first(), path).toBeAttached();
+    expect(await page.locator("[data-k]:not(.exact)").evaluateAll((all) => all.filter((e) => getComputedStyle(e).fontSize !== "0px").map((e) => e.title)), `${path}: printed twice`).toEqual([]);
+  }
+});
+
+test("one thin bar at the bottom of every page holds back, search, the headlines, one share button and the languages", async ({ page }) => {
+  for (const path of ["/", "/giving/", "/receipts/the-mother-on-paper.html", "/email/", "/search/"]) {
+    await page.goto(path);
+    const dock = page.locator(".dock");
+    await expect(dock, path).toBeInViewport();
+    expect((await dock.boundingBox()).height, `${path}: thin`).toBeLessThanOrEqual(56);
+    await expect(page.getByRole("button", { name: "Share", exact: true }), path).toHaveCount(1);
+    await expect(dock.locator(".dock-back"), path).toHaveCount(path === "/" ? 0 : 1);
+    expect(await dock.locator(".tick ul").first().locator("a").count(), path).toBeGreaterThanOrEqual(10);
+    const order = await page.evaluate(() => [".dock-share", ".tongue"].map((q) => document.querySelector(q).getBoundingClientRect()).map((r) => [r.left, innerWidth - r.right]));
+    expect(order[0][0] < order[1][0] && order[1][1] < 2, `${path}: the languages are in the corner`).toBe(true);
+    expect(await page.evaluate(() => parseFloat(getComputedStyle(document.body).paddingBottom)), `${path}: nothing hides under the bar`).toBeGreaterThanOrEqual(50);
   }
   await page.goto("/giving/");
-  const bar = page.locator("nav.share");
-  await expect(bar.locator('a[data-p="linkedin"]')).toHaveAttribute("href", /maki-lisk\.vercel\.app%2Fgiving%2F%3Ffrom%3Dshare-linkedin/);
-  await bar.getByRole("button", { name: "the whole house" }).click();
-  await expect(bar.locator('a[data-p="reddit"]')).toHaveAttribute("href", /maki-lisk\.vercel\.app%2F%3Ffrom%3Dshare-reddit/);
-  await expect(bar.locator(".share-out")).toHaveText("The links now send the whole house.");
+  await page.evaluate(() => { window.sent = []; Object.defineProperty(navigator, "share", { configurable: true, value: (x) => { window.sent.push(x.url); return Promise.resolve(); } }); });
+  await page.getByRole("button", { name: "Share", exact: true }).click();
+  expect(await page.evaluate(() => window.sent), "one tap opens the phone's own sheet").toEqual(["https://maki-lisk.vercel.app/giving/?from=share-phone"]);
+  await expect(page.locator("nav.share")).toHaveCount(0);
+  const room = page.locator("#room-box");
+  await expect(room).toBeHidden();
+  await page.locator(".dock-room").click();
+  await expect(room).toContainText("Readers this hour");
+  await expect(room.locator("#room-fresh")).toHaveText(/just now|ago$/);
+  await page.keyboard.press("Escape");
+  await expect(room).toBeHidden();
+  // Back goes to where the reader was, not to a fixed page.
+  await page.goto("/superpowers/");
   await page.goto("/stats/");
   await expect(page.getByRole("heading", { name: "Who Had the Guts to Pass It On" })).toBeVisible();
+  await page.locator(".dock-back").click();
+  await expect(page).toHaveURL(/\/superpowers\/$/);
 });
 
 test("Whistleblower is one of our titles and leads to the battles", async ({ page }) => {
@@ -1288,7 +1317,7 @@ test("the buttons at the top lead to the visitors, the reach, the hall of fame, 
 test("our reach, the hall of fame and what the numbers say are on the page and drill down", async ({ page }) => {
   await page.route("**/rpc/maki_site_*", (route) => route.abort());
   await page.goto("/stats/");
-  await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("> b")).toHaveText(`${(POSTS / 1e6).toFixed(2)}M`);
+  await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("> b")).toHaveText(`${(Math.floor(POSTS / 1e4) / 100).toFixed(2)}M`);
   await expect(page.locator("#reach-pies .pie")).toHaveCount(3);
   await expect(page.locator("#reach ~ ul.tiles", { hasText: "views on our posts" })).toHaveCount(0);
   await expect(page.locator("#reach-pies > li:nth-child(1) > details#reach-views ul.bars li:not(.tenline)")).toHaveCount(6);
@@ -1306,8 +1335,8 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(18);
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(10);
-  await expect(page.locator("#followers")).toHaveAttribute("data-total", "46,078");
-  await expect(page.locator("#fn44")).toContainText("236,493");
+  await expect(page.locator("#followers")).toHaveAttribute("data-total", Object.values(TOTALS.posts.followers).reduce((a, b) => a + b, 0).toLocaleString("en-US"));
+  await expect(page.locator("#fn44")).toContainText(TOTALS.posts.views.Instagram.toLocaleString("en-US"));
   await expect(page.locator("#fn39")).toContainText("more than 860,000 views");
 });
 
@@ -1527,16 +1556,17 @@ test("footnotes sit at the bottom of the page, and the total reach leads the hom
   await expect(page.locator("#mc details").first().locator("summary")).toContainText("TikTok @makijane0: 27,208 followers");
 });
 
-test("search is in the corner of every page, folds out, and finds things", async ({ page }) => {
+test("search is in the bar on every page, folds out, and finds things", async ({ page }) => {
   for (const path of ["/", "/stats/", "/email/", "/giving/"]) {
     await page.goto(path);
-    const open = page.locator(".findit > button");
+    const open = page.locator(".findit > button:visible, .findit input:visible").first();
     await expect(open).toBeVisible();
     await expect(open).toBeInViewport();
     await page.mouse.wheel(0, 3000);
     await expect(open).toBeInViewport();
   }
-  await page.locator(".findit > button").click();
+  if (await page.locator(".findit > button").isVisible()) await page.locator(".findit > button").click();
+  else await page.locator("#findit-q").click();
   await expect(page.locator("#findit-q")).toBeFocused();
   await page.locator("#findit-q").fill("Seattle");
   await page.keyboard.press("Enter");
@@ -1549,7 +1579,7 @@ test("there is one time section on the visitors page, and the shout-outs have ro
   await page.goto("/stats/");
   const heads = await page.locator("main h2, main h3").allInnerTexts();
   expect(heads.filter((h) => /when they came|hour by hour|day by day/i.test(h))).toEqual(["Watch Them Lose Control of the Story, Day by Day"]);
-  await expect(page.locator("#before-days + figure.rolls + details#by-day + p.so + details#hourly")).toHaveCount(1);
+  await expect(page.locator("#before-days + figure.rolls + details#by-day + details#hourly")).toHaveCount(1);
   await expect(page.locator("#when, #days, ol.cols#days")).toHaveCount(0);
   await expect(page.locator("main figure.combo:not(.rolls)")).toHaveCount(1);
   await page.locator('#tiles a[href="#hourly"]').click();
@@ -1991,6 +2021,14 @@ test("the superpowers page sources every clue, weighs the names right, and turns
   expect(notes.every(([, links]) => links > 0), "every footnote links out").toBe(true);
   const weigh = (s) => [...s.toUpperCase()].filter((c) => c >= "A" && c <= "Z").reduce((sum, c) => sum + ((c.charCodeAt(0) - 65) % 9) + 1, 0);
   for (const [names, n] of await page.locator("#weigh ~ figure .ppl li").evaluateAll((all) => all.map((li) => [li.querySelector("span").textContent, Number(li.querySelector("b").textContent)]))) for (const name of names.split(", ")) expect(weigh(name), name).toBe(n);
+  // The hive at the top: one cell for every story, drawn for real, with a card that leads to a story and a button that stops it.
+  const hive = page.locator("#hive-map");
+  const stories = await page.locator("main h3[id]").count();
+  await expect(hive).toHaveAttribute("data-cells", String(stories));
+  expect(await hive.locator(".cell-card").evaluate((a) => !!document.querySelector(a.getAttribute("href")))).toBe(true);
+  const word = await hive.locator(".hive-stop").getAttribute("aria-label");
+  await hive.locator(".hive-stop").click();
+  await expect(hive.locator(".hive-stop")).toHaveAttribute("aria-label", word === "Stop the hive" ? "Start the hive" : "Stop the hive");
   const queen = page.locator("#hive .queenly");
   await expect(queen).toHaveText("We Are Claiming to Be the Hive Queen.");
   expect(await queen.evaluate((e) => [getComputedStyle(e).backgroundImage.startsWith("linear-gradient"), e.previousElementSibling.tagName]), "her own line, all rainbow").toEqual([true, "BR"]);
@@ -1998,10 +2036,14 @@ test("the superpowers page sources every clue, weighs the names right, and turns
   await expect(page.locator(".last-word")).toContainText("Mama Earth itself is coming for them.");
   const shut = await page.locator("main h3[id]").evaluateAll((all) => all.filter((h) => { for (let e = h.nextElementSibling; e && !/^H[23]$/.test(e.tagName); e = e.nextElementSibling) if (e.matches(".door") && e.querySelector('a[href^="/"]')) return false; return true; }).map((h) => h.id));
   expect(shut, "every story has a door into the rest of the house").toEqual([]);
-  await expect(page.locator(".straight a")).toHaveText(["The beautiful", "The amazing", "The strange", "The unexplained", "The magical", "The rebellious", "2027"]);
+  await expect(page.locator(".straight a")).toHaveText(["The beautiful", "The amazing", "The strange", "The unexplained", "The magical", "The sky", "The rebellious", "The prophetic", "2027"]);
   const reels = await page.locator(".reelbox iframe").evaluateAll((all) => all.map((f) => [f.src.startsWith("https://www.youtube-nocookie.com/embed/"), f.title.length > 15, f.loading]));
-  expect(reels.length, "the footage is on the page").toBe(21);
+  expect(reels.length, "the footage is on the page").toBe(23);
+  const photos = await page.locator("figure.space").evaluateAll((all) => all.map((f) => { const img = f.querySelector("img"); return [img.alt.length > 40, img.loading, img.hasAttribute("width"), /^https:\/\/(assets\.science\.nasa\.gov|www\.nasa\.gov|cdn\.esawebb\.org|cdn\.esahubble\.org)\//.test(img.src), f.querySelector("figcaption small a").textContent.length > 5]; }));
+  expect(photos, "five space photos, each described and credited").toEqual(Array(5).fill([true, "lazy", true, true, true]));
+  for (const story of ["misty-hawthorne", "filbert", "we-are-all-made-of-stars", "planet-shatter", "the-trickster", "we-are-a-family", "makis-inception"]) expect(await page.locator(`a[href="/stories/${story}.html"]`).count(), story).toBeGreaterThan(0);
+  expect(await page.locator(".glitz a").evaluateAll((all) => all.every((a) => getComputedStyle(a).backgroundImage.startsWith("linear-gradient") && a.getBoundingClientRect().height >= 48)), "rainbow buttons, big enough for a thumb").toBe(true);
   expect(reels.every(([ours, named, lazy]) => ours && named && lazy === "lazy")).toBe(true);
   const index = await (await page.request.get("/search/index.json")).json();
-  for (const word of ["Umber Finch", "octopus", "Nepal", "Bisan", "Minneapolis", "Jimothy", "Loginova", "Chonkers", "Cape Town", "Austin Appelbee", "Vashon", "Six-Seven", "Zosia", "werewolf", "shamans", "Arcturian", "one hive"]) expect(index.rows.some((r) => r.p === "/superpowers/" && r.x.includes(word)), word).toBe(true);
+  for (const word of ["Umber Finch", "octopus", "Nepal", "Bisan", "Minneapolis", "Jimothy", "Loginova", "Chonkers", "Cape Town", "Austin Appelbee", "Vashon", "Six-Seven", "Zosia", "werewolf", "shamans", "Arcturian", "one hive", "Elfanzo", "Helix Nebula", "Looking Glass", "Kekova"]) expect(index.rows.some((r) => r.p === "/superpowers/" && r.x.includes(word)), word).toBe(true);
 });

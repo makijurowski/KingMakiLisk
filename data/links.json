@@ -1,5 +1,18 @@
 {
  "links": {
+    "IRS": "https://www.irs.gov",
+    "Federated Hermes": "https://www.federatedhermes.com",
+    "Raymond James": "https://www.raymondjames.com",
+    "Truist": "https://www.truist.com",
+    "Dell": "https://www.dell.com",
+    "Sierra Nevada Corp": "https://www.sncorp.com",
+    "Sierra Nevada": "https://www.sncorp.com",
+    "Qualcomm": "https://www.qualcomm.com",
+    "GlobalFoundries": "https://gf.com",
+    "AT&T": "https://www.att.com",
+    "Lumen": "https://www.lumen.com",
+    "Trimble": "https://www.trimble.com",
+    "Oracle": "https://www.oracle.com",
   "Anduril": "https://www.anduril.com",
   "Morgan Stanley": "https://www.morganstanley.com",
   "Goldman Sachs": "https://www.goldmansachs.com",

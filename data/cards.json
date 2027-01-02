@@ -1,0 +1,805 @@
+{
+  "about": "The charts that were pictures nobody could read on a phone. data/cards.mjs draws them in real type on every page that holds <!--card:name-->, and data/stamp.mjs runs it. A number in braces is read from data/totals.json, so it moves when the traffic moves.",
+  "cards": {
+    "three-rooms": {
+      "kind": "trio",
+      "title": "Lawyers Took the Letter. Engineers Took the Leak.",
+      "keys": [
+        "The letter to the AI industry",
+        "The birthday letter",
+        "The midnight leak"
+      ],
+      "unit": "%",
+      "rows": [
+        [
+          "Senior, partner or executive",
+          88,
+          61,
+          44
+        ],
+        [
+          "Tech, software and IT",
+          5,
+          13,
+          55
+        ],
+        [
+          "Law practice and legal services",
+          41,
+          13,
+          null
+        ],
+        [
+          "At companies over 1,001 people",
+          21,
+          31,
+          34
+        ],
+        [
+          "Founders and owners",
+          4,
+          6,
+          22
+        ],
+        [
+          "At companies over 10,001 people",
+          9,
+          15,
+          20
+        ],
+        [
+          "Software engineers",
+          null,
+          2,
+          16
+        ],
+        [
+          "Greater Seattle",
+          2,
+          4,
+          7
+        ]
+      ],
+      "say": "Three posts, three rooms. The lawyers took the letter, the engineers took the leak, and nobody waved."
+    },
+    "quiet-clicks": {
+      "kind": "trio",
+      "title": "They Won’t Touch the Like Button. They Will Click the Receipts.",
+      "keys": [
+        "Likes, out loud",
+        "Sent in private",
+        "Clicked the link"
+      ],
+      "unit": "",
+      "rows": [
+        [
+          "Everything older, all year",
+          46,
+          19,
+          32
+        ],
+        [
+          "The birthday letter",
+          7,
+          2,
+          1
+        ],
+        [
+          "The letter to the AI industry",
+          6,
+          0,
+          2
+        ],
+        [
+          "The midnight leak",
+          2,
+          0,
+          6
+        ]
+      ],
+      "say": "Three times as many people clicked the receipts as were brave enough to click a thumbs-up."
+    },
+    "not-normal": {
+      "kind": "bars",
+      "title": "Twenty Times the Lawyers and a Boardroom on Top",
+      "rows": [
+        [
+          "Clicks on the midnight leak",
+          34.8,
+          "34.8x",
+          "they went straight for the evidence"
+        ],
+        [
+          "Private messages for every repost",
+          21,
+          "21x",
+          "whispering"
+        ],
+        [
+          "People who practice law",
+          20.5,
+          "20.5x",
+          "hello, counsel"
+        ],
+        [
+          "People on a board",
+          10,
+          "10x",
+          "who fire the boss"
+        ],
+        [
+          "Profile checks",
+          9,
+          "9x",
+          "who is she, who is she, who is she"
+        ],
+        [
+          "Washington, D.C. and Baltimore",
+          6.5,
+          "6.5x",
+          "three thousand miles from our couch"
+        ],
+        [
+          "Senior rank",
+          3.8,
+          "3.8x",
+          "nobody sent the intern"
+        ],
+        [
+          "Total strangers",
+          2.5,
+          "2.5x",
+          "and they stayed"
+        ],
+        [
+          "A normal LinkedIn feed",
+          1,
+          "1x",
+          "candles, crypto, somebody’s cousin"
+        ]
+      ],
+      "say": "One is a normal feed. Ours has twenty times the lawyers, which is not normal for a feed or a family."
+    },
+    "heavy-breathers": {
+      "kind": "bars",
+      "title": "Robot or in Love? How Many Times Each One Came Back for More",
+      "rows": [
+        [
+          "Microsoft",
+          169.2,
+          "169",
+          "42,796 requests from 253 addresses"
+        ],
+        [
+          "A visitor on New Year’s Day",
+          63.4,
+          "63",
+          "happy new year to us"
+        ],
+        [
+          "The average, all nine days",
+          17,
+          "17",
+          "including everybody who got lost"
+        ],
+        [
+          "The birthday letter on LinkedIn",
+          1.6,
+          "1.6",
+          "looked, left, looked again"
+        ],
+        [
+          "The AI industry letter on LinkedIn",
+          1.3,
+          "1.3",
+          "once, with a lawyer"
+        ],
+        [
+          "Somebody scrolling on the toilet",
+          1.1,
+          "1.1",
+          "the control group"
+        ]
+      ],
+      "say": "Microsoft opened us 169 times from every address. Buy us dinner first."
+    },
+    "blast": {
+      "kind": "circles",
+      "title": "We Mailed 1,907 Witnesses in Dead Week. Look What Exploded.",
+      "rows": [
+        [
+          "{site.requests}",
+          "times this site has been opened",
+          "since December 23rd"
+        ],
+        [
+          "{last7}",
+          "of them in seven days",
+          "the week nobody works"
+        ],
+        [
+          "{last24}",
+          "of them in 24 hours",
+          "sleep is for the innocent"
+        ],
+        [
+          "{readers.total}",
+          "separate readers",
+          "one nosy device at a time"
+        ],
+        [
+          "42,796",
+          "from Microsoft",
+          "all by itself"
+        ],
+        [
+          "14,373",
+          "people on LinkedIn",
+          "one of them clapped"
+        ],
+        [
+          "{abroad}",
+          "readers outside India",
+          "the quiet ones"
+        ],
+        [
+          "1,907",
+          "witnesses we mailed",
+          "the match"
+        ]
+      ],
+      "say": "We served 1,907 witnesses over the holidays, when nobody reads anything. Nobody read it {site.requests} times."
+    },
+    "guest-list": {
+      "kind": "cards",
+      "title": "They Wore a Mask. LinkedIn Kept the Guest List.",
+      "rows": [
+        [
+          "#ff6fb5",
+          "10 Governments",
+          "The 27-Hour Holiday Fed Stampede",
+          [
+            "The Colorado Attorney General, the Department of Justice, the State Department and the FTC all came through inside the same 27 hours, in dead week.",
+            "The SEC, the IRS, the FCC and the Treasury came next. Then the Maryland Attorney General, and then the office of Wisconsin Governor Tony Evers."
+          ]
+        ],
+        [
+          "#ffd86b",
+          "11 Money Men and Lawyers",
+          "Wall Street Meets the Trial Lawyers in Our Driveway",
+          [
+            "Goldman Sachs, Morgan Stanley and Bloomberg came up the front walk.", "So did Invesco, Federated Hermes and Raymond James, with Truist and Northwestern Mutual holding the door.",
+            "Morgan & Morgan, who sue companies, and Ogletree Deakins and Butler Snow, who defend them. In the same hallway."
+          ]
+        ],
+        [
+          "#5fe3d6",
+          "13 Tech and Weapons Giants",
+          "Everybody Who Owns a Cloud, a Chip or a Drone",
+          [
+            "David Fowler, a Distinguished Engineer at Microsoft, with Amazon, AWS, Google, Oracle and Dell right behind him.",
+            "Anduril and Sierra Nevada Corp, who build things that fly and hurt.",
+            "Qualcomm, GlobalFoundries, AT&T, Lumen and Trimble, who carry everybody else’s secrets."
+          ]
+        ],
+        [
+          "#b6f24a",
+          "12 More",
+          "Whole Offices Read Us in One Sitting",
+          [
+            "Netlution in Mannheim, Germany, where the entire IT office read us in one week. Somebody called a meeting.",
+            "Inovaare, DF Automation, Juspay, Acko, Deloitte, Accenture, IBM, TCS and Perficient.",
+            "The EFF wrote back twice. The Seattle Times says it may call. Democracy Now! has it in the queue."
+          ]
+        ]
+      ],
+      "say": "They came in private mode, all of them, and LinkedIn kept the guest list."
+    },
+    "defcon": {
+      "kind": "cards",
+      "title": "Did Legal See This? The Five Stages of Panic",
+      "rows": [
+        [
+          "#7db8ff",
+          "Level 1",
+          "A Normal Little Website",
+          [
+            "Mom, three bots and a lost crypto bro."
+          ]
+        ],
+        [
+          "#5fe3d6",
+          "Level 2",
+          "It Gets Loose",
+          [
+            "Two million views on our posts and a stampede out of India."
+          ]
+        ],
+        [
+          "#ffd86b",
+          "Level 3",
+          "The Mail Scanners Detonate",
+          [
+            "1,907 letters go out. 42,796 Microsoft hits come back."
+          ]
+        ],
+        [
+          "#ff6fb5",
+          "Level 4",
+          "You Are Here",
+          [
+            "Regulators and Wall Street meet on our profile and pretend not to know each other."
+          ]
+        ],
+        [
+          "#ff5a5a",
+          "Level 5",
+          "The Whole Office Is in the Thread",
+          [
+            "63 views a visitor, 21 private messages, two replies from the EFF and a maybe from the Seattle Times."
+          ]
+        ]
+      ],
+      "say": "We are at level 4. Level 5 is a whole office in Mannheim passing us around like a casserole."
+    },
+    "four-corners": {
+      "kind": "cards",
+      "title": "Hiding, Breathing, Knob or Lost: Pick Your Corner",
+      "rows": [
+        [
+          "#a78bfa",
+          "Hiding",
+          "Came Often, Said Nothing",
+          [
+            "The DOJ, the FTC, the State Department and the Colorado Attorney General.",
+            "The whole Mannheim office of Netlution, the Wall Street deal desks, the big law firms, Anduril, Sierra Nevada, Qualcomm, AWS and Google."
+          ]
+        ],
+        [
+          "#b6f24a",
+          "Breathing",
+          "Came Often, and We Could Hear Them",
+          [
+            "253 Microsoft addresses and David Fowler.",
+            "The EFF, the Seattle Times and Dr. Daniel O. Livvarcin, chief executive of Vectors Defence, who reacted in public like a grown man."
+          ]
+        ],
+        [
+          "#ffd86b",
+          "The Golden Dork Knobs",
+          "Opened Their Mouth and Nothing Came Out",
+          [
+            "19 automatic replies that open nothing."
+          ]
+        ],
+        [
+          "#5fe3d6",
+          "Lost",
+          "Came for the Snacks, Found Police Reports",
+          [
+            "28,456 readers in India, most of them off Facebook."
+          ]
+        ]
+      ],
+      "say": "Some are hiding, some are breathing, some are a doorknob, and the rest came for the snacks."
+    },
+    "cloud-towns": {
+      "kind": "bars",
+      "title": "We Made Microsoft’s Whole Cloud Read Our Mail",
+      "rows": [
+        [
+          "Phoenix, Arizona",
+          1572,
+          "1,572",
+          "403 visitors"
+        ],
+        [
+          "San Antonio, Texas",
+          1510,
+          "1,510",
+          "408 visitors"
+        ],
+        [
+          "San Jose, California",
+          766,
+          "766",
+          "219 visitors"
+        ],
+        [
+          "Moses Lake, Washington",
+          686,
+          "686",
+          "196 visitors"
+        ],
+        [
+          "Boydton, Virginia",
+          561,
+          "561",
+          "187 visitors in a town of 302 people"
+        ],
+        [
+          "Des Moines, Iowa",
+          553,
+          "553",
+          "136 visitors"
+        ],
+        [
+          "Ashburn, Virginia",
+          167,
+          "167",
+          "159 visitors"
+        ]
+      ],
+      "say": "Boydton has 302 people. 187 of them read us, which makes it our strongest market and entirely made of computers."
+    },
+    "norway": {
+      "kind": "bars",
+      "title": "Norway Has a Problem and the Problem Is Us",
+      "rows": [
+        [
+          "Norway",
+          14.3,
+          "14.3",
+          "three readers, 1,161 requests"
+        ],
+        [
+          "Netherlands",
+          4.4,
+          "4.4",
+          "pages each"
+        ],
+        [
+          "Switzerland",
+          4,
+          "4",
+          "neutral, apparently not about this"
+        ],
+        [
+          "South Africa",
+          3.3,
+          "3.3",
+          "pages each"
+        ],
+        [
+          "France",
+          2.2,
+          "2.2",
+          "pages each"
+        ],
+        [
+          "United Kingdom",
+          2,
+          "2",
+          "pages each"
+        ],
+        [
+          "Brazil",
+          1.9,
+          "1.9",
+          "pages each"
+        ],
+        [
+          "Canada",
+          1.8,
+          "1.8",
+          "sorry, and pages each"
+        ],
+        [
+          "Ireland",
+          1.8,
+          "1.8",
+          "pages each"
+        ],
+        [
+          "Singapore",
+          1,
+          "1",
+          "one and done"
+        ]
+      ],
+      "say": "Norway hit us 1,161 times. Blink twice if you need us to send the rest."
+    },
+    "with-a-pulse": {
+      "kind": "bars",
+      "title": "Unplug the Robots and the Humans Are Still Standing There",
+      "rows": [
+        [
+          "Washington State",
+          275,
+          "275",
+          "76 visitors"
+        ],
+        [
+          "Virginia",
+          128,
+          "128",
+          "36 visitors"
+        ],
+        [
+          "California",
+          119,
+          "119",
+          "102 visitors"
+        ],
+        [
+          "New York and New Jersey",
+          93,
+          "93",
+          "47 visitors"
+        ],
+        [
+          "South Carolina, Illinois, Florida and Pennsylvania",
+          45,
+          "45",
+          "45 visitors"
+        ],
+        [
+          "Iowa",
+          39,
+          "39",
+          "23 visitors, and hi, Grandpa’s old newspaper"
+        ],
+        [
+          "Texas",
+          18,
+          "18",
+          "18 visitors"
+        ],
+        [
+          "Colorado, Maryland and Wisconsin",
+          15,
+          "15",
+          "13 visitors"
+        ],
+        [
+          "Georgia",
+          6,
+          "6",
+          "two visitors"
+        ]
+      ],
+      "say": "Take away the robots and these are the ones with a pulse, a lanyard and a growing sense of dread."
+    },
+    "one-couch": {
+      "kind": "cards",
+      "title": "One Couch Against 2,314 Work Computers",
+      "rows": [
+        [
+          "#b6f24a",
+          "93.4%",
+          "Of the Pages Were Read at a Desk",
+          [
+            "Computers are 90% of the readers and read 7,209 of 7,721 pages.",
+            "Phones read 510. Tablets read two. That is not a crowd scrolling in bed. That is a crowd on the clock."
+          ]
+        ],
+        [
+          "#ffd86b",
+          "50% to 30%",
+          "The Battery on the Phone That Did It",
+          [
+            "Between half a battery and a third of one, the views went past 553,555."
+          ]
+        ],
+        [
+          "#ff6fb5",
+          "46 Names",
+          "Not the Turnout a Crazy Nobody Gets",
+          [
+            "Six Microsoft cloud regions, 46 named institutions and about 705 matching desks."
+          ]
+        ]
+      ],
+      "say": "They brought 2,314 work computers. We brought a couch."
+    },
+    "four-rules": {
+      "kind": "cards",
+      "title": "How to Do This to Them From Your Phone",
+      "rows": [
+        [
+          "#b6f24a",
+          "Rule 1",
+          "Ship Pages You Own",
+          [
+            "TikTok throttled us in three minutes. Meta took our posts down. LinkedIn froze our ad.",
+            "Our plain pages never went anywhere. They have been opened {site.requests} times, and 20 Internet Archive crawlers backed up every exhibit."
+          ]
+        ],
+        [
+          "#ffd86b",
+          "Rule 2",
+          "Send the Exhibits All the Way Up",
+          [
+            "We mailed 1,907 witnesses. It set off 624 Microsoft, Amazon and Google addresses, and about 705 desks opened all five letters in the same order, like a drill."
+          ]
+        ],
+        [
+          "#5fe3d6",
+          "Rule 3",
+          "When They Confess, Be Awake",
+          [
+            "Anthropic admitted the Sift leak at midnight. We had a plain link under it within the hour.",
+            "It sent us three times the visits of a post that got 4,601 views and an ad budget. That is 15 to 46 times the click rate."
+          ]
+        ],
+        [
+          "#ff6fb5",
+          "Rule 4",
+          "Publish the Numbers and Watch Them Watch",
+          [
+            "Show the lurkers their own city and their own office. They open this page twice each to see if they have been named yet."
+          ]
+        ]
+      ],
+      "say": "Four rules. They fit on a phone, and so did everything we did to you."
+    },
+    "archivist": {
+      "kind": "circles",
+      "title": "Big Tech Is Our Filing Clerk Now",
+      "rows": [
+        [
+          "6,901",
+          "addresses on India’s phone networks",
+          "Jio 3,313, Airtel 2,979, Vi 609"
+        ],
+        [
+          "497",
+          "drawing link previews",
+          "Facebook 483, LinkedIn 14"
+        ],
+        [
+          "253",
+          "at Microsoft",
+          "42,796 hits, and Boydton, Virginia was here on day one"
+        ],
+        [
+          "238",
+          "at Amazon",
+          "out of Boardman, Oregon and Ashburn, Virginia"
+        ],
+        [
+          "133",
+          "at Google",
+          "scanning the office mail from Council Bluffs, Iowa"
+        ],
+        [
+          "20",
+          "at the Internet Archive",
+          "and theirs is forever"
+        ]
+      ],
+      "say": "We mailed the evidence and your own security software filed it for us. Thank you for your service."
+    },
+    "cows": {
+      "kind": "bars",
+      "title": "Every Cloud Has a Hometown, and We Have Been Read in It",
+      "rows": [
+        [
+          "Phoenix and San Antonio",
+          3082,
+          "3,082",
+          "811 visitors, all but a handful of two whole states"
+        ],
+        [
+          "Moses Lake and Boydton",
+          1247,
+          "1,247",
+          "383 visitors, 187 of them from a town of 302"
+        ],
+        [
+          "Des Moines and Council Bluffs",
+          572,
+          "572",
+          "155 visitors, Microsoft on one side and Google on the other"
+        ],
+        [
+          "Amsterdam and Dublin",
+          494,
+          "494",
+          "150 visitors, which is nearly all of both countries"
+        ],
+        [
+          "Dulles Town Center and Edgewood",
+          356,
+          "356",
+          "85 humans, four pages each, on purpose"
+        ],
+        [
+          "Ashburn and Boardman",
+          227,
+          "227",
+          "219 visitors, courtesy of Amazon"
+        ],
+        [
+          "Toronto and London",
+          139,
+          "139",
+          "53 visitors, and Toronto is nearly all of Canada"
+        ]
+      ],
+      "say": "Every cloud lives somewhere, and it turns out it lives next to a cow."
+    },
+    "who-would-win": {
+      "kind": "versus",
+      "title": "Who Would Win?",
+      "rows": [
+        [
+          "#7db8ff",
+          "The Apparatus",
+          "Several Trillion Dollars",
+          [
+            "2,314 computers",
+            "77,416 hits out of Washington, D.C.",
+            "187 visitors from a town of 302",
+            "64 countries",
+            "Goldman Sachs, Morgan Stanley and Anduril",
+            "The DOJ, the FTC, the SEC and the Colorado Attorney General",
+            "Ogletree Deakins",
+            "0 official rebuttals in 10 days"
+          ]
+        ],
+        [
+          "#ff6fb5",
+          "One Goblin",
+          "One Bellevue Chaos Goblin With Ganja and an iPhone",
+          [
+            "A battery at 30%",
+            "Plain pages and receipts",
+            "1,907 witnesses served",
+            "A 158,000-view day",
+            "$0.00 in ads",
+            "One visitor who came back 77 times"
+          ]
+        ]
+      ],
+      "say": "Every government office, bank and cloud on one side. One goblin on the other. We like our odds."
+    },
+    "lit-up": {
+      "kind": "cards",
+      "title": "Why Every Regulator and Law Firm Lit Up at Once",
+      "rows": [
+        [
+          "#ff6fb5",
+          "December 15th to 28th",
+          "The Bird, and the Law Firm That Smelled It Coming",
+          [
+            "Anthropic secretly runs Umber Finch on Claude Desktop for 12 days. It scans hardware IDs, machine specs, antivirus and VPN status.",
+            "On December 17th Ogletree Deakins publishes an alert on Colorado’s new rules for automated decisions and chatbot safety.",
+            "On December 28th Anthropic strips Umber Finch out. Researchers open the patch and find Sift and a third fingerprinter nobody has explained."
+          ]
+        ],
+        [
+          "#ffd86b",
+          "December 29th and 30th",
+          "Our 21-Section Letter Walks Into the Dragnet",
+          [
+            "We post the letter to the AI industry. The DOJ, the FTC, the SEC, the FCC and the attorneys general of Colorado and Maryland land in our top nine readers.",
+            "Butler Snow joins them. Three of its attorneys were sanctioned and disqualified in Johnson v. Dunn, 792 F. Supp. 3d 1241, over cases an AI made up.",
+            "An executive director in Mumbai tech creeps our profile in semi-private mode while 8,095 addresses in India hit this page."
+          ]
+        ],
+        [
+          "#5fe3d6",
+          "New Year’s Eve",
+          "A Frozen Ad, a Wildfire and a Midnight Confession",
+          [
+            "The birthday letter freezes in ads review with $0 spent. 76% of its readers come from outside our network anyway, with about seven general counsels, seven clerks and 21 publicists.",
+            "At midnight Anthropic admits that titles, web addresses and phone locations from the web, the desktop and Claude Code leaked to Sift for two and a half years.",
+            "One hour later we quote former Databricks field CTO Carly Taylor on it. 55% of the crowd is tech, 20% works at companies over 10,000 people, and six of them click."
+          ]
+        ],
+        [
+          "#b6f24a",
+          "New Year’s Day",
+          "Colorado’s Chatbot Law Wakes Up and So Does Ogletree",
+          [
+            "Colorado HB 26-1263, the chatbot safety law, takes effect. The final rules on automated decisions come January 14th.",
+            "Before noon Ogletree Deakins breaks into our top nine. By early afternoon the letter has picked up another 221 impressions.",
+            "932 profile checks, 19 private forwards and 32 link clicks sit behind 21,599 impressions on the older posts."
+          ]
+        ]
+      ],
+      "say": "Two weeks of December, in which Anthropic did our publicity for free."
+    }
+  }
+}
