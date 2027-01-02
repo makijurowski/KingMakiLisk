@@ -1185,9 +1185,9 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
 test("the host's log is drawn as bars on the visitors page", async ({ page }) => {
   await page.route("**/rpc/maki_site_stats", (route) => route.abort());
   await page.goto("/stats/");
-  await expect(page.locator("#before-days + figure.combo rect.day")).toHaveCount(Object.keys(TOTALS.site.days).length);
-  await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(Object.keys(TOTALS.site.mailDays).length);
-  await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
+  await expect(page.locator("#by-day figure.combo rect.day")).toHaveCount(Object.keys(TOTALS.site.days).length);
+  await expect(page.locator("#by-day figure.combo rect.sent")).toHaveCount(Object.keys(TOTALS.site.mailDays).length);
+  await expect(page.locator("#by-day figure.combo polyline")).toHaveCount(1);
   await expect(page.locator("ul.fresh li")).toHaveCount(3);
   for (const li of await page.locator("#watching ul.cities li").all()) expect(await li.locator("a").count()).toBeGreaterThan(0);
   await expect(page.locator("#geo-IN > summary")).toContainText(TOTALS.site.readers.countries.IN.toLocaleString("en-US"));
@@ -1409,7 +1409,7 @@ test("the visitors page folds every count into one, trusts only our own tags and
   // The byline is one short sentence.
   expect((await page.locator("h1 + p.by").innerText()).length).toBeLessThan(80);
   // One day chart, all nine days on the screen, type big enough to read, and no sideways scroll inside it.
-  const chart = page.locator("#before-days + figure.combo");
+  const chart = page.locator("#by-day figure.combo");
   expect(await chart.evaluate((f) => f.scrollWidth <= f.clientWidth && f.getBoundingClientRect().right <= innerWidth)).toBe(true);
   await expect(chart.locator("rect.day")).toHaveCount(Object.keys(TOTALS.site.days).length);
   const sizes = await chart.locator("svg text").evaluateAll((all) => all.map((t) => parseFloat(getComputedStyle(t).fontSize) * (t.ownerSVGElement.getBoundingClientRect().width / t.ownerSVGElement.viewBox.baseVal.width)));
@@ -1549,7 +1549,7 @@ test("there is one time section on the visitors page, and the shout-outs have ro
   await page.goto("/stats/");
   const heads = await page.locator("main h2, main h3").allInnerTexts();
   expect(heads.filter((h) => /when they came|hour by hour|day by day/i.test(h))).toEqual(["Watch Them Lose Control of the Story, Day by Day"]);
-  await expect(page.locator("#before-days + figure.combo + p.so + details#hourly")).toHaveCount(1);
+  await expect(page.locator("#before-days + figure.rolls + details#by-day + p.so + details#hourly")).toHaveCount(1);
   await expect(page.locator("#when, #days, ol.cols#days")).toHaveCount(0);
   await expect(page.locator("main figure.combo")).toHaveCount(1);
   await page.locator('#tiles a[href="#hourly"]').click();
@@ -1959,7 +1959,20 @@ test("the last column of the day chart is always the number on the 24 hour tile"
     expect(await page.locator("#last24 title").textContent()).toContain(`${tile} views`);
     expect(await page.locator("#roll-now").textContent(), "the rolling line ends on the tile's number").toContain(`${tile} views`);
     expect(await page.locator("#rolling .dn").count(), "the dates are marked").toBeGreaterThan(7);
-    await expect(page.locator("#last24-n")).toHaveText(v < 1000 ? String(v) : v < 99950 ? `${(v / 1000).toFixed(1)}k` : `${Math.round(v / 1000)}k`);
+    await expect(page.locator("#last24-n")).toHaveText(v < 1000 ? String(v) : v < 99950 ? `${(v / 1000).toFixed(1)}K` : `${Math.round(v / 1000)}K`);
     await page.unroute(/rpc\/maki_site_stats/);
   }
+});
+
+test("big numbers are short to look at, and the exact one is in the tooltip", async ({ page }) => {
+  await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
+  for (const url of ["/", "/stats/", "/giving/"]) {
+    await page.goto(url); await page.waitForTimeout(2500);
+    const long = await page.evaluate(() => [...document.querySelectorAll(".popcard b, ul.tiles > li > b, ul.stats b, ul.split-by b, main a > b")].filter((e) => /^(≈ )?\$?\d{1,3}(,\d{3})+(\.\d+)?\+?$/.test(e.textContent.trim()) && Number(e.textContent.replace(/[^\d.]/g, "")) >= 1e4 && (!/[KMB]\+?$/.test(e.dataset.k ?? "") || e.title !== e.textContent.trim())).map((e) => e.textContent));
+    expect(long, `${url} shows a long number`).toEqual([]);
+  }
+  await page.goto("/stats/");
+  await expect(page.locator(".split-by li")).toHaveCount(8);
+  await expect(page.locator("#tiles .stack i")).toHaveCount(7);
+  expect(await page.locator("#tiles .stack i").evaluateAll((all) => all.every((i) => getComputedStyle(i).backgroundImage.includes("gradient")))).toBe(true);
 });

@@ -203,3 +203,26 @@
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hush);else hush();
 })();
+
+// Big numbers are short to look at: 15.4K, 2.69M, $9.18B. The exact one is still in the page, in the tooltip, and under a tap.
+(function(){
+  var TILES=".popcard b,#tally-n,ol.chart b,ul.tiles b,.tiles b,ul.barkey b,ul.bars b,ul.ppl b,ul.stats b,div.mini b,a>b,ul.split-by b",RE=/^(\u2248 )?(\$?)(\d{1,3}(?:,\d{3})+)(?:\.\d+)?(\+?)$/;
+  function short(v){var t=function(x,d){return String(+x.toFixed(d))};return v>=1e9?t(v/1e9,2)+"B":v>=1e6?t(v/1e6,2)+"M":v>=99950?Math.round(v/1e3)+"K":t(v/1e3,1)+"K"}
+  function put(e){
+    var full=e.textContent.trim(),m=RE.exec(full),v=m&&Number(m[3].replace(/,/g,"")),least=e.closest(".split-by")?1e3:e.matches(TILES)?1e4:1e6;
+    if(!m||v<least||e.closest("ol.bill,blockquote,.letter,.said,.paper")){if(e.hasAttribute("data-k")){e.removeAttribute("data-k");e.removeAttribute("title")}return}
+    var k=(m[1]||"")+m[2]+short(v)+m[4];if(e.getAttribute("data-k")===k&&e.title===full)return;
+    if(!e.hasAttribute("data-k"))e.style.setProperty("--kf",getComputedStyle(e).fontSize);
+    e.setAttribute("data-k",k);e.title=full;
+  }
+  function all(){
+    [].forEach.call(document.querySelectorAll(TILES+",main b,main strong"),put);
+    [].forEach.call(document.querySelectorAll("main figure svg text"),function(t){var m=RE.exec(t.textContent.trim());if(!m||t.querySelector("title"))return;var v=Number(m[3].replace(/,/g,""));if(v<1e4)return;var full=t.textContent.trim();t.textContent=m[2]+short(v);var n=document.createElementNS("http://www.w3.org/2000/svg","title");n.textContent=full;t.appendChild(n)});
+  }
+  function go(){
+    var st=document.createElement("style");st.textContent="[data-k]{font-size:0!important}[data-k]::before{content:attr(data-k);font-size:var(--kf)}[data-k].exact{font-size:var(--kf)!important}[data-k].exact::before{content:none}";document.head.appendChild(st);
+    all();var wait;new MutationObserver(function(list){if(!list.some(function(x){return x.type==="childList"||x.type==="characterData"}))return;clearTimeout(wait);wait=setTimeout(all,30)}).observe(document.body,{childList:true,characterData:true,subtree:true});
+    document.addEventListener("click",function(e){var k=e.target.closest&&e.target.closest("[data-k]");if(k&&!k.closest("a,summary"))k.classList.toggle("exact")});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();

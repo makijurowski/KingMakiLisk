@@ -7,10 +7,10 @@ function rollingChart(start, hours, live, now, mail) {
   for (t = start + H; t < now; t += H) points.push([t, back(t)]);
   points.push([now, back(now)]);
   var top = points.reduce(function (m, p) { return Math.max(m, p[1]); }, 1), X = function (at) { return 8 + (at - start) / (now - start) * 336; }, Y = function (v) { return 290 - v / (top * 1.1) * 250; };
-  var f = function (n) { return n.toFixed(1); }, short = function (v) { return v < 1000 ? String(v) : v < 99950 ? (v / 1000).toFixed(1) + "k" : Math.round(v / 1000) + "k"; }, say = function (v) { return v.toLocaleString("en-US"); };
+  var f = function (n) { return n.toFixed(1); }, short = function (v) { return v < 1000 ? String(v) : v < 99950 ? (v / 1000).toFixed(1) + "K" : Math.round(v / 1000) + "K"; }, say = function (v) { return v.toLocaleString("en-US"); };
   var out = '<defs><linearGradient id="rollfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6fb5" stop-opacity=".75"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".08"/></linearGradient><linearGradient id="rollline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fe3d6"/><stop offset=".45" stop-color="#b6f24a"/><stop offset=".7" stop-color="#ffd86b"/><stop offset="1" stop-color="#ff6fb5"/></linearGradient></defs>';
   var step = top > 120000 ? 50000 : top > 40000 ? 20000 : 5000;
-  for (i = 0; i <= top * 1.05; i += step) out += '<line x1="6" x2="354" y1="' + f(Y(i)) + '" y2="' + f(Y(i)) + '" stroke="rgba(207,195,245,.22)"/>' + (i ? '<text x="8" y="' + f(Y(i) - 4) + '" class="ax">' + i / 1000 + "k</text>" : "");
+  for (i = 0; i <= top * 1.05; i += step) out += '<line x1="6" x2="354" y1="' + f(Y(i)) + '" y2="' + f(Y(i)) + '" stroke="rgba(207,195,245,.22)"/>' + (i ? '<text x="8" y="' + f(Y(i) - 4) + '" class="ax">' + i / 1000 + "K</text>" : "");
   var days = [], W = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   for (t = start; t < now; t += 24 * H) days.push(t);
   days.forEach(function (at, n) {

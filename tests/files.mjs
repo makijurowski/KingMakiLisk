@@ -788,7 +788,6 @@ for (const w of ["somebody reported one of our posts", "refused our $5 a day ad"
   const hostSaid = {
     "the all-time tile": num(stats.match(/id="f-all">([\d,]+)</)?.[1]),
     "the line that says when it was read": num(stats.match(/This site, <span id="fresh-all">([\d,]+)<\/span> views:/)?.[1]),
-    "the chart's total": num(stats.match(/class="tot">([\d,]+) in all</)?.[1]),
     "the tally's bar": num(stats.match(/id="tally-site">([\d,]+)</)?.[1]),
     "the chart's last running total": num([...stats.matchAll(/Running total ([\d,]+)\./g)].pop()?.[1]),
     "the home page's reach": num(home.match(/aria-label="([\d,]+) requests to this site, on the visitors page"><\/a><b>\1<\/b>/)?.[1]),

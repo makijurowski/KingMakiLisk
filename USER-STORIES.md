@@ -483,3 +483,4 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As a reader who hits a bracket, I want a footnote number on it like every other footnote, so I can tap it and see who censored King Maki and what it costs them.
 - As somebody reading the day chart, I want its last column to be the same number as the last 24 hours on the tile, so the page never argues with itself.
 - As somebody watching the traffic, I want one rolling line of the last 24 hours with the dates marked under it, so I see it climb and fall without a midnight chopping it up.
+- As somebody glancing at a phone, I want big numbers as K, M and B with the exact one a tap or a hover away, and the total split into every platform and this site in a rainbow, so I get it in one look.

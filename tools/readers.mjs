@@ -11,8 +11,8 @@ if (sum(site.days) !== site.hours.reduce((a, b) => a + b, 0) || R.hours.length !
 
 // The day chart.
 const days = Object.entries(site.days), step = 348 / days.length, wide = step * 0.794, top = Math.max(150000, ...days.map(([, v]) => v)), Y = (v) => 300 - (v / 150000) * 242 * (150000 / Math.max(150000, top * 0.955)), all = sum(site.days);
-const end = Date.parse(site.readAt), short = (v) => (v < 1000 ? String(v) : v < 99950 ? `${(v / 1000).toFixed(1)}k` : `${Math.round(v / 1000)}k`), f = (n) => n.toFixed(1);
-let run = 0, cols = "", tags = "", dots = []; const grid = [0, 50, 100, 150].map((k) => `<line x1="6" x2="354" y1="${f(Y(k * 1000))}" y2="${f(Y(k * 1000))}" stroke="rgba(207,195,245,.22)"/>${k ? `<text x="8" y="${f(Y(k * 1000) - 4)}" class="ax">${k}k</text>` : ""}`).join("");
+const end = Date.parse(site.readAt), short = (v) => (v < 1000 ? String(v) : v < 99950 ? `${(v / 1000).toFixed(1)}K` : `${Math.round(v / 1000)}K`), f = (n) => n.toFixed(1);
+let run = 0, cols = "", tags = "", dots = []; const grid = [0, 50, 100, 150].map((k) => `<line x1="6" x2="354" y1="${f(Y(k * 1000))}" y2="${f(Y(k * 1000))}" stroke="rgba(207,195,245,.22)"/>${k ? `<text x="8" y="${f(Y(k * 1000) - 4)}" class="ax">${k}K</text>` : ""}`).join("");
 const day24 = site.hours.slice(-24).reduce((a, b) => a + b, 0), px = (300 - Y(1000)) / 1000;
 // The last column is the last 24 hours, the same number as the tile at the top, and the live page moves both together (Maki, January 1st, 2027, 7:57 PM).
 days.forEach(([d, whole], i) => {
@@ -22,7 +22,7 @@ days.forEach(([d, whole], i) => {
   tags += `<text x="${f(mid)}" y="${f(300 - h - 6)}" text-anchor="middle" class="val">${short(v)}</text>`; dots.push([mid, 300 - (run / all) * 240]);
 });
 const last = new Date(`${days.at(-1)[0]}T20:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
-swap(/<figure class="combo"><svg [\s\S]*?<\/svg>/, `<figure class="combo"><svg viewBox="0 0 360 400" role="img" aria-label="Views each day from December 23 to ${last}, the running total, and the days we sent mail">${grid}${cols}<polyline fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" points="${dots.map((p) => p.map(f).join(",")).join(" ")}"/>${dots.map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="3.5" fill="#fff"/>`).join("")}${tags}<text x="354" y="22" text-anchor="end" class="tot"><!--n:site.requests-->${say(all)}<!--/n--> in all</text><text x="6" y="393" class="key"><tspan class="k1">■</tspan> a day we sent mail, and how many letters</text></svg>`);
+swap(/<figure class="combo"><svg [\s\S]*?<\/svg>/, `<figure class="combo"><svg viewBox="0 0 360 400" role="img" aria-label="Views each day from December 23 to ${last}, the running total, and the days we sent mail">${grid}${cols}<polyline fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" points="${dots.map((p) => p.map(f).join(",")).join(" ")}"/>${dots.map(([x, y]) => `<circle cx="${f(x)}" cy="${f(y)}" r="3.5" fill="#fff"/>`).join("")}${tags}<text x="6" y="393" class="key"><tspan class="k1">■</tspan> a day we sent mail, and how many letters</text></svg>`);
 
 // The rolling chart comes first. Its drawing lives in stats/rolling.js, and the live page uses the same one.
 swap(/(?<=<svg id="rolling"[^>]*>)[\s\S]*?(?=<\/svg>)/, rollingChart(Date.parse(site.hoursStart), site.hours, [], Date.parse(site.readAt), site.mailDays));
