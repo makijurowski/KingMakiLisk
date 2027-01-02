@@ -1288,7 +1288,7 @@ test("the buttons at the top lead to the visitors, the reach, the hall of fame, 
 test("our reach, the hall of fame and what the numbers say are on the page and drill down", async ({ page }) => {
   await page.route("**/rpc/maki_site_*", (route) => route.abort());
   await page.goto("/stats/");
-  await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("> b")).toHaveText(`${(POSTS / 1e6).toFixed(2)}M`);
+  await expect(page.locator("#tiles li", { hasText: "views on our posts" }).locator("> b")).toHaveText(`${(Math.floor(POSTS / 1e4) / 100).toFixed(2)}M`);
   await expect(page.locator("#reach-pies .pie")).toHaveCount(3);
   await expect(page.locator("#reach ~ ul.tiles", { hasText: "views on our posts" })).toHaveCount(0);
   await expect(page.locator("#reach-pies > li:nth-child(1) > details#reach-views ul.bars li:not(.tenline)")).toHaveCount(6);
@@ -1306,8 +1306,8 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(18);
   await expect(page.locator("ul.reachread > li > details")).toHaveCount(10);
-  await expect(page.locator("#followers")).toHaveAttribute("data-total", "46,078");
-  await expect(page.locator("#fn44")).toContainText("236,493");
+  await expect(page.locator("#followers")).toHaveAttribute("data-total", Object.values(TOTALS.posts.followers).reduce((a, b) => a + b, 0).toLocaleString("en-US"));
+  await expect(page.locator("#fn44")).toContainText(TOTALS.posts.views.Instagram.toLocaleString("en-US"));
   await expect(page.locator("#fn39")).toContainText("more than 860,000 views");
 });
 
@@ -1998,10 +1998,14 @@ test("the superpowers page sources every clue, weighs the names right, and turns
   await expect(page.locator(".last-word")).toContainText("Mama Earth itself is coming for them.");
   const shut = await page.locator("main h3[id]").evaluateAll((all) => all.filter((h) => { for (let e = h.nextElementSibling; e && !/^H[23]$/.test(e.tagName); e = e.nextElementSibling) if (e.matches(".door") && e.querySelector('a[href^="/"]')) return false; return true; }).map((h) => h.id));
   expect(shut, "every story has a door into the rest of the house").toEqual([]);
-  await expect(page.locator(".straight a")).toHaveText(["The beautiful", "The amazing", "The strange", "The unexplained", "The magical", "The rebellious", "2027"]);
+  await expect(page.locator(".straight a")).toHaveText(["The beautiful", "The amazing", "The strange", "The unexplained", "The magical", "The sky", "The rebellious", "The prophetic", "2027"]);
   const reels = await page.locator(".reelbox iframe").evaluateAll((all) => all.map((f) => [f.src.startsWith("https://www.youtube-nocookie.com/embed/"), f.title.length > 15, f.loading]));
-  expect(reels.length, "the footage is on the page").toBe(21);
+  expect(reels.length, "the footage is on the page").toBe(23);
+  const photos = await page.locator("figure.space").evaluateAll((all) => all.map((f) => { const img = f.querySelector("img"); return [img.alt.length > 40, img.loading, img.hasAttribute("width"), /^https:\/\/(assets\.science\.nasa\.gov|www\.nasa\.gov|cdn\.esawebb\.org|cdn\.esahubble\.org)\//.test(img.src), f.querySelector("figcaption small a").textContent.length > 5]; }));
+  expect(photos, "five space photos, each described and credited").toEqual(Array(5).fill([true, "lazy", true, true, true]));
+  for (const story of ["misty-hawthorne", "filbert", "we-are-all-made-of-stars", "planet-shatter", "the-trickster", "we-are-a-family", "makis-inception"]) expect(await page.locator(`a[href="/stories/${story}.html"]`).count(), story).toBeGreaterThan(0);
+  expect(await page.locator(".glitz a").evaluateAll((all) => all.every((a) => getComputedStyle(a).backgroundImage.startsWith("linear-gradient") && a.getBoundingClientRect().height >= 48)), "rainbow buttons, big enough for a thumb").toBe(true);
   expect(reels.every(([ours, named, lazy]) => ours && named && lazy === "lazy")).toBe(true);
   const index = await (await page.request.get("/search/index.json")).json();
-  for (const word of ["Umber Finch", "octopus", "Nepal", "Bisan", "Minneapolis", "Jimothy", "Loginova", "Chonkers", "Cape Town", "Austin Appelbee", "Vashon", "Six-Seven", "Zosia", "werewolf", "shamans", "Arcturian", "one hive"]) expect(index.rows.some((r) => r.p === "/superpowers/" && r.x.includes(word)), word).toBe(true);
+  for (const word of ["Umber Finch", "octopus", "Nepal", "Bisan", "Minneapolis", "Jimothy", "Loginova", "Chonkers", "Cape Town", "Austin Appelbee", "Vashon", "Six-Seven", "Zosia", "werewolf", "shamans", "Arcturian", "one hive", "Elfanzo", "Helix Nebula", "Looking Glass", "Kekova"]) expect(index.rows.some((r) => r.p === "/superpowers/" && r.x.includes(word)), word).toBe(true);
 });

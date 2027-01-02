@@ -66,49 +66,49 @@
     ]
   },
   "posts": {
-    "read": "Thursday, December 31st, 2026, 10:40 PM to 11:19 PM Pacific; the arrest videos and YouTube on Wednesday, December 30th, 2026; the Facebook page (Metricool, media views by day) and LinkedIn on Friday, January 1st, 2027",
+    "read": "Friday, January 1st, 2027; the 90-day views of @makimotherfuckinglisk on Thursday, December 31st, 2026; the arrest videos and YouTube on Wednesday, December 30th, 2026",
     "views": {
       "TikTok": 1431300,
-      "Facebook": 429421,
-      "Instagram": 236493,
+      "Facebook": 430686,
+      "Instagram": 239062,
       "LinkedIn": 28206,
       "YouTube": 5300,
       "Suno": 1300
     },
-    "viewsRounded": 2132000,
+    "viewsRounded": 2136000,
     "followers": {
       "TikTok": 27784,
-      "Instagram": 14103,
-      "Facebook": 2382,
-      "LinkedIn": 1621,
+      "Instagram": 14184,
+      "Facebook": 2390,
+      "LinkedIn": 1620,
       "Suno": 172,
       "YouTube": 16
     },
     "instagram": {
       "makimotherfuckinglisk": {
         "views90": 43056,
-        "followers": 3252,
+        "followers": 3277,
         "gained90": 2708
       },
       "liskmaki": {
-        "views90": 28251,
-        "followers": 2125,
-        "gained90": 743
+        "views90": 28742,
+        "followers": 2135,
+        "gained90": 732
       },
       "neurobytespodcast": {
-        "views90": 16190,
-        "followers": 1372,
-        "gained90": 1087
+        "views90": 16653,
+        "followers": 1405,
+        "gained90": 1132
       },
       "dirtybirdatsea": {
-        "views90": 27400,
-        "followers": 3036,
-        "gained90": 1821
+        "views90": 28059,
+        "followers": 3045,
+        "gained90": 1854
       },
       "realitybendsover": {
-        "views90": 121596,
-        "followers": 4318,
-        "gained90": 4317
+        "views90": 122552,
+        "followers": 4322,
+        "gained90": 4318
       }
     },
     "tiktok": {
@@ -120,8 +120,8 @@
     },
     "facebook": {
       "pageViews90": 366421,
-      "profileViews90": 63000,
-      "profileFollowers": 2353,
+      "profileViews90": 64265,
+      "profileFollowers": 2361,
       "pageFollowers": 29
     },
     "linkedin": {
@@ -131,14 +131,14 @@
       "outOfNetworkPercent": 67,
       "profileViewers": 932,
       "engagements365": 95,
-      "postImpressions": 5312,
+      "postImpressions": 7258,
       "mathPost": {"read": "Friday, January 1st, 2027", "what": "Cerebral Magic, calling all math nerds", "impressions": 1714, "membersReached": 1129, "outOfNetworkPercent": 88},
       "topPost": {"read": "Friday, January 1st, 2027", "what": "It all started with a spam email", "impressions": 5099, "membersReached": 4205, "outOfNetworkPercent": 94, "plays": 2542, "watched": "6 hours 23 minutes", "reactions": 4, "saves": 1, "sends": 2, "profileViewers": 7, "followersGained": 2},
       "sovereigntyPost": {"read": "Friday, January 1st, 2027 at 4:48 PM Pacific", "url": "https://lnkd.in/p/g7gh7eEa", "impressions": 2208, "membersReached": 1791, "outOfNetworkPercent": 90, "reactions": 2, "comments": 0, "sends": 1, "profileViewers": 4},
       "kaiBirthdayPost": {"impressions": 1109, "membersReached": 692, "outOfNetworkPercent": 76}
     }
   },
-  "reach": 2685534,
+  "reach": 2689534,
   "wrongList": {
     "through": "2026-12-31",
     "logFinds": 664,
