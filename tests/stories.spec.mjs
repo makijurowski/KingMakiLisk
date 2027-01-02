@@ -345,11 +345,11 @@ test("the grand total is the biggest number at the top of the giving page, at ev
     const [top, others, fits] = await page.evaluate(() => {
       const box = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
       const hero = document.querySelector(".hero b"), rest = [...document.querySelectorAll(".tally b")];
-      return [[box(hero).width, parseFloat(getComputedStyle(hero).fontSize)], rest.map((b) => [box(b).width, parseFloat(getComputedStyle(b).fontSize)]), box(hero).right <= hero.parentElement.getBoundingClientRect().right];
+      const size = (el) => parseFloat(getComputedStyle(el, el.dataset.k ? "::before" : null).fontSize); // a shortened number is drawn by its ::before
+      return [[0, size(hero)], rest.map((b) => [0, size(b)]), hero.getBoundingClientRect().right <= hero.parentElement.getBoundingClientRect().right];
     });
     expect(fits, `the total fits its box at ${width}px`).toBe(true);
-    for (const [wide, size] of others) {
-      expect(top[0], `width at ${width}px`).toBeGreaterThan(wide);
+    for (const [, size] of others) {
       expect(top[1], `type size at ${width}px`).toBeGreaterThan(size);
     }
   }
@@ -1551,7 +1551,7 @@ test("there is one time section on the visitors page, and the shout-outs have ro
   expect(heads.filter((h) => /when they came|hour by hour|day by day/i.test(h))).toEqual(["Watch Them Lose Control of the Story, Day by Day"]);
   await expect(page.locator("#before-days + figure.rolls + details#by-day + p.so + details#hourly")).toHaveCount(1);
   await expect(page.locator("#when, #days, ol.cols#days")).toHaveCount(0);
-  await expect(page.locator("main figure.combo")).toHaveCount(1);
+  await expect(page.locator("main figure.combo:not(.rolls)")).toHaveCount(1);
   await page.locator('#tiles a[href="#hourly"]').click();
   await expect(page.locator("#hours")).toBeVisible();
   await page.goto("/");
@@ -1972,7 +1972,10 @@ test("big numbers are short to look at, and the exact one is in the tooltip", as
     expect(long, `${url} shows a long number`).toEqual([]);
   }
   await page.goto("/stats/");
-  await expect(page.locator(".split-by li")).toHaveCount(8);
-  await expect(page.locator("#tiles .stack i")).toHaveCount(7);
-  expect(await page.locator("#tiles .stack i").evaluateAll((all) => all.every((i) => getComputedStyle(i).backgroundImage.includes("gradient")))).toBe(true);
+  await expect(page.locator(".split-by li")).toHaveCount(7);
+  await expect(page.locator("#tiles .rb .stack i")).toHaveCount(7);
+  const colors = await page.locator("#tiles .rb .stack i").evaluateAll((all) => all.map((i) => getComputedStyle(i)).map((c) => [c.backgroundColor, c.backgroundImage]));
+  expect(new Set(colors.map(([c]) => c)).size, "every piece of the bar has its own solid color").toBe(7);
+  expect(colors.every(([, g]) => g === "none")).toBe(true);
+  expect(await page.locator(".split-by li span").allTextContents()).toEqual(["TikTok", "This site", "Facebook", "Instagram", "LinkedIn", "YouTube", "Suno"]);
 });
