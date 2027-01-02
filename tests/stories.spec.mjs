@@ -75,7 +75,7 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
 test("the front page keeps its crown on top and its menu at the bottom", async ({ page }) => {
   await page.goto("/");
   const menu = page.locator("footer nav.hall");
-  await expect(menu.locator("a")).toHaveCount(31);
+  await expect(menu.locator("a")).toHaveCount(32);
   // Every section of the front page with a heading of its own has a door on the bar.
   for (const id of await page.locator("main h2[id], main section[id]:has(> h2)").evaluateAll((els) => els.map((e) => e.id))) {
     if (["receipts", "deadland", "music", "writing", "frank", "give"].includes(id)) continue; // these have a page of their own on the bar
@@ -105,7 +105,7 @@ test("the healers, the tickets and the cost section add up", async ({ page }) =>
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
   for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
-    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Frank", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools & help", "Work with us", "Write us in", "What We Pulled Off", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Superpowers", "Frank", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools & help", "Work with us", "Write us in", "What We Pulled Off", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
   }
 });
 
@@ -1937,6 +1937,7 @@ test("our garden is behind the top of the home page and melts into the purple", 
 });
 
 test("our children's pictures run edge to edge, with a bar on top and no frame", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); // edge to edge is the phone rule; a wide screen keeps its margins
   for (const url of ["/receipts/sources/2026-12-31-report-card.html", "/"]) {
     await page.goto(url);
     await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
@@ -1990,6 +1991,12 @@ test("the superpowers page sources every clue, weighs the names right, and turns
   expect(notes.every(([, links]) => links > 0), "every footnote links out").toBe(true);
   const weigh = (s) => [...s.toUpperCase()].filter((c) => c >= "A" && c <= "Z").reduce((sum, c) => sum + ((c.charCodeAt(0) - 65) % 9) + 1, 0);
   for (const [names, n] of await page.locator("#weigh ~ figure .ppl li").evaluateAll((all) => all.map((li) => [li.querySelector("span").textContent, Number(li.querySelector("b").textContent)]))) for (const name of names.split(", ")) expect(weigh(name), name).toBe(n);
+  const shut = await page.locator("main h3[id]").evaluateAll((all) => all.filter((h) => { for (let e = h.nextElementSibling; e && !/^H[23]$/.test(e.tagName); e = e.nextElementSibling) if (e.matches(".door") && e.querySelector('a[href^="/"]')) return false; return true; }).map((h) => h.id));
+  expect(shut, "every story has a door into the rest of the house").toEqual([]);
+  await expect(page.locator(".straight a")).toHaveText(["The beautiful", "The amazing", "The strange", "The unexplained", "The rebellious"]);
+  const reels = await page.locator(".reelbox iframe").evaluateAll((all) => all.map((f) => [f.src.startsWith("https://www.youtube-nocookie.com/embed/"), f.title.length > 15, f.loading]));
+  expect(reels.length, "the footage is on the page").toBe(20);
+  expect(reels.every(([ours, named, lazy]) => ours && named && lazy === "lazy")).toBe(true);
   const index = await (await page.request.get("/search/index.json")).json();
-  for (const word of ["Umber Finch", "octopus", "Nepal"]) expect(index.rows.some((r) => r.p === "/superpowers/" && r.x.includes(word)), word).toBe(true);
+  for (const word of ["Umber Finch", "octopus", "Nepal", "Bisan", "Minneapolis", "Jimothy", "Loginova", "Chonkers", "Cape Town", "Austin Appelbee", "Vashon", "Six-Seven", "one hive"]) expect(index.rows.some((r) => r.p === "/superpowers/" && r.x.includes(word)), word).toBe(true);
 });

@@ -484,4 +484,4 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody reading the day chart, I want its last column to be the same number as the last 24 hours on the tile, so the page never argues with itself.
 - As somebody watching the traffic, I want one rolling line of the last 24 hours with the dates marked under it, so I see it climb and fall without a midnight chopping it up.
 - As somebody glancing at a phone, I want big numbers as K, M and B with the exact one a tap or a hover away, and the total split into every platform and this site in a rainbow, so I get it in one look.
-- As somebody who wants proof, I want one page that sets our superpowers beside the news, with a source in the footnotes for every clue and a list of the people fighting back, so I can check it myself.
+- As somebody who wants proof, I want one page that sets our superpowers beside the beautiful, the amazing, the strange, the unexplained and the rebellious of the year, with the footage, a source in the footnotes for every story and a link from each one into the rest of the house, so I can check it myself.

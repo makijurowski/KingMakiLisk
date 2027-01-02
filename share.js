@@ -222,6 +222,7 @@
   function go(){
     var st=document.createElement("style");st.textContent="[data-k]{font-size:0!important}[data-k]::before{content:attr(data-k);font-size:var(--kf)}[data-k].exact{font-size:var(--kf)!important}[data-k].exact::before{content:none}";document.head.appendChild(st);
     all();var wait;new MutationObserver(function(list){if(!list.some(function(x){return x.type==="childList"||x.type==="characterData"}))return;clearTimeout(wait);wait=setTimeout(all,30)}).observe(document.body,{childList:true,characterData:true,subtree:true});
+    var wide=innerWidth,turn;addEventListener("resize",function(){if(innerWidth===wide)return;wide=innerWidth;clearTimeout(turn);turn=setTimeout(function(){[].forEach.call(document.querySelectorAll("[data-k]"),function(e){e.removeAttribute("data-k");e.removeAttribute("title");e.style.removeProperty("--kf")});all()},30)});
     document.addEventListener("click",function(e){var k=e.target.closest&&e.target.closest("[data-k]");if(k&&!k.closest("a,summary"))k.classList.toggle("exact")});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
