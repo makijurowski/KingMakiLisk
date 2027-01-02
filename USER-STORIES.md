@@ -448,3 +448,4 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody who was told to get a hundred thousand followers and a lawyer first, I want to see the four moves that put 46 institutions in the room with one phone, so that I can do it too.
 - As somebody who just opened the report card, I want the poster at the top to tell me the whole fight in one look, so that I know what I walked into.
 - As somebody who just walked into the report card, I want it to open like a film, with King Maki, Frank and the kids in front of the cracking towers, so that I know whose side I am on before I read a word.
+- As somebody at one of the nine offices LinkedIn named, I want the newest count of who is reading the letter, so that I can see we are still on the list.

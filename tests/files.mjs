@@ -420,7 +420,7 @@ function checkSync() {
   {
     // No weak titles (Maki, Friday, January 1st, 2027, 2:44 PM Pacific): large impact first, sensational headlines, we are our own tabloid.
     // data/titles.json keeps the short names King Maki chose herself. A new title is a headline, or it does not ship.
-    const own = JSON.parse(readFileSync(join(ROOT, "data/titles.json"), "utf8")), weak = new RegExp("\\b(?:" + own.weak.join("|") + ")\\b", "i"), dull = /^(?:by|on|how|what|who) \S+$|^[A-Z]\S+: [\d,]+$|^(?:the )?\S+$/i;
+    const own = JSON.parse(readFileSync(join(ROOT, "data/titles.json"), "utf8")), weak = new RegExp("\\b(?:" + own.weak.join("|") + ")\\b", "i"), dull = /^by |^(?:on|how|what|who) \S+$|^[A-Z]\S+: [\d,]+$|^(?:the )?\S+$/i;
     const theirs = [/^receipts\/sources\/(?!index|2026-12-31-report)/, /^stories\/(?!index)/, /^journals\//, /^email\/joyce/];
     for (const [file, html] of pages) {
       if (theirs.some((r) => r.test(file))) continue;
@@ -436,6 +436,11 @@ function checkSync() {
     }
   }
   { const rc = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "", at = rc.indexOf('id="poster"'); if (at < 0 || at > rc.indexOf('id="relations"')) fail("receipts/sources/2026-12-31-report-card.html", "the One Woman With a Phone poster is not at the top"); }
+  { // LinkedIn's count on the letter is one number in data/totals.json, and every head count under the pies is worked out from it.
+    const rc = readFileSync(join(ROOT, "receipts/sources/2026-12-31-report-card.html"), "utf8"), pies = rc.slice(rc.indexOf('id="li-pies"'), rc.indexOf('id="kudos"'));
+    for (const f of ["receipts/sources/2026-12-31-report-card.html", "email/index.html", "receipts/sources/2026-12-29-ai-industry.html"]) if (!/<!--n:letter\.reached-->/.test(readFileSync(join(ROOT, f), "utf8"))) fail(f, "types LinkedIn's count on the letter by hand");
+    if (/about [\d,]+ people/.test(pies) || (pies.match(/<!--n:letter\.pct\./g) || []).length < 45) fail("receipts/sources/2026-12-31-report-card.html", "a head count under the LinkedIn pies is typed by hand");
+  }
   // The email page draws one set of sends. The cards, the heat map, the clock and the calendar add up to the same number, and nothing says an older one.
   {
     const d = JSON.parse(email.match(/^const DATA = (\{.*\});?$/m)[1]), add = (a) => a.reduce((x, y) => x + y, 0), sends = add(d.days.map((x) => x.n)), m = JSON.parse(readFileSync(join(ROOT, "data/totals.json"), "utf8")).mail;

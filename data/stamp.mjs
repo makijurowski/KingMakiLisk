@@ -39,6 +39,10 @@ const N = {
 for (const [k, v] of Object.entries(t.posts.views)) { N[`views.${k}`] = say(v); N[`raw.views.${k}`] = String(v); }
 for (const [k, v] of Object.entries(t.posts.followers)) N[`followers.${k}`] = say(v);
 
+// LinkedIn on the letter to the AI industry: what it says it reached, and its percentages turned into people.
+N["letter.views"] = say(t.posts.linkedin.letter.impressions); N["letter.reached"] = say(t.posts.linkedin.letter.membersReached);
+for (let p = 1; p <= 100; p += 1) N[`letter.pct.${p}`] = say(Math.round((t.posts.linkedin.letter.membersReached * p) / 100));
+
 // The platform bars go by tens, or TikTok flattens everybody else to a dot. Views start at 100 and followers at 1.
 const tens = (n, all, from) => ((Math.log10(n / from) / Math.log10(Math.max(...Object.values(all)) / from)) * 100).toFixed(1);
 for (const [k, v] of Object.entries(t.posts.views)) N[`bar.views.${k}`] = tens(v, t.posts.views, 100);
