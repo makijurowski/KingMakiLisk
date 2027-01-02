@@ -38,6 +38,7 @@ Every other website on the internet wants your email, your location, and a small
 - **Headlines, not labels.** `data/titles.json` holds the words no title may use and the short names King Maki chose herself. `tests/files.mjs` fails a page whose title is weak.
 - **Every language, in the other corner.** `share.js` puts a language button in the bottom right corner of every page: 130 languages in their own names, translated by Google Translate. Nothing loads from Google until a reader picks one. The choice stays in their own browser and follows them from page to page. A link can carry it: `/?lang=es`.
 - **The share bar.** `share.js` puts one bar at the bottom of every page. Its links carry `?from=share-` and the platform, and each tap is counted in `maki_site_shares` through `api/hit.js`.
+- **Ice, fire and smoke.** `split.js` moves snow, embers and smoke over the picture of Kairo's site on the front page. It stops when the picture is off the screen and never starts for a reader who asked for less motion.
 - **The inbox sync.** A scheduled task reads our mailboxes several times a day, spam folders included, publishes replies from offices and companies on the email page and in the shout-outs, and moves the totals. It sends nothing.
 - **The daily digest.** One email to ourselves each evening with the day's visitors, referrals, new pages and changelog.
 

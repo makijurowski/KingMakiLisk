@@ -442,13 +442,14 @@ function checkSync() {
   { // King Maki, Friday, January 1st, 2027, 6:12 PM Pacific: a bar on top so it looks intentional (rainbow, 6:20 PM), a fade into the caption, and a caption in its own color.
     const css = readFileSync(join(ROOT, "hall.css"), "utf8");
     if (!/\.marquee,main \.bshot,main \.shot4\{border-top:5px solid #b6f24a\}main \.bshot,main \.shot4\{border-image:linear-gradient\(90deg,#ff6fb5,/.test(css)) fail("hall.css", "a picture starts with a hard edge and no rainbow bar, or the bars are all green");
-    if (!/main \.bshot img,main \.shot4 img\{[^}]*mask-image:linear-gradient\(#000 90%,transparent\)/.test(css)) fail("hall.css", "a picture does not fade into its caption");
+    if (!/main \.bshot img,main \.shot4 img\{[^}]*mask-image:linear-gradient\(#000 95%,transparent\)/.test(css)) fail("hall.css", "a picture does not fade into its caption");
     if (!/figcaption:not\(#_\) em,main \.so em\{color:#ffc99b!important\}/.test(css)) fail("hall.css", "a caption is the same color as the text around it");
   }
   { // One picture, not a pile of cuts (King Maki, Friday, January 1st, 2027, 6:30 PM Pacific): it sits behind the start of the section and opens whole.
     const home = readFileSync(join(ROOT, "index.html"), "utf8");
     for (const [n, next] of [["pair", '<h3 id="rbx-h">'], ["shiba", '<h2 id="shoutouts">']]) { const at = home.indexOf(`<a class="backdrop" href="/img/2027-01-01-reality-bends-x-maki.jpg"><img src="/img/2027-01-01-reality-bends-x-maki-${n}.jpg"`); if (at < 0 || !home.slice(home.indexOf("</a>", at) + 4).trimStart().startsWith(next)) fail("index.html", `the ${n} picture is not the background of the start of its section`); }
-    if (!home.includes('<a class="split" href="https://realitybends.vercel.app/?from=maki-lisk"><img src="/img/sites/reality-bends-split.jpg"')) fail("index.html", "Kairo's site, split between the main one and the Fractured one, is missing or does not open his site");
+    if (!home.includes('<div class="split"><img src="/img/sites/reality-bends-split.jpg"')) fail("index.html", "Kairo's site, split between the main one and the Fractured one, is missing");
+    if (!/<figure class="bshot" id="still-up"><a href="\/img\/2027-01-01-instagram-train-still-up\.jpg">/.test(home)) fail("index.html", "the same train photo, still up under another caption, is missing from the Meta battle");
     if (!home.includes('Reality Bends <span class="x">X</span> King Maki</h3>')) fail("index.html", "the title does not read X King Maki");
     if ((home.match(/reality-bends-x-maki-[a-z]+\.jpg/g) ?? []).length !== 2) fail("index.html", "Reality Bends x Maki is cut into a pile of pictures again");
     if (/[},]\.doors( svg)?\{/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "the chart took the name of Frank's row of doors and pushes his sites off the screen");
