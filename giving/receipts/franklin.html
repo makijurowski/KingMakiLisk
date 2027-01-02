@@ -47,7 +47,7 @@
 <li id="n2">Bitcoin is only how the August 19, 2026 money travelled. Two went out at the same minute that day, one to Frank and one to Tavian.</li>
 </ol>
 <p class="pn"><a href="/giving/receipts/creators.html">&larr; Creators: the August 2026 orders</a><a href="/giving/receipts/tavian.html">Tavian: every payment, with the memo &rarr;</a></p>
-<form id="join-form" class="join" data-source="maki-lisk/giving" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
+<form id="join-form" class="join" data-source="maki-lisk/giving" novalidate onsubmit="if(!window.joinReady){event.preventDefault();var o=document.getElementById('join-out'),a=document.createElement('a');a.href='mailto:makilisk77@gmail.com?subject=Put%20me%20on%20the%20list';a.textContent='Email us and we will add you by hand.';o.textContent='Your blocker ate our sign-up form. ';o.appendChild(a)}">
   <label for="join-email">Get on our list</label>
   <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
   <output id="join-out" role="status" aria-live="polite"></output>

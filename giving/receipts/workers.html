@@ -62,7 +62,7 @@
 <li id="n4">Jack mowed the lawn. James, Jose, Eric and Jake did repairs and house work. Kimberlee staged two houses. Morgan was the nanny.</li>
 </ol>
 <p class="pn"><a href="/giving/receipts/given-away.html">&larr; Given away: Habitat and Goodwill</a><a href="/giving/receipts/gaza.html">Gaza: the big gifts on paper &rarr;</a></p>
-<form id="join-form" class="join" data-source="maki-lisk/giving" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
+<form id="join-form" class="join" data-source="maki-lisk/giving" novalidate onsubmit="if(!window.joinReady){event.preventDefault();var o=document.getElementById('join-out'),a=document.createElement('a');a.href='mailto:makilisk77@gmail.com?subject=Put%20me%20on%20the%20list';a.textContent='Email us and we will add you by hand.';o.textContent='Your blocker ate our sign-up form. ';o.appendChild(a)}">
   <label for="join-email">Get on our list</label>
   <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
   <output id="join-out" role="status" aria-live="polite"></output>

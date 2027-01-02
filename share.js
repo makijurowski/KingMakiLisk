@@ -188,3 +188,18 @@
     setTimeout(sorry,15000);
   }catch(e){}
 })();
+
+// An emoji in front of a line is decoration. Screen readers skip it; eyes still get it.
+(function(){
+  function hush(){
+    var all=document.querySelectorAll("main li,main summary,main h2,main h3,main h4,main p,main a,main b"),re;
+    try{re=new RegExp("^\\s*((?:[\\p{Extended_Pictographic}\\p{Regional_Indicator}\\u200d\\ufe0f\\p{Emoji_Modifier}])+)","u");}catch(e){return;}
+    for(var i=0;i<all.length;i++){
+      var n=all[i].firstChild;if(!n||n.nodeType!==3)continue;
+      var m=re.exec(n.nodeValue);if(!m||n.nodeValue.trim()===m[1]&&!n.nextSibling)continue;
+      var rest=n.splitText(m[0].length),s=document.createElement("span");
+      s.className="emo";s.setAttribute("aria-hidden","true");s.style.display="contents";rest.parentNode.insertBefore(s,rest);s.appendChild(n);
+    }
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hush);else hush();
+})();

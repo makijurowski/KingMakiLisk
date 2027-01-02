@@ -220,7 +220,7 @@ Not tested, because a browser cannot judge it: whether a line is funny.
 - The 1 of 1 math is the ten-layer version: 1.5 x 10^-124, 1.76 x 10^-113, measured against the entropy of the cosmic horizon, every product checked by script.
 - Numbers that have a shape get drawn: the ten layers, where the followers live, where the words went.
 - The charts are real charts and no two are the same kind: a waterfall for the odds, a flow for the mail, a treemap for the words, a ring for the followers. With scripts off, the same numbers show as plain bars.
-- The jump row holds 17 buttons, one for each thing people come for, and this number is checked against the page.
+- The jump row holds 17 buttons, one for each thing people come for: nine in sight and eight more folded under them, and this number is checked against the page.
 - About opens with the work, linked, and then a timeline a thumb can walk: forty years, six kinds of stop, wound into a labyrinth with an empty middle. Every stop has a button that goes where it happened, and the same stops are there as a plain list.
 - Every sub-page reads in the same two faces as the home page: the stories, The Mother on Paper, the source letters and the email dashboard.
 - The email dashboard opens its numbers as pictures: a calendar, a running total, a 24-hour dial, a dot for every day, a rose of Franks and a map of dead letters.
@@ -473,3 +473,8 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody on a phone, I want every headline card on the home page to say who did what and how much, and to take me to the proof.
 - As a voter, I want to know what the world looks like in 30 years if King Maki wins, year by year and funny, right where they ask for my vote.
 - As somebody reading the receipts, I want to see which governments have opened the letter and where each one stands.
+- As somebody with an ad blocker, I want a way onto the list when the form is blocked, so I am not told to tap again forever.
+- As somebody who listens to the page, I want the emoji in front of a line skipped, so I hear the sentence and not the word for the picture.
+- As somebody a system is hurting, I want to write a formal notice and keep a log on my own phone, so I have the paper before they say it never happened.
+- As a reader with a calculator, I want the word counts and code counts read from one file, so no two pages disagree about how much we wrote.
+- As a stranger at the front door, I want to see the garden at sundown behind the crown and watch it melt into the purple, so I know a person lives here.

@@ -49,7 +49,7 @@
 </div>
 </details>
 <p>The rest of that day is in <a href="/receipts/sources/2026-12-23-meeting-declined.html">the letter that declined the meeting</a> and on <a href="/email/#gobbling">the email page, minute by minute</a>.</p>
-<form id="join-form" class="join" data-source="maki-lisk/joyce" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
+<form id="join-form" class="join" data-source="maki-lisk/joyce" novalidate onsubmit="if(!window.joinReady){event.preventDefault();var o=document.getElementById('join-out'),a=document.createElement('a');a.href='mailto:makilisk77@gmail.com?subject=Put%20me%20on%20the%20list';a.textContent='Email us and we will add you by hand.';o.textContent='Your blocker ate our sign-up form. ';o.appendChild(a)}">
   <label for="join-email">Get on our list</label>
   <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
   <output id="join-out" role="status" aria-live="polite"></output>

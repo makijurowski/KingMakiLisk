@@ -19,6 +19,7 @@ test("the old friend: name, face and front desk are at the top", async ({ page }
 test("every button at the front desk lands where it says", async ({ page }) => {
   await page.goto("/");
   const links = page.locator('nav.jump a[href^="#"]');
+  await page.locator("nav.jump .more-doors summary").click();
   const count = await links.count();
   expect(count).toBeGreaterThan(5);
   for (let i = 0; i < count; i++) {
@@ -1277,6 +1278,8 @@ test("the jail journals are a record, not a story", async ({ page }) => {
 test("the buttons at the top lead to the visitors, the reach, the hall of fame, search, the journals and the template", async ({ page }) => {
   await page.goto("/");
   const jump = page.locator("nav.jump");
+  await expect(page.locator("nav.jump > a"), "nine doors, and the rest folded").toHaveCount(9);
+  await jump.locator("summary").click();
   for (const [name, href] of [["See who is reading", "/stats/"], ["Our reach", "#reach"], ["The hall of fame", "#shoutouts"], ["Search the house", "/search/"], ["The jail journals", "/journals/"], ["Take the template", "#template"]]) {
     await expect(jump.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   }
@@ -1873,8 +1876,8 @@ test("the front page news sits under the total: three headlines, each a link tha
   await page.goto("/");
   const lines = page.locator("#front-page li a");
   await expect(lines).toHaveCount(3);
-  const total = await page.locator(".popcard").boundingBox(), news = await page.locator("#front-page").boundingBox(), form = await page.locator("#join-form").boundingBox();
-  expect(news.y).toBeGreaterThan(total.y); expect(news.y).toBeLessThan(form.y);
+  const total = await page.locator(".popcard").boundingBox(), news = await page.locator("#front-page").boundingBox(), doors = await page.locator("nav.jump").boundingBox(), main = await page.locator("#main").boundingBox();
+  expect(news.y).toBeGreaterThan(total.y); expect(news.y).toBeGreaterThan(doors.y); expect(news.y).toBeLessThan(main.y);
   for (const a of await lines.all()) {
     expect((await a.innerText()).length).toBeLessThan(90);
     const to = await a.getAttribute("href");
@@ -1890,4 +1893,45 @@ test("quoted letters are in handwriting, and the count of superpowers is the cou
   const said = Number((await drawer.locator("summary").first().innerText()).match(/\d+/)[0]);
   await expect(drawer.locator("ol > li")).toHaveCount(said);
   await expect(drawer.locator("ol > li:not(:has(a))")).toHaveCount(0);
+});
+
+test("the sign-up still gives you a way on the list when a blocker eats the script", async ({ page }) => {
+  await page.route("**/join.js*", (r) => r.abort());
+  await page.goto("/");
+  await page.locator("#join-form input[name=email]").fill("somebody@example.com");
+  await page.locator("#join-go").click();
+  await expect(page.locator("#join-out a")).toHaveAttribute("href", /^mailto:makilisk77@gmail\.com/);
+});
+
+test("a screen reader is not made to read the emoji in front of a line", async ({ page }) => {
+  await page.goto("/stats/");
+  await expect(page.locator("#named-list li > span.emo[aria-hidden=true]").first()).toBeAttached();
+});
+
+test("the kit writes the letter and keeps the log on the phone and nowhere else", async ({ page }) => {
+  const sent = []; page.on("request", (r) => { if (r.method() === "POST" && /Agency X/.test(r.postData() ?? "")) sent.push(r.url()); });
+  await page.goto("/#letter-builder");
+  await page.locator("#letter-builder").evaluate((d) => { d.open = true; });
+  await page.locator("#kit-form [name=to]").fill("Agency X");
+  await expect(page.locator("#kit-letter")).toHaveValue(/To Agency X,[\s\S]*keep every record/);
+  await page.locator("#receipt-log").evaluate((d) => { d.open = true; });
+  await page.locator("#log-form [name=when]").fill("2026-12-31T14:39");
+  await page.locator("#log-form [name=what]").fill("Agency X hung up");
+  await page.getByRole("button", { name: "Write it down" }).click();
+  await page.reload();
+  await expect(page.locator("#log-list li")).toContainText(["Agency X hung up"]);
+  await page.locator("#receipt-log").evaluate((d) => { d.open = true; });
+  await page.locator("#log-wipe").click();
+  await expect(page.locator("#log-list li")).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem("maki-kit-log"))).toBeNull();
+  expect(sent).toEqual([]);
+});
+
+test("our garden is behind the top of the home page and melts into the purple", async ({ page }) => {
+  await page.goto("/");
+  const s = await page.evaluate(() => { const c = getComputedStyle(document.body, "::after"); return [c.backgroundImage, c.maskImage || c.webkitMaskImage, c.position]; });
+  expect(s[0]).toContain("garden-at-sundown.jpg");
+  expect(s[1]).toContain("gradient");
+  expect(s[2], "the garden stays at the top and does not follow you down").toBe("absolute");
+  expect((await page.request.get("/img/garden-at-sundown.jpg")).status()).toBe(200);
 });

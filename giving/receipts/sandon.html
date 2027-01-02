@@ -40,7 +40,7 @@
 <li id="n1">Sandon was our husband then. Money we paid to support family counts, and household bills do not.</li>
 </ol>
 <p class="pn"><a href="/giving/receipts/tavian.html">&larr; Tavian: every payment, with the memo</a><a href="/giving/receipts/friends.html">Friends: the big payments &rarr;</a></p>
-<form id="join-form" class="join" data-source="maki-lisk/giving" novalidate onsubmit="if(!window.joinReady){event.preventDefault();document.getElementById('join-out').textContent='The list is still waking up. Tap again in a second.'}">
+<form id="join-form" class="join" data-source="maki-lisk/giving" novalidate onsubmit="if(!window.joinReady){event.preventDefault();var o=document.getElementById('join-out'),a=document.createElement('a');a.href='mailto:makilisk77@gmail.com?subject=Put%20me%20on%20the%20list';a.textContent='Email us and we will add you by hand.';o.textContent='Your blocker ate our sign-up form. ';o.appendChild(a)}">
   <label for="join-email">Get on our list</label>
   <div class="row"><input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@wherever.com"><button id="join-go" type="submit">Add me</button></div>
   <output id="join-out" role="status" aria-live="polite"></output>
