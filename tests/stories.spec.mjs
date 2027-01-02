@@ -1991,6 +1991,9 @@ test("the superpowers page sources every clue, weighs the names right, and turns
   expect(notes.every(([, links]) => links > 0), "every footnote links out").toBe(true);
   const weigh = (s) => [...s.toUpperCase()].filter((c) => c >= "A" && c <= "Z").reduce((sum, c) => sum + ((c.charCodeAt(0) - 65) % 9) + 1, 0);
   for (const [names, n] of await page.locator("#weigh ~ figure .ppl li").evaluateAll((all) => all.map((li) => [li.querySelector("span").textContent, Number(li.querySelector("b").textContent)]))) for (const name of names.split(", ")) expect(weigh(name), name).toBe(n);
+  const queen = page.locator("#hive .queenly");
+  await expect(queen).toHaveText("We Are Claiming to Be the Hive Queen.");
+  expect(await queen.evaluate((e) => [getComputedStyle(e).backgroundImage.startsWith("linear-gradient"), e.previousElementSibling.tagName]), "her own line, all rainbow").toEqual([true, "BR"]);
   const shut = await page.locator("main h3[id]").evaluateAll((all) => all.filter((h) => { for (let e = h.nextElementSibling; e && !/^H[23]$/.test(e.tagName); e = e.nextElementSibling) if (e.matches(".door") && e.querySelector('a[href^="/"]')) return false; return true; }).map((h) => h.id));
   expect(shut, "every story has a door into the rest of the house").toEqual([]);
   await expect(page.locator(".straight a")).toHaveText(["The beautiful", "The amazing", "The strange", "The unexplained", "The rebellious"]);
