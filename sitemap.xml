@@ -127,6 +127,12 @@
   <url><loc>https://maki-lisk.vercel.app/giving/receipts/workers.html</loc>
     <lastmod>2026-12-30</lastmod></url>
   <url>
+    <loc>https://maki-lisk.vercel.app/superpowers/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://maki-lisk.vercel.app/king-county/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>

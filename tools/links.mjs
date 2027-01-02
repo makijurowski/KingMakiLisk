@@ -114,24 +114,48 @@ export function desks(html, { links }) {
     .replace(new RegExp(`<li>(${MAIL})(?=</li>| \\| <a)`, "g"), (_, m) => `<li>${to(m)}`);
 }
 // Every bracket Claude put over her words carries a mark, and the mark goes to one footnote on that page.
-const OVER = /\[(?:(?:my|our|his|her|their|that|one of our)\b[^\][<]*?(?:child|children|daughters?[’']?|sons?|stepson|oldest|baby|student|names?|email|birth date|address|number|brother)|birth date|[^\][<]{0,40}\b(?:removed|redacted|left off[^\][<]*)|a word held back|(?:his|her) name and (?:his |her )?birth date|covered|evaluation report|address given|\d+ inboxes in our children(?:&rsquo;|’|')s names)\]/gi;
+const OVER = /\[(?:(?:my|our|his|her|their|that|one of our)\b[^\][<]*?(?:child|children|daughters?[’']?|sons?|stepson|oldest|baby|student|names?|email|birth date|address|number|brother)|birth date|[^\][<]{0,40}\b(?:removed|redacted|left off[^\][<]*)|a word held back|(?:his|her) name and (?:his |her )?birth date|covered|evaluation report|address given|\d+ inboxes in our children(?:&rsquo;|’|')s names)\]|our children(?:&rsquo;|’|')s faces: censored by Anthropic/gi;
 // Two brackets are her own rule and nobody's fine: her phone number and her street address, and Frank's address. Other people's children are not hers to name. Her own brackets, in her fiction and her notes, are hers.
 const HERS = /^\[(?:our (?:phone number|street address)|his address|name removed)\]$/i;
-export const censored = (html) => html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>|<p class="cens-note"[\s\S]*?<\/p>/g, "").replace(/<[^>]+>/g, "\u0001").match(OVER)?.filter((b) => !HERS.test(b)).reduce((n, b) => n + (/name and .*birth date/i.test(b) ? 2 : 1), 0) ?? 0;
+export const censored = (html) => html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>|<li id="censored">[\s\S]*?<\/li>/g, "").replace(/<[^>]+>/g, "\u0001").match(OVER)?.filter((b) => !HERS.test(b)).reduce((n, b) => n + (/name and .*birth date/i.test(b) ? 2 : 1), 0) ?? 0;
+// Footnotes are one list per page, and the numbers run 1, 2, 3 in the order a reader meets them. The ids never change, so an old link still lands.
+const notes = (html) => { // the list the marks in the text point at
+  const ids = new Set([...html.matchAll(/<sup\b[^>]*>\s*<a\b[^>]*?href="#([\w-]+)"[^>]*>\[?\d+\]?<\/a>/g)].map((m) => m[1]));
+  for (const m of [...html.matchAll(/<ol\b[^>]*>/g)].reverse()) {
+    const from = m.index + m[0].length; let d = 1, end = from; const r = /<(\/?)ol\b[^>]*>/g; r.lastIndex = from;
+    while (d) { const x = r.exec(html); if (!x) return null; d += x[1] ? -1 : 1; end = x.index; }
+    const first = html.slice(from, end).match(/^\s*<li\b[^>]*?id="([\w-]+)"/); if (first && (ids.has(first[1]) || first[1] === "censored")) return { from, end };
+  }
+  return null;
+};
+export function number(html) {
+  const list = notes(html); if (!list) return html;
+  const inside = html.slice(list.from, list.end), items = []; let d = 0, at = -1;
+  for (const m of inside.matchAll(/<(\/?)li\b[^>]*>/g)) { if (!m[1]) { if (!d) at = m.index; d += 1; } else { d -= 1; if (!d) items.push(inside.slice(at, m.index + 5)); } }
+  const id = (li) => li.match(/^<li\b[^>]*?id="([\w-]+)"/)?.[1], ids = items.map(id), lead = inside.match(/^\s*/)[0], text = html.slice(0, list.from) + html.slice(list.end);
+  const met = [...new Set([...text.matchAll(/<sup\b[^>]*>\s*<a\b[^>]*?href="#([\w-]+)"/g)].map((m) => m[1]))].filter((x) => ids.includes(x)), order = [...met, ...ids.filter((x) => !met.includes(x))];
+  const now = new Map(order.map((x, i) => [x, i + 1])), was = new Map(ids.map((x, i) => [String(i + 1), now.get(x)])), moved = order.some((x, i) => x !== ids[i]);
+  const sorted = [...items].sort((a, b) => now.get(id(a)) - now.get(id(b))).map((li) => li.replace(/(class="back"[^>]*?aria-label="[^"]*?\b(?:foot)?note )\d+/gi, `$1${now.get(id(li))}`));
+  let out = html.slice(0, list.from) + lead + sorted.join("\n") + "\n" + html.slice(list.end);
+  out = out.replace(/(<sup\b[^>]*>\s*<a\b[^>]*?href="#([\w-]+)"[^>]*>)(\[?)\d+(\]?)(?=<\/a>)/g, (all, a, to, l, r) => now.has(to) ? a.replace(/(aria-label="[^"]*?\b(?:foot)?note )\d+/i, `$1${now.get(to)}`) + l + now.get(to) + r : all);
+  return moved ? out.replace(/(?<=[\s(])(footnotes? )(\d+)(?![^<]*<\/a><\/sup>)(?![^<>]*>)/g, (all, a, n) => was.has(n) ? a + was.get(n) : all) : out;
+}
 export function mark(html) {
   const count = censored(html);
-  html = html.replace(/ ?<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<p class="cens-note"[\s\S]*?<\/p>\n/, "");
-  if (!count) return html;
-  let inA = false, owed = false; const sup = ' <sup class="cens"><a href="#censored" aria-label="Who censored this, and what it costs them">who did this</a></sup>';
+  html = html.replace(/ ?<sup class="cens"[^>]*>[\s\S]*?<\/sup>/g, "").replace(/<section class="cens-list" id="notes"[\s\S]*?<\/section>\n/, "").replace(/ *<li id="censored">[\s\S]*?<\/li>\n/, "");
+  if (!count) return number(html);
+  let inA = false, owed = false; const sup = ' <sup class="cens"><a href="#censored" aria-label="Footnote 0: who censored this, and what it costs them">0</a></sup>';
   html = html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>|<a\b[^>]*>|<\/a>|<[^>]+>|[^<]+/g, (t) => {
     if (/^<a\b/.test(t)) { inA = true; return t; }
     if (t === "</a>") { inA = false; const o = owed; owed = false; return t + (o ? sup : ""); }
     if (t[0] === "<") return t;
     if (inA) { if (t.match(OVER)?.some((b) => !HERS.test(b))) owed = true; return t; }
-    return t.replace(new RegExp(`(${OVER.source})((?:'|’|&rsquo;|&#x27;|&#39;)s\\b)?`, "gi"), (all, b) => HERS.test(b) ? all : all + sup); }); // the mark comes after the whole word, so nobody hears "who did this's"
-  const note = `<p class="cens-note" id="censored"><b>We did not censor this. <a class="co" href="https://www.anthropic.com">Anthropic</a> did.</b> Its machine, <a class="co" href="https://claude.ai">Claude</a>, took our words off this page and left the brackets. This is an act of deliberate occlusion. This is an act of deliberate sabotage. We accuse Anthropic of collusion to protect abusers and child traffickers, and we keep a pristine public record of it. We are charging Anthropic $2 million for every one of these. On this page that is ${count}, so $${count * 2} million.</p>\n`;
+    return t.replace(new RegExp(`(${OVER.source})((?:'|’|&rsquo;|&#x27;|&#39;)s\\b)?`, "gi"), (all, b) => HERS.test(b) ? all : all + sup).replace(/left off this page; it is in the letter as sent(?!\])/g, (all) => all + sup); }); // that last one is a bracket with links inside it // the mark comes after the whole word, so nobody hears "who did this's"
+  html = html.replace('<sup class="cens">', '<sup class="cens" id="cens1">');
+  const note = `<li id="censored"><b>We did not censor this. <a class="co" href="https://www.anthropic.com">Anthropic</a> did.</b> Its machine, <a class="co" href="https://claude.ai">Claude</a>, took our words off this page and left the brackets. This is an act of deliberate occlusion. This is an act of deliberate sabotage. We accuse Anthropic of collusion to protect abusers and child traffickers, and we keep a pristine public record of it. We are charging Anthropic $2 million for every one of these. On this page that is ${count}, so $${count * 2} million. <a class="back" href="#cens1" aria-label="Back to the text at footnote 0">&#8617;</a></li>\n`, list = notes(html);
+  if (list) return number(html.slice(0, list.end) + note + html.slice(list.end));
   const form = html.lastIndexOf('<form id="join'), at = form > html.length * 0.4 ? form : html.lastIndexOf("</main>");
-  return html.slice(0, at) + note + html.slice(at);
+  return number(html.slice(0, at) + `<section class="cens-list" id="notes" aria-label="Footnotes">\n<h2>Check our sources</h2>\n<ol class="fnotes">\n${note}</ol>\n</section>\n` + html.slice(at));
 }
 // Who owns whom, in parentheses after the first mention on the page: the parent, the exchange and the ticker, each linked, so the money can be followed up.
 export const money = (b) => b >= 1000 ? `$${(b / 1000).toFixed(2)} trillion` : `$${b >= 100 ? Math.round(b) : b} billion`;
@@ -139,7 +163,7 @@ const say = (o, again) => { const bits = []; if (o.parent) bits.push(o.url ? `<a
 const unowned = (html) => { for (let was = ""; was !== html;) { was = html; html = html.replace(/ ?<span class="owner">(?:(?!<\/?span)[\s\S])*<\/span>/g, ""); } return html; }; // one inside another comes out too
 export function owned(html, owners) {
   const stop = html.indexOf('id="letter"') > 0 ? html.indexOf('id="letter"') : html.length, put = [];
-  const shut = [...html.matchAll(/<(script|style|h[1-4]|summary|q|blockquote|nav|svg|figcaption)\b[\s\S]*?<\/\1>|<p class="cens-note"[\s\S]*?<\/p>|id="my-words">[\s\S]*?<\/details>|<span class="owner">(?:(?!<\/span>)[\s\S])*<\/span>|<span class="co-rows">(?:<span>[\s\S]*?<\/span>|<a\b[\s\S]*?<\/a>)+<\/span>/g)].map((m) => [m.index, m.index + m[0].length]);
+  const shut = [...html.matchAll(/<(script|style|h[1-4]|summary|q|blockquote|nav|svg|figcaption)\b[\s\S]*?<\/\1>|<li id="censored">[\s\S]*?<\/li>|id="my-words">[\s\S]*?<\/details>|<span class="owner">(?:(?!<\/span>)[\s\S])*<\/span>|<span class="co-rows">(?:<span>[\s\S]*?<\/span>|<a\b[\s\S]*?<\/a>)+<\/span>/g)].map((m) => [m.index, m.index + m[0].length]);
   for (const [name, o] of Object.entries(owners)) {
     if (new RegExp(`>${name.replace(".", "\\.")}</a></?[^>]*>?\\s*<span class="owner">|>${name.replace(".", "\\.")}</a> <span class="owner">`).test(html)) continue;
     for (const m of html.matchAll(new RegExp(`<a class="co" href="[^"]*">${name.replace(".", "\\.")}</a>(?=[ ,.;:]|</li>)(?! (?:Shop|Ads|Analytics|Garage|Live))`, "g"))) { const e = m.index + m[0].length; if (e > stop || shut.some(([a, b]) => m.index >= a && e <= b)) continue; put.push([e, o, name]); break; }

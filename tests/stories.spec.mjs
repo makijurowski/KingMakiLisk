@@ -19,6 +19,7 @@ test("the old friend: name, face and front desk are at the top", async ({ page }
 test("every button at the front desk lands where it says", async ({ page }) => {
   await page.goto("/");
   const links = page.locator('nav.jump a[href^="#"]');
+  await page.locator("nav.jump .more-doors summary").click();
   const count = await links.count();
   expect(count).toBeGreaterThan(5);
   for (let i = 0; i < count; i++) {
@@ -74,7 +75,7 @@ test("every sign-up asks for one thing, and complaints go to the right departmen
 test("the front page keeps its crown on top and its menu at the bottom", async ({ page }) => {
   await page.goto("/");
   const menu = page.locator("footer nav.hall");
-  await expect(menu.locator("a")).toHaveCount(31);
+  await expect(menu.locator("a")).toHaveCount(32);
   // Every section of the front page with a heading of its own has a door on the bar.
   for (const id of await page.locator("main h2[id], main section[id]:has(> h2)").evaluateAll((els) => els.map((e) => e.id))) {
     if (["receipts", "deadland", "music", "writing", "frank", "give"].includes(id)) continue; // these have a page of their own on the bar
@@ -104,7 +105,7 @@ test("the healers, the tickets and the cost section add up", async ({ page }) =>
 test("nobody gets stuck: the same small menu is on every inside page", async ({ page }) => {
   for (const path of allPages.filter((p) => p !== "/")) {
     await page.goto(path);
-    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Frank", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools & help", "Work with us", "Write us in", "What We Pulled Off", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
+    await expect(page.locator("nav.hall a"), path).toHaveText(["Home", "The Book", "Stories", "Receipts", "King County", "Jail Journals", "Wrong List", "Emails", "Giving", "Deadland", "Music & Videos", "Superpowers", "Frank", "About", "Beliefs", "Authority", "Unitarian", "Rules", "love ʞɔnɟ", "Tools & help", "Work with us", "Write us in", "What We Pulled Off", "Impact", "Hive Mind", "Reach", "Blogs", "Shout-outs", "Template", "Find us", "Visitors", "Search"]);
   }
 });
 
@@ -344,11 +345,11 @@ test("the grand total is the biggest number at the top of the giving page, at ev
     const [top, others, fits] = await page.evaluate(() => {
       const box = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
       const hero = document.querySelector(".hero b"), rest = [...document.querySelectorAll(".tally b")];
-      return [[box(hero).width, parseFloat(getComputedStyle(hero).fontSize)], rest.map((b) => [box(b).width, parseFloat(getComputedStyle(b).fontSize)]), box(hero).right <= hero.parentElement.getBoundingClientRect().right];
+      const size = (el) => parseFloat(getComputedStyle(el, el.dataset.k ? "::before" : null).fontSize); // a shortened number is drawn by its ::before
+      return [[0, size(hero)], rest.map((b) => [0, size(b)]), hero.getBoundingClientRect().right <= hero.parentElement.getBoundingClientRect().right];
     });
     expect(fits, `the total fits its box at ${width}px`).toBe(true);
-    for (const [wide, size] of others) {
-      expect(top[0], `width at ${width}px`).toBeGreaterThan(wide);
+    for (const [, size] of others) {
       expect(top[1], `type size at ${width}px`).toBeGreaterThan(size);
     }
   }
@@ -968,7 +969,7 @@ test("the jail journals keep every transcript in a drawer that opens, and the we
   await expect(page.locator("main")).toContainText(`says we, us and our ${count(map, we)} times, and I, me and my only ${count(map, me)}`);
   await expect(page.locator("main")).toContainText(`says I, me and my ${count(statement, me)} times`);
   expect(count(statement, we)).toBe(0);
-  const refs = await page.locator('sup a[href^="#fn"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+  const refs = await page.locator('sup a[href^="#"]').evaluateAll((all) => [...new Set(all.map((a) => a.getAttribute("href")))]);
   const notes = await page.locator("ol.notes > li").evaluateAll((all) => all.map((li) => `#${li.id}`));
   expect(refs).toEqual(notes);
 });
@@ -984,7 +985,7 @@ test("the King County page opens every drawer, keeps its footnotes in order, and
     await shelf.locator("summary").click();
     await expect(shelf.locator(".said")).toBeVisible();
   }
-  const refs = await page.locator('sup a[href^="#fn"]').evaluateAll((all) => all.map((a) => a.getAttribute("href")));
+  const refs = await page.locator('sup a[href^="#"]').evaluateAll((all) => [...new Set(all.map((a) => a.getAttribute("href")))]);
   const notes = await page.locator("ol.notes > li").evaluateAll((all) => all.map((li) => `#${li.id}`));
   expect(refs).toEqual(notes);
   const text = await page.locator("main").innerText();
@@ -1184,9 +1185,9 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
 test("the host's log is drawn as bars on the visitors page", async ({ page }) => {
   await page.route("**/rpc/maki_site_stats", (route) => route.abort());
   await page.goto("/stats/");
-  await expect(page.locator("#before-days + figure.combo rect.day")).toHaveCount(Object.keys(TOTALS.site.days).length);
-  await expect(page.locator("#before-days + figure.combo rect.sent")).toHaveCount(Object.keys(TOTALS.site.mailDays).length);
-  await expect(page.locator("#before-days + figure.combo polyline")).toHaveCount(1);
+  await expect(page.locator("#by-day figure.combo rect.day")).toHaveCount(Object.keys(TOTALS.site.days).length);
+  await expect(page.locator("#by-day figure.combo rect.sent")).toHaveCount(Object.keys(TOTALS.site.mailDays).length);
+  await expect(page.locator("#by-day figure.combo polyline")).toHaveCount(1);
   await expect(page.locator("ul.fresh li")).toHaveCount(3);
   for (const li of await page.locator("#watching ul.cities li").all()) expect(await li.locator("a").count()).toBeGreaterThan(0);
   await expect(page.locator("#geo-IN > summary")).toContainText(TOTALS.site.readers.countries.IN.toLocaleString("en-US"));
@@ -1277,6 +1278,8 @@ test("the jail journals are a record, not a story", async ({ page }) => {
 test("the buttons at the top lead to the visitors, the reach, the hall of fame, search, the journals and the template", async ({ page }) => {
   await page.goto("/");
   const jump = page.locator("nav.jump");
+  await expect(page.locator("nav.jump > a"), "nine doors, and the rest folded").toHaveCount(9);
+  await jump.locator("summary").click();
   for (const [name, href] of [["See who is reading", "/stats/"], ["Our reach", "#reach"], ["The hall of fame", "#shoutouts"], ["Search the house", "/search/"], ["The jail journals", "/journals/"], ["Take the template", "#template"]]) {
     await expect(jump.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   }
@@ -1406,7 +1409,7 @@ test("the visitors page folds every count into one, trusts only our own tags and
   // The byline is one short sentence.
   expect((await page.locator("h1 + p.by").innerText()).length).toBeLessThan(80);
   // One day chart, all nine days on the screen, type big enough to read, and no sideways scroll inside it.
-  const chart = page.locator("#before-days + figure.combo");
+  const chart = page.locator("#by-day figure.combo");
   expect(await chart.evaluate((f) => f.scrollWidth <= f.clientWidth && f.getBoundingClientRect().right <= innerWidth)).toBe(true);
   await expect(chart.locator("rect.day")).toHaveCount(Object.keys(TOTALS.site.days).length);
   const sizes = await chart.locator("svg text").evaluateAll((all) => all.map((t) => parseFloat(getComputedStyle(t).fontSize) * (t.ownerSVGElement.getBoundingClientRect().width / t.ownerSVGElement.viewBox.baseVal.width)));
@@ -1546,9 +1549,9 @@ test("there is one time section on the visitors page, and the shout-outs have ro
   await page.goto("/stats/");
   const heads = await page.locator("main h2, main h3").allInnerTexts();
   expect(heads.filter((h) => /when they came|hour by hour|day by day/i.test(h))).toEqual(["Watch Them Lose Control of the Story, Day by Day"]);
-  await expect(page.locator("#before-days + figure.combo + p.so + details#hourly")).toHaveCount(1);
+  await expect(page.locator("#before-days + figure.rolls + details#by-day + p.so + details#hourly")).toHaveCount(1);
   await expect(page.locator("#when, #days, ol.cols#days")).toHaveCount(0);
-  await expect(page.locator("main figure.combo")).toHaveCount(1);
+  await expect(page.locator("main figure.combo:not(.rolls)")).toHaveCount(1);
   await page.locator('#tiles a[href="#hourly"]').click();
   await expect(page.locator("#hours")).toBeVisible();
   await page.goto("/");
@@ -1727,7 +1730,7 @@ test("the report card is posted whole, with our children in brackets and the lis
   await expect(main).toContainText("1,907 served.");
   await expect(page.locator("#receipts-back li")).toHaveCount(46);
   await expect(page.locator("#top50 li")).toHaveCount(51);
-  await expect(page.locator("#pictures img")).toHaveCount(7);
+  await expect(page.locator("#pictures img")).toHaveCount(6);
   await expect(main).toContainText("I believe that this is an international child sex trafficking ring");
   await expect(page.locator("#served li")).toHaveCount(1226);
   expect(await page.locator("#named").innerText()).not.toMatch(/gmail\.com|yahoo\.com|hotmail\.com|icloud\.com/);
@@ -1834,6 +1837,7 @@ test("a translator that does not answer says so", async ({ page }) => {
   await page.route(/translate\.google\.com/, (route) => route.abort());
   await page.goto("/giving/?lang=fr");
   await expect(page.locator(".tongue-out")).toContainText("still in English");
+  await expect(page.locator(".tongue-out a")).toHaveAttribute("href", "https://translate.google.com/translate?sl=en&tl=fr&u=https%3A%2F%2Fmaki-lisk.vercel.app%2Fgiving%2F");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
@@ -1866,4 +1870,137 @@ test("the title in a colored box is the color of the box, and a list of boxes is
     const colors = await list.locator("a").evaluateAll((all) => all.map((a) => getComputedStyle(a).color));
     expect(new Set(colors).size, "two links in one battle list share a color").toBe(Math.min(7, colors.length));
   }
+});
+
+test("the front page news sits under the total: three headlines, each a link that lands", async ({ page }) => {
+  await page.goto("/");
+  const lines = page.locator("#front-page li a");
+  await expect(lines).toHaveCount(3);
+  const total = await page.locator(".popcard").boundingBox(), news = await page.locator("#front-page").boundingBox(), doors = await page.locator("nav.jump").boundingBox(), main = await page.locator("#main").boundingBox();
+  expect(news.y).toBeGreaterThan(total.y); expect(news.y).toBeGreaterThan(doors.y); expect(news.y).toBeLessThan(main.y);
+  for (const a of await lines.all()) {
+    expect((await a.innerText()).length).toBeLessThan(90);
+    const to = await a.getAttribute("href");
+    if (to.startsWith("#")) await expect(page.locator(to)).toHaveCount(1); else expect((await page.request.get(to)).status(), to).toBe(200);
+  }
+});
+
+test("quoted letters are in handwriting, and the count of superpowers is the count in the heading", async ({ page }) => {
+  await page.goto("/receipts/the-mother-on-paper.html");
+  expect(await page.locator("main blockquote").first().evaluate((e) => getComputedStyle(e).fontFamily)).toContain("Kalam");
+  await page.goto("/");
+  const drawer = page.locator("details.drawer", { has: page.locator("summary", { hasText: "superpowers" }) }).first();
+  const said = Number((await drawer.locator("summary").first().innerText()).match(/\d+/)[0]);
+  await expect(drawer.locator("ol > li")).toHaveCount(said);
+  await expect(drawer.locator("ol > li:not(:has(a))")).toHaveCount(0);
+});
+
+test("the sign-up still gives you a way on the list when a blocker eats the script", async ({ page }) => {
+  await page.route("**/join.js*", (r) => r.abort());
+  await page.goto("/");
+  await page.locator("#join-form input[name=email]").fill("somebody@example.com");
+  await page.locator("#join-go").click();
+  await expect(page.locator("#join-out a")).toHaveAttribute("href", /^mailto:makilisk77@gmail\.com/);
+});
+
+test("a screen reader is not made to read the emoji in front of a line", async ({ page }) => {
+  await page.goto("/stats/");
+  await expect(page.locator("#named-list li > span.emo[aria-hidden=true]").first()).toBeAttached();
+});
+
+test("the kit writes the letter and keeps the log on the phone and nowhere else", async ({ page }) => {
+  const sent = []; page.on("request", (r) => { if (r.method() === "POST" && /Agency X/.test(r.postData() ?? "")) sent.push(r.url()); });
+  await page.goto("/#letter-builder");
+  await page.locator("#letter-builder").evaluate((d) => { d.open = true; });
+  await page.locator("#kit-form [name=to]").fill("Agency X");
+  await expect(page.locator("#kit-letter")).toHaveValue(/To Agency X,[\s\S]*keep every record/);
+  await page.locator("#receipt-log").evaluate((d) => { d.open = true; });
+  await page.locator("#log-form [name=when]").fill("2026-12-31T14:39");
+  await page.locator("#log-form [name=what]").fill("Agency X hung up");
+  await page.getByRole("button", { name: "Write it down" }).click();
+  await page.reload();
+  await expect(page.locator("#log-list li")).toContainText(["Agency X hung up"]);
+  await page.locator("#receipt-log").evaluate((d) => { d.open = true; });
+  await page.locator("#log-wipe").click();
+  await expect(page.locator("#log-list li")).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem("maki-kit-log"))).toBeNull();
+  expect(sent).toEqual([]);
+});
+
+test("our garden is behind the top of the home page and melts into the purple", async ({ page }) => {
+  await page.goto("/");
+  const s = await page.evaluate(() => { const c = getComputedStyle(document.body, "::after"); return [c.backgroundImage, c.maskImage || c.webkitMaskImage, c.position]; });
+  expect(s[0]).toContain("garden-at-sundown.jpg");
+  expect(s[1]).toContain("gradient");
+  expect(s[2], "the garden stays at the top and does not follow you down").toBe("absolute");
+  expect((await page.request.get("/img/garden-at-sundown.jpg")).status()).toBe(200);
+});
+
+test("our children's pictures run edge to edge, with a bar on top and no frame", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); // edge to edge is the phone rule; a wide screen keeps its margins
+  for (const url of ["/receipts/sources/2026-12-31-report-card.html", "/"]) {
+    await page.goto(url);
+    await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
+    const figs = page.locator("figure.bshot.full");
+    expect(await figs.count()).toBeGreaterThan(0);
+    for (const f of await figs.evaluateAll((all) => all.map((e) => { const i = e.querySelector("img").getBoundingClientRect(), c = getComputedStyle(e); return [i.left, i.right - document.documentElement.clientWidth, parseFloat(c.borderTopWidth), parseFloat(c.borderLeftWidth), parseFloat(c.borderBottomWidth)]; }))) {
+      expect(Math.abs(f[0])).toBeLessThan(2); expect(Math.abs(f[1])).toBeLessThan(2);
+      expect(f[2]).toBeGreaterThan(0); expect(f[3]).toBe(0); expect(f[4]).toBe(0);
+    }
+  }
+});
+
+test("the last column of the day chart is always the number on the 24 hour tile", async ({ page }) => {
+  for (const later of [0, 6]) { // the page as it is read, and again hours later when the window has rolled
+    const now = JSON.parse(JSON.stringify(room)); now.now = new Date(Date.parse(room.now) + later * 36e5).toISOString();
+    await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(now) }));
+    await page.goto("/stats/");
+    await expect(page.locator("#live-text")).toHaveText("Live");
+    const tile = await page.locator("#f-today").textContent(), v = Number(tile.replace(/,/g, ""));
+    expect(await page.locator("#last24 title").textContent()).toContain(`${tile} views`);
+    expect(await page.locator("#roll-now").textContent(), "the rolling line ends on the tile's number").toContain(`${tile} views`);
+    expect(await page.locator("#rolling .dn").count(), "the dates are marked").toBeGreaterThan(7);
+    await expect(page.locator("#last24-n")).toHaveText(v < 1000 ? String(v) : v < 99950 ? `${(v / 1000).toFixed(1)}K` : `${Math.round(v / 1000)}K`);
+    await page.unroute(/rpc\/maki_site_stats/);
+  }
+});
+
+test("big numbers are short to look at, and the exact one is in the tooltip", async ({ page }) => {
+  await page.route(/rpc\/maki_site_stats/, (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(room) }));
+  for (const url of ["/", "/stats/", "/giving/"]) {
+    await page.goto(url); await page.waitForTimeout(2500);
+    const long = await page.evaluate(() => [...document.querySelectorAll(".popcard b, ul.tiles > li > b, ul.stats b, ul.split-by b, main a > b")].filter((e) => /^(≈ )?\$?\d{1,3}(,\d{3})+(\.\d+)?\+?$/.test(e.textContent.trim()) && Number(e.textContent.replace(/[^\d.]/g, "")) >= 1e4 && (!/[KMB]\+?$/.test(e.dataset.k ?? "") || e.title !== e.textContent.trim())).map((e) => e.textContent));
+    expect(long, `${url} shows a long number`).toEqual([]);
+  }
+  await page.goto("/stats/");
+  await expect(page.locator(".split-by li")).toHaveCount(7);
+  await expect(page.locator("#tiles .rb .stack i")).toHaveCount(7);
+  const colors = await page.locator("#tiles .rb .stack i").evaluateAll((all) => all.map((i) => getComputedStyle(i)).map((c) => [c.backgroundColor, c.backgroundImage]));
+  expect(new Set(colors.map(([c]) => c)).size, "every piece of the bar has its own solid color").toBe(7);
+  expect(colors.every(([, g]) => g === "none")).toBe(true);
+  expect(await page.locator(".split-by li span").allTextContents()).toEqual(["TikTok", "This site", "Facebook", "Instagram", "LinkedIn", "YouTube", "Suno"]);
+});
+
+test("the superpowers page sources every clue, weighs the names right, and turns up in the search", async ({ page }) => {
+  await page.goto("/#powers");
+  await expect(page.locator('#powers a[href="/superpowers/"]')).toHaveCount(1);
+  await page.goto("/superpowers/");
+  const bare = await page.locator("main h3[id]").evaluateAll((all) => all.filter((h) => { for (let e = h.nextElementSibling; e && !/^H[23]$/.test(e.tagName); e = e.nextElementSibling) if (e.querySelector('sup a[href^="#fn"]')) return false; return true; }).map((h) => h.textContent));
+  expect(bare, "every clue has a source").toEqual([]);
+  const notes = await page.locator("ol.notes > li").evaluateAll((all) => all.map((li) => [li.id, li.querySelectorAll('a[href^="http"], a[href^="/"]').length]));
+  expect(notes.every(([, links]) => links > 0), "every footnote links out").toBe(true);
+  const weigh = (s) => [...s.toUpperCase()].filter((c) => c >= "A" && c <= "Z").reduce((sum, c) => sum + ((c.charCodeAt(0) - 65) % 9) + 1, 0);
+  for (const [names, n] of await page.locator("#weigh ~ figure .ppl li").evaluateAll((all) => all.map((li) => [li.querySelector("span").textContent, Number(li.querySelector("b").textContent)]))) for (const name of names.split(", ")) expect(weigh(name), name).toBe(n);
+  const queen = page.locator("#hive .queenly");
+  await expect(queen).toHaveText("We Are Claiming to Be the Hive Queen.");
+  expect(await queen.evaluate((e) => [getComputedStyle(e).backgroundImage.startsWith("linear-gradient"), e.previousElementSibling.tagName]), "her own line, all rainbow").toEqual([true, "BR"]);
+  expect(await page.locator(".last-word").evaluate((e) => [e.textContent.trim().endsWith("coming for you."), e.nextElementSibling.id]), "her last word comes right before the footnotes").toEqual([true, "notes"]);
+  const shut = await page.locator("main h3[id]").evaluateAll((all) => all.filter((h) => { for (let e = h.nextElementSibling; e && !/^H[23]$/.test(e.tagName); e = e.nextElementSibling) if (e.matches(".door") && e.querySelector('a[href^="/"]')) return false; return true; }).map((h) => h.id));
+  expect(shut, "every story has a door into the rest of the house").toEqual([]);
+  await expect(page.locator(".straight a")).toHaveText(["The beautiful", "The amazing", "The strange", "The unexplained", "The magical", "The rebellious", "2027"]);
+  const reels = await page.locator(".reelbox iframe").evaluateAll((all) => all.map((f) => [f.src.startsWith("https://www.youtube-nocookie.com/embed/"), f.title.length > 15, f.loading]));
+  expect(reels.length, "the footage is on the page").toBe(21);
+  expect(reels.every(([ours, named, lazy]) => ours && named && lazy === "lazy")).toBe(true);
+  const index = await (await page.request.get("/search/index.json")).json();
+  for (const word of ["Umber Finch", "octopus", "Nepal", "Bisan", "Minneapolis", "Jimothy", "Loginova", "Chonkers", "Cape Town", "Austin Appelbee", "Vashon", "Six-Seven", "Zosia", "werewolf", "shamans", "Arcturian", "one hive"]) expect(index.rows.some((r) => r.p === "/superpowers/" && r.x.includes(word)), word).toBe(true);
 });

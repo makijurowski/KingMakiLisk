@@ -174,5 +174,6 @@
   },
   "witnesses": {
     "served": 1907
-  }
+  },
+  "written": { "codeLines": 396268, "mailWords": 1335000, "allWords": 1167392 }
 }

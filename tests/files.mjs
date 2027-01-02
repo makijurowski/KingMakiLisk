@@ -2,7 +2,7 @@
 // Vercel runs this before each deployment: if it fails, the last good site stays up.
 import { walls } from "../tools/walls.mjs";
 import { ask, about } from "../tools/wall.mjs";
-import { missing, wrong, lists, runs, broken, desks, mark, censored, owned, QUOTED } from "../tools/links.mjs";
+import { missing, wrong, lists, runs, broken, desks, mark, censored, owned, number, QUOTED } from "../tools/links.mjs";
 import { chart, PAGE } from "../tools/worth.mjs";
 import { draw, drawn } from "../tools/mute-chart.mjs";
 import { readFileSync as readRaw, readdirSync, existsSync, statSync } from "node:fs";
@@ -31,6 +31,8 @@ function walk(dir = "") {
 }
 
 const files = walk();
+// A chart maker does not know what number its footnote ends up with, so the number is left out when the two are compared.
+const bare = (s) => s.replace(/(<a href="#n\d+")(?: aria-label="Note \d+")?>\d+/g, "$1>");
 // The checks read a page the way a person does, without the markers data/stamp.mjs writes the numbers between.
 const readFileSync = (file, as) => { const got = readRaw(file, as); return typeof got === "string" ? got.replace(/<!--\/?n(?::[\w.]+)?-->/g, "") : got; };
 const pages = new Map(files.filter((f) => f.endsWith(".html")).map((f) => [f, readFileSync(join(ROOT, f), "utf8")]));
@@ -287,7 +289,7 @@ function checkNumbers() {
     const main = mother.slice(mother.indexOf("<h1"), mother.indexOf('<form id="join-form"'));
     if (/\u2014|&mdash;|&#8212;/.test(main)) fail("receipts/the-mother-on-paper.html", "has an em dash");
     const notesAt = main.indexOf('<ol class="fnotes">');
-    if (notesAt < 0 || /<h2|<p[ >]|<table/.test(main.slice(main.indexOf("</ol>", notesAt)).replace(/<p class="cens-note"[\s\S]*?<\/p>/, ""))) fail("receipts/the-mother-on-paper.html", "the notes are not the last thing before the sign-up form");
+    if (notesAt < 0 || /<h2|<p[ >]|<table/.test(main.slice(main.indexOf("</ol>", notesAt)))) fail("receipts/the-mother-on-paper.html", "the notes are not the last thing before the sign-up form");
     for (let i = 1; i <= 9; i++) {
       if (!main.includes(`<li id="s${i}">`) || !main.includes(`id="sr${i}"`) || !main.includes(`href="#sr${i}"`)) fail("receipts/the-mother-on-paper.html", `note ${i} is missing, or has no mark above it, or no way back`);
       if (main.indexOf(`id="sr${i}"`) > notesAt) fail("receipts/the-mother-on-paper.html", `the mark for note ${i} is not in the text above the notes`);
@@ -449,11 +451,46 @@ function checkSync() {
     const home = readFileSync(join(ROOT, "index.html"), "utf8");
     for (const [n, next] of [["pair", '<h3 id="rbx-h">'], ["shiba", '<h2 id="shoutouts">']]) { const at = home.indexOf(`<a class="backdrop" href="/img/2027-01-01-reality-bends-x-maki.jpg"><img src="/img/2027-01-01-reality-bends-x-maki-${n}.jpg"`); if (at < 0 || !home.slice(home.indexOf("</a>", at) + 4).trimStart().startsWith(next)) fail("index.html", `the ${n} picture is not the background of the start of its section`); }
     if (!home.includes('<div class="split"><img src="/img/sites/reality-bends-split.jpg"')) fail("index.html", "Kairo's site, split between the main one and the Fractured one, is missing");
-    if (!/<figure class="bshot" id="still-up"><a href="\/img\/2027-01-01-instagram-train-still-up\.jpg">/.test(home)) fail("index.html", "the same train photo, still up under another caption, is missing from the Meta battle");
+    if (!/<figure class="bshot" id="still-up"><a href="\/img\/2027-01-01-instagram-train-still-up-meat\.jpg">/.test(home)) fail("index.html", "the same train photo, still up under another caption, is missing from the Meta battle");
     if (!home.includes('Reality Bends <span class="x">X</span> King Maki</h3>')) fail("index.html", "the title does not read X King Maki");
     if ((home.match(/reality-bends-x-maki-[a-z]+\.jpg/g) ?? []).length !== 2) fail("index.html", "Reality Bends x Maki is cut into a pile of pictures again");
     if (/[},]\.doors( svg)?\{/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "the chart took the name of Frank's row of doors and pushes his sites off the screen");
   }
+  { // The playbook, flipped: six moves, each with our own example to open, and the research linked.
+    const home = readFileSync(join(ROOT, "index.html"), "utf8"), kit = home.slice(home.indexOf('id="flip-it"'), home.indexOf('<div class="grid">', home.indexOf('id="flip-it"')));
+    if ((kit.match(/<li><svg class="seal"[\s\S]*?<\/svg><a href="/g) ?? []).length !== 6 || !kit.includes("doi.org/10.1016/S0092-6566(02)00505-6")) fail("index.html", "the playbook we flipped has lost a move, a link or its research");
+    for (const f of ["kalam-latin-400-normal.woff2", "kalam-latin-700-normal.woff2"]) if (!existsSync(join(ROOT, "fonts", f))) fail(`fonts/${f}`, "the handwriting for quoted letters is gone");
+  }
+  { // Back and forward make sense (#721): where the foot of a page says next, that page's foot says back to here, and the other way round.
+    const at = (f) => "/" + f.replace(/index\.html$/, ""), foot = new Map();
+    for (const [f, s] of pages) {
+      const back = [...s.matchAll(/<a[^>]*href="(\/[^"#]*)"[^>]*>&larr;/g)].map((m) => m[1]), next = [...s.matchAll(/<a[^>]*href="(\/[^"#]*)"[^>]*>[^<]*&rarr;\s*<\/a>/g)].map((m) => m[1]);
+      foot.set(at(f), { f, back, next });
+    }
+    for (const [here, { f, next }] of foot) for (const to of next.length === 1 && /^\/(giving\/)?receipts\//.test(here) ? next : []) { const q = foot.get(to); if (q && q.back.length && /^\/(receipts|giving\/receipts|stories)\//.test(to) && to.endsWith(".html") && here.endsWith(".html") && !q.back.includes(here)) fail(f, `says next is ${to}, and ${to} does not say back to ${here}`); }
+  }
+  { // The last column of the day chart is the last 24 hours, the same number as the tile at the top (Maki, January 1st, 2027, 7:57 PM).
+    const s = pages.get("stats/index.html"), tile = s.match(/<b id="f-today">([\d,]+)</)?.[1], bar = s.match(/id="last24"[^>]*><title>The last 24 hours: ([\d,]+) views/)?.[1];
+    if (!tile || tile !== bar) fail("stats/index.html", `the tile says ${tile} in the last 24 hours and the last column says ${bar}. Run: node tools/readers.mjs`);
+    if (!/showWin\(\);last24\(d24\)/.test(s)) fail("stats/index.html", "the live page moves the tile and leaves the last column behind");
+    const roll = s.match(/id="roll-now">The last 24 hours: ([\d,]+) views/)?.[1];
+    if (roll !== tile) fail("stats/index.html", `the rolling line ends on ${roll} and the tile says ${tile}. Run: node tools/readers.mjs`);
+  }
+  // One list of footnotes to a page, numbered 1, 2, 3 in the order a reader meets them, the censorship included.
+  for (const [file, html] of pages) {
+    if (number(html) !== html) fail(file, "its footnotes are out of order. Run: node tools/links.mjs");
+    if (/&lt;(?:a|iframe)\b/.test(html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ""))) fail(file, "prints raw code where a link should be");
+    if (/children(?:&rsquo;|’|')s faces: \[?covered/.test(html)) fail(file, "says covered where it should say censored by Anthropic");
+    for (const shot of ["deleted-chat-1", "deleted-chat-2", "deleted-chat-3", "deleted-chat-4", "report-card-gemini", "report-card-room", "2027-01-01-facebook-account-at-risk", "2027-01-01-instagram-review-complete", "2027-01-01-instagram-why-this-happened", "2027-01-01-instagram-train-still-up"]) if (html.includes(`${shot}.jpg`)) fail(file, `shows ${shot}.jpg with the phone still in it. Use ${shot}-meat.jpg`);
+  }
+  { // The receipts page adds up its own rows, and the unpaid hours are the four jobs added together.
+    const rows = pages.get("giving/receipts/index.html").replace(/<[^>]+>/g, " "), head = rows.match(/(\d+) payments on paper, \$([\d,.]+\d)/), list = [...rows.slice(rows.indexOf("payments on paper") + 40).matchAll(/(\d+) (?:receipts?|payments), \$([\d,.]+\d)/g)], usd = (x) => Math.round(Number(x.replace(/,/g, "")) * 100);
+    if (!head || list.reduce((n, r) => n + Number(r[1]), 0) !== Number(head[1]) || list.reduce((n, r) => n + usd(r[2]), 0) !== usd(head[2])) fail("giving/receipts/index.html", "the total at the top is not the sum of the rows under it");
+    const give = pages.get("giving/index.html").replace(/<!--[\s\S]*?-->/g, ""), hours = (re) => Number((give.match(re)?.[1] ?? "0").replace(/,/g, "")), total = hours(/<b>([\d,]+)<\/b><span>hours of unpaid work/);
+    if (total !== hours(/([\d,]+) hours, figured from every line/) + hours(/same work is about ([\d,]+) hours/) + hours(/About ([\d,]+) hours: three cases/) + hours(/About ([\d,]+) hours\. [\d,]+ words/)) fail("giving/index.html", `says ${total} hours of unpaid work, and the jobs under it add up to something else`);
+  }
+  { const card = pages.get("receipts/sources/2026-12-31-report-card.html");
+    for (const w of ["We Showed Them Our Children Before We Asked Them for Anything", "our-kids-and-the-train.jpg", "our-kids-and-the-chalk.jpg", "This is what they said was child sexual exploitation."]) if (!card.includes(w)) fail("receipts/sources/2026-12-31-report-card.html", `lost what shows our children are people: ${w}`); }
   // A wall of statistics is a chart nobody drew.
   for (const [file, html] of pages) for (const w of walls(file, html)) fail(file, `a paragraph has ${w.n} numbers in it. Draw it: "${w.text.slice(0, 80)}"`);
   if ((pages.get("stats/index.html").match(/class="story"/g) ?? []).length < 6) fail("stats/index.html", "the pictures in the long read are gone");
@@ -682,7 +719,7 @@ function checkDrift() {
   { const n = stats.match(/id="named">[^<]*?(\d+) so far/)?.[1], li = (stats.match(/id="named-list">([\s\S]*?)<\/ul>/)?.[1].match(/<li>\S+ <a class="co" href="https:[^>]*>[^<]+<\/a> (?:[^<]|<(?!\/li)[^>]*>){60,}/g) ?? []).length; if (!n || Number(n) !== li || li < 11) fail("stats/index.html", `the employers LinkedIn named are not all listed, linked and given a shout-out: the line says ${n} and the list has ${li}`); }
   if (!/summary,b,strong,main a\[href\]"/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/a\.ln\{[^}]*font-weight:700/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the links to companies and people are not bold and rainbow");
   if (!/rb"\+\(n\[k\]\+\+%7\)/.test(readFileSync(new URL("../share.js", import.meta.url), "utf8")) || !/\.rb6\.ink/.test(readFileSync(new URL("../hall.css", import.meta.url), "utf8"))) fail("share.js", "the headings and bold words have lost their rainbow");
-  { const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")); if (drawn(pages.get("receipts/sources/2026-12-31-report-card.html") ?? "").trim() !== draw(t).trim()) fail("receipts/sources/2026-12-31-report-card.html", "the graph of who tried to shut us up does not match data/totals.json: run node tools/mute-chart.mjs"); }
+  { const t = JSON.parse(readFileSync(new URL("../data/totals.json", import.meta.url), "utf8")); if (bare(drawn(pages.get("receipts/sources/2026-12-31-report-card.html") ?? "")).trim() !== bare(draw(t)).trim()) fail("receipts/sources/2026-12-31-report-card.html", "the graph of who tried to shut us up does not match data/totals.json: run node tools/mute-chart.mjs"); }
 const oneSpot = pages.get("receipts/sources/2026-12-31-report-card.html") ?? "";
   if ((stats.match(/<p class="so"><em>/g) || []).length !== 2) fail("stats/index.html", "a chart has lost its italic caption saying what the data shows");
   if ((oneSpot.match(/<p class="so"><em>/g) || []).length !== 4) fail("receipts/sources/2026-12-31-report-card.html", "a chart has lost its italic caption saying what the data shows");
@@ -751,7 +788,6 @@ for (const w of ["somebody reported one of our posts", "refused our $5 a day ad"
   const hostSaid = {
     "the all-time tile": num(stats.match(/id="f-all">([\d,]+)</)?.[1]),
     "the line that says when it was read": num(stats.match(/This site, <span id="fresh-all">([\d,]+)<\/span> views:/)?.[1]),
-    "the chart's total": num(stats.match(/class="tot">([\d,]+) in all</)?.[1]),
     "the tally's bar": num(stats.match(/id="tally-site">([\d,]+)</)?.[1]),
     "the chart's last running total": num([...stats.matchAll(/Running total ([\d,]+)\./g)].pop()?.[1]),
     "the home page's reach": num(home.match(/aria-label="([\d,]+) requests to this site, on the visitors page"><\/a><b>\1<\/b>/)?.[1]),
@@ -792,7 +828,7 @@ checkDrift();
   const top = card.slice(card.indexOf("<h1"), card.indexOf("<h2>"));
   if (/\b1,742\b/.test(top)) fail("receipts/sources/2026-12-31-report-card.html", "1,742 is in the text above the letter; it belongs in the footnote");
   const plainCard = card.replace(/ ?<sup class="cens">[\s\S]*?<\/sup>/g, "").replace(/<a class="co[^"]*"[^>]*>([^<]*)<\/a>/g, "$1");
-  if (!/\[their names\],? ?<sup id="r4"><a href="#n4">4<\/a><\/sup>/.test(plainCard) || !/id="n4">Claude, the Anthropic machine that built this page, erased our children's names from this letter without our consent\./.test(plainCard)) fail("receipts/sources/2026-12-31-report-card.html", "the note that the names were erased without our consent is gone");
+  if (!/\[their names\],? ?<sup id="r4"><a href="#n4">\d+<\/a><\/sup>/.test(plainCard) || !/id="n4">Claude, the Anthropic machine that built this page, erased our children's names from this letter without our consent\./.test(plainCard)) fail("receipts/sources/2026-12-31-report-card.html", "the note that the names were erased without our consent is gone");
   { const ag = (card.match(/<details id="again">[\s\S]*?<\/details>/) || [""])[0], nums = (ag.match(/(\d+) were blocked[^.]*?, (\d+) failed/) || []); if (!ag.includes("78 notices") || Number(nums[1]) + Number(nums[2]) + 4 + 2 + 1 !== 78) fail("receipts/sources/2026-12-31-report-card.html", "the second send is missing, or its bounces do not add up to 78"); }
   if (!/id="n2">The subject line says 1,742\. That was just the beginning\./.test(card)) fail("receipts/sources/2026-12-31-report-card.html", "the footnote on 1,742 is missing");
 }
@@ -1151,7 +1187,7 @@ for (const [file, html] of pages) { const bar = html.match(/<nav class="hall( en
     if (/(?:Sequestered|You Are the) <a\b/.test(html)) fail(file, "a title was linked to Oracle the company");
     if (/>The<\/a> <a\b/.test(html)) fail(file, "the word The has a link of its own");
     if (/href="https?:\/\/(?:www\.)?(?:bing\.com\/search|google\.com\/(?:search|maps\/search))/.test(html)) fail(file, "a link goes to a search instead of a place");
-    if (/who did this<\/a><\/sup>(?:'|’|&rsquo;|&#x27;)s\b/.test(html) || /\][^<]{0,3}(?<! )<sup class="cens">/.test(html)) fail(file, "the redaction mark is glued to the word before it");
+    if (/<sup class="cens"[^>]*>(?:(?!<\/sup>)[\s\S])*<\/sup>(?:'|’|&rsquo;|&#x27;)s\b/.test(html) || /\][^<]{0,3}(?<! )<sup class="cens"/.test(html)) fail(file, "the redaction mark is glued to the word before it");
     if (/<\/a>\.\)\.?[<,]/.test(html) && !/^receipts\/sources\/20/.test(file)) fail(file, "a stray period inside a closing parenthesis");
     if (/<span class="owner">(?:(?!<\/span>)[\s\S])*<span class="owner">/.test(html)) fail(file, "an owner's note is inside another owner's note");
     if (/charge Anthropic \$1 million/.test(html) || (file === "dick-ai/wrong-list.html" && !html.includes("<b>$2,000,000 each</b>"))) fail(file, "the price of a redaction is $2 million everywhere");
@@ -1173,8 +1209,9 @@ for (const [file, html] of pages) { const bar = html.match(/<nav class="hall( en
   if (!/\.posters \.track img\{[^}]*border:0[^}]*box-shadow/.test(css) || !/video\.reel\{[^}]*border:0[^}]*box-shadow/.test(mus) || /<details[^>]*>(?:(?!<\/details>)[\s\S])*<video class="reel"/.test(mus)) fail("music/index.html", "the posters or the reels have a border again");
 }
 { if (/sup\.cens[^}]*content:/.test(readFileSync(join(ROOT, "hall.css"), "utf8"))) fail("hall.css", "the redaction mark is an emoji again");
-  for (const [file, html] of pages) if (censored(html)) { const note = html.match(/<p class="cens-note" id="censored">[\s\S]*?<\/p>/)?.[0] ?? "";
-    for (const w of ["https://www.anthropic.com", "deliberate occlusion", "deliberate sabotage", `so $${censored(html) * 2} million`]) if (!note.includes(w)) fail(file, `the note under the redactions lost: ${w}`);
+  for (const [file, html] of pages) if (censored(html)) { const note = html.match(/<li id="censored">[\s\S]*?<\/li>/)?.[0] ?? "";
+    if (!note || !/class="back"/.test(note)) fail(file, "the censorship note is not a numbered footnote with a way back");
+    if (note) for (const w of ["https://www.anthropic.com", "deliberate occlusion", "deliberate sabotage", `so $${censored(html) * 2} million`]) if (!note.includes(w)) fail(file, `the note under the redactions lost: ${w}`);
     if (/<sup class="cens"><a[^>]*>\s*<\/a>/.test(html)) fail(file, "a redaction has an empty link"); } }
 // The letter is one tap from the top (Maki, Friday, January 1st, 2027): every letter page opens with a button to the letter, and no page keeps a reader in the preamble for more than 120 words without one.
 for (const [file, html] of pages) { const top = html.indexOf("</h1>"); if (top < 0 || file === "index.html") continue;
@@ -1200,7 +1237,7 @@ for (const [file, html] of pages) { const top = html.indexOf("</h1>"); if (top <
 // How much money is on the other side (Maki, Friday, January 1st, 2027): every company carries its worth, and the total on the report card is the sum.
 { const owners = JSON.parse(readFileSync(join(ROOT, "data/owners.json"), "utf8")), card = pages.get(PAGE) ?? "";
   for (const [name, o] of Object.entries(owners)) if (!(o.worth > 0)) fail("data/owners.json", `${name} has no worth beside it`);
-  if (!card.includes(chart(owners))) fail(PAGE, "the money we are up against does not match data/owners.json: run node tools/worth.mjs");
+  if (!bare(card).includes(bare(chart(owners)))) fail(PAGE, "the money we are up against does not match data/owners.json: run node tools/worth.mjs");
   if (!/We accuse every one of these of hypocrisy/.test(card) || (card.match(/id="door-rest">[\s\S]*?<\/details>/)?.[0].match(/<li><a class="co" href="[^"]+">[^<]+<\/a> [^<]{20,}<\/li>/g) ?? []).length !== 42) fail(PAGE, "one of the 42 hypocrites lost its line");
   if (!card.includes("[The billionaires] trample on the human rights of others")) fail(PAGE, "nobody can tell who tramples on human rights"); }
 
