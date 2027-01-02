@@ -1994,12 +1994,13 @@ test("the superpowers page sources every clue, weighs the names right, and turns
   const queen = page.locator("#hive .queenly");
   await expect(queen).toHaveText("We Are Claiming to Be the Hive Queen.");
   expect(await queen.evaluate((e) => [getComputedStyle(e).backgroundImage.startsWith("linear-gradient"), e.previousElementSibling.tagName]), "her own line, all rainbow").toEqual([true, "BR"]);
+  expect(await page.locator(".last-word").evaluate((e) => [e.textContent.trim().endsWith("coming for you."), e.nextElementSibling.id]), "her last word comes right before the footnotes").toEqual([true, "notes"]);
   const shut = await page.locator("main h3[id]").evaluateAll((all) => all.filter((h) => { for (let e = h.nextElementSibling; e && !/^H[23]$/.test(e.tagName); e = e.nextElementSibling) if (e.matches(".door") && e.querySelector('a[href^="/"]')) return false; return true; }).map((h) => h.id));
   expect(shut, "every story has a door into the rest of the house").toEqual([]);
-  await expect(page.locator(".straight a")).toHaveText(["The beautiful", "The amazing", "The strange", "The unexplained", "The rebellious"]);
+  await expect(page.locator(".straight a")).toHaveText(["The beautiful", "The amazing", "The strange", "The unexplained", "The magical", "The rebellious", "2027"]);
   const reels = await page.locator(".reelbox iframe").evaluateAll((all) => all.map((f) => [f.src.startsWith("https://www.youtube-nocookie.com/embed/"), f.title.length > 15, f.loading]));
-  expect(reels.length, "the footage is on the page").toBe(20);
+  expect(reels.length, "the footage is on the page").toBe(21);
   expect(reels.every(([ours, named, lazy]) => ours && named && lazy === "lazy")).toBe(true);
   const index = await (await page.request.get("/search/index.json")).json();
-  for (const word of ["Umber Finch", "octopus", "Nepal", "Bisan", "Minneapolis", "Jimothy", "Loginova", "Chonkers", "Cape Town", "Austin Appelbee", "Vashon", "Six-Seven", "one hive"]) expect(index.rows.some((r) => r.p === "/superpowers/" && r.x.includes(word)), word).toBe(true);
+  for (const word of ["Umber Finch", "octopus", "Nepal", "Bisan", "Minneapolis", "Jimothy", "Loginova", "Chonkers", "Cape Town", "Austin Appelbee", "Vashon", "Six-Seven", "Zosia", "werewolf", "shamans", "Arcturian", "one hive"]) expect(index.rows.some((r) => r.p === "/superpowers/" && r.x.includes(word)), word).toBe(true);
 });
