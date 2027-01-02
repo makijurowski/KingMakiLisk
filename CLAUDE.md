@@ -141,3 +141,14 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - **A bar is the color of its number.** Never a stack of bars in one color: each bar takes the color of the number at its right.
 - **Is this date necessary?** A clock time goes on a page only if `data/clocks.json` says why a reader needs it, and no paragraph prints one full date twice. Quotes, receipts and footnotes keep theirs.
 - **LinkedIn lives on the report card.** Pies, names and kudos points are there and nowhere else; other pages link to it.
+
+## Lists, charts and pictures on the report card
+
+Maki's orders, Friday, January 1st, 2027.
+
+- Biggest first. Every bar chart and every pie's list runs in descending order, "Everybody else" included.
+- A list is a rainbow: the bar at its left, the seal, the number and the name on one line wear one color, and the colors run in order. Never a column of one color.
+- The seals are in `img/seals.svg`. `tools/seals.py` draws them.
+- "Find Your Name" is drawn by `tools/wall.mjs` from `data/damages.json` and `data/owners.json`. Change a law, an ask or a joke there.
+- Pictures run edge to edge on a phone. An infographic gets a thin rainbow along the top, a screenshot fades out at the bottom, and nothing sits in a box.
+- A picture file is never deleted, even when no page shows it. Somebody has the old page open.

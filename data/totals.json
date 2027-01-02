@@ -66,16 +66,16 @@
     ]
   },
   "posts": {
-    "read": "Thursday, December 31st, 2026, 10:40 PM to 11:19 PM Pacific; the Facebook page, the arrest videos and YouTube on Wednesday, December 30th, 2026; LinkedIn on Friday, January 1st, 2027",
+    "read": "Thursday, December 31st, 2026, 10:40 PM to 11:19 PM Pacific; the arrest videos and YouTube on Wednesday, December 30th, 2026; the Facebook page (Metricool, media views by day) and LinkedIn on Friday, January 1st, 2027",
     "views": {
       "TikTok": 1431300,
-      "Facebook": 393643,
+      "Facebook": 429421,
       "Instagram": 236493,
       "LinkedIn": 28206,
       "YouTube": 5300,
       "Suno": 1300
     },
-    "viewsRounded": 2096000,
+    "viewsRounded": 2132000,
     "followers": {
       "TikTok": 27784,
       "Instagram": 14103,
@@ -119,7 +119,7 @@
       "profileViews365": 17200
     },
     "facebook": {
-      "pageViews90": 330643,
+      "pageViews90": 366421,
       "profileViews90": 63000,
       "profileFollowers": 2353,
       "pageFollowers": 29
@@ -138,7 +138,7 @@
       "kaiBirthdayPost": {"impressions": 1109, "membersReached": 692, "outOfNetworkPercent": 76}
     }
   },
-  "reach": 2649534,
+  "reach": 2685534,
   "wrongList": {
     "through": "2026-12-31",
     "logFinds": 664,

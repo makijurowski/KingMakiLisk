@@ -43,6 +43,19 @@ for (const [k, v] of Object.entries(t.posts.followers)) N[`followers.${k}`] = sa
 N["letter.views"] = say(t.posts.linkedin.letter.impressions); N["letter.reached"] = say(t.posts.linkedin.letter.membersReached);
 for (let p = 1; p <= 100; p += 1) N[`letter.pct.${p}`] = say(Math.round((t.posts.linkedin.letter.membersReached * p) / 100));
 
+const best = Object.entries(t.site.days).sort((a, b) => b[1] - a[1])[0], noon = new Date(`${best[0]}T12:00:00Z`), fb = t.posts.facebook;
+N["site.best"] = say(best[1]); N["site.bestDay"] = `${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][noon.getUTCDay()]}, ${MONTHS[noon.getUTCMonth()]} ${ord(noon.getUTCDate())}, ${noon.getUTCFullYear()}`;
+N["fb.page"] = say(fb.pageViews90); N["fb.each"] = say(Math.round(fb.pageViews90 / fb.pageFollowers)); N["mail.witnesses"] = "1,907";
+// The two small day charts in the tiles on the home page. The day of the reading is left out, because it is not a whole day yet.
+const spark = (list) => { const top = Math.max(...list); return list.map((v) => `<i${v === top ? ' class="on"' : ""} style="--v:${Math.max(2, (v / top) * 100).toFixed(0)}"></i>`).join(""); };
+const sparks = (html) => {
+  const mail = JSON.parse(read("email/index.html").match(/^const DATA = (\{.*\});?$/m)[1]).days.filter((d) => d.d.startsWith("2026-12")).map((d) => d.recips);
+  for (const [id, list] of [["spark-mail", mail], ["spark-site", Object.values(t.site.days).slice(0, -1)]]) { const re = new RegExp(`(id="${id}" aria-hidden="true">)[\\s\\S]*?(</span>)`); if (!re.test(html)) problems.push(`index.html lost the chart ${id}`); html = html.replace(re, (_, a, b) => a + spark(list) + b); }
+  return html;
+};
+// Short numbers for titles: 77.4K, 554K, 2.1M.
+const brief = (n) => n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e5 ? `${Math.round(n / 1e3)}K` : `${(n / 1e3).toFixed(1)}K`;
+N["site.requests.k"] = brief(t.site.requests); N["readers.total.k"] = brief(t.site.readers.total); N["fb.page.k"] = brief(fb.pageViews90);
 N["engaged.LinkedIn"] = say(t.posts.linkedin.engagements365); N["viewers.LinkedIn"] = say(t.posts.linkedin.profileViewers); N["top.views"] = say(t.posts.linkedin.topPost.impressions); N["birthday.views"] = say(t.posts.linkedin.kaiBirthdayPost.impressions); N["birthday.reached"] = say(t.posts.linkedin.kaiBirthdayPost.membersReached);
 
 // The platform bars go by tens, or TikTok flattens everybody else to a dot. Views start at 100 and followers at 1.
@@ -72,8 +85,8 @@ const fallback = (html) => {
   into(/(<ul class="bars" id="pages">)[\s\S]*?(<\/ul>)/, barRows(c.pages, (x) => `<a href="${safe(x[0])}">${safe(x[0])}</a>`, (x) => many(x[2], "visitor", "visitors")));
   for (const k of ["tags", "refs", "urls", "places"]) into(new RegExp(`(<table class="t" id="${k}-t">[\\s\\S]*?<tbody>)[\\s\\S]*?(</tbody>)`), c[k].map(row).join(""));
   if (check) return html; // the Metricool task changes its own file once a day, and the deploy writes it in
-  into(/(<p class="foldnote" id="mc-say">)[^<]*(<\/p>)/, `Read from Metricool on ${safe(mc.read.replace(/, \d+:.*$/, ""))}. It tracks ${mc.accounts.length} of our accounts, for ${safe(mc.window)}.`);
-  into(/(<div id="mc">)[\s\S]*?(<\/div>)/, mc.accounts.map((a) => `<details class="fold sub"><summary>${safe(`${a.icon} ${a.name} ${a.handle}: ${say(a.followers)} followers`)}</summary><ul class="cities">${a.facts.map((f) => `<li>${safe(f[0])}: ${say(f[1])}</li>`).join("")}${a.days.map((x) => `<li>📅 ${safe(x[0])}: ${say(x[1])} ${safe(a.dayLabel)}</li>`).join("")}</ul></details>`).join(""));
+  into(/(<p class="foldnote" id="mc-say">)[\s\S]*?(<\/p>)/, `Read from <a class="co" href="https://metricool.com">Metricool</a> on ${safe(mc.read.replace(/, \d+:.*$/, ""))}. It tracks ${mc.accounts.length} of our accounts, for ${safe(mc.window)}.`);
+  into(/(<div id="mc">)[\s\S]*?(<\/div>)/, mc.accounts.map((a) => `<details class="fold sub"><summary>${safe(`${a.icon} ${a.name} ${a.handle}: ${(a.followers >= 1e4 ? brief(a.followers) : say(a.followers))} followers`)}</summary><ul class="cities">${a.facts.map((f) => `<li>${safe(f[0])}: ${say(f[1])}</li>`).join("")}${a.days.map((x) => `<li>📅 ${safe(x[0])}: ${say(x[1])} ${safe(a.dayLabel)}</li>`).join("")}</ul></details>`).join(""));
   return html;
 };
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -88,7 +101,7 @@ const fill = (file, html) => {
     if (hits > 2) { problems.push(`${file} has these words ${hits} times, so the number could land in the wrong place: ${place}`); continue; }
     out = out.replace(re, () => place.replace(/\{([\w.]+)\}/g, (_, k) => N[k] ?? (problems.push(`PLACES asks for ${k}`), "")));
   }
-  return file === "stats/index.html" ? fallback(out) : out;
+  return file === "stats/index.html" ? fallback(out) : file === "index.html" ? sparks(out) : out;
 };
 const walk = (dir) => readdirSync(new URL(dir || ".", ROOT), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (/^(\.|node_modules|vendor|test-results|playwright-report)/.test(e.name) ? [] : walk(`${dir}${e.name}/`)) : e.name.endsWith(".html") ? [dir + e.name] : []);
 const done = new Map();

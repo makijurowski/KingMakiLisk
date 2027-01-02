@@ -279,7 +279,7 @@ They open the visitors page and want every request the host served, not only the
 - Test: "Whistleblower is one of our titles and leads to the battles".
 
 **The one who wants a second opinion.** As a reader who wonders what is ours and what is the typewriter's, I want a hard read of the work, printed whole.
-- Served by: "What We Actually Pulled Off" on the home page, after the candidate's pictures.
+- Served by: "One Mother Ran a Publishing House, a Code Shop and a Newsroom for Two Weeks on Pure Spite" on the home page, after the candidate's pictures.
 - Done when: six of the best lines stand in the section, with no machine credited, and the whole read is a footnote at the bottom of the page with not one word cut.
 - Test: "what we pulled off is on the home page with no machine's name on it, and the whole read is a footnote at the bottom".
 
@@ -458,5 +458,9 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody who reads every line, I want each name, number and comma right the first time, so nothing we say can be waved off as a typo.
 - As somebody who was told to stay a dependency, I want the whole of Sovereignty v2.0 on the writing shelf and its 33 rules in the rules, so I can revoke access.
 - As somebody who wonders who is really reading King Maki on LinkedIn, I want each post's crowd as a joke I can repeat and a picture that fits my phone.
+- As somebody a system is hurting, I want the four moves in the help section, with the tools to do each one, so I can fight back from a phone.
+- As somebody we accuse, I want to find my name, what I am worth, which laws I broke and what it will cost me, without scrolling past a wall of pink.
+- As somebody opening the report card, I want the poster edge to edge, fading into the newest headlines, so I know what happened this week before I scroll.
+- As somebody on a phone, I want every headline card on the home page to say who did what and how much, and to take me to the proof.
 - As a voter, I want to know what the world looks like in 30 years if King Maki wins, year by year and funny, right where they ask for my vote.
 - As somebody reading the receipts, I want to see which governments have opened the letter and where each one stands.

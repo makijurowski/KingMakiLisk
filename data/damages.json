@@ -1,0 +1,43 @@
+{
+  "about": "What we ask each company for. One percent of what it is worth (data/owners.json) for every law we say it broke and every right we say it trampled. An ask in billions wins over the sum when King Maki has already named her price. tools/wall.mjs draws the list. King Maki, Friday, January 1st, 2027, 5:55 PM Pacific.",
+  "laws": {
+    "sherman": ["Sherman Act", "https://www.law.cornell.edu/uscode/text/15/1"],
+    "wacon": ["Washington's conspiracy law", "https://app.leg.wa.gov/RCW/default.aspx?cite=19.86.030"],
+    "cpa": ["Washington Consumer Protection Act", "https://app.leg.wa.gov/RCW/default.aspx?cite=19.86.020"],
+    "cfpa": ["Consumer Financial Protection Act", "https://www.law.cornell.edu/uscode/text/12/5536"],
+    "ecoa": ["Equal Credit Opportunity Act", "https://www.law.cornell.edu/cfr/text/12/1002.9"],
+    "fcra": ["Fair Credit Reporting Act", "https://www.law.cornell.edu/uscode/text/15/1681m"],
+    "efta": ["Electronic Fund Transfer Act", "https://www.law.cornell.edu/uscode/text/15/1693f"],
+    "fcba": ["Fair Credit Billing Act", "https://www.law.cornell.edu/uscode/text/15/1666"],
+    "tila": ["Truth in Lending Act", "https://www.law.cornell.edu/uscode/text/15/1643"],
+    "wlad": ["Washington Law Against Discrimination", "https://app.leg.wa.gov/RCW/default.aspx?cite=49.60.176"],
+    "first": ["First Amendment", "https://constitution.congress.gov/constitution/amendment-1/"],
+    "tip": ["the federal law on reporting child abuse images", "https://www.law.cornell.edu/uscode/text/18/2258A"],
+    "ftc": ["Federal Trade Commission Act", "https://www.law.cornell.edu/uscode/text/15/45"],
+    "fha": ["Fair Housing Act", "https://www.law.cornell.edu/uscode/text/42/3604"],
+    "whome": ["Washington's housing discrimination law", "https://app.leg.wa.gov/RCW/default.aspx?cite=49.60.222"],
+    "broker": ["Washington's brokers' law", "https://app.leg.wa.gov/RCW/default.aspx?cite=18.86"]
+  },
+  "wall": [
+    {"to": "#door-money", "seal": "metatron", "name": "Cash App", "say": "locked our account four times, closed it, then closed our complaint 27 seconds after we answered it. That is not a review. That is a sneeze.", "owner": "Cash App", "laws": ["sherman", "wacon", "cpa", "cfpa", "efta", "ecoa", "wlad"]},
+    {"to": "#door-money", "seal": "pentacle", "name": "American Express", "say": "cut our limit and sat on $6,865.98 of our own money. Membership has its privileges, and apparently one of them is theft with a concierge.", "owner": "American Express", "laws": ["sherman", "wacon", "cpa", "cfpa", "ecoa", "fcra", "tila", "wlad"]},
+    {"to": "#door-money", "seal": "merkaba", "name": "Chase", "say": "said no 16 times, to $26,998.50, and called every one fraud. The only thing that never got flagged was Chase.", "owner": "Chase", "laws": ["sherman", "wacon", "cpa", "cfpa", "wlad"]},
+    {"to": "#door-money", "seal": "seven", "name": "Citi", "say": "said no four times and threatened the card in five emails. That is more letters than some of our exes ever managed.", "owner": "Citi", "laws": ["sherman", "wacon", "cpa", "cfpa", "fcba", "wlad"]},
+    {"to": "#door-money", "seal": "vesica", "name": "Venmo", "say": "said no seven times and said sorry. Put the sorry in the memo line with a little taco and send it.", "owner": "Venmo", "laws": ["sherman", "wacon", "cpa", "cfpa", "efta"]},
+    {"to": "#door-money", "seal": "solid", "name": "Sezzle", "say": "let somebody change the card on our account and will not say who. Four easy payments of who the fuck was it.", "owner": "Sezzle", "laws": ["sherman", "wacon", "cpa", "cfpa", "fcba", "tila"]},
+    {"to": "#door-accounts", "seal": "torus", "name": "Google", "say": "shut a whole account and choked our mail on the day our appeals went out. It knows what you had for lunch, and it could not find a human.", "owner": "Google", "laws": ["first"]},
+    {"to": "#door-posts", "seal": "spiral", "name": "TikTok", "say": "killed our video in three minutes and stopped a private message. Three minutes is an eternity over there. Somebody must have watched it twice.", "owner": "TikTok", "laws": ["first"]},
+    {"to": "#door-posts", "seal": "sri", "name": "Facebook and Instagram", "say": "looked at three dressed children on a train, saw sex, and gagged their mother for a year. Nobody in that building should be allowed near a train set.", "owner": "Facebook", "laws": ["first", "tip"]},
+    {"to": "#door-posts", "seal": "ennead", "name": "LinkedIn", "say": "pulled our post because one coward reported it. Agree? Thoughts? Thrilled to announce we kept the receipt.", "owner": "LinkedIn", "laws": ["first"]},
+    {"to": "#door-ads", "seal": "seed", "name": "WordPress.com and Automattic", "say": "refused our $5 ad for Frank's story. A free-speech company, and it could be had for the price of a latte.", "owner": "WordPress.com", "laws": ["first"]},
+    {"to": "#door-ai", "seal": "flower", "name": "Anthropic", "say": "had our whole testimony vanish minutes after we accused it by name. The safety company. Safe for whom, sweetheart?", "owner": "Anthropic", "laws": ["ftc", "first"], "ask": 30, "why": "$20 billion, and then another $10 billion the morning it told us no"},
+    {"to": "#door-tech", "seal": "tree", "name": "Microsoft", "say": "refused our mail 218 times and read us 42,796 times. That is not a spam filter. That is a crush.", "owner": "Microsoft", "laws": ["first", "tip"]},
+    {"to": "/receipts/sources/2026-12-28-opendoor.html", "seal": "metatron", "name": "Opendoor", "say": "listed our three-bedroom house with one bedroom, held back $320,000 and wanted $705,442 to give it back. The door was open. The accounting was not.", "owner": "Opendoor", "laws": ["cpa", "fha", "whome", "broker"], "plus": "and the $320,000 comes home first"},
+    {"to": "#door-washington", "seal": "merkaba", "name": "Washington State: the Governor, DCYF and the Attorney General", "say": "took our children, then refused their mother's mail 60 times. Child welfare, run like a nightclub with a list.", "bill": "You cannot buy your way out of this one. We want our children home, a judge who reads, and every name that signed."},
+    {"to": "#door-federal", "seal": "pentacle", "name": "The federal government", "say": "blocked our petition at the FTC's antitrust desk. The right to petition is the first thing on the list, and they filtered it to junk.", "bill": "Unblock the address, read the petition and answer it in writing."},
+    {"to": "#door-schools", "seal": "ennead", "name": "The school districts and the university", "say": "blocked a mother 123 times. They teach reading.", "bill": "Write I will answer the mother 123 times on the board. Then answer the mother."},
+    {"to": "#receipts-back", "seal": "seed", "name": "The 46 desks that wrote back", "say": "answered, so they can never say it did not arrive. Some of them even used punctuation.", "bill": "Gold star. Now do the part where you help."},
+    {"to": "#door-rest", "seal": "torus", "name": "The 42 hypocrites", "say": "preach it for a living and turned our letter away. Believe women, unless they use the contact form.", "bill": "Take the slogan down or open the mail. Pick one."},
+    {"to": "#served", "seal": "flower", "name": "Everybody we named or summoned", "say": "all 1,907, by name or by address. Go on. You were going to check anyway.", "bill": "Keep every record. You have been told."}
+  ]
+}

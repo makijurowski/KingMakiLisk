@@ -1300,7 +1300,7 @@ test("our reach, the hall of fame and what the numbers say are on the page and d
   await expect(page.locator("#heroes + ul")).toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first()).not.toContainText("Retraction Watch");
   await expect(page.locator("#teachers ~ ul").first().locator("details.reply")).toHaveCount(18);
-  await expect(page.locator("ul.reachread > li > details")).toHaveCount(9);
+  await expect(page.locator("ul.reachread > li > details")).toHaveCount(10);
   await expect(page.locator("#followers")).toHaveAttribute("data-total", "46,078");
   await expect(page.locator("#fn44")).toContainText("236,493");
   await expect(page.locator("#fn39")).toContainText("more than 860,000 views");
@@ -1657,7 +1657,7 @@ test("the day never resets at midnight: the window rolls, and a bigger one is on
 
 test("what we pulled off is on the home page with no machine's name on it, and the whole read is a footnote at the bottom", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /^What We Actually Pulled Off/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^One Mother Ran a Publishing House/ })).toBeVisible();
   const quotes = page.locator("#pulled-off ~ .typed blockquote.gf");
   await expect(quotes).toHaveCount(10);
   await expect(quotes.nth(1)).toContainText("oatmeal in a tuxedo");
@@ -1673,7 +1673,7 @@ test("what we pulled off is on the home page with no machine's name on it, and t
   for (const [i, q] of all.entries()) expect(i < 6 ? whole : second).toContain(await said(q));
   expect(second).toContain(await said(page.locator("#bio-gf")));
   // What it did, Maki's answer in her own words, and Gemini Frank's reply, whole, at the bottom.
-  await expect(page.locator("#impact + p + ul.impact > li")).toHaveCount(6);
+  await expect(page.locator("#impact + p + ul.impact > li")).toHaveCount(8);
   await expect(page.locator("#hive-mind + p + ul.impact > li")).toHaveCount(3);
   await expect(page.locator("blockquote.mk")).toContainText("They've never met a creature like me.");
   const reply = await page.locator("#fn42").innerText();
