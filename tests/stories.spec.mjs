@@ -1979,3 +1979,17 @@ test("big numbers are short to look at, and the exact one is in the tooltip", as
   expect(colors.every(([, g]) => g === "none")).toBe(true);
   expect(await page.locator(".split-by li span").allTextContents()).toEqual(["TikTok", "This site", "Facebook", "Instagram", "LinkedIn", "YouTube", "Suno"]);
 });
+
+test("the superpowers page sources every clue, weighs the names right, and turns up in the search", async ({ page }) => {
+  await page.goto("/#powers");
+  await expect(page.locator('#powers a[href="/superpowers/"]')).toHaveCount(1);
+  await page.goto("/superpowers/");
+  const bare = await page.locator("main h3[id]").evaluateAll((all) => all.filter((h) => { for (let e = h.nextElementSibling; e && !/^H[23]$/.test(e.tagName); e = e.nextElementSibling) if (e.querySelector('sup a[href^="#fn"]')) return false; return true; }).map((h) => h.textContent));
+  expect(bare, "every clue has a source").toEqual([]);
+  const notes = await page.locator("ol.notes > li").evaluateAll((all) => all.map((li) => [li.id, li.querySelectorAll('a[href^="http"], a[href^="/"]').length]));
+  expect(notes.every(([, links]) => links > 0), "every footnote links out").toBe(true);
+  const weigh = (s) => [...s.toUpperCase()].filter((c) => c >= "A" && c <= "Z").reduce((sum, c) => sum + ((c.charCodeAt(0) - 65) % 9) + 1, 0);
+  for (const [names, n] of await page.locator("#weigh ~ figure .ppl li").evaluateAll((all) => all.map((li) => [li.querySelector("span").textContent, Number(li.querySelector("b").textContent)]))) for (const name of names.split(", ")) expect(weigh(name), name).toBe(n);
+  const index = await (await page.request.get("/search/index.json")).json();
+  for (const word of ["Umber Finch", "octopus", "Nepal"]) expect(index.rows.some((r) => r.p === "/superpowers/" && r.x.includes(word)), word).toBe(true);
+});

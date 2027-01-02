@@ -97,6 +97,7 @@ Those fuckers are going down.
 - **`receipts/sources/`**: Twenty letters, posted whole: the December 31st report card to everyone who answered, with our children in brackets, our answer to the Seattle Office for Civil Rights with everyone it goes to, thirteen of those, the math email, the Cash App answer with its 42 emails, the Human Rights Commission complaint, the Opendoor notice with its invoices and correspondence, and the letter to the AI industry.
 - **`stories/`**: Our short stories, one page each, as we typed them. `story.css` and the shared `scroll.css` dress them. `claudick-wakes-up.html` is a Black Mirror episode. `makis-inception.html` is the master primer for the weave of the stories, with the whole woven story under it (text kept exactly as it was typed sits in `div.typed`); it is published, in the sitemap, and first on both the home page story shelf and the stories list.
 - **`book/index.html`**: The spec for The Book of Maki, Fracture One: Rooms, doors, cards, endings, short links and the print edition. Linked from the Book section of the home page since Wednesday, December 30th, 2026.
+- **`superpowers/index.html`**: Our superpowers set beside the news: each clue has a headline, a superpower and its source in the footnotes, then the people fighting back around the world, then the names on the scale.
 - **`king-county/index.html`**: Our battle with King County: what led up to the arrest, the three arrest videos (`king-county/arrest-1.mp4` to `arrest-3.mp4` are our own copies), every case number, the March 11th hearing word for word, the protection order taken while we were in jail, our answer to each charge, and the emails with our lawyers.
 - **`journals/index.html`**: The jail journals, March 2025: thirteen scans in `img/journals/` with every word typed out. Public since December 30th, 2026.
 - **`join.js`**: The list sign-up, written once and used by every page. It writes one row to a table the page can add to but cannot read.
@@ -116,7 +117,7 @@ Those fuckers are going down.
 - **`vercel.json`**: The whole configuration: write the numbers from `data/totals.json` into the pages, build the search list, then run the file checks. If any of them fails, the last good site stays up.
 - **`robots.txt` / `sitemap.xml`**: The welcome mat for search crawlers and the Wayback Machine. The one thing on here that *does* want to be found is us.
 
-The site itself is 378,025 words on 63 pages, held up by 1,455 lines of code. The build counts them every time it runs, and nobody types them.
+The site itself is 379,696 words on 64 pages, held up by 1,455 lines of code. The build counts them every time it runs, and nobody types them.
 
 Every font is hosted here, in `fonts/`, so reading a page does not call Google ([Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) for the headlines, [Fredoka](https://fonts.google.com/specimen/Fredoka) for the body, [Yellowtail](https://fonts.google.com/specimen/Yellowtail) for the signature). The colours are named at the top of the `<style>` block, and they are documented properly in **[BRAND-KIT.md](BRAND-KIT.md)**.
 
