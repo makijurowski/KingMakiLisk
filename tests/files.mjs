@@ -407,7 +407,7 @@ function checkSync() {
   {
     const bare = (x) => x.replace(/\s*<span class="owner">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, ""), war = (f) => (pages.get(f) ?? readFileSync(join(ROOT, f), "utf8")).match(/<!--war-room-->([\s\S]*?)<!--\/war-room-->/)?.[1] ?? "", here = war("stats/index.html"), there = war("receipts/sources/2026-12-31-report-card.html");
     if (!here || bare(here) !== bare(there)) fail("stats/index.html", "the LinkedIn war room is missing, or it says something different on the report card");
-    if (!/The Hunted Becomes the Hunter<\/h2>/.test(here) || (here.match(/class="fold lap"/g) || []).length < 10 || (here.match(/class="bshot war-pic"/g) || []).length !== 24 || !/spam-email-2\.jpg/.test(here) || !/yeshua-and-mary-1\.jpg/.test(here) || !/linkedin-wall-street-4\.jpg/.test(here) || (here.match(/class="warrow"/g) || []).length !== 6 || !/visceral institutional scar tissue/.test(here) || !/published earlier today as enterprise admins began auditing the fallout\./.test(here)) fail("stats/index.html", "the LinkedIn war room is not as it was written");
+    if (!/The Hunted Becomes the Hunter<\/h2>/.test(here) || (here.match(/class="fold lap"/g) || []).length < 10 || (here.match(/class="bshot war-pic"/g) || []).length !== 25 || !/squeeze-2\.jpg/.test(here) || !/spam-email-1\.jpg/.test(here) || !/yeshua-and-mary-1\.jpg/.test(here) || !/linkedin-wall-street-4\.jpg/.test(here) || (here.match(/class="warrow"/g) || []).length !== 6 || !/visceral institutional scar tissue/.test(here) || !/published earlier today as enterprise admins began auditing the fallout\./.test(here)) fail("stats/index.html", "the LinkedIn war room is not as it was written");
   }
   {
     // The language button: one list in share.js, which every page loads (Maki, Friday, January 1st, 2027).
@@ -1087,6 +1087,9 @@ for (const [file, html] of pages) { const bar = html.match(/<nav class="hall( en
 }
 
 // Every redaction carries its link in words, no emoji, and the note at the bottom names Anthropic and the charge (Maki, Friday, January 1st, 2027 at 12:26 PM Pacific).
+// The vision belongs to the candidacy: between Write us in and Meet the candidate, four years and the 33 rules.
+{ const home = pages.get("index.html") ?? "", v = home.slice(home.indexOf('id="vision"'), home.indexOf("Meet the candidate</h2>"));
+  if (home.indexOf('id="vision"') < home.indexOf('id="vote"') || !["2032:", "2042:", "2047:", "2057:", 'href="#release-notes"'].every((w) => v.includes(w))) fail("index.html", "the vision of the future fell out of the candidacy"); }
 // Sovereignty v2.0: whole on the writing shelf, 33 rules in the rules, and on the three pages that say who read it.
 {
   const home = pages.get("index.html") ?? "", rules = home.slice(home.indexOf('id="release-notes"'), home.indexOf("The rest of the creed, in our words")), shelf = (home.match(/id="sovereignty">[\s\S]*?<\/details>/) || [""])[0];
