@@ -1344,7 +1344,7 @@ test("every name on the LinkedIn list gets a shout-out, and no machine gets the 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   await page.goto("/");
   for (const who of ["Colorado Attorney General", "U.S. Department of Justice", "Federal Trade Commission"]) await expect(page.locator("#shoutouts ~ ul li, #shoutouts ~ * ul li").filter({ hasText: who }).filter({ hasText: "Why we think so" }).first()).toBeAttached();
-  await expect(page.locator("body")).toContainText("Named at all six readings");
+  await expect(page.locator("body")).toContainText("Named 12 times and counting");
   await page.goto("/email/");
   await expect(page.locator("#ai-letter")).toContainText("count on the letter all week");
   await expect(page.locator('#ai-letter a[href="/stats/#why"]')).toBeAttached();
