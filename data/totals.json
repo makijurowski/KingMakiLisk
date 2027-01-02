@@ -33,6 +33,16 @@
     "hoursStart": "2026-12-23T08:00:00Z",
     "hours": [0, 0, 0, 0, 1, 1, 15, 0, 0, 0, 0, 0, 72, 0, 7, 151, 155, 47, 16, 19, 23, 3, 0, 4, 7, 0, 4, 0, 10, 18, 0, 14, 0, 2, 2725, 83, 38, 7, 44, 106, 1, 13, 513, 868, 1564, 1078, 1372, 1874, 2050, 2280, 1628, 1448, 1885, 1879, 2283, 2316, 2670, 2541, 1539, 931, 689, 483, 329, 736, 1083, 930, 644, 627, 595, 885, 1067, 1093, 1708, 2874, 2477, 2598, 3159, 2744, 2986, 3378, 3388, 2883, 1791, 708, 592, 778, 522, 525, 412, 577, 495, 402, 373, 456, 522, 516, 668, 1113, 1296, 1351, 1864, 2510, 2481, 3607, 4179, 4261, 3223, 1501, 955, 649, 326, 856, 1325, 1076, 1061, 923, 1031, 1166, 1128, 1032, 1631, 1713, 1631, 2291, 2444, 1905, 2507, 2737, 2751, 2656, 2001, 1102, 1035, 849, 639, 469, 1280, 964, 857, 910, 1463, 1511, 3004, 4377, 5120, 5590, 5840, 5305, 5957, 7041, 6907, 7580, 8302, 5798, 5106, 2726, 1139, 1665, 1061, 1521, 965, 1310, 1671, 1898, 2004, 6659, 22556, 7003, 5102, 4728, 4175, 5016, 5739, 5462, 6033, 5089, 6164, 5171, 3912, 3151, 3597, 2915, 6307, 1352, 23232, 2219, 1470, 979, 601, 1723, 1369, 862, 1487, 709, 855, 388, 430, 478, 196, 502, 348, 317, 472, 406, 317, 2928, 2800, 38127, 38520, 56382, 1841, 1033, 943, 1134, 6431, 662, 1547, 1598, 207, 152, 349, 45, 149, 469, 351, 451, 457, 322]
   },
+  "counter": {
+    "about": "The last reading of our own counter, so the visitors page holds real rows before any script runs. data/stamp.mjs writes them in; the live page replaces them.",
+    "read": "Friday, January 1st, 2027 at 5:00 PM Pacific",
+    "repeat": {"once": 1613, "back": 961, "days2": 1, "days3": 1, "most_views": 184, "most_visits": 79},
+    "tags": [["fb", 79, 78, "December 30th, 2026"], ["email-digest", 25, 14, "December 30th, 2026"], ["ig", 2, 2, "December 30th, 2026"], ["realitybends", 2, 1, "December 31st, 2026"]],
+    "refs": [["google.com", 101, 88], ["facebook.com", 53, 49], ["m.facebook.com", 42, 41], ["linkedin.com", 36, 27], ["github.com", 29, 1], ["com.linkedin.android", 18, 10], ["bing.com", 9, 9], ["l.instagram.com", 7, 7], ["link.edgepilot.com", 6, 3], ["lnkd.in", 3, 2]],
+    "urls": [["https://www.google.com/", 101, 88], ["https://facebook.com/", 50, 46], ["https://www.linkedin.com/", 36, 27], ["http://m.facebook.com/", 33, 33], ["https://github.com/", 29, 1], ["android-app://com.linkedin.android/", 18, 10], ["https://bing.com/", 9, 9], ["https://l.instagram.com/", 7, 7], ["https://link.edgepilot.com/", 6, 3]],
+    "places": [["San Antonio, TX, United States", 1510, 408], ["Phoenix, AZ, United States", 1572, 403], ["San Jose, CA, United States", 766, 219], ["Moses Lake, WA, United States", 686, 196], ["Boydton, VA, United States", 561, 187], ["Ashburn, VA, United States", 168, 160], ["Des Moines, IA, United States", 553, 136], ["Amsterdam, Netherlands", 244, 86], ["Dublin, Ireland", 250, 64], ["Los Angeles, CA, United States", 73, 64]],
+    "pages": [["/", 2523, 1133], ["/receipts/sources/2026-12-31-report-card.html", 1217, 714], ["/receipts/sources/2026-12-30-seattle-civil-rights.html", 806, 745], ["/receipts/sources/2026-12-29-ai-industry.html", 711, 709], ["/receipts/sources/2026-12-28-human-rights-commission.html", 708, 707], ["/receipts/sources/2026-12-28-cash-app.html", 706, 705], ["/email/", 256, 212], ["/dick-ai/wrong-list.html", 221, 215], ["/stats/", 123, 61], ["/giving/", 117, 111]]
+  },
   "mute": {
     "about": "The graph of everybody who tried to shut us up against the loads. tools/mute-chart.mjs draws it on /stats/.",
     "from": "2026-12-28T08:00:00Z",
@@ -56,21 +66,21 @@
     ]
   },
   "posts": {
-    "read": "Thursday, December 31st, 2026, 10:40 PM to 11:19 PM Pacific; the Facebook page, the arrest videos and YouTube on Wednesday, December 30th, 2026",
+    "read": "Thursday, December 31st, 2026, 10:40 PM to 11:19 PM Pacific; the Facebook page, the arrest videos and YouTube on Wednesday, December 30th, 2026; LinkedIn on Friday, January 1st, 2027",
     "views": {
       "TikTok": 1431300,
       "Facebook": 393643,
       "Instagram": 236493,
-      "LinkedIn": 26916,
+      "LinkedIn": 28206,
       "YouTube": 5300,
       "Suno": 1300
     },
-    "viewsRounded": 2095000,
+    "viewsRounded": 2096000,
     "followers": {
       "TikTok": 27784,
       "Instagram": 14103,
       "Facebook": 2382,
-      "LinkedIn": 1455,
+      "LinkedIn": 1621,
       "Suno": 172,
       "YouTube": 16
     },
@@ -116,15 +126,16 @@
     },
     "linkedin": {
       "letter": {"read": "Friday, January 1st, 2027 at 3:43 PM Pacific", "impressions": 4728, "membersReached": 3663, "engagements": 8},
-      "impressions365": 26916,
-      "membersReached365": 13736,
+      "impressions365": 28206,
+      "membersReached365": 14373,
       "outOfNetworkPercent": 67,
-      "profileViewers": 917,
+      "profileViewers": 932,
+      "engagements365": 95,
       "postImpressions": 5312,
-      "kaiBirthdayPost": {"impressions": 1067, "membersReached": 687, "outOfNetworkPercent": 79}
+      "kaiBirthdayPost": {"impressions": 1109, "membersReached": 692, "outOfNetworkPercent": 76}
     }
   },
-  "reach": 2648534,
+  "reach": 2649534,
   "wrongList": {
     "through": "2026-12-31",
     "logFinds": 664,

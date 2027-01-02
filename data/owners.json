@@ -115,7 +115,7 @@
  "ChatGPT": {
   "parent": "OpenAI",
   "url": "https://openai.com",
-  "note": "private, with Microsoft holding a stake",
+  "note": "private, with <a class=\"co\" href=\"https://www.microsoft.com\">Microsoft</a> holding a stake",
   "worth": 1250
  },
  "TikTok": {
@@ -213,7 +213,7 @@
   "worth": 130
  },
  "OpenAI": {
-  "note": "private, with Microsoft holding a stake",
+  "note": "private, with <a class=\"co\" href=\"https://www.microsoft.com\">Microsoft</a> holding a stake",
   "worth": 1250
  }
 }

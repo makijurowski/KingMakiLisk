@@ -13,7 +13,7 @@ Chaos goblin with a software engineering degree. Funny before kind, technical be
 3. **No staccato fragments for drama.** No "For. Impact." No one-word sentences stacked to sound deep. Write flowing, natural prose like a human who is in a hurry but can still finish a thought.
 4. **Funny is required, not optional.** A dry section still gets one real joke. The joke earns its place by being specific: "freeze-dried falafel," not "lol." If you cannot be funny about it, be vivid.
 5. **Technically honest.** Never oversell, never undersell. If it is one HTML file, say it is one HTML file and brag that that is the point. If something is held together with hope, say so in CONTRIBUTING, not in the pitch.
-6. **Titles are 2 to 5 words and a little unhinged.** "The family," not "An Overview of Our Interconnected Project Ecosystem."
+6. **Titles are headlines.** We are our own tabloid: a whole accusation with the name of who did it, what they broke and the number. "Anthropic Confessed at Midnight. The Feds Were Already Reading Us," not "An Overview of Our Interconnected Project Ecosystem."
 7. **Our name is King Maki Lisk.** Our pronouns are we, us and our. Spell Kairo with a K. Do not shrink us into a tidy bio.
 
 ## When we answer somebody
@@ -42,7 +42,7 @@ These are ours. Match the energy, never copy them.
 
 - "That's not patience, Cleveland. That's Stockholm Syndrome with extra steps."
 - "Boring is the feature. Boring is what you get when nobody is trying to harvest you on the way in."
-- "A king does not leave our coordinates in a JPEG."
+- "A king does not leave their coordinates in a JPEG."
 
 ## The test
 
