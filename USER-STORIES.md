@@ -458,3 +458,5 @@ Maki's orders, Thursday, December 31st, 2026. Each one was a bug first.
 - As somebody who reads every line, I want each name, number and comma right the first time, so nothing we say can be waved off as a typo.
 - As somebody who was told to stay a dependency, I want the whole of Sovereignty v2.0 on the writing shelf and its 33 rules in the rules, so I can revoke access.
 - As somebody who wonders who is really reading King Maki on LinkedIn, I want each post's crowd as a joke I can repeat and a picture that fits my phone.
+- As a voter, I want to know what the world looks like in 30 years if King Maki wins, year by year and funny, right where they ask for my vote.
+- As somebody reading the receipts, I want to see which governments have opened the letter and where each one stands.
