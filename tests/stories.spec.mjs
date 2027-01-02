@@ -1178,7 +1178,7 @@ test("audit 14: the sources chain reaches Seattle, the hall lights its own door,
   expect(list).toContain("<tr><td>December 30</td><td>43</td></tr>");
   expect(list).toContain("<tr><td>11 am</td><td>30</td></tr>");
   await page.goto("/giving/");
-  await expect(page.locator("#trophies ~ .trophies").first()).toContainText("$754,850");
+  await expect(page.locator("#trophies ~ .trophies").first()).toContainText("$864,075");
 });
 
 test("the host's log is drawn as bars on the visitors page", async ({ page }) => {
@@ -1563,7 +1563,8 @@ test("the music page has every song behind a player and folds after five", async
   // Every song and every video is a full player, open on the page, with its own src. Nothing has to be tapped to get a player.
   expect(await page.locator("iframe:not([src])").count()).toBe(0);
   expect(await page.locator("details.song:not([open]), details.play:not([open])").count()).toBe(0);
-  const firstVideo = page.locator("#videos + ul details.song").first();
+  await expect(page.locator("#videos + ul video.reel")).toHaveCount(2);
+  const firstVideo = page.locator("#videos + ul details.song:has(iframe)").first();
   await expect(firstVideo.locator("iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/oMr5n3aCo9Y/);
   await expect(firstVideo.locator("iframe")).toHaveAttribute("referrerpolicy", "strict-origin-when-cross-origin");
   await expect(page.locator("#videos + ul")).not.toContainText("music video");

@@ -70,3 +70,4 @@ body:has(>.cine){position:relative;overflow-x:clip;--film:min(133.4vw,90svh)}
 .cine~nav.hall{background:linear-gradient(rgba(13,6,38,.82),rgba(13,6,38,.45));border-bottom-color:transparent}
 .cine~main{position:relative;padding-top:calc(var(--film) - 9.5rem)}
 .cine~main>nav,.cine~main>.by:first-of-type,.cine~main>h1{text-shadow:0 1px 3px #0d0626,0 2px 16px #0d0626,0 0 34px #0d0626}
+.posters{margin:1.25rem 0}.posters .track{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px .6rem}.posters .track:focus-visible{outline:3px solid #fff;outline-offset:3px}.posters .track a{flex:0 0 min(84%,420px);scroll-snap-align:center;cursor:zoom-in}.posters .track img{display:block;width:100%;max-width:none;height:auto;border-radius:12px}.posters figcaption{text-align:center}
